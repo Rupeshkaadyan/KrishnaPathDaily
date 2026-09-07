@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+*.swp
+
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+*.xcscmblueprint
+
+# Swift Package Manager
+.build/
+Packages/
+
+# Build artifacts
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# App icon working files (keep the xcassets one, ignore raw candidates)
+assets/icon/*.png
+
+# Local notes
+*.log

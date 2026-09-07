@@ -1,0 +1,357 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0431007F1EB0265572A5D8ED /* Content.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C519997292A2D5B713604C4 /* Content.swift */; };
+		47B864A1E38C37D1160AE5D2 /* VerseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCAAF512EF27812F8BBF65B4 /* VerseView.swift */; };
+		787D72047B018D334D192DB2 /* DailyBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71F96240CE465D50147D2BAA /* DailyBackground.swift */; };
+		A0537290F9C05F5F0C671DAC /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D70D6254D0114945000B131 /* ContentView.swift */; };
+		B6F60B0548543BE519BB6583 /* MoodPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAF763016A4044DE8C8DC151 /* MoodPickerView.swift */; };
+		B9747C876044FBD7FBD7BBD3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 146E20F1E2B1442EEF872F1A /* Assets.xcassets */; };
+		E86CE234E44E793BE462C3B2 /* KrishnaPathDailyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0C519997292A2D5B713604C4 /* Content.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Content.swift; sourceTree = "<group>"; };
+		146E20F1E2B1442EEF872F1A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		71F96240CE465D50147D2BAA /* DailyBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyBackground.swift; sourceTree = "<group>"; };
+		72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaPathDailyApp.swift; sourceTree = "<group>"; };
+		8D70D6254D0114945000B131 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		BAF763016A4044DE8C8DC151 /* MoodPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodPickerView.swift; sourceTree = "<group>"; };
+		BCAAF512EF27812F8BBF65B4 /* VerseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerseView.swift; sourceTree = "<group>"; };
+		CAB1DAF42CF069C897D28013 /* KrishnaPathDaily.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KrishnaPathDaily.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1D15DDE7C4C5828F8591D6D9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CAB1DAF42CF069C897D28013 /* KrishnaPathDaily.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1E999E31CFE8FD07EF9AD9FA /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				0C519997292A2D5B713604C4 /* Content.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		4FBB579E7E269C554CB32BD7 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				146E20F1E2B1442EEF872F1A /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		8EF56ABC49DC30297851A7E5 /* KrishnaPathDaily */ = {
+			isa = PBXGroup;
+			children = (
+				8D70D6254D0114945000B131 /* ContentView.swift */,
+				71F96240CE465D50147D2BAA /* DailyBackground.swift */,
+				72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */,
+				BAF763016A4044DE8C8DC151 /* MoodPickerView.swift */,
+				BCAAF512EF27812F8BBF65B4 /* VerseView.swift */,
+				1E999E31CFE8FD07EF9AD9FA /* Models */,
+			);
+			name = KrishnaPathDaily;
+			path = Sources/KrishnaPathDaily;
+			sourceTree = "<group>";
+		};
+		B81CD8BA1C9D0F2320AB6994 = {
+			isa = PBXGroup;
+			children = (
+				8EF56ABC49DC30297851A7E5 /* KrishnaPathDaily */,
+				4FBB579E7E269C554CB32BD7 /* Resources */,
+				1D15DDE7C4C5828F8591D6D9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		99FE3530D4656A5B980E6134 /* KrishnaPathDaily */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 84947AAD758BF272BC4A3CC0 /* Build configuration list for PBXNativeTarget "KrishnaPathDaily" */;
+			buildPhases = (
+				B63F4A15C5E599A6097F4FBB /* Sources */,
+				0E64A334A74E05C4EA8AC2A8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KrishnaPathDaily;
+			packageProductDependencies = (
+			);
+			productName = KrishnaPathDaily;
+			productReference = CAB1DAF42CF069C897D28013 /* KrishnaPathDaily.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FA1165F566B4429EFBAA7596 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					99FE3530D4656A5B980E6134 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 67C195EACFA1726D9D6AF581 /* Build configuration list for PBXProject "KrishnaPathDaily" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = B81CD8BA1C9D0F2320AB6994;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 1D15DDE7C4C5828F8591D6D9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				99FE3530D4656A5B980E6134 /* KrishnaPathDaily */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0E64A334A74E05C4EA8AC2A8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B9747C876044FBD7FBD7BBD3 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B63F4A15C5E599A6097F4FBB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0431007F1EB0265572A5D8ED /* Content.swift in Sources */,
+				A0537290F9C05F5F0C671DAC /* ContentView.swift in Sources */,
+				787D72047B018D334D192DB2 /* DailyBackground.swift in Sources */,
+				E86CE234E44E793BE462C3B2 /* KrishnaPathDailyApp.swift in Sources */,
+				B6F60B0548543BE519BB6583 /* MoodPickerView.swift in Sources */,
+				47B864A1E38C37D1160AE5D2 /* VerseView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		63591CCD2DBC3391804A237C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.1;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		9753F7A2A2DDD4FEB46D1072 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = SBAS4A63RR;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Krishna Path Daily";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.health-fitness";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.krishnapathensemble.krishnapathendaily;
+				SDKROOT = iphoneos;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C8B62AF8D3D3CE3657464B3C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.1;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		CB67EDB0E03A3645C710D792 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = SBAS4A63RR;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Krishna Path Daily";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.health-fitness";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.krishnapathensemble.krishnapathendaily;
+				SDKROOT = iphoneos;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		67C195EACFA1726D9D6AF581 /* Build configuration list for PBXProject "KrishnaPathDaily" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				63591CCD2DBC3391804A237C /* Debug */,
+				C8B62AF8D3D3CE3657464B3C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		84947AAD758BF272BC4A3CC0 /* Build configuration list for PBXNativeTarget "KrishnaPathDaily" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9753F7A2A2DDD4FEB46D1072 /* Debug */,
+				CB67EDB0E03A3645C710D792 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = FA1165F566B4429EFBAA7596 /* Project object */;
+}
