@@ -3,6 +3,7 @@ import SwiftUI
 // MARK: - Color Palette
 extension Color {
     static let warmCream = Color(red: 247/255, green: 244/255, blue: 238/255)
+    static let cardCream = Color(red: 253/255, green: 251/255, blue: 244/255)
     static let warmCharcoal = Color(red: 44/255, green: 40/255, blue: 37/255)
     static let mutedTaupe = Color(red: 140/255, green: 130/255, blue: 122/255)
     static let accentGold = Color(red: 197/255, green: 160/255, blue: 89/255)
@@ -18,7 +19,7 @@ extension Color {
     static let focusTint = Color(red: 230/255, green: 242/255, blue: 240/255)
 }
 
-struct MoodItem: Identifiable {
+struct MoodItem: Identifiable, Equatable {
     let id = UUID()
     let titleEn: String
     let titleHi: String
@@ -26,11 +27,84 @@ struct MoodItem: Identifiable {
     let tint: Color
 }
 
+// MARK: - Sacred Geometry (Metatron's Cube — drawn in code, no asset needed)
+struct SacredGeometryBackground: View {
+    var body: some View {
+        Canvas { context, size in
+            let c = CGPoint(x: size.width / 2, y: size.height / 2)
+            let r = min(size.width, size.height) * 0.28
+            
+            var centers: [CGPoint] = [c]
+            for i in 0..<6 {
+                let angle = CGFloat(i) * .pi / 3 - .pi / 2
+                centers.append(CGPoint(x: c.x + r * cos(angle),
+                                       y: c.y + r * sin(angle)))
+            }
+            
+            // Lines connecting all centers (Metatron's cube)
+            for i in 0..<centers.count {
+                for j in (i + 1)..<centers.count {
+                    var line = Path()
+                    line.move(to: centers[i])
+                    line.addLine(to: centers[j])
+                    context.stroke(line, with: .color(.accentGold.opacity(0.09)), lineWidth: 0.8)
+                }
+            }
+            
+            // The 7 circles
+            for p in centers {
+                let rect = CGRect(x: p.x - r, y: p.y - r, width: r * 2, height: r * 2)
+                context.stroke(Path(ellipseIn: rect), with: .color(.accentGold.opacity(0.11)), lineWidth: 0.8)
+            }
+        }
+        .allowsHitTesting(false)
+    }
+}
+
+// MARK: - Bottom Hero (sunrise image + quote overlay)
+struct BottomHeroSection: View {
+    var body: some View {
+        ZStack(alignment: .bottom) {
+            Image("BackgroundSunrise")
+                .resizable()
+                .scaledToFill()
+                .frame(height: 185)
+                .frame(maxWidth: .infinity)
+                .clipped()
+            
+            // Soft cream fade at top so image blends into the page
+            LinearGradient(colors: [Color.warmCream, Color.warmCream.opacity(0)],
+                           startPoint: .top, endPoint: .bottom)
+                .frame(height: 85)
+                .frame(maxHeight: .infinity, alignment: .top)
+            
+            VStack(spacing: 10) {
+                Rectangle()
+                    .fill(Color.accentGold.opacity(0.7))
+                    .frame(width: 90, height: 1)
+                
+                Text("A BETTER YOU BEGINS WITH A SMALL HONEST STEP")
+                    .font(.system(size: 10, weight: .medium))
+                    .tracking(1.2)
+                    .foregroundColor(.white)
+                    .shadow(color: .black.opacity(0.35), radius: 2, x: 0, y: 1)
+                    .multilineTextAlignment(.center)
+                
+                Rectangle()
+                    .fill(Color.accentGold.opacity(0.7))
+                    .frame(width: 90, height: 1)
+            }
+            .padding(.horizontal, 30)
+            .padding(.bottom, 30)
+        }
+        .frame(height: 185)
+    }
+}
+
 // MARK: - Screen 1: Mood Picker View
 struct MoodPickerView: View {
     @State private var selectedMood: MoodItem?
-    @State private var showVerse = false
-
+    
     let moods: [MoodItem] = [
         MoodItem(titleEn: "Sad", titleHi: "उदासीन", iconName: "drop.fill", tint: .sadTint),
         MoodItem(titleEn: "Angry", titleHi: "गुस्सा", iconName: "flame.fill", tint: .angryTint),
@@ -42,108 +116,128 @@ struct MoodPickerView: View {
         MoodItem(titleEn: "Focus", titleHi: "एकाग्र", iconName: "line.horizontal.3.decrease", tint: .focusTint)
     ]
     
-    // STRICT 4-COLUMN GRID FIX
     let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: 4)
     
     var body: some View {
         ZStack {
             Color.warmCream.ignoresSafeArea()
             
-            VStack(spacing: 20) {
-                // Header
-                HStack(alignment: .top) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Krishna Path Daily")
-                            .font(.custom("Georgia", size: 22))
-                            .bold()
-                            .foregroundColor(.warmCharcoal)
-                        Text("— A CALMER YOU —")
-                            .font(.system(size: 9, weight: .semibold))
-                            .tracking(1.5)
-                            .foregroundColor(.mutedTaupe)
-                    }
-                    Spacer()
-                    VStack(alignment: .trailing, spacing: 2) {
-                        Text("One").font(.system(size: 11)).foregroundColor(.mutedTaupe)
-                        Text("Step").font(.system(size: 11)).foregroundColor(.mutedTaupe)
-                        Text("Closer").font(.system(size: 11)).foregroundColor(.mutedTaupe)
-                    }
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 10)
-                
-                // Question Heading
-                VStack(spacing: 6) {
-                    Text("How are you feeling today?")
-                        .font(.custom("Georgia", size: 24))
-                        .foregroundColor(.warmCharcoal)
-                    Text("Choose a mood, and let Krishna guide you.")
-                        .font(.system(size: 13))
-                        .foregroundColor(.mutedTaupe)
-                }
-                .padding(.top, 10)
-                
-                // 4x2 Fixed Grid
-                LazyVGrid(columns: columns, spacing: 12) {
-                    ForEach(moods) { mood in
-                        Button(action: {
-                            selectedMood = mood
-                            showVerse = true
-                        }) {
-                            VStack(spacing: 8) {
-                                Image(systemName: mood.iconName)
-                                    .font(.system(size: 20))
-                                    .foregroundColor(.warmCharcoal.opacity(0.8))
-                                    .frame(width: 36, height: 36)
-                                
-                                VStack(spacing: 2) {
-                                    Text(mood.titleEn)
-                                        .font(.system(size: 12, weight: .medium))
-                                        .foregroundColor(.warmCharcoal)
-                                    Text(mood.titleHi)
-                                        .font(.system(size: 10))
-                                        .foregroundColor(.mutedTaupe)
-                                }
-                            }
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 95)
-                            .background(mood.tint)
-                            .cornerRadius(16)
-                            .shadow(color: Color.black.opacity(0.03), radius: 4, x: 0, y: 2)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                .padding(.horizontal, 20)
-                
-                Spacer()
-                
-                // Bottom Quote Section
-                VStack(spacing: 8) {
-                    Rectangle()
-                        .fill(Color.accentGold.opacity(0.3))
-                        .frame(height: 1)
-                    
-                    Text("A BETTER YOU BEGINS WITH A SMALL HONEST STEP")
-                        .font(.system(size: 10, weight: .medium))
-                        .tracking(1.2)
-                        .foregroundColor(.mutedTaupe)
-                        .multilineTextAlignment(.center)
-                        .padding(.vertical, 4)
-                    
-                    Rectangle()
-                        .fill(Color.accentGold.opacity(0.3))
-                        .frame(height: 1)
-                }
-                .padding(.horizontal, 30)
-                .padding(.bottom, 20)
-            }
-        }
-        .preferredColorScheme(.light)
-        .sheet(isPresented: $showVerse) {
+            // Always-on background layers (visible in both states → one continuous page)
+            SacredGeometryBackground()
+                .frame(height: 330)
+                .frame(maxHeight: .infinity, alignment: .top)
+                .ignoresSafeArea(edges: .top)
+            
+            BottomHeroSection()
+                .frame(maxHeight: .infinity, alignment: .bottom)
+                .ignoresSafeArea(edges: .bottom)
+            
             if let mood = selectedMood {
-                VerseView(mood: mood)
+                VerseView(mood: mood, onBack: {
+                    withAnimation(.easeInOut(duration: 0.4)) { selectedMood = nil }
+                })
+                .zIndex(2)
+                .transition(.opacity.combined(with: .scale(scale: 1.02)))
+            } else {
+                pickerContent
+                    .zIndex(1)
+                    .transition(.opacity)
             }
         }
+        .animation(.easeInOut(duration: 0.4), value: selectedMood)
+        .preferredColorScheme(.light)
+        .onAppear(perform: handleDebugLaunch)
+    }
+    
+    private var pickerContent: some View {
+        VStack(spacing: 20) {
+            headerSection
+            
+            questionSection
+            
+            moodGrid
+            
+            Spacer()
+        }
+    }
+    
+    private var headerSection: some View {
+        HStack(alignment: .top) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Krishna Path Daily")
+                    .font(.custom("Georgia", size: 22))
+                    .bold()
+                    .foregroundColor(.warmCharcoal)
+                Text("— A CALMER YOU —")
+                    .font(.system(size: 9, weight: .semibold))
+                    .tracking(1.5)
+                    .foregroundColor(.mutedTaupe)
+            }
+            Spacer()
+            VStack(alignment: .trailing, spacing: 2) {
+                Text("One").font(.system(size: 11)).foregroundColor(.mutedTaupe)
+                Text("Step").font(.system(size: 11)).foregroundColor(.mutedTaupe)
+                Text("Closer").font(.system(size: 11)).foregroundColor(.mutedTaupe)
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 10)
+    }
+    
+    private var questionSection: some View {
+        VStack(spacing: 6) {
+            Text("How are you feeling today?")
+                .font(.custom("Georgia", size: 24))
+                .foregroundColor(.warmCharcoal)
+            Text("Choose a mood, and let Krishna guide you.")
+                .font(.system(size: 13))
+                .foregroundColor(.mutedTaupe)
+        }
+        .padding(.top, 10)
+    }
+    
+    private var moodGrid: some View {
+        LazyVGrid(columns: columns, spacing: 12) {
+            ForEach(moods) { mood in
+                Button {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    withAnimation(.easeInOut(duration: 0.4)) { selectedMood = mood }
+                } label: {
+                    VStack(spacing: 8) {
+                        Image(systemName: mood.iconName)
+                            .font(.system(size: 20))
+                            .foregroundColor(.warmCharcoal.opacity(0.8))
+                            .frame(width: 36, height: 36)
+                        
+                        VStack(spacing: 2) {
+                            Text(mood.titleEn)
+                                .font(.system(size: 12, weight: .medium))
+                                .foregroundColor(.warmCharcoal)
+                            Text(mood.titleHi)
+                                .font(.system(size: 10))
+                                .foregroundColor(.mutedTaupe)
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 95)
+                    .background(mood.tint)
+                    .cornerRadius(16)
+                    .shadow(color: Color.black.opacity(0.03), radius: 4, x: 0, y: 2)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 20)
+    }
+    
+    /// Debug helper: launch with `--show-verse` to open the verse screen directly (for screenshots/tests)
+    private func handleDebugLaunch() {
+        #if DEBUG
+        if selectedMood == nil, ProcessInfo.processInfo.arguments.contains("--show-verse") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                withAnimation { selectedMood = moods.first }
+            }
+        }
+        #endif
     }
 }

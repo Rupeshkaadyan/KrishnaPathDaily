@@ -1,11 +1,11 @@
 import SwiftUI
 
-// MARK: - Screen 2: Verse Detail View
+// MARK: - Screen 2: Verse Detail View (renders in place — same page as mood picker)
 struct VerseView: View {
     let mood: MoodItem
-    @Environment(\.dismiss) private var dismiss
-
-    // Verse content keyed by mood name, using the curated content set
+    let onBack: () -> Void
+    
+    // Verse content keyed by mood name
     private var verses: [(hindi: String, english: String, ref: String)] {
         switch mood.titleEn {
         case "Sad":
@@ -58,89 +58,110 @@ struct VerseView: View {
             ]
         }
     }
-
+    
     @State private var verseIndex = 0
-
+    
     var body: some View {
         let verse = verses[verseIndex]
-
-        ZStack {
-            Color.warmCream.ignoresSafeArea()
-
-            VStack(spacing: 28) {
-                // Top Nav
-                HStack {
-                    Button(action: { dismiss() }) {
-                        Image(systemName: "chevron.left")
-                            .font(.system(size: 18, weight: .medium))
-                            .foregroundColor(.warmCharcoal)
-                    }
-                    Spacer()
-                    VStack(alignment: .trailing, spacing: 2) {
-                        Text(mood.titleEn).font(.system(size: 12, weight: .semibold)).foregroundColor(.warmCharcoal)
-                        Text(mood.titleHi).font(.system(size: 10)).foregroundColor(.mutedTaupe)
-                    }
-                }
-                .padding(.horizontal, 20)
-
-                Spacer()
-
-                // Content Card
-                VStack(spacing: 20) {
-                    Text("BHAGAVAD GITA")
-                        .font(.system(size: 11, weight: .semibold))
-                        .tracking(2.0)
-                        .foregroundColor(.accentGold)
-
-                    Text(verse.ref)
-                        .font(.system(size: 13))
-                        .foregroundColor(.mutedTaupe)
-
-                    Text(verse.hindi)
-                        .font(.system(size: 20, weight: .regular))
-                        .multilineTextAlignment(.center)
-                        .lineSpacing(6)
+        
+        // No opaque background — the picker's cream + geometry + hero show through,
+        // so this feels like the SAME page, just a new moment.
+        VStack(spacing: 0) {
+            // Top bar: back + mood tag
+            HStack {
+                Button(action: onBack) {
+                    Image(systemName: "chevron.left")
+                        .font(.system(size: 18, weight: .medium))
                         .foregroundColor(.warmCharcoal)
-                        .padding(.horizontal, 10)
-
-                    // Center Lotus Graphic
-                    Image(systemName: "flower")
-                        .font(.system(size: 22))
-                        .foregroundColor(.accentGold)
-                        .padding(.vertical, 8)
-
-                    Text(verse.english)
-                        .font(.custom("Georgia-Italic", size: 15))
-                        .multilineTextAlignment(.center)
-                        .lineSpacing(4)
-                        .foregroundColor(.warmCharcoal.opacity(0.85))
-                        .padding(.horizontal, 10)
+                        .frame(width: 40, height: 40)
                 }
-                .padding(.horizontal, 24)
-
                 Spacer()
-
-                // Action Button
-                Button(action: { nextVerse() }) {
-                    HStack {
-                        Text("Next")
-                            .font(.system(size: 15, weight: .medium))
-                        Image(systemName: "arrow.right")
-                            .font(.system(size: 14))
-                    }
-                    .foregroundColor(.white)
-                    .frame(width: 140, height: 44)
-                    .background(Color.accentGold)
-                    .cornerRadius(22)
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text(mood.titleEn)
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundColor(.warmCharcoal)
+                    Text(mood.titleHi)
+                        .font(.system(size: 10))
+                        .foregroundColor(.mutedTaupe)
                 }
-                .padding(.bottom, 30)
             }
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
+            
+            Spacer()
+            
+            // The glowing cream card (like the approved feeling mockup)
+            VStack(spacing: 18) {
+                Text("BHAGAVAD GITA")
+                    .font(.system(size: 10, weight: .semibold))
+                    .tracking(2.0)
+                    .foregroundColor(.accentGold)
+                
+                Text(verse.ref)
+                    .font(.system(size: 12))
+                    .foregroundColor(.mutedTaupe)
+                
+                Text(verse.hindi)
+                    .font(.system(size: 19, weight: .regular))
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(6)
+                    .foregroundColor(.warmCharcoal)
+                    .padding(.horizontal, 6)
+                
+                Image(systemName: "spaicon")
+                    .font(.system(size: 20))
+                    .foregroundColor(.accentGold.opacity(0.9))
+                    .padding(.vertical, 2)
+                
+                Text(verse.english)
+                    .font(.custom("Georgia", size: 14).italic())
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(4)
+                    .foregroundColor(.warmCharcoal.opacity(0.85))
+                    .padding(.horizontal, 6)
+            }
+            .padding(.horizontal, 22)
+            .padding(.vertical, 34)
+            .frame(maxWidth: 320)
+            .background(
+                RoundedRectangle(cornerRadius: 28, style: .continuous)
+                    .fill(Color.cardCream)
+                    .shadow(color: Color.accentGold.opacity(0.22), radius: 22, x: 0, y: 10)
+                    .shadow(color: Color.black.opacity(0.05), radius: 10, x: 0, y: 4)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 28, style: .continuous)
+                    .stroke(Color.accentGold.opacity(0.25), lineWidth: 1)
+            )
+            .padding(.horizontal, 28)
+            .id(verseIndex) // forces fresh transition on Next
+            
+            Spacer()
+            
+            // Next button
+            Button(action: nextVerse) {
+                HStack(spacing: 8) {
+                    Text("Next")
+                        .font(.system(size: 15, weight: .medium))
+                    Image(systemName: "arrow.right")
+                        .font(.system(size: 13, weight: .semibold))
+                }
+                .foregroundColor(.white)
+                .frame(width: 140, height: 44)
+                .background(
+                    Capsule().fill(Color.accentGold)
+                        .shadow(color: Color.accentGold.opacity(0.35), radius: 10, x: 0, y: 4)
+                )
+            }
+            .padding(.bottom, 120) // clears the hero image
         }
         .preferredColorScheme(.light)
     }
-
+    
     private func nextVerse() {
-        verseIndex = (verseIndex + 1) % verses.count
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        withAnimation(.easeInOut(duration: 0.35)) {
+            verseIndex = (verseIndex + 1) % verses.count
+        }
     }
 }
