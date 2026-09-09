@@ -64,9 +64,20 @@ struct VerseView: View {
     var body: some View {
         let verse = verses[verseIndex]
         
-        // No opaque background — the picker's cream + geometry + hero show through,
-        // so this feels like the SAME page, just a new moment.
-        VStack(spacing: 0) {
+        ZStack {
+            // Parchment background: geometry top, Krishna garden bottom (approved design)
+            Image("VerseBackground")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+            
+            // Very light cream veil so text stays readable
+            Color.cardCream.opacity(0.35)
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+            
+            VStack(spacing: 0) {
             // Top bar: back + mood tag
             HStack {
                 Button(action: onBack) {
@@ -153,7 +164,8 @@ struct VerseView: View {
                         .shadow(color: Color.accentGold.opacity(0.35), radius: 10, x: 0, y: 4)
                 )
             }
-            .padding(.bottom, 120) // clears the hero image
+            .padding(.bottom, 120) // clears the Krishna garden art
+            }
         }
         .preferredColorScheme(.light)
     }
