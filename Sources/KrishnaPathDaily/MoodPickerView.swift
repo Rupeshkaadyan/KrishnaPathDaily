@@ -19,12 +19,36 @@ extension Color {
     static let focusTint = Color(red: 230/255, green: 242/255, blue: 240/255)
 }
 
+// MARK: - Mood tints adapt for night (deep desaturated versions)
+extension Color {
+    static func moodTint(_ day: Color, _ dark: Color) -> Color { Color.theme(day, dark) }
+}
+
 struct MoodItem: Identifiable, Equatable {
     let id = UUID()
     let titleEn: String
     let titleHi: String
     let iconName: String
     let tint: Color
+    
+    static let all: [MoodItem] = [
+        MoodItem(titleEn: "Sad", titleHi: "उदासीन", iconName: "drop.fill",
+                 tint: .moodTint(.sadTint, Color(red: 38/255, green: 48/255, blue: 66/255))),
+        MoodItem(titleEn: "Angry", titleHi: "गुस्सा", iconName: "flame.fill",
+                 tint: .moodTint(.angryTint, Color(red: 66/255, green: 40/255, blue: 36/255))),
+        MoodItem(titleEn: "Worried", titleHi: "चिंतित", iconName: "cloud.fill",
+                 tint: .moodTint(.worriedTint, Color(red: 50/255, green: 46/255, blue: 66/255))),
+        MoodItem(titleEn: "Tired", titleHi: "थका", iconName: "moon.zzz.fill",
+                 tint: .moodTint(.tiredTint, Color(red: 62/255, green: 56/255, blue: 38/255))),
+        MoodItem(titleEn: "Lost", titleHi: "खोया", iconName: "compass.drawing",
+                 tint: .moodTint(.lostTint, Color(red: 44/255, green: 46/255, blue: 52/255))),
+        MoodItem(titleEn: "Peaceful", titleHi: "शांत", iconName: "leaf.fill",
+                 tint: .moodTint(.peacefulTint, Color(red: 36/255, green: 54/255, blue: 46/255))),
+        MoodItem(titleEn: "Grateful", titleHi: "कृतज्ञ", iconName: "sun.max.fill",
+                 tint: .moodTint(.gratefulTint, Color(red: 64/255, green: 54/255, blue: 32/255))),
+        MoodItem(titleEn: "Focus", titleHi: "एकाग्र", iconName: "line.horizontal.3.decrease",
+                 tint: .moodTint(.focusTint, Color(red: 34/255, green: 52/255, blue: 52/255)))
+    ]
 }
 
 // MARK: - Sacred Geometry (Metatron's Cube — drawn in code, no asset needed)
@@ -47,14 +71,14 @@ struct SacredGeometryBackground: View {
                     var line = Path()
                     line.move(to: centers[i])
                     line.addLine(to: centers[j])
-                    context.stroke(line, with: .color(.accentGold.opacity(0.09)), lineWidth: 0.8)
+                    context.stroke(line, with: .color(.adaptiveGold.opacity(0.10)), lineWidth: 0.8)
                 }
             }
             
             // The 7 circles
             for p in centers {
                 let rect = CGRect(x: p.x - r, y: p.y - r, width: r * 2, height: r * 2)
-                context.stroke(Path(ellipseIn: rect), with: .color(.accentGold.opacity(0.11)), lineWidth: 0.8)
+                context.stroke(Path(ellipseIn: rect), with: .color(.adaptiveGold.opacity(0.13)), lineWidth: 0.8)
             }
         }
         .allowsHitTesting(false)
@@ -63,6 +87,8 @@ struct SacredGeometryBackground: View {
 
 // MARK: - Bottom Hero (sunrise image + quote overlay)
 struct BottomHeroSection: View {
+    @Environment(\.colorScheme) private var scheme
+    
     var body: some View {
         ZStack(alignment: .bottom) {
             Image("BackgroundSunrise")
@@ -72,15 +98,15 @@ struct BottomHeroSection: View {
                 .frame(maxWidth: .infinity)
                 .clipped()
             
-            // Soft cream fade at top so image blends into the page
-            LinearGradient(colors: [Color.warmCream, Color.warmCream.opacity(0)],
+            // Soft fade at top so image blends into the page (adaptive)
+            LinearGradient(colors: [Color.adaptiveBackground, Color.adaptiveBackground.opacity(0)],
                            startPoint: .top, endPoint: .bottom)
                 .frame(height: 85)
                 .frame(maxHeight: .infinity, alignment: .top)
             
             VStack(spacing: 10) {
                 Rectangle()
-                    .fill(Color.accentGold.opacity(0.7))
+                    .fill(Color.adaptiveGold.opacity(0.7))
                     .frame(width: 90, height: 1)
                 
                 Text("A BETTER YOU BEGINS WITH A SMALL HONEST STEP")
@@ -91,7 +117,7 @@ struct BottomHeroSection: View {
                     .multilineTextAlignment(.center)
                 
                 Rectangle()
-                    .fill(Color.accentGold.opacity(0.7))
+                    .fill(Color.adaptiveGold.opacity(0.7))
                     .frame(width: 90, height: 1)
             }
             .padding(.horizontal, 30)
@@ -104,23 +130,17 @@ struct BottomHeroSection: View {
 // MARK: - Screen 1: Mood Picker View
 struct MoodPickerView: View {
     @State private var selectedMood: MoodItem?
+    @Environment(\.colorScheme) private var systemScheme
+    private var schemeDark: Bool { systemScheme == .dark }
+    @ObservedObject private var theme = ThemeManager.shared
     
-    let moods: [MoodItem] = [
-        MoodItem(titleEn: "Sad", titleHi: "उदासीन", iconName: "drop.fill", tint: .sadTint),
-        MoodItem(titleEn: "Angry", titleHi: "गुस्सा", iconName: "flame.fill", tint: .angryTint),
-        MoodItem(titleEn: "Worried", titleHi: "चिंतित", iconName: "cloud.fill", tint: .worriedTint),
-        MoodItem(titleEn: "Tired", titleHi: "थका", iconName: "moon.zzz.fill", tint: .tiredTint),
-        MoodItem(titleEn: "Lost", titleHi: "खोया", iconName: "compass.drawing", tint: .lostTint),
-        MoodItem(titleEn: "Peaceful", titleHi: "शांत", iconName: "leaf.fill", tint: .peacefulTint),
-        MoodItem(titleEn: "Grateful", titleHi: "कृतज्ञ", iconName: "sun.max.fill", tint: .gratefulTint),
-        MoodItem(titleEn: "Focus", titleHi: "एकाग्र", iconName: "line.horizontal.3.decrease", tint: .focusTint)
-    ]
+    let moods: [MoodItem] = MoodItem.all
     
     let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: 4)
     
     var body: some View {
         ZStack {
-            Color.warmCream.ignoresSafeArea()
+            Color.adaptiveBackground.ignoresSafeArea()
             
             // Always-on background layers (visible in both states → one continuous page)
             SacredGeometryBackground()
@@ -145,8 +165,32 @@ struct MoodPickerView: View {
             }
         }
         .animation(.spring(response: 0.5, dampingFraction: 0.92), value: selectedMood)
-        .preferredColorScheme(.light)
+        .preferredColorScheme(theme.mode == .system ? nil : (theme.mode == .dark ? .dark : .light))
         .onAppear(perform: handleDebugLaunch)
+        .overlay(alignment: .topTrailing) { themeToggle }
+    }
+    
+    /// Small sun/moon toggle (hidden while reading a verse to keep that screen pure)
+    private var themeToggle: some View {
+        Group {
+            if selectedMood == nil {
+                Button {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    withAnimation(.spring(response: 0.5, dampingFraction: 0.9)) { theme.toggle() }
+                } label: {
+                    Image(systemName: theme.resolvedScheme == .dark ? "sun.max.fill" : "moon.fill")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundColor(.adaptiveGold)
+                        .frame(width: 34, height: 34)
+                        .background(Circle().fill(Color.adaptiveCard.opacity(0.8)))
+                        .overlay(Circle().stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1))
+                }
+                .buttonStyle(SmoothPressStyle())
+                .accessibilityLabel("Switch day or night theme")
+                .padding(.trailing, 16)
+                .padding(.top, 54)
+            }
+        }
     }
     
     private var pickerContent: some View {
@@ -167,17 +211,17 @@ struct MoodPickerView: View {
                 Text("Krishna Path Daily")
                     .font(.custom("Georgia", size: 22))
                     .bold()
-                    .foregroundColor(.warmCharcoal)
+                    .foregroundColor(.adaptiveText)
                 Text("— A CALMER YOU —")
                     .font(.system(size: 9, weight: .semibold))
                     .tracking(1.5)
-                    .foregroundColor(.mutedTaupe)
+                    .foregroundColor(.adaptiveSecondary)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
-                Text("One").font(.system(size: 11)).foregroundColor(.mutedTaupe)
-                Text("Step").font(.system(size: 11)).foregroundColor(.mutedTaupe)
-                Text("Closer").font(.system(size: 11)).foregroundColor(.mutedTaupe)
+                Text("One").font(.system(size: 11)).foregroundColor(.adaptiveSecondary)
+                Text("Step").font(.system(size: 11)).foregroundColor(.adaptiveSecondary)
+                Text("Closer").font(.system(size: 11)).foregroundColor(.adaptiveSecondary)
             }
         }
         .padding(.horizontal, 20)
@@ -188,10 +232,10 @@ struct MoodPickerView: View {
         VStack(spacing: 6) {
             Text("How are you feeling today?")
                 .font(.custom("Georgia", size: 24))
-                .foregroundColor(.warmCharcoal)
+                .foregroundColor(.adaptiveText)
             Text("Choose a mood, and let Krishna guide you.")
                 .font(.system(size: 13))
-                .foregroundColor(.mutedTaupe)
+                .foregroundColor(.adaptiveSecondary)
         }
         .padding(.top, 10)
     }
@@ -206,23 +250,23 @@ struct MoodPickerView: View {
                     VStack(spacing: 8) {
                         Image(systemName: mood.iconName)
                             .font(.system(size: 20))
-                            .foregroundColor(.warmCharcoal.opacity(0.8))
+                            .foregroundColor(.adaptiveText.opacity(0.85))
                             .frame(width: 36, height: 36)
                         
                         VStack(spacing: 2) {
                             Text(mood.titleEn)
                                 .font(.system(size: 12, weight: .medium))
-                                .foregroundColor(.warmCharcoal)
+                                .foregroundColor(.adaptiveText)
                             Text(mood.titleHi)
                                 .font(.system(size: 10))
-                                .foregroundColor(.mutedTaupe)
+                                .foregroundColor(.adaptiveSecondary)
                         }
                     }
                     .frame(maxWidth: .infinity)
                     .frame(height: 95)
                     .background(mood.tint)
                     .cornerRadius(16)
-                    .shadow(color: Color.black.opacity(0.03), radius: 4, x: 0, y: 2)
+                    .shadow(color: Color.black.opacity(schemeDark ? 0.25 : 0.03), radius: 4, x: 0, y: 2)
                 }
                 .buttonStyle(SmoothPressStyle())
             }

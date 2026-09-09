@@ -169,9 +169,9 @@ struct VerseView: View {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left")
                         .font(.system(size: 17, weight: .semibold))
-                        .foregroundColor(.warmCharcoal)
+                        .foregroundColor(.adaptiveText)
                         .frame(width: 44, height: 44)
-                        .background(Circle().fill(Color.cardCream.opacity(0.7)))
+                        .background(Circle().fill(Color.adaptiveCard.opacity(0.7)))
                         .contentShape(Circle())
                 }
                 .buttonStyle(SmoothPressStyle())
@@ -182,10 +182,10 @@ struct VerseView: View {
                 VStack(alignment: .trailing, spacing: 2) {
                     Text(mood.titleEn)
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundColor(.warmCharcoal)
+                        .foregroundColor(.adaptiveText)
                     Text(mood.titleHi)
                         .font(.system(size: 10))
-                        .foregroundColor(.mutedTaupe)
+                        .foregroundColor(.adaptiveSecondary)
                 }
             }
             .padding(.horizontal, 20)
@@ -193,53 +193,53 @@ struct VerseView: View {
             
             Spacer()
             
-            // The glowing cream card with the real shloka
+            // The glowing card with the real shloka
             VStack(spacing: 14) {
                 Text("BHAGAVAD GITA")
                     .font(.system(size: 10, weight: .semibold))
                     .tracking(2.0)
-                    .foregroundColor(.accentGold)
+                    .foregroundColor(.adaptiveGold)
                 
                 Text(verse.ref)
                     .font(.system(size: 12, weight: .medium))
-                    .foregroundColor(.mutedTaupe)
+                    .foregroundColor(.adaptiveSecondary)
                 
                 Text(verse.sanskrit)
                     .font(.system(size: 17, weight: .regular))
                     .multilineTextAlignment(.center)
                     .lineSpacing(9)
-                    .foregroundColor(.warmCharcoal)
+                    .foregroundColor(.adaptiveText)
                     .padding(.horizontal, 2)
                 
                 Image(systemName: "sparkle")
                     .font(.system(size: 14))
-                    .foregroundColor(.accentGold.opacity(0.85))
+                    .foregroundColor(.adaptiveGold.opacity(0.85))
                     .padding(.vertical, 2)
                 
                 Text(verse.hindi)
                     .font(.system(size: 13))
                     .multilineTextAlignment(.center)
                     .lineSpacing(4)
-                    .foregroundColor(.warmCharcoal.opacity(0.75))
+                    .foregroundColor(.adaptiveText.opacity(0.78))
                 
                 Text(verse.english)
                     .font(.custom("Georgia", size: 13).italic())
                     .multilineTextAlignment(.center)
                     .lineSpacing(4)
-                    .foregroundColor(.mutedTaupe)
+                    .foregroundColor(.adaptiveSecondary)
             }
             .padding(.horizontal, 22)
             .padding(.vertical, 28)
             .frame(maxWidth: 340)
             .background(
                 RoundedRectangle(cornerRadius: 26, style: .continuous)
-                    .fill(Color.cardCream.opacity(0.94))
-                    .shadow(color: Color.accentGold.opacity(0.20), radius: 22, x: 0, y: 10)
+                    .fill(Color.adaptiveCard.opacity(0.94))
+                    .shadow(color: Color.adaptiveGold.opacity(0.20), radius: 22, x: 0, y: 10)
                     .shadow(color: Color.black.opacity(0.05), radius: 10, x: 0, y: 4)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 26, style: .continuous)
-                    .stroke(Color.accentGold.opacity(0.25), lineWidth: 1)
+                    .stroke(Color.adaptiveGold.opacity(0.25), lineWidth: 1)
             )
             .padding(.horizontal, 26)
             .id(verseIndex)
@@ -255,25 +255,24 @@ struct VerseView: View {
                     Image(systemName: "arrow.right")
                         .font(.system(size: 13, weight: .semibold))
                 }
-                .foregroundColor(.white)
+                .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                 .frame(width: 140, height: 44)
                 .background(
-                    Capsule().fill(Color.accentGold)
-                        .shadow(color: Color.accentGold.opacity(0.35), radius: 10, x: 0, y: 4)
+                    Capsule().fill(Color.adaptiveGold)
+                        .shadow(color: Color.adaptiveGold.opacity(0.35), radius: 10, x: 0, y: 4)
                 )
             }
             .buttonStyle(SmoothPressStyle())
             .padding(.bottom, 90) // sits above the Krishna garden art
         }
-        .preferredColorScheme(.light)
         .background(
             ZStack {
-                // Parchment: geometry top, Krishna garden bottom (approved design)
+                // Day/night parchment auto-switches via asset variants
                 Image("VerseBackground")
                     .resizable()
                     .scaledToFill()
-                // Very light cream veil so text stays readable
-                Color.cardCream.opacity(0.30)
+                // Very light veil so text stays readable (adaptive)
+                Color.adaptiveCard.opacity(0.30)
             }
             .ignoresSafeArea() // bleed edge-to-edge; content above stays in safe area
             .clipped()
