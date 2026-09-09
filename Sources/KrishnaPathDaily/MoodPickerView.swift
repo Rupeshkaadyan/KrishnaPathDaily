@@ -207,15 +207,26 @@ struct MoodPickerView: View {
     
     private var headerSection: some View {
         HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Krishna Path Daily")
-                    .font(.custom("Georgia", size: 22))
-                    .bold()
-                    .foregroundColor(.adaptiveText)
-                Text("— A CALMER YOU —")
-                    .font(.system(size: 9, weight: .semibold))
-                    .tracking(1.5)
-                    .foregroundColor(.adaptiveSecondary)
+            HStack(alignment: .center, spacing: 10) {
+                Image("LogoMark")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 46, height: 46)
+                    .clipShape(Circle())
+                    .overlay(Circle().stroke(Color.adaptiveGold.opacity(0.4), lineWidth: 1))
+                    .shadow(color: Color.black.opacity(schemeDark ? 0.35 : 0.08), radius: 4, x: 0, y: 2)
+                    .accessibilityLabel("Krishna Path Daily logo")
+                
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Krishna Path Daily")
+                        .font(.custom("Georgia", size: 22))
+                        .bold()
+                        .foregroundColor(.adaptiveText)
+                    Text("— A CALMER YOU —")
+                        .font(.system(size: 9, weight: .semibold))
+                        .tracking(1.5)
+                        .foregroundColor(.adaptiveSecondary)
+                }
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
