@@ -134,17 +134,17 @@ struct MoodPickerView: View {
             
             if let mood = selectedMood {
                 VerseView(mood: mood, onBack: {
-                    withAnimation(.easeInOut(duration: 0.4)) { selectedMood = nil }
+                    withAnimation(.spring(response: 0.5, dampingFraction: 0.92)) { selectedMood = nil }
                 })
                 .zIndex(2)
-                .transition(.opacity.combined(with: .scale(scale: 1.02)))
+                .transition(.opacity.combined(with: .scale(scale: 1.03)))
             } else {
                 pickerContent
                     .zIndex(1)
                     .transition(.opacity)
             }
         }
-        .animation(.easeInOut(duration: 0.4), value: selectedMood)
+        .animation(.spring(response: 0.5, dampingFraction: 0.92), value: selectedMood)
         .preferredColorScheme(.light)
         .onAppear(perform: handleDebugLaunch)
     }
@@ -201,7 +201,7 @@ struct MoodPickerView: View {
             ForEach(moods) { mood in
                 Button {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                    withAnimation(.easeInOut(duration: 0.4)) { selectedMood = mood }
+                    withAnimation(.spring(response: 0.5, dampingFraction: 0.92)) { selectedMood = mood }
                 } label: {
                     VStack(spacing: 8) {
                         Image(systemName: mood.iconName)
@@ -224,7 +224,7 @@ struct MoodPickerView: View {
                     .cornerRadius(16)
                     .shadow(color: Color.black.opacity(0.03), radius: 4, x: 0, y: 2)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(SmoothPressStyle())
             }
         }
         .padding(.horizontal, 20)
