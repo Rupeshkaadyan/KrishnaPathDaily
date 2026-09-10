@@ -1,0 +1,18 @@
+# Theme toggle cycles Auto -> Day/Night -> Auto and the picker stays usable.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+assert_exists ~"How are you feeling today?" timeout:15000
+
+# Tap the theme toggle (accessibility label mentions "Theme:")
+tap ~"Theme:"
+
+# Picker must still be there and functional after the switch
+assert_exists ~"Choose a mood, and let Krishna guide you." timeout:5000
+
+# Tap a mood to be sure nothing broke
+tap ~"Peaceful"
+assert_exists ~"शांत" timeout:8000
+
+screenshot
+
+tap ~"Back to moods"
+assert_exists ~"How are you feeling today?" timeout:5000

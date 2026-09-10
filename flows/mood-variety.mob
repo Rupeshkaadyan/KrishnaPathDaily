@@ -1,0 +1,21 @@
+# Walk three different feelings in a row — verifies mood variety + no bleed bugs.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+assert_exists ~"How are you feeling today?" timeout:15000
+
+tap ~"Angry"
+assert_exists ~"गुस्सा" timeout:8000
+tap ~"Back to moods"
+assert_exists ~"How are you feeling today?" timeout:5000
+
+tap ~"Worried"
+assert_exists ~"चिंतित" timeout:8000
+tap ~"Back to moods"
+assert_exists ~"How are you feeling today?" timeout:5000
+
+tap ~"Tired"
+assert_exists ~"थका" timeout:8000
+
+screenshot
+
+tap ~"Back to moods"
+assert_exists ~"How are you feeling today?" timeout:5000

@@ -1,0 +1,22 @@
+# Open a feeling and read the verse — the core loop of the app.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+assert_exists ~"How are you feeling today?" timeout:15000
+
+# Tap the Sad mood card (first card in the grid)
+tap ~"Sad"
+
+# The verse screen should appear with the Gita header and mood tag
+assert_exists ~"BHAGAVAD GITA" timeout:8000
+assert_exists ~"उदासीन" timeout:5000
+
+screenshot
+
+# Next cycles to another real verse
+tap ~"Next"
+assert_exists ~"BHAGAVAD GITA" timeout:8000
+
+screenshot
+
+# Back returns to the picker
+tap ~"Back to moods"
+assert_exists ~"How are you feeling today?" timeout:5000
