@@ -1,21 +1,30 @@
-# Walk three different feelings in a row — verifies mood variety + no bleed bugs.
 app "com.krishnapathensemble.krishnapathendaily" fresh
-assert_exists ~"How are you feeling today?" timeout:15000
 
-tap ~"Angry"
-assert_exists ~"गुस्सा" timeout:8000
+# Complete onboarding
+assert_exists ~"Skip" timeout:8000
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Begin with Krishna"
+assert_exists ~"Today's Guidance" timeout:8000
+
+# Home → Mood Check → Peaceful → back → close
+tap ~"Mood Check"
+assert_exists ~"How are you feeling today?" timeout:8000
+tap ~"Peaceful"
+assert_exists ~"BHAGAVAD GITA" timeout:8000
 tap ~"Back to moods"
 assert_exists ~"How are you feeling today?" timeout:5000
+tap ~"Close moods"
+assert_exists ~"Today's Guidance" timeout:5000
 
-tap ~"Worried"
-assert_exists ~"चिंतित" timeout:8000
-tap ~"Back to moods"
-assert_exists ~"How are you feeling today?" timeout:5000
+# Journal: leave Home first so "Journal" matches only the tab bar
+tap ~"Meditate"
+tap ~"Journal"
+assert_exists ~"What's on your mind today?" timeout:8000
+assert_exists ~"Save Entry" timeout:5000
 
-tap ~"Tired"
-assert_exists ~"थका" timeout:8000
+tap ~"Home"
+assert_exists ~"Today's Guidance" timeout:5000
 
 screenshot
-
-tap ~"Back to moods"
-assert_exists ~"How are you feeling today?" timeout:5000

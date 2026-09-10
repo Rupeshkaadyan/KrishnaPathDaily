@@ -1,0 +1,480 @@
+import SwiftUI
+
+// MARK: - Daily Verse (verse-of-the-day screen from Home)
+struct DailyVerseView: View {
+    @Environment(\.colorScheme) private var scheme
+    @ObservedObject private var store = AppStore.shared
+
+    private var verse: GitaVerse { DailyVerse.todays() }
+
+    var body: some View {
+        ZStack {
+            Image(scheme == .dark ? "home_night" : "verse_day")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
+                .overlay(Color.black.opacity(scheme == .dark ? 0.35 : 0.15).ignoresSafeArea())
+
+            ScrollView {
+                verseCard(verse)
+                    .padding(.horizontal, 22)
+                    .padding(.top, 10)
+                    .padding(.bottom, 30)
+            }
+        }
+        .navigationTitle("Today's Verse")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .toolbarColorScheme(scheme, for: .navigationBar)
+    }
+
+    func verseCard(_ verse: GitaVerse) -> some View {
+        VStack(spacing: 16) {
+            Text(verse.ref)
+                .font(.system(size: 12, weight: .semibold))
+                .tracking(1.5)
+                .foregroundColor(.adaptiveGold)
+
+            Text(verse.sanskrit)
+                .font(.system(size: 19))
+                .multilineTextAlignment(.center)
+                .lineSpacing(9)
+                .foregroundColor(.warmCharcoal)
+
+            Rectangle().fill(Color.adaptiveGold.opacity(0.5)).frame(width: 60, height: 1)
+
+            Text(verse.hindi)
+                .font(.system(size: 14))
+                .multilineTextAlignment(.center)
+                .lineSpacing(5)
+                .foregroundColor(.warmCharcoal.opacity(0.85))
+
+            Text(verse.english)
+                .font(.custom("Georgia", size: 14).italic())
+                .multilineTextAlignment(.center)
+                .lineSpacing(5)
+                .foregroundColor(.warmCharcoal.opacity(0.75))
+
+            HStack(spacing: 12) {
+                Button {
+                    store.toggleSaved(verse.ref)
+                } label: {
+                    Label(store.isSaved(verse.ref) ? "Saved" : "Save",
+                          systemImage: store.isSaved(verse.ref) ? "bookmark.fill" : "bookmark")
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundColor(.warmCharcoal)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 10)
+                        .background(Capsule().fill(Color.adaptiveGold.opacity(0.85)))
+                }
+                .buttonStyle(SmoothPressStyle())
+
+                ShareLink(item: "\(verse.sanskrit)\n\n\(verse.hindi)\n\n\(verse.english)\n\n— Bhagavad Gita \(verse.ref)") {
+                    Label("Share", systemImage: "square.and.arrow.up")
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundColor(.warmCharcoal)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 10)
+                        .background(Capsule().fill(Color.adaptiveGold.opacity(0.55)))
+                }
+            }
+            .padding(.top, 6)
+        }
+        .padding(24)
+        .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(.white.opacity(0.92)))
+        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous)
+            .stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1))
+        .shadow(color: .black.opacity(0.18), radius: 18, y: 8)
+    }
+}
+
+// Full-screen cover variant (used from Home tile)
+struct DailyVerseCover: View {
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        NavigationStack { DailyVerseView() }
+        .toolbar {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").foregroundColor(.adaptiveGold) }
+                    .accessibilityLabel("Close verse")
+            }
+        }
+    }
+}
+
+// MARK: - Meditation (Krishna Breathing)
+struct MeditationView: View {
+    @Environment(\.colorScheme) private var scheme
+    @State private var minutes = 5
+    @State private var running = false
+    @State private var remaining = 0
+    @State private var scale: CGFloat = 1.0
+    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+
+    var body: some View {
+        ZStack {
+            Image("meditation_night")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
+                .overlay(Color.black.opacity(0.30).ignoresSafeArea())
+
+            VStack(spacing: 26) {
+                Spacer()
+                ZStack {
+                    Circle().stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1)
+                        .frame(width: 220, height: 220)
+                    Circle().fill(Color.adaptiveGold.opacity(0.10))
+                        .frame(width: 190, height: 190)
+                    Image("LogoMark")
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 120, height: 120)
+                        .clipShape(Circle())
+                        .overlay(Circle().stroke(Color.adaptiveGold.opacity(0.5), lineWidth: 1.5))
+                        .scaleEffect(running ? scale : 1.0)
+                        .animation(.easeInOut(duration: 4).repeatForever(autoreverses: true), value: running)
+                }
+                Text(running ? timeString(remaining) : "Krishna Breathing")
+                    .font(.custom("Georgia", size: 26))
+                    .foregroundColor(.white)
+                Text(running ? "Breathe in… and let go." : "Calm your mind. Feel His presence.")
+                    .font(.system(size: 13))
+                    .foregroundColor(.white.opacity(0.75))
+
+                if !running {
+                    HStack(spacing: 12) {
+                        ForEach([5, 10, 15], id: \.self) { m in
+                            Button("\(m) min") {
+                                minutes = m
+                                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                            }
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundColor(minutes == m ? Color(red: 30/255, green: 24/255, blue: 14/255) : .white)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 9)
+                            .background(Capsule().fill(minutes == m ? Color.adaptiveGold : Color.white.opacity(0.14)))
+                        }
+                    }
+                }
+
+                Button {
+                    if running { stop() } else { start() }
+                } label: {
+                    Image(systemName: running ? "stop.fill" : "play.fill")
+                        .font(.system(size: 22, weight: .bold))
+                        .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                        .frame(width: 68, height: 68)
+                        .background(Circle().fill(Color.adaptiveGold))
+                        .shadow(color: Color.adaptiveGold.opacity(0.4), radius: 12, y: 4)
+                }
+                .buttonStyle(SmoothPressStyle())
+                Spacer()
+            }
+        }
+        .onReceive(timer) { _ in
+            guard running else { return }
+            remaining -= 1
+            if remaining <= 0 { stop(); UINotificationFeedbackGenerator().notificationOccurred(.success) }
+        }
+    }
+
+    private func start() {
+        remaining = minutes * 60
+        running = true
+        scale = 1.12
+    }
+    private func stop() {
+        running = false
+        scale = 1.0
+        AppStore.shared.profile.meditations += 1
+    }
+    private func timeString(_ s: Int) -> String {
+        String(format: "%d:%02d", s / 60, s % 60)
+    }
+}
+
+// MARK: - Journal
+struct JournalView: View {
+    @ObservedObject private var store = AppStore.shared
+    @State private var text = ""
+    @State private var gratitude = ""
+    @State private var mood: String?
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(Date.now.formatted(date: .complete, time: .omitted))
+                        .font(.system(size: 13))
+                        .foregroundColor(.adaptiveSecondary)
+
+                    Text("What's on your mind today?")
+                        .font(.custom("Georgia", size: 18))
+                        .foregroundColor(.adaptiveText)
+
+                    TextEditor(text: $text)
+                        .frame(height: 130)
+                        .padding(10)
+                        .scrollContentBackground(.hidden)
+                        .background(RoundedRectangle(cornerRadius: 16).fill(Color.adaptiveCard))
+                        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.adaptiveGold.opacity(0.25), lineWidth: 1))
+
+                    Text("Today I feel").font(.system(size: 14, weight: .semibold)).foregroundColor(.adaptiveText)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(MoodItem.all) { m in
+                                Button(m.titleEn) {
+                                    mood = (mood == m.titleEn) ? nil : m.titleEn
+                                }
+                                .font(.system(size: 12, weight: .medium))
+                                .foregroundColor(.adaptiveText)
+                                .padding(.horizontal, 13)
+                                .padding(.vertical, 8)
+                                .background(Capsule().fill(mood == m.titleEn ? Color.adaptiveGold : Color.adaptiveCard))
+                                .overlay(Capsule().stroke(Color.adaptiveGold.opacity(0.3), lineWidth: 1))
+                            }
+                        }
+                    }
+
+                    Text("What I'm grateful for").font(.system(size: 14, weight: .semibold)).foregroundColor(.adaptiveText)
+                    TextField("Add something…", text: $gratitude)
+                        .font(.system(size: 14))
+                        .padding(12)
+                        .background(RoundedRectangle(cornerRadius: 14).fill(Color.adaptiveCard))
+
+                    Button {
+                        let entry = JournalEntry(text: text, gratitude: gratitude, mood: mood)
+                        store.addJournal(entry)
+                        text = ""; gratitude = ""; mood = nil
+                        UINotificationFeedbackGenerator().notificationOccurred(.success)
+                    } label: {
+                        Text("Save Entry")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 48)
+                            .background(Capsule().fill(Color.adaptiveGold))
+                    }
+                    .buttonStyle(SmoothPressStyle())
+                    .padding(.top, 4)
+
+                    if !store.journal.isEmpty {
+                        Text("Past Reflections")
+                            .font(.custom("Georgia", size: 18))
+                            .foregroundColor(.adaptiveText)
+                            .padding(.top, 8)
+                        ForEach(store.journal) { e in
+                            VStack(alignment: .leading, spacing: 6) {
+                                HStack {
+                                    Text(e.date.formatted(date: .abbreviated, time: .omitted))
+                                        .font(.system(size: 11))
+                                        .foregroundColor(.adaptiveSecondary)
+                                    if let m = e.mood {
+                                        Text("· felt \(m)").font(.system(size: 11)).foregroundColor(.adaptiveGold)
+                                    }
+                                }
+                                if !e.text.isEmpty { Text(e.text).font(.system(size: 14)).foregroundColor(.adaptiveText) }
+                                if !e.gratitude.isEmpty {
+                                    Text("Grateful for: \(e.gratitude)")
+                                        .font(.system(size: 12).italic())
+                                        .foregroundColor(.adaptiveSecondary)
+                                }
+                            }
+                            .padding(14)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(RoundedRectangle(cornerRadius: 16).fill(Color.adaptiveCard))
+                        }
+                    }
+                }
+                .padding(20)
+            }
+            .background(Color.adaptiveBackground)
+            .navigationTitle("My Journal")
+        }
+    }
+}
+
+// MARK: - Profile
+struct ProfileView: View {
+    @ObservedObject private var store = AppStore.shared
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    HStack(spacing: 15) {
+                        Image("LogoMark")
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 62, height: 62)
+                            .clipShape(Circle())
+                            .overlay(Circle().stroke(Color.adaptiveGold.opacity(0.5), lineWidth: 1.5))
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(store.profile.name).font(.custom("Georgia", size: 20).bold()).foregroundColor(.adaptiveText)
+                            Text("Seeker · Learner · Growing").font(.system(size: 12)).foregroundColor(.adaptiveSecondary)
+                        }
+                    }
+                    .padding(.vertical, 6)
+                    .listRowBackground(Color.adaptiveCard)
+                }
+                Section {
+                    HStack {
+                        statBlock("\(store.profile.streakDays)", "Days")
+                        Divider()
+                        statBlock("\(store.profile.reflections)", "Reflections")
+                        Divider()
+                        statBlock("\(store.profile.meditations)", "Meditations")
+                    }
+                    .listRowBackground(Color.adaptiveCard)
+                }
+                Section("Your path") {
+                    NavigationLink("My Progress") { Text("Keep showing up. One quiet step at a time.") }
+                    NavigationLink("Bookmarks") { BookmarksView() }
+                    NavigationLink("Settings") { SettingsScreen() }
+                }
+                .listRowBackground(Color.adaptiveCard)
+            }
+            .scrollContentBackground(.hidden)
+            .background(Color.adaptiveBackground)
+            .navigationTitle("Profile")
+        }
+    }
+
+    private func statBlock(_ value: String, _ label: String) -> some View {
+        VStack(spacing: 4) {
+            Text(value).font(.custom("Georgia", size: 22).bold()).foregroundColor(.adaptiveGold)
+            Text(label).font(.system(size: 11)).foregroundColor(.adaptiveSecondary)
+        }
+        .frame(maxWidth: .infinity)
+    }
+}
+
+// MARK: - Bookmarks (saved verses)
+struct BookmarksView: View {
+    @ObservedObject private var store = AppStore.shared
+
+    var body: some View {
+        Group {
+            if store.savedVerses.isEmpty {
+                Text("Your saved verses will appear here.")
+                    .foregroundColor(.adaptiveSecondary)
+            } else {
+                List(store.savedVerses) { v in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Bhagavad Gita \(v.id)").font(.system(size: 14, weight: .medium)).foregroundColor(.adaptiveText)
+                        Text("Saved \(v.date.formatted(date: .abbreviated, time: .omitted))")
+                            .font(.system(size: 11)).foregroundColor(.adaptiveSecondary)
+                    }
+                    .listRowBackground(Color.adaptiveCard)
+                }
+            }
+        }
+        .background(Color.adaptiveBackground)
+        .navigationTitle("Bookmarks")
+    }
+}
+
+// MARK: - Settings
+struct SettingsScreen: View {
+    @ObservedObject private var theme = ThemeManager.shared
+    @ObservedObject private var store = AppStore.shared
+
+    var body: some View {
+        Form {
+            Section("Appearance") {
+                Picker("Theme", selection: $theme.mode) {
+                    ForEach(ThemeMode.allCases) { Text($0.rawValue).tag($0) }
+                }
+                .pickerStyle(.inline)
+                .labelsHidden()
+            }
+            Section {
+                NavigationLink("Notifications") { Text("Reminders arrive daily at your chosen time. (v1.1)") }
+                NavigationLink("Language") { Text("English · हिन्दी") }
+                NavigationLink("Privacy") { Text("Your journal stays on this device. Nothing leaves your phone.") }
+            }
+            Section("About") {
+                HStack {
+                    Text("Version")
+                    Spacer()
+                    Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.0")
+                        .foregroundColor(.adaptiveSecondary)
+                }
+                Text("Krishna Path Daily\nAncient Wisdom · Modern Living · A Calmer You")
+                    .font(.system(size: 12))
+                    .foregroundColor(.adaptiveSecondary)
+            }
+        }
+        .navigationTitle("Settings")
+    }
+}
+
+// MARK: - More (menu from home button)
+struct MoreView: View {
+    var body: some View {
+        List {
+            Section {
+                NavigationLink("Daily Reminders") { Text("Daily reminders (v1.1)") }
+                NavigationLink("Ambient Sounds") { Text("Temple bells · Rain · River · Flute · Forest (v1.1)") }
+            }
+            Section {
+                NavigationLink("Learn & Grow") { LearnView() }
+                NavigationLink("Satsang Community") { CommunityView() }
+            }
+            Section {
+                Link("Privacy Policy", destination: URL(string: "https://krishnapathdaily.app/privacy")!)
+                Link("Terms of Service", destination: URL(string: "https://krishnapathdaily.app/terms")!)
+            }
+        }
+        .navigationTitle("More")
+    }
+}
+
+// MARK: - Learn & Grow
+struct LearnView: View {
+    let items = ["What is Bhagavad Gita?", "Detachment in Daily Life", "Overcoming Fear", "The Power of Faith", "Mindful Living"]
+    var body: some View {
+        List(items, id: \.self) { item in
+            NavigationLink(item) {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text(item).font(.custom("Georgia", size: 26)).foregroundColor(.adaptiveText)
+                        Text("A calm reflection inspired by the Bhagavad Gita. Read slowly, pause often, and bring one idea into your day.")
+                            .font(.system(size: 15)).foregroundColor(.adaptiveText)
+                        Text("Begin with one practical step. Wisdom becomes meaningful when it changes how we meet ordinary moments.")
+                            .font(.system(size: 14)).foregroundColor(.adaptiveSecondary)
+                    }
+                    .padding(22)
+                }
+                .background(Color.adaptiveBackground)
+            }
+            .listRowBackground(Color.adaptiveCard)
+        }
+        .scrollContentBackground(.hidden)
+        .background(Color.adaptiveBackground)
+        .navigationTitle("Learn & Grow")
+    }
+}
+
+// MARK: - Satsang Community (static preview for now)
+struct CommunityView: View {
+    let posts = [
+        ("Anjali", "How do you stay positive during difficult times?"),
+        ("Rohan", "This verse changed my life when I was overwhelmed."),
+        ("Meera", "Grateful for this community. Krishna is always with us.")
+    ]
+    var body: some View {
+        List(posts, id: \.0) { p in
+            VStack(alignment: .leading, spacing: 5) {
+                Text(p.0).font(.system(size: 14, weight: .semibold)).foregroundColor(.adaptiveText)
+                Text(p.1).font(.system(size: 13)).foregroundColor(.adaptiveSecondary)
+            }
+            .padding(.vertical, 4)
+            .listRowBackground(Color.adaptiveCard)
+        }
+        .scrollContentBackground(.hidden)
+        .background(Color.adaptiveBackground)
+        .navigationTitle("Satsang Community")
+    }
+}

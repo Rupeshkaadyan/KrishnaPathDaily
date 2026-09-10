@@ -8,16 +8,19 @@
 
 /* Begin PBXBuildFile section */
 		0431007F1EB0265572A5D8ED /* Content.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C519997292A2D5B713604C4 /* Content.swift */; };
+		2FF71B3D508879C02198EBB3 /* Features.swift in Sources */ = {isa = PBXBuildFile; fileRef = 052F0350C5F6A8BE16AF7E76 /* Features.swift */; };
 		47B864A1E38C37D1160AE5D2 /* VerseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCAAF512EF27812F8BBF65B4 /* VerseView.swift */; };
 		7190FAD59A205E86D0152177 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE4AD2A18C207A41714EFCEC /* Theme.swift */; };
 		787D72047B018D334D192DB2 /* DailyBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71F96240CE465D50147D2BAA /* DailyBackground.swift */; };
 		A0537290F9C05F5F0C671DAC /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D70D6254D0114945000B131 /* ContentView.swift */; };
+		AB62ADBFB800B984843C9225 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9C3B40833DA64B1B6BEFFFE /* AppStore.swift */; };
 		B6F60B0548543BE519BB6583 /* MoodPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAF763016A4044DE8C8DC151 /* MoodPickerView.swift */; };
 		B9747C876044FBD7FBD7BBD3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 146E20F1E2B1442EEF872F1A /* Assets.xcassets */; };
 		E86CE234E44E793BE462C3B2 /* KrishnaPathDailyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		052F0350C5F6A8BE16AF7E76 /* Features.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features.swift; sourceTree = "<group>"; };
 		0C519997292A2D5B713604C4 /* Content.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Content.swift; sourceTree = "<group>"; };
 		146E20F1E2B1442EEF872F1A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		71F96240CE465D50147D2BAA /* DailyBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyBackground.swift; sourceTree = "<group>"; };
@@ -27,6 +30,7 @@
 		BAF763016A4044DE8C8DC151 /* MoodPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodPickerView.swift; sourceTree = "<group>"; };
 		BCAAF512EF27812F8BBF65B4 /* VerseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerseView.swift; sourceTree = "<group>"; };
 		CAB1DAF42CF069C897D28013 /* KrishnaPathDaily.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = KrishnaPathDaily.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D9C3B40833DA64B1B6BEFFFE /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -57,8 +61,10 @@
 		8EF56ABC49DC30297851A7E5 /* KrishnaPathDaily */ = {
 			isa = PBXGroup;
 			children = (
+				D9C3B40833DA64B1B6BEFFFE /* AppStore.swift */,
 				8D70D6254D0114945000B131 /* ContentView.swift */,
 				71F96240CE465D50147D2BAA /* DailyBackground.swift */,
+				052F0350C5F6A8BE16AF7E76 /* Features.swift */,
 				72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */,
 				BAF763016A4044DE8C8DC151 /* MoodPickerView.swift */,
 				AE4AD2A18C207A41714EFCEC /* Theme.swift */,
@@ -149,9 +155,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB62ADBFB800B984843C9225 /* AppStore.swift in Sources */,
 				0431007F1EB0265572A5D8ED /* Content.swift in Sources */,
 				A0537290F9C05F5F0C671DAC /* ContentView.swift in Sources */,
 				787D72047B018D334D192DB2 /* DailyBackground.swift in Sources */,
+				2FF71B3D508879C02198EBB3 /* Features.swift in Sources */,
 				E86CE234E44E793BE462C3B2 /* KrishnaPathDailyApp.swift in Sources */,
 				B6F60B0548543BE519BB6583 /* MoodPickerView.swift in Sources */,
 				7190FAD59A205E86D0152177 /* Theme.swift in Sources */,

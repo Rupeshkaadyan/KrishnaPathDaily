@@ -113,6 +113,7 @@ struct BottomHeroSection: View {
 
 // MARK: - Screen 1: Mood Picker
 struct MoodPickerView: View {
+    var onClose: () -> Void = {}
     @State private var selectedMood: MoodItem?
     @Environment(\.colorScheme) private var scheme
     @ObservedObject private var theme = ThemeManager.shared
@@ -154,6 +155,26 @@ struct MoodPickerView: View {
         .animation(.spring(response: 0.5, dampingFraction: 0.92), value: selectedMood)
         .onAppear(perform: handleDebugLaunch)
         .overlay(alignment: .topTrailing) { themeToggle }
+        .overlay(alignment: .topLeading) { closeButton }
+    }
+
+    /// X button — leaves the mood screen (back to Home).
+    private var closeButton: some View {
+        Button {
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            onClose()
+        } label: {
+            Image(systemName: "xmark")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundColor(.adaptiveText)
+                .frame(width: 34, height: 34)
+                .background(Circle().fill(Color.adaptiveCard.opacity(0.8)))
+                .overlay(Circle().stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1))
+        }
+        .buttonStyle(SmoothPressStyle())
+        .accessibilityLabel("Close moods")
+        .padding(.leading, 16)
+        .padding(.top, 54)
     }
 
     /// Sun/moon button — cycles Auto → Day/Night → back to Auto,
