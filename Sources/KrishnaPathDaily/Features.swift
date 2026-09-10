@@ -59,8 +59,12 @@ struct DailyVerseView: View {
                 Button {
                     store.toggleSaved(verse.ref)
                 } label: {
-                    Label(store.isSaved(verse.ref) ? "Saved" : "Save",
-                          systemImage: store.isSaved(verse.ref) ? "bookmark.fill" : "bookmark")
+                    Image(store.isSaved(verse.ref) ? "IconBookmark" : "IconBookmark")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 16, height: 16)
+                        .overlay(Image(systemName: "bookmark.fill").hidden())
+                    Text(store.isSaved(verse.ref) ? "Saved" : "Save")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundColor(.warmCharcoal)
                         .padding(.horizontal, 18)
@@ -70,12 +74,12 @@ struct DailyVerseView: View {
                 .buttonStyle(SmoothPressStyle())
 
                 ShareLink(item: "\(verse.sanskrit)\n\n\(verse.hindi)\n\n\(verse.english)\n\n— Bhagavad Gita \(verse.ref)") {
-                    Label("Share", systemImage: "square.and.arrow.up")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundColor(.warmCharcoal)
-                        .padding(.horizontal, 18)
-                        .padding(.vertical, 10)
-                        .background(Capsule().fill(Color.adaptiveGold.opacity(0.55)))
+                    HStack(spacing: 5) {
+                        Image("IconShare").resizable().scaledToFit().frame(width: 15, height: 15).foregroundColor(.warmCharcoal)
+                        Text("Share").font(.system(size: 13, weight: .medium)).foregroundColor(.warmCharcoal)
+                    }
+                    .padding(.horizontal, 18).padding(.vertical, 10)
+                    .background(Capsule().fill(Color.adaptiveGold.opacity(0.55)))
                 }
             }
             .padding(.top, 6)
@@ -95,7 +99,7 @@ struct DailyVerseCover: View {
         NavigationStack { DailyVerseView() }
         .toolbar {
             ToolbarItem(placement: .navigationBarLeading) {
-                Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").foregroundColor(.adaptiveGold) }
+                Button { dismiss() } label: { Image("IconBack").resizable().scaledToFit().frame(width: 18, height: 18).foregroundColor(.adaptiveGold) }
                     .accessibilityLabel("Close verse")
             }
         }
@@ -161,8 +165,10 @@ struct MeditationView: View {
                 Button {
                     if running { stop() } else { start() }
                 } label: {
-                    Image(systemName: running ? "stop.fill" : "play.fill")
-                        .font(.system(size: 22, weight: .bold))
+                    Image(running ? "IconPause" : "IconPlay")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 28, height: 28)
                         .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                         .frame(width: 68, height: 68)
                         .background(Circle().fill(Color.adaptiveGold))

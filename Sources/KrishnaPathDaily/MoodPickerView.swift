@@ -242,6 +242,18 @@ struct MoodPickerView: View {
         .padding(.top, 10)
     }
 
+    /// Returns the mood-specific illustration image.
+    private func moodIllustration(_ mood: MoodItem) -> some View {
+        let map: [String: String] = [
+            "Sad": "sad", "Angry": "angry", "Worried": "worried",
+            "Tired": "tired", "Lost": "lost", "Peaceful": "peaceful",
+            "Grateful": "grateful", "Focus": "focus"
+        ]
+        return Image(map[mood.titleEn] ?? "sad")
+            .resizable()
+            .scaledToFit()
+    }
+
     private var questionSection: some View {
         VStack(spacing: 6) {
             Text("How are you feeling today?")
@@ -263,15 +275,22 @@ struct MoodPickerView: View {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                     withAnimation(.spring(response: 0.5, dampingFraction: 0.92)) { selectedMood = mood }
                 } label: {
-                    VStack(spacing: 7) {
+                    VStack(spacing: 8) {
                         ZStack {
                             Circle()
                                 .fill(Color.cardCream.opacity(scheme == .dark ? 0.14 : 0.85))
-                                .frame(width: 38, height: 38)
-                            Image(systemName: mood.iconName)
-                                .font(.system(size: 17, weight: .medium))
+                                .frame(width: 44, height: 44)
+                            Image("MoodIllustrations")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 28, height: 28)
                                 .foregroundColor(Color.theme(.warmCharcoal, .adaptiveGold))
                         }
+                        .hidden() // fallback — individual mood images used below
+
+                        // Use per-mood illustration images
+                        moodIllustration(mood)
+                            .frame(width: 36, height: 36)
 
                         VStack(spacing: 3) {
                             Text(mood.titleEn)

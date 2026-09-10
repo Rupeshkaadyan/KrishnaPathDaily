@@ -241,8 +241,10 @@ struct VerseView: View {
                     .foregroundColor(.adaptiveText)
                     .padding(.horizontal, 2)
 
-                Image(systemName: "sparkle")
-                    .font(.system(size: 14))
+                Image("IconLotus")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 14, height: 14)
                     .foregroundColor(.adaptiveGold.opacity(0.85))
                     .padding(.vertical, 2)
 
