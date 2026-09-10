@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreMotion
 
 // MARK: - Real Bhagavad Gita verses (authentic shlokas with references)
 struct GitaVerse {
@@ -147,22 +148,51 @@ let gitaVersesByMood: [String: [GitaVerse]] = [
     ]
 ]
 
-// MARK: - Screen 2: Verse Detail View (renders in place — same page as mood picker)
+// MARK: - Device-motion parallax
+// The wallpaper (and card) drift a few points in the direction the phone tilts.
+@MainActor
+final class ParallaxMotion: ObservableObject {
+    static let shared = ParallaxMotion()
+    @Published var offset: CGSize = .zero
+
+    private let manager = CMMotionManager()
+    private let maxShift: CGFloat = 7 // points — subtle, never dizzy
+
+    func start() {
+        guard manager.isDeviceMotionAvailable, !manager.isDeviceMotionActive else { return }
+        manager.deviceMotionUpdateInterval = 1.0 / 30.0
+        manager.startDeviceMotionUpdates(to: .main) { [weak self] motion, _ in
+            Task { @MainActor [weak self] in
+                guard let self, let motion else { return }
+                let roll = CGFloat(min(max(motion.attitude.roll, -0.5), 0.5))
+                let pitch = CGFloat(min(max(motion.attitude.pitch, -0.5), 0.5))
+                self.offset = CGSize(width: -roll / 0.5 * self.maxShift,
+                                     height: pitch / 0.5 * self.maxShift)
+            }
+        }
+    }
+
+    func stop() {
+        manager.stopDeviceMotionUpdates()
+        offset = .zero
+    }
+}
+
+// MARK: - Screen 2: Verse Detail (100% of the screen — wallpaper edge-to-edge)
 struct VerseView: View {
     let mood: MoodItem
     let onBack: () -> Void
-    
+
     private var verses: [GitaVerse] {
         gitaVersesByMood[mood.titleEn] ?? gitaVersesByMood["Focus"]!
     }
-    
+
     @State private var verseIndex = 0
-    
+    @ObservedObject private var parallax = ParallaxMotion.shared
+
     var body: some View {
         let verse = verses[verseIndex]
-        
-        // Content respects safe area — back button NEVER sits in the status bar.
-        // The parchment bleeds edge-to-edge via .background (standard pattern).
+
         VStack(spacing: 0) {
             // Top bar: back + mood tag (inside safe area)
             HStack {
@@ -176,9 +206,9 @@ struct VerseView: View {
                 }
                 .buttonStyle(SmoothPressStyle())
                 .accessibilityLabel("Back to moods")
-                
+
                 Spacer()
-                
+
                 VStack(alignment: .trailing, spacing: 2) {
                     Text(mood.titleEn)
                         .font(.system(size: 12, weight: .semibold))
@@ -190,38 +220,38 @@ struct VerseView: View {
             }
             .padding(.horizontal, 20)
             .padding(.top, 6)
-            
+
             Spacer()
-            
+
             // The glowing card with the real shloka
             VStack(spacing: 14) {
                 Text("BHAGAVAD GITA")
                     .font(.system(size: 10, weight: .semibold))
                     .tracking(2.0)
                     .foregroundColor(.adaptiveGold)
-                
+
                 Text(verse.ref)
                     .font(.system(size: 12, weight: .medium))
                     .foregroundColor(.adaptiveSecondary)
-                
+
                 Text(verse.sanskrit)
                     .font(.system(size: 17, weight: .regular))
                     .multilineTextAlignment(.center)
                     .lineSpacing(9)
                     .foregroundColor(.adaptiveText)
                     .padding(.horizontal, 2)
-                
+
                 Image(systemName: "sparkle")
                     .font(.system(size: 14))
                     .foregroundColor(.adaptiveGold.opacity(0.85))
                     .padding(.vertical, 2)
-                
+
                 Text(verse.hindi)
                     .font(.system(size: 13))
                     .multilineTextAlignment(.center)
                     .lineSpacing(4)
                     .foregroundColor(.adaptiveText.opacity(0.78))
-                
+
                 Text(verse.english)
                     .font(.custom("Georgia", size: 13).italic())
                     .multilineTextAlignment(.center)
@@ -242,11 +272,12 @@ struct VerseView: View {
                     .stroke(Color.adaptiveGold.opacity(0.25), lineWidth: 1)
             )
             .padding(.horizontal, 26)
+            .offset(x: parallax.offset.width * 0.4, y: parallax.offset.height * 0.4)
             .id(verseIndex)
             .transition(.opacity.combined(with: .offset(y: 10)))
-            
+
             Spacer()
-            
+
             // Next button
             Button(action: nextVerse) {
                 HStack(spacing: 8) {
@@ -263,36 +294,31 @@ struct VerseView: View {
                 )
             }
             .buttonStyle(SmoothPressStyle())
-            .padding(.bottom, 90) // sits above the Krishna garden art
+            .padding(.bottom, 90)
         }
+        // Wallpaper owns the FULL frame — ignoresSafeArea inside .background
+        // bleeds under the status bar AND home indicator, so no cream/river
+        // strip can ever peek through at any edge.
         .background(
-            ZStack {
-                // Day/night parchment auto-switches via asset variants
+            GeometryReader { geo in
                 Image("VerseBackground")
                     .resizable()
                     .scaledToFill()
-                // Very light veil so text stays readable (adaptive)
-                Color.adaptiveCard.opacity(0.30)
+                    .frame(width: geo.size.width, height: geo.size.height)
+                    .clipped()
+                    .offset(x: parallax.offset.width, y: parallax.offset.height)
+                    .scaleEffect(1.12) // headroom so parallax never reveals edges
             }
-            .ignoresSafeArea() // bleed edge-to-edge; content above stays in safe area
-            .clipped()
+            .ignoresSafeArea()
         )
+        .onAppear { parallax.start() }
+        .onDisappear { parallax.stop() }
     }
-    
+
     private func nextVerse() {
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
         withAnimation(.spring(response: 0.45, dampingFraction: 0.9)) {
             verseIndex = (verseIndex + 1) % verses.count
         }
-    }
-}
-
-// MARK: - Smooth press feedback for buttons
-struct SmoothPressStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
-            .opacity(configuration.isPressed ? 0.9 : 1.0)
-            .animation(.spring(response: 0.3, dampingFraction: 0.7), value: configuration.isPressed)
     }
 }

@@ -7,7 +7,7 @@ struct KrishnaPathDailyApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .preferredColorScheme(theme.mode == .system ? nil : (theme.mode == .dark ? .dark : .light))
+                .preferredColorScheme(theme.preferredScheme)
                 .animation(.easeInOut(duration: 0.35), value: theme.mode)
         }
     }
