@@ -13,11 +13,16 @@ assert_exists ~"Bhagavad Gita" timeout:5000
 
 screenshot
 
-# Tabs switch correctly
+# Tabs switch correctly (Meditate -> Journal -> Profile -> back via Home tile row)
 tap ~"Meditate"
 tap ~"Journal"
 tap ~"Profile"
-tap ~"Home"
+
+# Profile shows the Krishna sidebar drawer
+assert_exists ~"Menu Settings" timeout:5000
+
+# Return Home using the sidebar's own Home entry (unique "Menu Home" label)
+tap ~"Menu Home"
 
 assert_exists ~"Today's Guidance" timeout:5000
 

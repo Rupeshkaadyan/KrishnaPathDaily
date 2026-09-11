@@ -1,28 +1,9 @@
 {
-  "images": [
-    {
-      "idiom": "universal",
-      "appearances": [
-        {
-          "appearance": "luminosity",
-          "value": "light"
-        }
-      ],
-      "filename": "hero-day.png"
-    },
-    {
-      "idiom": "universal",
-      "appearances": [
-        {
-          "appearance": "luminosity",
-          "value": "dark"
-        }
-      ],
-      "filename": "hero-night.png"
-    }
+  "images" : [
+      {
+        "filename" : "sunrise.jpg",
+        "idiom" : "universal"
+      }
   ],
-  "info": {
-    "author": "xcode",
-    "version": 1
-  }
+  "info" : { "author" : "xcode", "version" : 1 }
 }

@@ -280,17 +280,10 @@ struct MoodPickerView: View {
                             Circle()
                                 .fill(Color.cardCream.opacity(scheme == .dark ? 0.14 : 0.85))
                                 .frame(width: 44, height: 44)
-                            Image("MoodIllustrations")
-                                .resizable()
-                                .scaledToFit()
+                            moodIllustration(mood)
                                 .frame(width: 28, height: 28)
                                 .foregroundColor(Color.theme(.warmCharcoal, .adaptiveGold))
                         }
-                        .hidden() // fallback — individual mood images used below
-
-                        // Use per-mood illustration images
-                        moodIllustration(mood)
-                            .frame(width: 36, height: 36)
 
                         VStack(spacing: 3) {
                             Text(mood.titleEn)

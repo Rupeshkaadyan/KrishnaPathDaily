@@ -1,6 +1,9 @@
 {
   "images" : [
-    { "idiom" : "universal", "filename" : "onboarding_01_night.jpg" }
+      {
+        "filename" : "onboarding_01_night.jpg",
+        "idiom" : "universal"
+      }
   ],
   "info" : { "author" : "xcode", "version" : 1 }
 }

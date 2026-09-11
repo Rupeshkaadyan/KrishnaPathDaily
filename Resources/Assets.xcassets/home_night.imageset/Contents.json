@@ -1,6 +1,9 @@
 {
   "images" : [
-    { "idiom" : "universal", "filename" : "home_night.jpg" }
+      {
+        "filename" : "home_night.jpg",
+        "idiom" : "universal"
+      }
   ],
   "info" : { "author" : "xcode", "version" : 1 }
 }

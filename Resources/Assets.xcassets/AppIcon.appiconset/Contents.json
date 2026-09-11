@@ -1,7 +1,7 @@
 {
   "images": [
     {
-      "filename": "icon-day-1024.png",
+      "filename": "KrishnaPath_Light_1024.png",
       "idiom": "universal",
       "platform": "ios",
       "size": "1024x1024"
@@ -13,7 +13,7 @@
           "value": "dark"
         }
       ],
-      "filename": "icon-night-1024.png",
+      "filename": "KrishnaPath_Dark_1024.png",
       "idiom": "universal",
       "platform": "ios",
       "size": "1024x1024"

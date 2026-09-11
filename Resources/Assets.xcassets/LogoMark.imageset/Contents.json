@@ -8,7 +8,7 @@
           "value": "light"
         }
       ],
-      "filename": "logo-day.png"
+      "filename": "logo_light_source.png"
     },
     {
       "idiom": "universal",
@@ -18,7 +18,7 @@
           "value": "dark"
         }
       ],
-      "filename": "logo-night.png"
+      "filename": "logo_dark_source.png"
     }
   ],
   "info": {

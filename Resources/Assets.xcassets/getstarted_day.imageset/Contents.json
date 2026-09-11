@@ -1,6 +1,9 @@
 {
   "images" : [
-    { "idiom" : "universal", "filename" : "getstarted_day.jpg" }
+      {
+        "filename" : "getstarted_day.jpg",
+        "idiom" : "universal"
+      }
   ],
   "info" : { "author" : "xcode", "version" : 1 }
 }

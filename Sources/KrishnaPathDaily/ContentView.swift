@@ -159,7 +159,7 @@ struct MainShellView: View {
             HomeView(showMood: $showMood, tab: $tab).tag(0).tabItem { Label("Home", systemImage: "house.fill") }
             MeditationView().tag(1).tabItem { Label("Meditate", systemImage: "wind") }
             JournalView().tag(2).tabItem { Label("Journal", systemImage: "book.closed.fill") }
-            ProfileView().tag(3).tabItem { Label("Profile", systemImage: "person.crop.circle.fill") }
+            ProfileView(tab: $tab).tag(3).tabItem { Label("Profile", systemImage: "person.crop.circle.fill") }
         }
         .tint(Color.adaptiveGold)
         .fullScreenCover(isPresented: $showMood) {
@@ -284,7 +284,6 @@ struct HomeView: View {
     }
 
     private var sixTileGrid: some View {
-        // Action: -2 = verse cover, -1 = mood cover, 1/2 = tab index, 10/11 = push Learn/Community
         let tiles: [(String, String, Int)] = [
             ("book.fill", "Daily Verse", -2),
             ("wind", "Meditation", 1),
@@ -293,8 +292,8 @@ struct HomeView: View {
             ("graduationcap.fill", "Learn", 10),
             ("person.2.fill", "Community", 11)
         ]
-        let cols = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
-        return LazyVGrid(columns: cols, spacing: 12) {
+        let cols = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
+        return LazyVGrid(columns: cols, spacing: 14) {
             ForEach(tiles, id: \.1) { tile in
                 Button {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -307,16 +306,21 @@ struct HomeView: View {
                     default: break
                     }
                 } label: {
-                    VStack(spacing: 8) {
-                        Image(systemName: tile.0)
-                            .font(.system(size: 19, weight: .medium))
-                            .foregroundColor(Color.adaptiveGold)
+                    VStack(spacing: 12) {
+                        ZStack {
+                            Circle()
+                                .fill(Color.adaptiveGold.opacity(0.15))
+                                .frame(width: 56, height: 56)
+                            Image(systemName: tile.0)
+                                .font(.system(size: 28, weight: .medium))
+                                .foregroundColor(Color.adaptiveGold)
+                        }
                         Text(tile.1)
-                            .font(.system(size: 11, weight: .medium))
+                            .font(.system(size: 14, weight: .medium))
                             .foregroundColor(.white)
                     }
                     .frame(maxWidth: .infinity)
-                    .frame(height: 84)
+                    .frame(height: 130)
                     .background(RoundedRectangle(cornerRadius: 18, style: .continuous)
                         .fill(.ultraThinMaterial))
                     .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)

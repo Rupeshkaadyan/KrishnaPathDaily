@@ -59,11 +59,8 @@ struct DailyVerseView: View {
                 Button {
                     store.toggleSaved(verse.ref)
                 } label: {
-                    Image(store.isSaved(verse.ref) ? "IconBookmark" : "IconBookmark")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 16, height: 16)
-                        .overlay(Image(systemName: "bookmark.fill").hidden())
+                    Image(systemName: store.isSaved(verse.ref) ? "bookmark.fill" : "bookmark")
+                        .font(.system(size: 14, weight: .medium))
                     Text(store.isSaved(verse.ref) ? "Saved" : "Save")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundColor(.warmCharcoal)
@@ -207,60 +204,73 @@ struct JournalView: View {
     @State private var gratitude = ""
     @State private var mood: String?
 
+    @FocusState private var textEditorFocused: Bool
+
     var body: some View {
-        NavigationStack {
+        ZStack {
+            Color.adaptiveBackground.ignoresSafeArea()
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    Text(Date.now.formatted(date: .complete, time: .omitted))
-                        .font(.system(size: 13))
-                        .foregroundColor(.adaptiveSecondary)
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text(Date.now.formatted(date: .complete, time: .omitted))
+                            .font(.system(size: 13))
+                            .foregroundColor(.adaptiveSecondary)
 
-                    Text("What's on your mind today?")
-                        .font(.custom("Georgia", size: 18))
-                        .foregroundColor(.adaptiveText)
+                        Text("What's on your mind today?")
+                            .font(.custom("Georgia", size: 18))
+                            .foregroundColor(.adaptiveText)
 
-                    TextEditor(text: $text)
-                        .frame(height: 130)
-                        .padding(10)
-                        .scrollContentBackground(.hidden)
-                        .background(RoundedRectangle(cornerRadius: 16).fill(Color.adaptiveCard))
-                        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.adaptiveGold.opacity(0.25), lineWidth: 1))
+                        TextEditor(text: $text)
+                            .focused($textEditorFocused)
+                            .frame(height: 130)
+                            .padding(10)
+                            .scrollContentBackground(.hidden)
+                            .background(RoundedRectangle(cornerRadius: 16).fill(Color.adaptiveCard))
+                            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.adaptiveGold.opacity(0.25), lineWidth: 1))
 
-                    Text("Today I feel").font(.system(size: 14, weight: .semibold)).foregroundColor(.adaptiveText)
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
-                            ForEach(MoodItem.all) { m in
-                                Button(m.titleEn) {
-                                    mood = (mood == m.titleEn) ? nil : m.titleEn
+                        Text("Today I feel").font(.system(size: 14, weight: .semibold)).foregroundColor(.adaptiveText)
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 8) {
+                                ForEach(MoodItem.all) { m in
+                                    Button(m.titleEn) {
+                                        mood = (mood == m.titleEn) ? nil : m.titleEn
+                                        // Dismiss keyboard after picking mood
+                                        textEditorFocused = false
+                                    }
+                                    .font(.system(size: 12, weight: .medium))
+                                    .foregroundColor(.adaptiveText)
+                                    .padding(.horizontal, 13)
+                                    .padding(.vertical, 8)
+                                    .background(Capsule().fill(mood == m.titleEn ? Color.adaptiveGold : Color.adaptiveCard))
+                                    .overlay(Capsule().stroke(Color.adaptiveGold.opacity(0.3), lineWidth: 1))
                                 }
-                                .font(.system(size: 12, weight: .medium))
-                                .foregroundColor(.adaptiveText)
-                                .padding(.horizontal, 13)
-                                .padding(.vertical, 8)
-                                .background(Capsule().fill(mood == m.titleEn ? Color.adaptiveGold : Color.adaptiveCard))
-                                .overlay(Capsule().stroke(Color.adaptiveGold.opacity(0.3), lineWidth: 1))
                             }
                         }
-                    }
 
-                    Text("What I'm grateful for").font(.system(size: 14, weight: .semibold)).foregroundColor(.adaptiveText)
-                    TextField("Add something…", text: $gratitude)
-                        .font(.system(size: 14))
-                        .padding(12)
-                        .background(RoundedRectangle(cornerRadius: 14).fill(Color.adaptiveCard))
+                        Text("What I'm grateful for").font(.system(size: 14, weight: .semibold)).foregroundColor(.adaptiveText)
+                        TextField("Add something…", text: $gratitude)
+                            .font(.system(size: 14))
+                            .padding(12)
+                            .background(RoundedRectangle(cornerRadius: 14).fill(Color.adaptiveCard))
 
                     Button {
                         let entry = JournalEntry(text: text, gratitude: gratitude, mood: mood)
                         store.addJournal(entry)
                         text = ""; gratitude = ""; mood = nil
                         UINotificationFeedbackGenerator().notificationOccurred(.success)
+                        textEditorFocused = false
                     } label: {
-                        Text("Save Entry")
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 48)
-                            .background(Capsule().fill(Color.adaptiveGold))
+                        HStack {
+                            Text("Save Entry")
+                                .font(.system(size: 15, weight: .semibold))
+                            if !text.isEmpty || !gratitude.isEmpty {
+                                Image(systemName: "checkmark")
+                                    .font(.system(size: 13, weight: .semibold))
+                            }
+                        }
+                        .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 48)
+                        .background(Capsule().fill(Color.adaptiveGold))
                     }
                     .buttonStyle(SmoothPressStyle())
                     .padding(.top, 4)
@@ -271,91 +281,192 @@ struct JournalView: View {
                             .foregroundColor(.adaptiveText)
                             .padding(.top, 8)
                         ForEach(store.journal) { e in
-                            VStack(alignment: .leading, spacing: 6) {
-                                HStack {
-                                    Text(e.date.formatted(date: .abbreviated, time: .omitted))
-                                        .font(.system(size: 11))
-                                        .foregroundColor(.adaptiveSecondary)
-                                    if let m = e.mood {
-                                        Text("· felt \(m)").font(.system(size: 11)).foregroundColor(.adaptiveGold)
-                                    }
-                                }
-                                if !e.text.isEmpty { Text(e.text).font(.system(size: 14)).foregroundColor(.adaptiveText) }
-                                if !e.gratitude.isEmpty {
-                                    Text("Grateful for: \(e.gratitude)")
-                                        .font(.system(size: 12).italic())
-                                        .foregroundColor(.adaptiveSecondary)
-                                }
-                            }
-                            .padding(14)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(RoundedRectangle(cornerRadius: 16).fill(Color.adaptiveCard))
+                            JournalEntryCard(entry: e, store: store)
                         }
                     }
                 }
                 .padding(20)
+                .onTapGesture {
+                    textEditorFocused = false
+                }
+                .scrollDismissesKeyboard(.interactively)
             }
-            .background(Color.adaptiveBackground)
-            .navigationTitle("My Journal")
         }
+        .navigationTitle("My Journal")
     }
 }
 
-// MARK: - Profile
-struct ProfileView: View {
-    @ObservedObject private var store = AppStore.shared
+// MARK: - Journal Entry Card
+struct JournalEntryCard: View {
+    let entry: JournalEntry
+    let store: AppStore
 
     var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    HStack(spacing: 15) {
-                        Image("LogoMark")
-                            .resizable()
-                            .scaledToFill()
-                            .frame(width: 62, height: 62)
-                            .clipShape(Circle())
-                            .overlay(Circle().stroke(Color.adaptiveGold.opacity(0.5), lineWidth: 1.5))
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(store.profile.name).font(.custom("Georgia", size: 20).bold()).foregroundColor(.adaptiveText)
-                            Text("Seeker · Learner · Growing").font(.system(size: 12)).foregroundColor(.adaptiveSecondary)
-                        }
-                    }
-                    .padding(.vertical, 6)
-                    .listRowBackground(Color.adaptiveCard)
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(entry.date.formatted(date: .abbreviated, time: .omitted))
+                    .font(.system(size: 11))
+                    .foregroundColor(.adaptiveSecondary)
+                if let m = entry.mood {
+                    Text("· felt \(m)").font(.system(size: 11)).foregroundColor(.adaptiveGold)
                 }
-                Section {
-                    HStack {
-                        statBlock("\(store.profile.streakDays)", "Days")
-                        Divider()
-                        statBlock("\(store.profile.reflections)", "Reflections")
-                        Divider()
-                        statBlock("\(store.profile.meditations)", "Meditations")
-                    }
-                    .listRowBackground(Color.adaptiveCard)
-                }
-                Section("Your path") {
-                    NavigationLink("My Progress") { Text("Keep showing up. One quiet step at a time.") }
-                    NavigationLink("Bookmarks") { BookmarksView() }
-                    NavigationLink("Settings") { SettingsScreen() }
-                }
-                .listRowBackground(Color.adaptiveCard)
             }
-            .scrollContentBackground(.hidden)
-            .background(Color.adaptiveBackground)
-            .navigationTitle("Profile")
+            if !entry.text.isEmpty { Text(entry.text).font(.system(size: 14)).foregroundColor(.adaptiveText) }
+            if !entry.gratitude.isEmpty {
+                HStack(spacing: 4) {
+                    Image(systemName: "heart.fill").font(.system(size: 10)).foregroundColor(.adaptiveGold)
+                    Text("Grateful: \(entry.gratitude)").font(.system(size: 12).italic()).foregroundColor(.adaptiveSecondary)
+                }
+            }
         }
-    }
-
-    private func statBlock(_ value: String, _ label: String) -> some View {
-        VStack(spacing: 4) {
-            Text(value).font(.custom("Georgia", size: 22).bold()).foregroundColor(.adaptiveGold)
-            Text(label).font(.system(size: 11)).foregroundColor(.adaptiveSecondary)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 16).fill(Color.adaptiveCard))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.adaptiveGold.opacity(0.15), lineWidth: 1))
+        .contextMenu {
+            Button(role: .destructive) {
+                store.journal.removeAll { $0.id == entry.id }
+            } label: {
+                Label("Delete entry", systemImage: "trash")
+            }
         }
-        .frame(maxWidth: .infinity)
     }
 }
 
+// MARK: - Profile = Krishna sidebar drawer (matches the reference mockup)
+struct ProfileView: View {
+    @ObservedObject private var store = AppStore.shared
+    @Binding var tab: Int
+    @State private var path = NavigationPath()
+
+    private let items: [(icon: String, label: String)] = [
+        ("house.fill",          "Home"),
+        ("book.fill",           "Daily Verse"),
+        ("wind",                "Meditation"),
+        ("square.and.pencil",   "Journal"),
+        ("graduationcap.fill",  "Learn"),
+        ("person.2.fill",       "Community"),
+        ("gearshape.fill",      "Settings")
+    ]
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            ZStack {
+                Color(red: 8/255, green: 16/255, blue: 33/255).ignoresSafeArea()
+
+                HStack(spacing: 0) {
+                    // Krishna art panel (left, like the mockup)
+                    GeometryReader { geo in
+                        Image("SidebarArt")
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: geo.size.width * 0.47)
+                            .clipped()
+                            .overlay(
+                                LinearGradient(colors: [.clear, Color(red: 8/255, green: 16/255, blue: 33/255).opacity(0.55)],
+                                               startPoint: .center, endPoint: .trailing)
+                            )
+                    }
+                    .frame(maxWidth: .infinity)
+
+                    // Menu panel (right)
+                    VStack(spacing: 0) {
+                        Spacer().frame(height: 34)
+
+                        // Lotus + title
+                        VStack(spacing: 8) {
+                            Image("IconLotus")
+                                .resizable().scaledToFit()
+                                .frame(width: 26, height: 26)
+                                .foregroundColor(Color.adaptiveGold)
+                            Text("Krishna Path")
+                                .font(.custom("Georgia", size: 28))
+                                .foregroundColor(.white)
+                            Text("A  C A L M E R  Y O U")
+                                .font(.system(size: 11, weight: .medium))
+                                .tracking(3)
+                                .foregroundColor(.white.opacity(0.75))
+                        }
+                        .padding(.bottom, 14)
+
+                        // Ornament divider
+                        HStack(spacing: 8) {
+                            Rectangle().fill(Color.adaptiveGold.opacity(0.45)).frame(width: 60, height: 0.7)
+                            Image("IconLotus").resizable().scaledToFit().frame(width: 12, height: 12).foregroundColor(Color.adaptiveGold.opacity(0.8))
+                            Rectangle().fill(Color.adaptiveGold.opacity(0.45)).frame(width: 60, height: 0.7)
+                        }
+                        .padding(.bottom, 10)
+
+                        // Nav list
+                        VStack(alignment: .leading, spacing: 4) {
+                            ForEach(0..<items.count, id: \.self) { i in
+                                Button {
+                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                    switch i {
+                                    case 0: tab = 0
+                                    case 1: path.append(NavDest.dailyVerse)
+                                    case 2: tab = 1
+                                    case 3: tab = 2
+                                    case 4: path.append(NavDest.learn)
+                                    case 5: path.append(NavDest.community)
+                                    case 6: path.append(NavDest.settings)
+                                    default: break
+                                    }
+                                } label: {
+                                    HStack(spacing: 18) {
+                                        Image(systemName: items[i].icon)
+                                            .font(.system(size: 19))
+                                            .foregroundColor(Color.adaptiveGold)
+                                            .frame(width: 30)
+                                        Text(items[i].label)
+                                            .font(.custom("Georgia", size: 19))
+                                            .foregroundColor(.white)
+                                        Spacer()
+                                    }
+                                    .padding(.horizontal, 24)
+                                    .padding(.vertical, 12)
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(SmoothPressStyle())
+                                .accessibilityLabel("Menu \(items[i].label)")
+                            }
+                        }
+                        .padding(.top, 8)
+
+                        Spacer()
+
+                        // Footer quote
+                        VStack(spacing: 10) {
+                            Text("“Be the light, even in darkest times.”")
+                                .font(.custom("Georgia", size: 14).italic())
+                                .foregroundColor(.white.opacity(0.65))
+                                .multilineTextAlignment(.center)
+                            HStack(spacing: 8) {
+                                Rectangle().fill(Color.adaptiveGold.opacity(0.35)).frame(width: 50, height: 0.7)
+                                Image("IconLotus").resizable().scaledToFit().frame(width: 10, height: 10).foregroundColor(Color.adaptiveGold.opacity(0.7))
+                                Rectangle().fill(Color.adaptiveGold.opacity(0.35)).frame(width: 50, height: 0.7)
+                            }
+                        }
+                        .padding(.horizontal, 28)
+                        .padding(.bottom, 24)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
+            .navigationBarHidden(true)
+            .navigationDestination(for: NavDest.self) { dest in
+                switch dest {
+                case .dailyVerse: DailyVerseView()
+                case .learn:      LearnView()
+                case .community:  CommunityView()
+                case .settings:   SettingsScreen()
+                }
+            }
+        }
+    }
+}
+
+enum NavDest: Hashable { case dailyVerse, learn, community, settings }
 // MARK: - Bookmarks (saved verses)
 struct BookmarksView: View {
     @ObservedObject private var store = AppStore.shared
@@ -437,29 +548,128 @@ struct MoreView: View {
     }
 }
 
-// MARK: - Learn & Grow
+// MARK: - Learn & Grow (card list with filter chips)
 struct LearnView: View {
-    let items = ["What is Bhagavad Gita?", "Detachment in Daily Life", "Overcoming Fear", "The Power of Faith", "Mindful Living"]
+    @Environment(\.colorScheme) private var scheme
+
+    private let categories = ["All", "Gita", "Life", "Mind", "Relations"]
+    @State private var selectedCategory = "All"
+
+    private let items: [(category: String, title: String, minutes: Int)] = [
+        ("Gita", "What is Bhagavad Gita?", 5),
+        ("Life", "Detachment in Daily Life", 7),
+        ("Mind", "Overcoming Fear", 6),
+        ("Relations", "The Power of Faith", 5),
+        ("Life", "Mindful Living", 4),
+        ("Gita", "Dharma & Duty", 8),
+        ("Mind", "Finding Inner Peace", 5),
+        ("Relations", "Living with Compassion", 6)
+    ]
+
+    private var filteredItems: [(category: String, title: String, minutes: Int)] {
+        selectedCategory == "All" ? items : items.filter { $0.category == selectedCategory }
+    }
+
     var body: some View {
-        List(items, id: \.self) { item in
-            NavigationLink(item) {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
-                        Text(item).font(.custom("Georgia", size: 26)).foregroundColor(.adaptiveText)
-                        Text("A calm reflection inspired by the Bhagavad Gita. Read slowly, pause often, and bring one idea into your day.")
-                            .font(.system(size: 15)).foregroundColor(.adaptiveText)
-                        Text("Begin with one practical step. Wisdom becomes meaningful when it changes how we meet ordinary moments.")
-                            .font(.system(size: 14)).foregroundColor(.adaptiveSecondary)
+        ZStack {
+                // Dark background
+                Color(red: 15/255, green: 23/255, blue: 42/255).ignoresSafeArea()
+
+                VStack(spacing: 0) {
+                    // Filter chips
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 10) {
+                            ForEach(categories, id: \.self) { cat in
+                                Button {
+                                    withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+                                        selectedCategory = cat
+                                    }
+                                } label: {
+                                    Text(cat)
+                                        .font(.system(size: 13, weight: .semibold))
+                                        .foregroundColor(selectedCategory == cat ? Color(red: 15/255, green: 23/255, blue: 42/255) : .white)
+                                        .padding(.horizontal, 18)
+                                        .padding(.vertical, 8)
+                                        .background(Capsule().fill(
+                                            selectedCategory == cat ?
+                                                Color(red: 254/255, green: 240/255, blue: 138/255) :
+                                                Color(red: 30/255, green: 41/255, blue: 59/255).opacity(0.7)
+                                        ))
+                                }
+                                .buttonStyle(SmoothPressStyle())
+                            }
+                        }
+                        .padding(16)
                     }
-                    .padding(22)
+
+                // Card list
+                ScrollView {
+                    LazyVStack(spacing: 12) {
+                        ForEach(filteredItems, id: \.title) { item in
+                            LearnCard(title: item.title, category: item.category, minutes: item.minutes)
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 24)
                 }
-                .background(Color.adaptiveBackground)
             }
-            .listRowBackground(Color.adaptiveCard)
         }
-        .scrollContentBackground(.hidden)
-        .background(Color.adaptiveBackground)
         .navigationTitle("Learn & Grow")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+struct LearnCard: View {
+    let title: String
+    let category: String
+    let minutes: Int
+
+    var body: some View {
+        HStack(spacing: 14) {
+            // Thumbnail placeholder with icon
+            ZStack {
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(Color(red: 30/255, green: 41/255, blue: 59/255))
+                Image(categoryIcon(category))
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 28, height: 28)
+                    .foregroundColor(Color(red: 254/255, green: 240/255, blue: 138/255).opacity(0.9))
+            }
+            .frame(width: 72, height: 72)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.system(size: 15, weight: .medium))
+                    .foregroundColor(.white)
+                    .lineLimit(2)
+                Text("\(minutes) min read")
+                    .font(.system(size: 12))
+                    .foregroundColor(.white.opacity(0.55))
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundColor(.white.opacity(0.4))
+        }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous)
+            .fill(Color(red: 30/255, green: 41/255, blue: 59/255))
+            .shadow(color: .black.opacity(0.2), radius: 8, y: 4))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+            .stroke(Color(red: 254/255, green: 240/255, blue: 138/255).opacity(0.15), lineWidth: 1))
+    }
+
+    private func categoryIcon(_ cat: String) -> String {
+        switch cat {
+        case "Gita": return "book.fill"
+        case "Life": return "heart.fill"
+        case "Mind": return "brain.head.medium"
+        case "Relations": return "person.2.fill"
+        default: return "questionmark.circle.fill"
+        }
     }
 }
 
@@ -484,3 +694,4 @@ struct CommunityView: View {
         .navigationTitle("Satsang Community")
     }
 }
+

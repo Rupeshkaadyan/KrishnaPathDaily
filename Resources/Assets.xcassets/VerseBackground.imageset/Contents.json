@@ -1,28 +1,28 @@
 {
-  "images": [
+  "images" : [
     {
-      "idiom": "universal",
-      "appearances": [
+      "filename" : "verse_day.jpg",
+      "idiom" : "universal",
+      "appearances" : [
         {
-          "appearance": "luminosity",
-          "value": "light"
+          "appearance" : "luminosity",
+          "value" : "light"
         }
-      ],
-      "filename": "verse-day.png"
+      ]
     },
     {
-      "idiom": "universal",
-      "appearances": [
+      "filename" : "verse_night.jpg",
+      "idiom" : "universal",
+      "appearances" : [
         {
-          "appearance": "luminosity",
-          "value": "dark"
+          "appearance" : "luminosity",
+          "value" : "dark"
         }
-      ],
-      "filename": "verse-night.png"
+      ]
     }
   ],
-  "info": {
-    "author": "xcode",
-    "version": 1
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
   }
 }
