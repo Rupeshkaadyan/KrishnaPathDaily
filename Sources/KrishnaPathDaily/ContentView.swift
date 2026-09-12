@@ -295,6 +295,8 @@ struct HomeView: View {
     @State private var showVerse = false
     @State private var showLearn = false
     @State private var showCommunity = false
+    @State private var showSounds = false
+    @State private var showGuide = false
 
     var body: some View {
         NavigationStack {
@@ -368,6 +370,8 @@ struct HomeView: View {
             .navigationBarHidden(true)
             .navigationDestination(isPresented: $showLearn) { LearnView() }
             .navigationDestination(isPresented: $showCommunity) { CommunityView() }
+            .navigationDestination(isPresented: $showSounds) { AmbientSoundsView() }
+            .navigationDestination(isPresented: $showGuide) { KrishnaGuideView() }
         }
         .fullScreenCover(isPresented: $showVerse) { DailyVerseCover() }
     }
@@ -385,14 +389,14 @@ struct HomeView: View {
                 .lineSpacing(4)
             Text("— Bhagavad Gita · \(DailyVerse.todays().ref)")
                 .font(.system(size: 12))
-                .foregroundColor(Color.adaptiveGold)
+                .foregroundColor(Color(red: 0.976, green: 0.905, blue: 0.686))
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: 22, style: .continuous)
             .fill(Color(red: 12/255, green: 20/255, blue: 34/255).opacity(0.72)))
         .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous)
-            .stroke(Color.adaptiveGold.opacity(0.3), lineWidth: 1))
+            .stroke(Color(red: 0.976, green: 0.905, blue: 0.686).opacity(0.3), lineWidth: 1))
     }
 
     private var sixTileGrid: some View {
@@ -401,10 +405,12 @@ struct HomeView: View {
             ("wind", "Meditation", 1),
             ("heart.text.square.fill", "Mood Check", -1),
             ("book.closed.fill", "Journal", 2),
+            ("speaker.wave.2.fill", "Sounds", 12),
+            ("sparkles", "Krishna Guide", 13),
             ("graduationcap.fill", "Learn", 10),
             ("person.2.fill", "Community", 11)
         ]
-        let cols = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
+        let cols = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
         return LazyVGrid(columns: cols, spacing: 14) {
             ForEach(tiles, id: \.1) { tile in
                 Button {
@@ -415,6 +421,8 @@ struct HomeView: View {
                     case 1, 2: tab = tile.2
                     case 10: showLearn = true
                     case 11: showCommunity = true
+                    case 12: showSounds = true
+                    case 13: showGuide = true
                     default: break
                     }
                 } label: {

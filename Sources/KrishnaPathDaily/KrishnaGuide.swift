@@ -1,0 +1,308 @@
+import SwiftUI
+
+// MARK: - Guide message model
+struct GuideMessage: Identifiable {
+    let id = UUID()
+    let isUser: Bool
+    let text: String
+    let verse: GitaVerse?
+}
+
+// MARK: - Local Gita wisdom engine (fully offline, no API)
+// Maps what the user is feeling/asking to real Bhagavad Gita verses
+// with a short, practical reflection — always grounded in scripture.
+@MainActor
+enum KrishnaGuideEngine {
+
+    static func respond(to input: String) -> GuideMessage {
+        let q = input.lowercased()
+
+        // Topic table: keyword sets → matched verses + guidance.
+        // Ordered from specific to general; first match wins.
+        let topics: [(keys: [String], moods: [String], intro: String)] = [
+            (["stress", "stressed", "pressure", "overwhelm", "burnout"], ["Worried", "Tired"],
+             "I hear you. When the weight feels heavy, remember this:"),
+            (["anxious", "anxiety", "worry", "worried", "afraid", "fear", "scared", "panic", "future"], ["Worried", "Lost"],
+             "Do not carry tomorrow's burden today. Hear this:"),
+            (["sad", "sadness", "depress", "cry", "lonely", "alone", "hurt", "heartbreak", "breakup", "grief", "lost someone"], ["Sad"],
+             "Even Arjuna despaired on the battlefield — and he found light. So will you:"),
+            (["angry", "anger", "rage", "furious", "irritated", "frustrated", "mad at"], ["Angry"],
+             "Anger is fire that burns its own vessel first. The Gita teaches:"),
+            (["tired", "exhausted", "no energy", "give up", "quit", "can't go on", "weak"], ["Tired"],
+             "Rest, but do not abandon the path. Even a little effort protects you:"),
+            (["lost", "direction", "purpose", "confused", "what should i do", "path", "career", "which way", "meaning"], ["Lost", "Focus"],
+             "When the road is unclear, your own road is always the right one:"),
+            (["peace", "calm", "quiet", "still", "peaceful mind"], ["Peaceful"],
+             "Peace is not found — it is uncovered, beneath the noise:"),
+            (["focus", "distracted", "concentrate", "study", "procrastinat", "discipline", "mind wanders"], ["Focus"],
+             "The restless mind is tamed by practice, not by force:"),
+            (["grateful", "gratitude", "thank", "blessed", "happy", "joy"], ["Grateful"],
+             "A grateful heart is already walking with Me:"),
+            (["love", "relationship", "partner", "marriage", "friend", "family", "fight with"], ["Peaceful", "Sad"],
+             "Act with love, release the fruit of it. This holds for all bonds:"),
+            (["duty", "work", "job", "karma", "action", "dharma", "responsibility"], ["Focus", "Worried"],
+             "Your work is your offering — the result was never yours to carry:"),
+            (["death", "dying", "die", "immortal", "soul"], ["Lost"],
+             "The soul is never slain. This is the deepest consolation:"),
+            (["ego", "pride", "arrogant", "humble", "jealous", "envy"], ["Peaceful"],
+             "The one free of ego is dear to Me. Reflect on this:"),
+            (["god", "krishna", "devotion", "bhakti", "pray", "faith"], ["Grateful"],
+             "Whatever you do, do it as an offering — and I receive it with love:"),
+            (["success", "fail", "failure", "win", "lose", "result", "exam", "result"], ["Focus", "Worried"],
+             "Equal in success and failure — that evenness is Yoga itself:"),
+            (["sleep", "insomnia", "restless night", "can't sleep"], ["Tired", "Peaceful"],
+             "A mind held in the present rests easily. Before sleep, hold this:")
+        ]
+
+        for topic in topics {
+            if topic.keys.contains(where: { q.contains($0) }) {
+                let verses = topic.moods.compactMap { gitaVersesByMood[$0] }.flatMap { $0 }
+                if let v = verses.first {
+                    return GuideMessage(isUser: false, text: topic.intro, verse: v)
+                }
+            }
+        }
+
+        // Greetings & identity
+        if ["hi", "hello", "hey", "namaste", "hare krishna", "pranam", "good morning", "good evening", "good night"].contains(where: { q.contains($0) }) {
+            let name = AppStore.shared.profile.name
+            return GuideMessage(isUser: false,
+                                text: "Namaste, \(name). I am here with you — tell me what weighs on your heart today.",
+                                verse: nil)
+        }
+
+        // Fallback: a rotating verse of comfort from the whole Gita set.
+        let all = gitaVersesByMood.values.flatMap { $0 }
+        let v = all.randomElement()!
+        return GuideMessage(isUser: false,
+                            text: "Whatever is on your heart, the Gita has a lamp for it. Sit with this for a moment:",
+                            verse: v)
+    }
+}
+
+// MARK: - Chat with Krishna screen
+struct KrishnaGuideView: View {
+    @State private var messages: [GuideMessage] = []
+    @State private var input = ""
+    @State private var isTyping = false
+    @FocusState private var inputFocused: Bool
+
+    var body: some View {
+        ZStack {
+            // Warm chat background matching the app's palette
+            Color.adaptiveBackground.ignoresSafeArea()
+
+            VStack(spacing: 0) {
+                chatHeader
+                Divider().overlay(Color.adaptiveHairline)
+
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        LazyVStack(spacing: 14) {
+                            // Opening welcome (only if chat is empty)
+                            if messages.isEmpty {
+                                welcomeCard
+                            }
+                            ForEach(messages) { m in
+                                bubble(m).id(m.id)
+                            }
+                            if isTyping {
+                                HStack {
+                                    typingDots
+                                    Spacer()
+                                }
+                                .padding(.leading, 20)
+                            }
+                        }
+                        .padding(.vertical, 14)
+                    }
+                    .onChange(of: messages.count) { _ in
+                        withAnimation(.easeOut(duration: 0.25)) {
+                            proxy.scrollTo(messages.last?.id, anchor: .bottom)
+                        }
+                    }
+                    .onChange(of: isTyping) { t in
+                        if t { proxy.scrollTo(messages.last?.id, anchor: .bottom) }
+                    }
+                }
+
+                inputBar
+            }
+        }
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Color.adaptiveBackground, for: .navigationBar)
+    }
+
+    // MARK: Header strip (subtitle under the nav title)
+    private var chatHeader: some View {
+        HStack(spacing: 12) {
+            Image("LogoMark")
+                .resizable().scaledToFill()
+                .frame(width: 40, height: 40)
+                .clipShape(Circle())
+                .overlay(Circle().stroke(Color.adaptiveGold.opacity(0.5), lineWidth: 1))
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Chat with Krishna")
+                    .font(.custom("Georgia", size: 16).bold())
+                    .foregroundColor(.adaptiveText)
+                Text("Ancient wisdom · Always here")
+                    .font(.system(size: 11))
+                    .foregroundColor(.adaptiveSecondary)
+            }
+            Spacer()
+        }
+        .padding(.horizontal, 18)
+        .padding(.vertical, 10)
+    }
+
+    private var welcomeCard: some View {
+        VStack(spacing: 10) {
+            Image("IconLotus")
+                .resizable().scaledToFit()
+                .frame(width: 34, height: 34)
+                .foregroundColor(.adaptiveGold)
+            Text("How are you feeling today?")
+                .font(.custom("Georgia", size: 19).bold())
+                .foregroundColor(.adaptiveText)
+            Text("Share your worry, your fear, or your joy —\nand receive guidance from the Bhagavad Gita.")
+                .font(.system(size: 13))
+                .multilineTextAlignment(.center)
+                .foregroundColor(.adaptiveSecondary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 26)
+        .padding(.horizontal, 20)
+        .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Color.adaptiveCard))
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
+        .padding(.horizontal, 18)
+        .padding(.top, 10)
+    }
+
+    // MARK: Message bubbles
+    private func bubble(_ m: GuideMessage) -> some View {
+        HStack(alignment: .bottom, spacing: 10) {
+            if m.isUser { Spacer(minLength: 44) }
+
+            VStack(alignment: m.isUser ? .trailing : .leading, spacing: 8) {
+                Text(m.text)
+                    .font(.system(size: 15))
+                    .foregroundColor(m.isUser ? Color(red: 30/255, green: 24/255, blue: 14/255) : .adaptiveText)
+                    .padding(.horizontal, 15)
+                    .padding(.vertical, 11)
+                    .background(
+                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                            .fill(m.isUser ? AnyShapeStyle(Color.adaptiveGold)
+                                            : AnyShapeStyle(Color.adaptiveCard))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                            .stroke(m.isUser ? Color.clear : Color.adaptiveHairline, lineWidth: 1)
+                    )
+
+                // Krishna's replies carry the actual scripture card
+                if let v = m.verse {
+                    VStack(spacing: 8) {
+                        Text(v.sanskrit)
+                            .font(.system(size: 15))
+                            .multilineTextAlignment(.center)
+                            .lineSpacing(6)
+                            .foregroundColor(.adaptiveText)
+                        Rectangle().fill(Color.adaptiveGold.opacity(0.4)).frame(width: 40, height: 1)
+                        Text("\"\(v.english)\"")
+                            .font(.custom("Georgia", size: 13).italic())
+                            .multilineTextAlignment(.center)
+                            .lineSpacing(3)
+                            .foregroundColor(.adaptiveSecondary)
+                        Text("— Bhagavad Gita · \(v.ref)")
+                            .font(.system(size: 10, weight: .semibold))
+                            .tracking(0.5)
+                            .foregroundColor(.adaptiveGold)
+                    }
+                    .padding(16)
+                    .frame(maxWidth: .infinity)
+                    .background(
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .fill(Color.adaptiveCard.opacity(0.9))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .stroke(Color.adaptiveGold.opacity(0.3), lineWidth: 1)
+                    )
+                    .shadow(color: Color.adaptiveGold.opacity(0.12), radius: 12, y: 5)
+                }
+            }
+
+            if !m.isUser { Spacer(minLength: 44) }
+        }
+        .padding(.horizontal, 18)
+    }
+
+    private var typingDots: some View {
+        HStack(spacing: 5) {
+            ForEach(0..<3) { i in
+                Circle()
+                    .fill(Color.adaptiveSecondary)
+                    .frame(width: 7, height: 7)
+                    .opacity(isTyping ? 0.9 : 0.3)
+                    .animation(.easeInOut(duration: 0.5).repeatForever().delay(Double(i) * 0.18), value: isTyping)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(Capsule().fill(Color.adaptiveCard))
+    }
+
+    // MARK: Input bar
+    private var inputBar: some View {
+        HStack(spacing: 10) {
+            TextField("Type your message...", text: $input, axis: .vertical)
+                .font(.system(size: 15))
+                .foregroundColor(.adaptiveText)
+                .lineLimit(1...4)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 11)
+                .background(Capsule().fill(Color.adaptiveCard))
+                .overlay(Capsule().stroke(Color.adaptiveHairline, lineWidth: 1))
+                .focused($inputFocused)
+                .submitLabel(.send)
+                .onSubmit(send)
+
+            Button(action: send) {
+                Image(systemName: "arrow.up")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                    .frame(width: 42, height: 42)
+                    .background(Circle().fill(Color.adaptiveGold))
+            }
+            .buttonStyle(SmoothPressStyle())
+            .disabled(input.trimmingCharacters(in: .whitespaces).isEmpty)
+            .opacity(input.trimmingCharacters(in: .whitespaces).isEmpty ? 0.5 : 1)
+            .accessibilityLabel("Send message")
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(Color.adaptiveBackground.opacity(0.96))
+    }
+
+    private func send() {
+        let text = input.trimmingCharacters(in: .whitespaces)
+        guard !text.isEmpty, !isTyping else { return }
+        input = ""
+        inputFocused = false
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+
+        messages.append(GuideMessage(isUser: true, text: text, verse: nil))
+        isTyping = true
+
+        // Small human-like delay so the moment feels considered, not instant.
+        Task {
+            try? await Task.sleep(nanoseconds: 900_000_000)
+            let reply = KrishnaGuideEngine.respond(to: text)
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) {
+                isTyping = false
+                messages.append(reply)
+            }
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+        }
+    }
+}

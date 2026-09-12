@@ -21,39 +21,66 @@ struct DailyVerseView: View {
                     .padding(.top, 10)
                     .padding(.bottom, 30)
             }
+
+            // Always-visible back button (system chevron disappears on light art)
+            VStack {
+                HStack {
+                    NavigationBackButton()
+                    Spacer()
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 4)
+                Spacer()
+            }
         }
-        .navigationTitle("Today's Verse")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.hidden, for: .navigationBar)
-        .toolbarColorScheme(scheme, for: .navigationBar)
+        .toolbar(.hidden, for: .navigationBar)
+    }
+
+    // Visible circular back button used on wallpaper screens
+    fileprivate struct NavigationBackButton: View {
+        @Environment(\.dismiss) private var dismiss
+        var body: some View {
+            Button { dismiss() } label: {
+                Image(systemName: "chevron.left")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundColor(.adaptiveText)
+                    .frame(width: 42, height: 42)
+                    .background(Circle().fill(Color.adaptiveCard.opacity(0.85)))
+                    .overlay(Circle().stroke(Color.adaptiveHairline, lineWidth: 1))
+                    .contentShape(Circle())
+            }
+            .buttonStyle(SmoothPressStyle())
+            .accessibilityLabel("Back")
+        }
     }
 
     func verseCard(_ verse: GitaVerse) -> some View {
         VStack(spacing: 16) {
             Text(verse.ref)
-                .font(.system(size: 12, weight: .semibold))
+                .font(.system(size: 13, weight: .semibold))
                 .tracking(1.5)
                 .foregroundColor(.adaptiveGold)
 
             Text(verse.sanskrit)
-                .font(.system(size: 19))
+                .font(.system(size: 21))
                 .multilineTextAlignment(.center)
-                .lineSpacing(9)
-                .foregroundColor(.warmCharcoal)
+                .lineSpacing(10)
+                .foregroundColor(.adaptiveText)
 
             Rectangle().fill(Color.adaptiveGold.opacity(0.5)).frame(width: 60, height: 1)
 
             Text(verse.hindi)
-                .font(.system(size: 14))
+                .font(.system(size: 15))
                 .multilineTextAlignment(.center)
                 .lineSpacing(5)
-                .foregroundColor(.warmCharcoal.opacity(0.85))
+                .foregroundColor(.adaptiveText.opacity(0.88))
 
             Text(verse.english)
-                .font(.custom("Georgia", size: 14).italic())
+                .font(.custom("Georgia", size: 15).italic())
                 .multilineTextAlignment(.center)
                 .lineSpacing(5)
-                .foregroundColor(.warmCharcoal.opacity(0.75))
+                .foregroundColor(.adaptiveSecondary)
 
             HStack(spacing: 12) {
                 Button {
@@ -348,7 +375,10 @@ struct ProfileView: View {
         ("house.fill",          "Home"),
         ("book.fill",           "Daily Verse"),
         ("wind",                "Meditation"),
+        ("speaker.wave.2.fill", "Ambient Sounds"),
+        ("sparkles",            "Krishna Guide"),
         ("square.and.pencil",   "Journal"),
+        ("chart.bar.fill",      "My Progress"),
         ("graduationcap.fill",  "Learn"),
         ("person.2.fill",       "Community"),
         ("gearshape.fill",      "Settings")
@@ -402,8 +432,9 @@ struct ProfileView: View {
                         }
                         .padding(.bottom, 10)
 
-                        // Nav list
-                        VStack(alignment: .leading, spacing: 4) {
+                        // Nav list (all 10 items fit; compact rows)
+                        ScrollView(showsIndicators: false) {
+                        VStack(alignment: .leading, spacing: 2) {
                             ForEach(0..<items.count, id: \.self) { i in
                                 Button {
                                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -411,25 +442,30 @@ struct ProfileView: View {
                                     case 0: tab = 0
                                     case 1: path.append(NavDest.dailyVerse)
                                     case 2: tab = 1
-                                    case 3: tab = 2
-                                    case 4: path.append(NavDest.learn)
-                                    case 5: path.append(NavDest.community)
-                                    case 6: path.append(NavDest.settings)
+                                    case 3: path.append(NavDest.sounds)
+                                    case 4: path.append(NavDest.guide)
+                                    case 5: tab = 2
+                                    case 6: path.append(NavDest.progress)
+                                    case 7: path.append(NavDest.learn)
+                                    case 8: path.append(NavDest.community)
+                                    case 9: path.append(NavDest.settings)
                                     default: break
                                     }
                                 } label: {
-                                    HStack(spacing: 18) {
+                                    HStack(spacing: 16) {
                                         Image(systemName: items[i].icon)
-                                            .font(.system(size: 19))
+                                            .font(.system(size: 18))
                                             .foregroundColor(Color.adaptiveGold)
-                                            .frame(width: 30)
+                                            .frame(width: 28)
                                         Text(items[i].label)
-                                            .font(.custom("Georgia", size: 19))
+                                            .font(.custom("Georgia", size: 17))
                                             .foregroundColor(.white)
+                                            .lineLimit(1)
+                                            .minimumScaleFactor(0.8)
                                         Spacer()
                                     }
-                                    .padding(.horizontal, 24)
-                                    .padding(.vertical, 12)
+                                    .padding(.horizontal, 22)
+                                    .padding(.vertical, 9)
                                     .contentShape(Rectangle())
                                 }
                                 .buttonStyle(SmoothPressStyle())
@@ -437,6 +473,7 @@ struct ProfileView: View {
                             }
                         }
                         .padding(.top, 8)
+                        }
 
                         Spacer()
 
@@ -461,17 +498,25 @@ struct ProfileView: View {
             .navigationBarHidden(true)
             .navigationDestination(for: NavDest.self) { dest in
                 switch dest {
-                case .dailyVerse: DailyVerseView()
-                case .learn:      LearnView()
-                case .community:  CommunityView()
-                case .settings:   SettingsScreen()
+                case .dailyVerse:    DailyVerseView()
+                case .learn:         LearnView()
+                case .community:     CommunityView()
+                case .settings:      SettingsScreen()
+                case .sounds:        AmbientSoundsView()
+                case .guide:         KrishnaGuideView()
+                case .notifications: NotificationsView()
+                case .progress:      ProgressView2()
+                case .bookmarks:     BookmarksView()
                 }
             }
         }
     }
 }
 
-enum NavDest: Hashable { case dailyVerse, learn, community, settings }
+enum NavDest: Hashable, Identifiable {
+    case dailyVerse, learn, community, settings, sounds, guide, notifications, progress, bookmarks
+    var id: Self { self }
+}
 // MARK: - Bookmarks (saved verses)
 struct BookmarksView: View {
     @ObservedObject private var store = AppStore.shared
@@ -501,6 +546,7 @@ struct BookmarksView: View {
 struct SettingsScreen: View {
     @ObservedObject private var theme = ThemeManager.shared
     @ObservedObject private var store = AppStore.shared
+    @ObservedObject private var manager = NotificationCenterManager.shared
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
@@ -567,7 +613,17 @@ struct SettingsScreen: View {
 
                     // Preferences
                     settingsGroup(title: "PREFERENCES") {
-                        settingsRow(icon: "bell.fill", title: "Daily Reminder", value: "8:00 AM · v1.1")
+                        NavigationLink { NotificationsView() } label: {
+                            settingsRow(icon: "bell.fill", title: "Notifications", value: manager.enabled.values.filter { $0 }.count.description + " on")
+                        }
+                        Divider().background(Color.adaptiveHairline)
+                        NavigationLink { AmbientSoundsView() } label: {
+                            settingsRow(icon: "speaker.wave.2.fill", title: "Ambient Sounds", value: "5 loops")
+                        }
+                        Divider().background(Color.adaptiveHairline)
+                        NavigationLink { BookmarksView() } label: {
+                            settingsRow(icon: "bookmark.fill", title: "Saved Verses", value: "\(store.savedVerses.count)")
+                        }
                         Divider().background(Color.adaptiveHairline)
                         settingsRow(icon: "globe", title: "Language", value: "English · हिन्दी")
                         Divider().background(Color.adaptiveHairline)
@@ -641,16 +697,17 @@ struct MoreView: View {
     var body: some View {
         List {
             Section {
-                NavigationLink("Daily Reminders") { Text("Daily reminders (v1.1)") }
-                NavigationLink("Ambient Sounds") { Text("Temple bells · Rain · River · Flute · Forest (v1.1)") }
+                NavigationLink { AmbientSoundsView() } label: { Label("Ambient Sounds", systemImage: "speaker.wave.2.fill") }
+                NavigationLink { KrishnaGuideView() } label: { Label("Krishna Guide", systemImage: "sparkles") }
+                NavigationLink { NotificationsView() } label: { Label("Notifications", systemImage: "bell.fill") }
+                NavigationLink { ProgressView2() } label: { Label("My Progress", systemImage: "chart.bar.fill") }
             }
             Section {
-                NavigationLink("Learn & Grow") { LearnView() }
-                NavigationLink("Satsang Community") { CommunityView() }
+                NavigationLink { LearnView() } label: { Label("Learn & Grow", systemImage: "graduationcap.fill") }
+                NavigationLink { CommunityView() } label: { Label("Satsang Community", systemImage: "person.2.fill") }
             }
             Section {
-                Link("Privacy Policy", destination: URL(string: "https://krishnapathdaily.app/privacy")!)
-                Link("Terms of Service", destination: URL(string: "https://krishnapathdaily.app/terms")!)
+                NavigationLink { SettingsScreen() } label: { Label("Settings", systemImage: "gearshape.fill") }
             }
         }
         .navigationTitle("More")
@@ -681,8 +738,8 @@ struct LearnView: View {
 
     var body: some View {
         ZStack {
-                // Dark background
-                Color(red: 15/255, green: 23/255, blue: 42/255).ignoresSafeArea()
+                // Adaptive calm background (follows theme)
+                Color.adaptiveBackground.ignoresSafeArea()
 
                 VStack(spacing: 0) {
                     // Filter chips
@@ -690,20 +747,22 @@ struct LearnView: View {
                         HStack(spacing: 10) {
                             ForEach(categories, id: \.self) { cat in
                                 Button {
+                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
                                     withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
                                         selectedCategory = cat
                                     }
                                 } label: {
                                     Text(cat)
                                         .font(.system(size: 13, weight: .semibold))
-                                        .foregroundColor(selectedCategory == cat ? Color(red: 15/255, green: 23/255, blue: 42/255) : .white)
+                                        .foregroundColor(selectedCategory == cat ? Color(red: 30/255, green: 24/255, blue: 14/255) : .adaptiveText)
                                         .padding(.horizontal, 18)
                                         .padding(.vertical, 8)
                                         .background(Capsule().fill(
                                             selectedCategory == cat ?
-                                                Color(red: 254/255, green: 240/255, blue: 138/255) :
-                                                Color(red: 30/255, green: 41/255, blue: 59/255).opacity(0.7)
+                                                AnyShapeStyle(Color.adaptiveGold) :
+                                                AnyShapeStyle(Color.adaptiveCard)
                                         ))
+                                        .overlay(Capsule().stroke(Color.adaptiveHairline, lineWidth: 1))
                                 }
                                 .buttonStyle(SmoothPressStyle())
                             }
@@ -738,44 +797,44 @@ struct LearnCard: View {
             // Thumbnail placeholder with icon
             ZStack {
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .fill(Color(red: 30/255, green: 41/255, blue: 59/255))
+                    .fill(Color.adaptiveGold.opacity(0.13))
                 Image(categoryIcon(category))
                     .resizable()
                     .scaledToFit()
                     .frame(width: 28, height: 28)
-                    .foregroundColor(Color(red: 254/255, green: 240/255, blue: 138/255).opacity(0.9))
+                    .foregroundColor(.adaptiveGold)
             }
             .frame(width: 72, height: 72)
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
                     .font(.system(size: 15, weight: .medium))
-                    .foregroundColor(.white)
+                    .foregroundColor(.adaptiveText)
                     .lineLimit(2)
                 Text("\(minutes) min read")
                     .font(.system(size: 12))
-                    .foregroundColor(.white.opacity(0.55))
+                    .foregroundColor(.adaptiveSecondary)
             }
 
             Spacer()
 
             Image(systemName: "chevron.right")
                 .font(.system(size: 14, weight: .semibold))
-                .foregroundColor(.white.opacity(0.4))
+                .foregroundColor(.adaptiveSecondary.opacity(0.6))
         }
         .padding(14)
         .background(RoundedRectangle(cornerRadius: 16, style: .continuous)
-            .fill(Color(red: 30/255, green: 41/255, blue: 59/255))
-            .shadow(color: .black.opacity(0.2), radius: 8, y: 4))
+            .fill(Color.adaptiveCard)
+            .shadow(color: .black.opacity(0.10), radius: 8, y: 4))
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
-            .stroke(Color(red: 254/255, green: 240/255, blue: 138/255).opacity(0.15), lineWidth: 1))
+            .stroke(Color.adaptiveHairline, lineWidth: 1))
     }
 
     private func categoryIcon(_ cat: String) -> String {
         switch cat {
         case "Gita": return "book.fill"
         case "Life": return "heart.fill"
-        case "Mind": return "brain.head.medium"
+        case "Mind": return "brain.head.profile"
         case "Relations": return "person.2.fill"
         default: return "questionmark.circle.fill"
         }

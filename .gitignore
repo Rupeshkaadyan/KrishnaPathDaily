@@ -24,3 +24,4 @@ assets/icon/*.png
 # Local notes
 *.log
 reports/
+mobai-ci-out/

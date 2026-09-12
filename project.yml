@@ -20,11 +20,15 @@ targets:
     sources:
       - path: Sources/KrishnaPathDaily
       - path: Resources/Assets.xcassets
+      - path: Resources/Audio
+        type: folder
     info:
       path: Support/Info.plist
       properties:
         CFBundleDisplayName: Krishna Path Daily
         LSApplicationCategoryType: public.app-category.health-fitness
+        NSSpeechRecognitionUsageDescription: Not used.
+        NSMotionUsageDescription: Motion is used for a gentle parallax effect on wallpapers.
         UILaunchScreen:
           UIColorName: CreamWarm
           UIImageName: LaunchLogo

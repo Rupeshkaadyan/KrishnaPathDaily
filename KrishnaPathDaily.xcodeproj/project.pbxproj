@@ -8,14 +8,20 @@
 
 /* Begin PBXBuildFile section */
 		0431007F1EB0265572A5D8ED /* Content.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C519997292A2D5B713604C4 /* Content.swift */; };
+		2D01D22BE0A0AC855DAE9B03 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 510BDD3216FB88674368952D /* Notifications.swift */; };
 		2FF71B3D508879C02198EBB3 /* Features.swift in Sources */ = {isa = PBXBuildFile; fileRef = 052F0350C5F6A8BE16AF7E76 /* Features.swift */; };
+		3630BB0638247B28116B0942 /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746C54F6F1004C1B2AEB85F6 /* AudioEngine.swift */; };
 		47B864A1E38C37D1160AE5D2 /* VerseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCAAF512EF27812F8BBF65B4 /* VerseView.swift */; };
 		7190FAD59A205E86D0152177 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE4AD2A18C207A41714EFCEC /* Theme.swift */; };
 		787D72047B018D334D192DB2 /* DailyBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71F96240CE465D50147D2BAA /* DailyBackground.swift */; };
+		8C8607AF91C163C2C0FE57C4 /* KrishnaGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37A2E9DCB6C41A5E4C2A89C0 /* KrishnaGuide.swift */; };
 		A0537290F9C05F5F0C671DAC /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D70D6254D0114945000B131 /* ContentView.swift */; };
+		A4AE8A07D567BDAB00470FF7 /* Audio in Resources */ = {isa = PBXBuildFile; fileRef = F29836EFF97D86E75CF2A1B1 /* Audio */; };
 		AB62ADBFB800B984843C9225 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9C3B40833DA64B1B6BEFFFE /* AppStore.swift */; };
 		B6F60B0548543BE519BB6583 /* MoodPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAF763016A4044DE8C8DC151 /* MoodPickerView.swift */; };
 		B9747C876044FBD7FBD7BBD3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 146E20F1E2B1442EEF872F1A /* Assets.xcassets */; };
+		D6018256B217F4C7ADEA5C6F /* AmbientSoundsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 216D1DFFF43E774DF5663D72 /* AmbientSoundsView.swift */; };
+		DA6E88F6558621EBF05A27E6 /* Progress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D47E8D164EB072CC0E1CAA0 /* Progress.swift */; };
 		E86CE234E44E793BE462C3B2 /* KrishnaPathDailyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */; };
 /* End PBXBuildFile section */
 
@@ -23,14 +29,20 @@
 		052F0350C5F6A8BE16AF7E76 /* Features.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features.swift; sourceTree = "<group>"; };
 		0C519997292A2D5B713604C4 /* Content.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Content.swift; sourceTree = "<group>"; };
 		146E20F1E2B1442EEF872F1A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1D47E8D164EB072CC0E1CAA0 /* Progress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Progress.swift; sourceTree = "<group>"; };
+		216D1DFFF43E774DF5663D72 /* AmbientSoundsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientSoundsView.swift; sourceTree = "<group>"; };
+		37A2E9DCB6C41A5E4C2A89C0 /* KrishnaGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaGuide.swift; sourceTree = "<group>"; };
+		510BDD3216FB88674368952D /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
 		71F96240CE465D50147D2BAA /* DailyBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyBackground.swift; sourceTree = "<group>"; };
 		72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaPathDailyApp.swift; sourceTree = "<group>"; };
+		746C54F6F1004C1B2AEB85F6 /* AudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngine.swift; sourceTree = "<group>"; };
 		8D70D6254D0114945000B131 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		AE4AD2A18C207A41714EFCEC /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		BAF763016A4044DE8C8DC151 /* MoodPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodPickerView.swift; sourceTree = "<group>"; };
 		BCAAF512EF27812F8BBF65B4 /* VerseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerseView.swift; sourceTree = "<group>"; };
 		CAB1DAF42CF069C897D28013 /* KrishnaPathDaily.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = KrishnaPathDaily.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D9C3B40833DA64B1B6BEFFFE /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+		F29836EFF97D86E75CF2A1B1 /* Audio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Audio; path = Resources/Audio; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -61,12 +73,17 @@
 		8EF56ABC49DC30297851A7E5 /* KrishnaPathDaily */ = {
 			isa = PBXGroup;
 			children = (
+				216D1DFFF43E774DF5663D72 /* AmbientSoundsView.swift */,
 				D9C3B40833DA64B1B6BEFFFE /* AppStore.swift */,
+				746C54F6F1004C1B2AEB85F6 /* AudioEngine.swift */,
 				8D70D6254D0114945000B131 /* ContentView.swift */,
 				71F96240CE465D50147D2BAA /* DailyBackground.swift */,
 				052F0350C5F6A8BE16AF7E76 /* Features.swift */,
+				37A2E9DCB6C41A5E4C2A89C0 /* KrishnaGuide.swift */,
 				72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */,
 				BAF763016A4044DE8C8DC151 /* MoodPickerView.swift */,
+				510BDD3216FB88674368952D /* Notifications.swift */,
+				1D47E8D164EB072CC0E1CAA0 /* Progress.swift */,
 				AE4AD2A18C207A41714EFCEC /* Theme.swift */,
 				BCAAF512EF27812F8BBF65B4 /* VerseView.swift */,
 				1E999E31CFE8FD07EF9AD9FA /* Models */,
@@ -78,6 +95,7 @@
 		B81CD8BA1C9D0F2320AB6994 = {
 			isa = PBXGroup;
 			children = (
+				F29836EFF97D86E75CF2A1B1 /* Audio */,
 				8EF56ABC49DC30297851A7E5 /* KrishnaPathDaily */,
 				4FBB579E7E269C554CB32BD7 /* Resources */,
 				1D15DDE7C4C5828F8591D6D9 /* Products */,
@@ -145,6 +163,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B9747C876044FBD7FBD7BBD3 /* Assets.xcassets in Resources */,
+				A4AE8A07D567BDAB00470FF7 /* Audio in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -155,13 +174,18 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D6018256B217F4C7ADEA5C6F /* AmbientSoundsView.swift in Sources */,
 				AB62ADBFB800B984843C9225 /* AppStore.swift in Sources */,
+				3630BB0638247B28116B0942 /* AudioEngine.swift in Sources */,
 				0431007F1EB0265572A5D8ED /* Content.swift in Sources */,
 				A0537290F9C05F5F0C671DAC /* ContentView.swift in Sources */,
 				787D72047B018D334D192DB2 /* DailyBackground.swift in Sources */,
 				2FF71B3D508879C02198EBB3 /* Features.swift in Sources */,
+				8C8607AF91C163C2C0FE57C4 /* KrishnaGuide.swift in Sources */,
 				E86CE234E44E793BE462C3B2 /* KrishnaPathDailyApp.swift in Sources */,
 				B6F60B0548543BE519BB6583 /* MoodPickerView.swift in Sources */,
+				2D01D22BE0A0AC855DAE9B03 /* Notifications.swift in Sources */,
+				DA6E88F6558621EBF05A27E6 /* Progress.swift in Sources */,
 				7190FAD59A205E86D0152177 /* Theme.swift in Sources */,
 				47B864A1E38C37D1160AE5D2 /* VerseView.swift in Sources */,
 			);
