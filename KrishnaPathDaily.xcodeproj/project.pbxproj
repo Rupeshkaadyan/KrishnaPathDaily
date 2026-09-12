@@ -74,11 +74,11 @@
 		AE4AD2A18C207A41714EFCEC /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		BAF763016A4044DE8C8DC151 /* MoodPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodPickerView.swift; sourceTree = "<group>"; };
 		BCAAF512EF27812F8BBF65B4 /* VerseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerseView.swift; sourceTree = "<group>"; };
-		CAB1DAF42CF069C897D28013 /* KrishnaPathDaily.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = KrishnaPathDaily.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CAB1DAF42CF069C897D28013 /* KrishnaPathDaily.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KrishnaPathDaily.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D9C3B40833DA64B1B6BEFFFE /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
 		DD91F100A15B236A642CE895 /* GitaVerses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitaVerses.swift; sourceTree = "<group>"; };
 		F29836EFF97D86E75CF2A1B1 /* Audio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Audio; path = Resources/Audio; sourceTree = SOURCE_ROOT; };
-		F933F0DC5A9A64CA1124EF74 /* KrishnaPathWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = KrishnaPathWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F933F0DC5A9A64CA1124EF74 /* KrishnaPathWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KrishnaPathWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -211,11 +211,9 @@
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
 					99FE3530D4656A5B980E6134 = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					F53745EA52ECD7C3EEAC2E7A = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -302,7 +300,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = SBAS4A63RR;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "Support/Widget-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -389,7 +387,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = SBAS4A63RR;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Support/Info.plist;
@@ -410,7 +408,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = SBAS4A63RR;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "Support/Widget-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -490,7 +488,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = SBAS4A63RR;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Support/Info.plist;

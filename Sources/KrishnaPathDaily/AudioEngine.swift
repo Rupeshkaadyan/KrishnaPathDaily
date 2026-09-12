@@ -68,13 +68,27 @@ final class AudioEngine: NSObject, ObservableObject {
     }
 
     func play(_ sound: AmbientSound) {
-        let ext = Bundle.main.url(forResource: sound.file, withExtension: "mp3") != nil ? "mp3" : "m4a"
-        guard let url = Bundle.main.url(forResource: sound.file, withExtension: ext) else { return }
+        // Sounds ship inside the "Audio" folder reference in the bundle;
+        // fall back to the bundle root for older build configurations.
+        let url = Bundle.main.url(forResource: sound.file, withExtension: "mp3", subdirectory: "Audio")
+            ?? Bundle.main.url(forResource: sound.file, withExtension: "mp3")
+            ?? Bundle.main.url(forResource: sound.file, withExtension: "m4a", subdirectory: "Audio")
+        guard let url else {
+            assertionFailure("Ambient sound missing from bundle: \(sound.file)")
+            return
+        }
+        configureAudioSession()
         stopInternal()
-        player = try? AVAudioPlayer(contentsOf: url)
-        player?.numberOfLoops = -1 // loop forever
-        player?.volume = Float(volume)
-        player?.play()
+        do {
+            let p = try AVAudioPlayer(contentsOf: url)
+            p.numberOfLoops = -1 // loop forever
+            p.volume = Float(volume)
+            p.prepareToPlay()
+            p.play()
+            player = p
+        } catch {
+            assertionFailure("Ambient sound failed to load: \(error.localizedDescription)")
+        }
         current = sound
         isPlaying = player?.isPlaying ?? false
     }

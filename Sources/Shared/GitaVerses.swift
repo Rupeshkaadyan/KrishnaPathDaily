@@ -4,7 +4,7 @@ import Foundation
 // extension so "verse of the day" always matches between them.
 
 // MARK: - Real Bhagavad Gita verses (authentic shlokas with references)
-struct GitaVerse {
+struct GitaVerse: Equatable {
     let sanskrit: String
     let hindi: String
     let english: String
@@ -151,12 +151,26 @@ let gitaVersesByMood: [String: [GitaVerse]] = [
 ]
 
 // MARK: - Deterministic verse of the day (identical in app + widget)
-func verseOfTheDay(_ now: Date = Date()) -> GitaVerse {
-    let all: [GitaVerse] = gitaVersesByMood.values.flatMap { $0 }
-    let ordered = all.sorted { a, b in
+let allGitaVerses: [GitaVerse] = gitaVersesByMood.values.flatMap { $0 }
+    .sorted { a, b in
         if a.ref != b.ref { return a.ref < b.ref }
         return a.english < b.english
     }
+
+/// Namespace for verse cycling (swipe navigation)
+enum GitaVerses {
+    /// Cycle to a neighboring verse (swipe left = next, right = previous)
+    static func verse(after v: GitaVerse, offset: Int) -> GitaVerse {
+        guard !allGitaVerses.isEmpty else { return v }
+        guard let i = allGitaVerses.firstIndex(where: { $0.ref == v.ref && $0.sanskrit == v.sanskrit }) else {
+            return allGitaVerses[0]
+        }
+        let j = (i + offset + allGitaVerses.count * 2) % allGitaVerses.count
+        return allGitaVerses[j]
+    }
+}
+
+func verseOfTheDay(_ now: Date = Date()) -> GitaVerse {
     let day = Calendar.current.ordinality(of: .day, in: .year, for: now) ?? 0
-    return ordered[day % ordered.count]
+    return allGitaVerses[day % allGitaVerses.count]
 }

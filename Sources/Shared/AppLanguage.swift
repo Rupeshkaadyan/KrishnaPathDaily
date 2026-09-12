@@ -43,6 +43,7 @@ enum L10n: String, CaseIterable {
     case proTitle, proOwned, restore
     case scriptureFree, upgrade
     case guidance, appearance, preferences, about
+    case on, loops, version, onDevice
 
     func text(_ lang: AppLanguage) -> String {
         let hi: [L10n: String] = [
@@ -57,7 +58,8 @@ enum L10n: String, CaseIterable {
             .nowPlaying: "बज रहा है", .paused: "रुका हुआ", .playSound: "ध्वनि चलाएँ", .pauseSound: "ध्वनि रोकें", .stopSound: "ध्वनि बंद करें",
             .proTitle: "कृष्ण पाथ प्रो", .proOwned: "प्रो सक्रिय है 🪷", .restore: "पुनर्स्थापित करें",
             .scriptureFree: "श्लोक हमेशा मुफ़्त", .upgrade: "प्रो अनलॉक करें",
-            .guidance: "आज का मार्गदर्शन", .appearance: "रूप-रंग", .preferences: "पसंद", .about: "ऐप के बारे में"
+            .guidance: "आज का मार्गदर्शन", .appearance: "रूप-रंग", .preferences: "पसंद", .about: "ऐप के बारे में",
+            .on: "चालू", .loops: "लूप्स", .version: "संस्करण", .onDevice: "डिवाइस पर ही"
         ]
         let en: [L10n: String] = [
             .home: "Home", .meditate: "Meditate", .journal: "Journal", .profile: "Profile",
@@ -71,7 +73,8 @@ enum L10n: String, CaseIterable {
             .nowPlaying: "Now playing", .paused: "Paused", .playSound: "Play sound", .pauseSound: "Pause sound", .stopSound: "Stop sound",
             .proTitle: "Krishna Path Pro", .proOwned: "Pro active 🪷", .restore: "Restore",
             .scriptureFree: "Scripture always free", .upgrade: "Upgrade to Pro",
-            .guidance: "Today's Guidance", .appearance: "APPEARANCE", .preferences: "PREFERENCES", .about: "ABOUT"
+            .guidance: "Today's Guidance", .appearance: "Appearance", .preferences: "Preferences", .about: "About",
+            .on: "on", .loops: "loops", .version: "Version", .onDevice: "On-device only"
         ]
         return lang == .hindi ? hi[self] ?? "" : en[self] ?? ""
     }

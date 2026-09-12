@@ -49,17 +49,29 @@ struct VerseEntryView: View {
                     Text(v.ref.replacingOccurrences(of: "Chapter ", with: "Ch. "))
                         .font(.system(size: 10, weight: .semibold))
                         .foregroundColor(gold)
+                    Spacer()
+                    Text("🪷")
+                        .font(.system(size: 9))
+                        .opacity(0.5)
                 }
                 Spacer(minLength: 2)
+                // Soft ornament line above the verse
+                Rectangle()
+                    .fill(gold.opacity(0.35))
+                    .frame(width: 26, height: 1)
+                    .padding(.bottom, 4)
                 Text(v.english)
-                    .font(.system(size: 12, weight: .medium))
+                    .font(.custom("Georgia", size: 13).italic())
                     .foregroundColor(cream)
                     .lineLimit(5)
                     .multilineTextAlignment(.leading)
                 Spacer(minLength: 2)
-                Text("Krishna Path Daily")
-                    .font(.system(size: 9, weight: .semibold))
-                    .foregroundColor(cream.opacity(0.55))
+                HStack(spacing: 4) {
+                    Rectangle().fill(gold.opacity(0.4)).frame(width: 12, height: 0.7)
+                    Text("Krishna Path Daily")
+                        .font(.system(size: 9, weight: .semibold))
+                        .foregroundColor(cream.opacity(0.55))
+                }
             }
         default: // systemMedium
             HStack(alignment: .top, spacing: 12) {
@@ -71,8 +83,12 @@ struct VerseEntryView: View {
                             .font(.system(size: 11, weight: .semibold))
                             .foregroundColor(gold)
                     }
+                    Rectangle()
+                        .fill(gold.opacity(0.35))
+                        .frame(width: 30, height: 1)
+                        .padding(.top, 2)
                     Text(v.english)
-                        .font(.system(size: 13, weight: .medium))
+                        .font(.custom("Georgia", size: 14).italic())
                         .foregroundColor(cream)
                         .lineLimit(4)
                         .multilineTextAlignment(.leading)

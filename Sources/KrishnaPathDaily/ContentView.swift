@@ -423,8 +423,8 @@ struct HomeView: View {
             ("graduationcap.fill", "Learn", 10),
             ("person.2.fill", "Community", 11)
         ]
-        let cols = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
-        return LazyVGrid(columns: cols, spacing: 14) {
+        let cols = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+        return LazyVGrid(columns: cols, spacing: 12) {
             ForEach(tiles, id: \.1) { tile in
                 Button {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -439,29 +439,32 @@ struct HomeView: View {
                     default: break
                     }
                 } label: {
-                    VStack(spacing: 12) {
+                    VStack(spacing: 10) {
                         ZStack {
                             Circle()
-                                .fill(Color.adaptiveGold.opacity(0.15))
-                                .frame(width: 56, height: 56)
+                                .fill(Color.adaptiveGold.opacity(0.16))
+                                .frame(width: 62, height: 62)
                             Image(systemName: tile.0)
-                                .font(.system(size: 28, weight: .medium))
+                                .font(.system(size: 30, weight: .medium))
                                 .foregroundColor(Color.adaptiveGold)
                         }
                         Text(tile.1)
-                            .font(.system(size: 14, weight: .medium))
+                            .font(.system(size: 13, weight: .semibold))
                             .foregroundColor(.white)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.75)
                     }
                     .frame(maxWidth: .infinity)
-                    .frame(height: 130)
-                    .background(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .frame(height: 128)
+                    .background(RoundedRectangle(cornerRadius: 20, style: .continuous)
                         .fill(scheme == .dark
                               ? AnyShapeStyle(.ultraThinMaterial)
                               : AnyShapeStyle(Color(red: 12/255, green: 20/255, blue: 34/255).opacity(0.60))))
-                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
                         .stroke(Color.adaptiveGold.opacity(0.28), lineWidth: 1))
                 }
                 .buttonStyle(SmoothPressStyle())
+                .accessibilityLabel(tile.1)
             }
         }
     }

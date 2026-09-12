@@ -1,88 +1,134 @@
 import SwiftUI
 
+// Visible circular back button used on wallpaper + custom-nav screens
+struct NavigationBackButton: View {
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        Button { dismiss() } label: {
+            Image(systemName: "chevron.left")
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundColor(.adaptiveText)
+                .frame(width: 42, height: 42)
+                .background(Circle().fill(Color.adaptiveCard.opacity(0.85)))
+                .overlay(Circle().stroke(Color.adaptiveHairline, lineWidth: 1))
+                .contentShape(Circle())
+        }
+        .buttonStyle(SmoothPressStyle())
+        .accessibilityLabel("Back")
+    }
+}
+
 // MARK: - Daily Verse (verse-of-the-day screen from Home)
 struct DailyVerseView: View {
     @Environment(\.colorScheme) private var scheme
     @ObservedObject private var store = AppStore.shared
     @ObservedObject private var lang = LanguageManager.shared
-
-    private var verse: GitaVerse { DailyVerse.todays() }
+    // Current verse — starts at today's, swipe left/right cycles through all verses
+    @State private var verse: GitaVerse = DailyVerse.todays()
+    @State private var swipeDirection: Edge = .trailing
 
     var body: some View {
-        ZStack {
-            Image("VerseBackground")
-                .resizable()
-                .scaledToFill()
-                .ignoresSafeArea()
-                .overlay(Color.black.opacity(scheme == .dark ? 0.30 : 0.10).ignoresSafeArea())
+        GeometryReader { geo in
+            ZStack {
+                Image("VerseBackground")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: geo.size.width, height: geo.size.height)
+                    .clipped()
+                    .ignoresSafeArea()
+                    .overlay(Color.black.opacity(scheme == .dark ? 0.30 : 0.10).ignoresSafeArea())
 
-            ScrollView {
-                verseCard(verse)
-                    .padding(.horizontal, 22)
-                    .padding(.top, 10)
-                    .padding(.bottom, 30)
-            }
+                VStack(spacing: 0) {
+                    // Top bar: clear circular back button + day chip
+                    HStack {
+                        NavigationBackButton()
+                        Spacer()
+                        Text(Date(), style: .date)
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundColor(.white.opacity(0.85))
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .background(Capsule().fill(.ultraThinMaterial))
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 8)
 
-            // Always-visible back button (system chevron disappears on light art)
-            VStack {
-                HStack {
-                    NavigationBackButton()
                     Spacer()
+
+                    verseCard(verse)
+                        .padding(.horizontal, min(geo.size.width * 0.06, 30))
+                        .padding(.bottom, 24)
+
+                    // Swipe hint
+                    Text(lang.current == .hindi ? "← स्वाइप करें →" : "← Swipe for more →")
+                        .font(.system(size: 11))
+                        .foregroundColor(.white.opacity(0.7))
+                        .padding(.bottom, 10)
                 }
-                .padding(.horizontal, 16)
-                .padding(.top, 4)
-                Spacer()
             }
+            .contentShape(Rectangle())
+            .gesture(swipeGesture)
+            .animation(.easeInOut(duration: 0.25), value: verse)
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .navigationBar)
     }
 
-    // Visible circular back button used on wallpaper screens
-    fileprivate struct NavigationBackButton: View {
-        @Environment(\.dismiss) private var dismiss
-        var body: some View {
-            Button { dismiss() } label: {
-                Image(systemName: "chevron.left")
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(.adaptiveText)
-                    .frame(width: 42, height: 42)
-                    .background(Circle().fill(Color.adaptiveCard.opacity(0.85)))
-                    .overlay(Circle().stroke(Color.adaptiveHairline, lineWidth: 1))
-                    .contentShape(Circle())
+    private var swipeGesture: some Gesture {
+        DragGesture(minimumDistance: 40, coordinateSpace: .global)
+            .onEnded { v in
+                let horizontal = abs(v.translation.width)
+                if horizontal > abs(v.translation.height) && horizontal > 40 {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    swipeDirection = v.translation.width < 0 ? .trailing : .leading
+                    verse = GitaVerses.verse(after: verse, offset: v.translation.width < 0 ? 1 : -1)
+                }
             }
-            .buttonStyle(SmoothPressStyle())
-            .accessibilityLabel("Back")
-        }
     }
 
+    // Visible circular back button (hoisted to file scope for reuse)
+
     func verseCard(_ verse: GitaVerse) -> some View {
-        VStack(spacing: 16) {
+        // Language-aware type scale: primary translation leads when it matches app language
+        let isHi = lang.current == .hindi
+        return VStack(spacing: 0) {
             Text(verse.ref)
-                .font(.system(size: 13, weight: .semibold))
+                .font(.system(size: 12, weight: .semibold))
                 .tracking(1.5)
                 .foregroundColor(.adaptiveGold)
+                .padding(.bottom, 18)
 
             Text(verse.sanskrit)
-                .font(.system(size: 22))
+                .font(.system(size: isHi ? 21 : 20))
                 .multilineTextAlignment(.center)
-                .lineSpacing(11)
+                .lineSpacing(10)
                 .foregroundColor(.adaptiveText)
+                .padding(.horizontal, 4)
+                .padding(.bottom, 16)
 
-            Rectangle().fill(Color.adaptiveGold.opacity(0.5)).frame(width: 60, height: 1)
+            // Gold lotus ornament divider
+            HStack(spacing: 8) {
+                Rectangle().fill(Color.adaptiveGold.opacity(0.5)).frame(width: 44, height: 1)
+                Image("IconLotus").resizable().scaledToFit().frame(width: 13, height: 13).foregroundColor(.adaptiveGold.opacity(0.9))
+                Rectangle().fill(Color.adaptiveGold.opacity(0.5)).frame(width: 44, height: 1)
+            }
+            .padding(.bottom, 16)
 
-            // Primary translation follows the app language
-            Text(lang.current == .hindi ? verse.hindi : verse.english)
-                .font(lang.current == .hindi ? .system(size: 16) : .custom("Georgia", size: 16).italic())
+            Text(isHi ? verse.hindi : verse.english)
+                .font(isHi ? .system(size: 17) : .custom("Georgia", size: 17).italic())
                 .multilineTextAlignment(.center)
                 .lineSpacing(6)
-                .foregroundColor(.adaptiveText.opacity(0.92))
+                .foregroundColor(.adaptiveText.opacity(0.95))
+                .padding(.horizontal, 4)
+                .padding(.bottom, 10)
 
-            Text(lang.current == .hindi ? verse.english : verse.hindi)
-                .font(lang.current == .hindi ? .custom("Georgia", size: 14).italic() : .system(size: 14))
+            Text(isHi ? verse.english : verse.hindi)
+                .font(isHi ? .custom("Georgia", size: 14).italic() : .system(size: 14))
                 .multilineTextAlignment(.center)
                 .lineSpacing(5)
                 .foregroundColor(.adaptiveSecondary)
+                .padding(.horizontal, 4)
+                .padding(.bottom, 20)
 
             HStack(spacing: 12) {
                 Button {
@@ -91,32 +137,36 @@ struct DailyVerseView: View {
                     HStack(spacing: 5) {
                         Image(systemName: store.isSaved(verse.ref) ? "bookmark.fill" : "bookmark")
                             .font(.system(size: 13, weight: .medium))
-                        Text(store.isSaved(verse.ref) ? "Saved" : "Save")
+                        Text(store.isSaved(verse.ref) ? loc(.done) : loc(.save))
                             .font(.system(size: 13, weight: .medium))
                     }
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 18)
-                    .padding(.vertical, 10)
+                    .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 11)
                     .background(Capsule().fill(Color.adaptiveGold))
                 }
                 .buttonStyle(SmoothPressStyle())
+                .accessibilityLabel(store.isSaved(verse.ref) ? "Saved" : "Save verse")
 
                 ShareLink(item: "\(verse.sanskrit)\n\n\(verse.hindi)\n\n\(verse.english)\n\n— Bhagavad Gita \(verse.ref)") {
                     HStack(spacing: 5) {
                         Image("IconShare").resizable().scaledToFit().frame(width: 15, height: 15).foregroundColor(.adaptiveText)
-                        Text("Share").font(.system(size: 13, weight: .medium)).foregroundColor(.adaptiveText)
+                        Text(lang.current == .hindi ? "साझा करें" : "Share")
+                            .font(.system(size: 13, weight: .medium)).foregroundColor(.adaptiveText)
                     }
-                    .padding(.horizontal, 18).padding(.vertical, 10)
+                    .padding(.horizontal, 20).padding(.vertical, 11)
                     .background(Capsule().stroke(Color.adaptiveGold.opacity(0.6), lineWidth: 1))
                 }
             }
-            .padding(.top, 6)
         }
-        .padding(24)
+        .padding(.horizontal, 22)
+        .padding(.vertical, 26)
+        .frame(maxWidth: .infinity)
         .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(Color.adaptiveCard.opacity(0.97)))
         .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous)
             .stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1))
         .shadow(color: .black.opacity(0.18), radius: 18, y: 8)
+        .id(verse.ref) // lets the swipe animation treat each verse as a fresh view
     }
 }
 
@@ -392,12 +442,12 @@ struct ProfileView: View {
                 Color(red: 8/255, green: 16/255, blue: 33/255).ignoresSafeArea()
 
                 HStack(spacing: 0) {
-                    // Krishna art panel (left, like the mockup)
+                    // Krishna art panel (left, like the mockup) — narrower so full labels fit
                     GeometryReader { geo in
                         Image("SidebarArt")
                             .resizable()
                             .scaledToFill()
-                            .frame(width: geo.size.width * 0.47)
+                            .frame(width: min(geo.size.width * 0.38, 300))
                             .clipped()
                             .overlay(
                                 LinearGradient(colors: [.clear, Color(red: 8/255, green: 16/255, blue: 33/255).opacity(0.55)],
@@ -417,11 +467,11 @@ struct ProfileView: View {
                                 .frame(width: 26, height: 26)
                                 .foregroundColor(Color.adaptiveGold)
                             Text("Krishna Path")
-                                .font(.custom("Georgia", size: 28))
+                                .font(.custom("Georgia", size: 26))
                                 .foregroundColor(.white)
                             Text("A  C A L M E R  Y O U")
-                                .font(.system(size: 11, weight: .medium))
-                                .tracking(3)
+                                .font(.system(size: 10, weight: .medium))
+                                .tracking(2.5)
                                 .foregroundColor(.white.opacity(0.75))
                         }
                         .padding(.bottom, 14)
@@ -454,19 +504,19 @@ struct ProfileView: View {
                                     default: break
                                     }
                                 } label: {
-                                    HStack(spacing: 16) {
+                                    HStack(spacing: 12) {
                                         Image(systemName: items[i].icon)
-                                            .font(.system(size: 18))
+                                            .font(.system(size: 17))
                                             .foregroundColor(Color.adaptiveGold)
-                                            .frame(width: 28)
+                                            .frame(width: 26)
                                         Text(items[i].label)
-                                            .font(.custom("Georgia", size: 17))
+                                            .font(.custom("Georgia", size: 16))
                                             .foregroundColor(.white)
                                             .lineLimit(1)
-                                            .minimumScaleFactor(0.8)
-                                        Spacer()
+                                            .fixedSize(horizontal: true, vertical: false)
+                                        Spacer(minLength: 0)
                                     }
-                                    .padding(.horizontal, 22)
+                                    .padding(.horizontal, 16)
                                     .padding(.vertical, 9)
                                     .contentShape(Rectangle())
                                 }
@@ -651,11 +701,11 @@ struct SettingsScreen: View {
                     // Preferences
                     settingsGroup(title: loc(.preferences)) {
                         NavigationLink { NotificationsView() } label: {
-                            settingsRow(icon: "bell.fill", title: "Notifications", value: manager.enabled.values.filter { $0 }.count.description + " on")
+                            settingsRow(icon: "bell.fill", title: loc(.notifications), value: "\(manager.enabled.values.filter { $0 }.count) \(loc(.on))")
                         }
                         Divider().background(Color.adaptiveHairline)
                         NavigationLink { AmbientSoundsView() } label: {
-                            settingsRow(icon: "speaker.wave.2.fill", title: loc(.sounds), value: "8 loops")
+                            settingsRow(icon: "speaker.wave.2.fill", title: loc(.sounds), value: "8 \(loc(.loops))")
                         }
                         Divider().background(Color.adaptiveHairline)
                         NavigationLink { BookmarksView() } label: {
@@ -683,36 +733,30 @@ struct SettingsScreen: View {
                             .tint(Color.adaptiveGold)
                         }
                         Divider().background(Color.adaptiveHairline)
-                        settingsRow(icon: "lock.fill", title: loc(.privacy), value: "On-device only")
+                        settingsRow(icon: "lock.fill", title: loc(.privacy), value: loc(.onDevice))
                     }
 
-                    // About
-                    settingsGroup(title: loc(.about)) {
-                        HStack {
-                            Text("Version")
-                                .font(.system(size: 14))
-                                .foregroundColor(.adaptiveText)
-                            Spacer()
-                            Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.0")
-                                .font(.system(size: 13))
-                                .foregroundColor(.adaptiveSecondary)
-                        }
-                        Divider().background(Color.adaptiveHairline)
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Krishna Path Daily")
-                                .font(.custom("Georgia", size: 14).bold())
-                                .foregroundColor(.adaptiveText)
-                            Text("Ancient Wisdom · Modern Living · A Calmer You")
-                                .font(.system(size: 12))
-                                .foregroundColor(.adaptiveSecondary)
-                        }
+                    // About — single compact footer, no oversized version block
+                    VStack(spacing: 6) {
+                        Text("🪷")
+                            .font(.system(size: 16))
+                        Text("Krishna Path Daily · \(loc(.version)) \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.0")")
+                            .font(.system(size: 11))
+                            .foregroundColor(.adaptiveSecondary)
+                        Text("Ancient Wisdom · Modern Living · A Calmer You")
+                            .font(.system(size: 10))
+                            .foregroundColor(.adaptiveSecondary.opacity(0.8))
                     }
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 6)
                 }
                 .padding(20)
             }
         }
         .navigationTitle(loc(.settings))
         .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(true)
+        .toolbar { ToolbarItem(placement: .navigationBarLeading) { NavigationBackButton() } }
     }
 
     private func settingsGroup<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
