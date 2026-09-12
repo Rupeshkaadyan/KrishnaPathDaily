@@ -9,11 +9,11 @@ struct DailyVerseView: View {
 
     var body: some View {
         ZStack {
-            Image(scheme == .dark ? "home_night" : "verse_day")
+            Image("VerseBackground")
                 .resizable()
                 .scaledToFill()
                 .ignoresSafeArea()
-                .overlay(Color.black.opacity(scheme == .dark ? 0.35 : 0.15).ignoresSafeArea())
+                .overlay(Color.black.opacity(scheme == .dark ? 0.30 : 0.10).ignoresSafeArea())
 
             ScrollView {
                 verseCard(verse)
@@ -59,30 +59,32 @@ struct DailyVerseView: View {
                 Button {
                     store.toggleSaved(verse.ref)
                 } label: {
-                    Image(systemName: store.isSaved(verse.ref) ? "bookmark.fill" : "bookmark")
-                        .font(.system(size: 14, weight: .medium))
-                    Text(store.isSaved(verse.ref) ? "Saved" : "Save")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundColor(.warmCharcoal)
-                        .padding(.horizontal, 18)
-                        .padding(.vertical, 10)
-                        .background(Capsule().fill(Color.adaptiveGold.opacity(0.85)))
+                    HStack(spacing: 5) {
+                        Image(systemName: store.isSaved(verse.ref) ? "bookmark.fill" : "bookmark")
+                            .font(.system(size: 13, weight: .medium))
+                        Text(store.isSaved(verse.ref) ? "Saved" : "Save")
+                            .font(.system(size: 13, weight: .medium))
+                    }
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 10)
+                    .background(Capsule().fill(Color.adaptiveGold))
                 }
                 .buttonStyle(SmoothPressStyle())
 
                 ShareLink(item: "\(verse.sanskrit)\n\n\(verse.hindi)\n\n\(verse.english)\n\n— Bhagavad Gita \(verse.ref)") {
                     HStack(spacing: 5) {
-                        Image("IconShare").resizable().scaledToFit().frame(width: 15, height: 15).foregroundColor(.warmCharcoal)
-                        Text("Share").font(.system(size: 13, weight: .medium)).foregroundColor(.warmCharcoal)
+                        Image("IconShare").resizable().scaledToFit().frame(width: 15, height: 15).foregroundColor(.adaptiveText)
+                        Text("Share").font(.system(size: 13, weight: .medium)).foregroundColor(.adaptiveText)
                     }
                     .padding(.horizontal, 18).padding(.vertical, 10)
-                    .background(Capsule().fill(Color.adaptiveGold.opacity(0.55)))
+                    .background(Capsule().stroke(Color.adaptiveGold.opacity(0.6), lineWidth: 1))
                 }
             }
             .padding(.top, 6)
         }
         .padding(24)
-        .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(.white.opacity(0.92)))
+        .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(Color.adaptiveCard.opacity(0.97)))
         .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous)
             .stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1))
         .shadow(color: .black.opacity(0.18), radius: 18, y: 8)
@@ -330,6 +332,9 @@ struct JournalEntryCard: View {
                 Label("Delete entry", systemImage: "trash")
             }
         }
+        .accessibilityAction(named: "Delete entry") {
+            store.journal.removeAll { $0.id == entry.id }
+        }
     }
 }
 
@@ -492,38 +497,142 @@ struct BookmarksView: View {
     }
 }
 
-// MARK: - Settings
+// MARK: - Settings (calm warm list — no stock white Form)
 struct SettingsScreen: View {
     @ObservedObject private var theme = ThemeManager.shared
     @ObservedObject private var store = AppStore.shared
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        Form {
-            Section("Appearance") {
-                Picker("Theme", selection: $theme.mode) {
-                    ForEach(ThemeMode.allCases) { Text($0.rawValue).tag($0) }
+        ZStack {
+            Color.adaptiveBackground.ignoresSafeArea()
+            ScrollView {
+                VStack(spacing: 18) {
+
+                    // Profile header card
+                    HStack(spacing: 14) {
+                        Image("LogoMark")
+                            .resizable().scaledToFill()
+                            .frame(width: 54, height: 54)
+                            .clipShape(Circle())
+                            .overlay(Circle().stroke(Color.adaptiveGold.opacity(0.5), lineWidth: 1))
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(store.profile.name)
+                                .font(.custom("Georgia", size: 19).bold())
+                                .foregroundColor(.adaptiveText)
+                            Text("🔥 \(store.profile.streakDays)-day streak · \(store.profile.reflections) reflections")
+                                .font(.system(size: 12))
+                                .foregroundColor(.adaptiveSecondary)
+                        }
+                        Spacer()
+                    }
+                    .padding(16)
+                    .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.adaptiveCard))
+                    .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
+
+                    // Appearance
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("APPEARANCE")
+                            .font(.system(size: 11, weight: .semibold))
+                            .tracking(1.5)
+                            .foregroundColor(.adaptiveSecondary)
+                            .padding(.leading, 4)
+
+                        HStack(spacing: 10) {
+                            ForEach(ThemeMode.allCases) { m in
+                                Button {
+                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                    withAnimation(.easeInOut(duration: 0.3)) { theme.mode = m }
+                                } label: {
+                                    VStack(spacing: 7) {
+                                        Image(systemName: m == .system ? "circle.lefthalf.filled" : m == .light ? "sun.max.fill" : "moon.fill")
+                                            .font(.system(size: 19))
+                                            .foregroundColor(theme.mode == m ? Color(red: 30/255, green: 24/255, blue: 14/255) : .adaptiveText)
+                                        Text(m.rawValue)
+                                            .font(.system(size: 12, weight: .medium))
+                                            .foregroundColor(theme.mode == m ? Color(red: 30/255, green: 24/255, blue: 14/255) : .adaptiveText)
+                                    }
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 13)
+                                    .background(RoundedRectangle(cornerRadius: 15, style: .continuous)
+                                        .fill(theme.mode == m ? Color.adaptiveGold : Color.adaptiveCard))
+                                    .overlay(RoundedRectangle(cornerRadius: 15, style: .continuous)
+                                        .stroke(theme.mode == m ? Color.adaptiveGold : Color.adaptiveHairline, lineWidth: 1))
+                                }
+                                .buttonStyle(SmoothPressStyle())
+                                .accessibilityLabel("Theme \(m.rawValue)")
+                            }
+                        }
+                    }
+
+                    // Preferences
+                    settingsGroup(title: "PREFERENCES") {
+                        settingsRow(icon: "bell.fill", title: "Daily Reminder", value: "8:00 AM · v1.1")
+                        Divider().background(Color.adaptiveHairline)
+                        settingsRow(icon: "globe", title: "Language", value: "English · हिन्दी")
+                        Divider().background(Color.adaptiveHairline)
+                        settingsRow(icon: "lock.fill", title: "Privacy", value: "On-device only")
+                    }
+
+                    // About
+                    settingsGroup(title: "ABOUT") {
+                        HStack {
+                            Text("Version")
+                                .font(.system(size: 14))
+                                .foregroundColor(.adaptiveText)
+                            Spacer()
+                            Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.0")
+                                .font(.system(size: 13))
+                                .foregroundColor(.adaptiveSecondary)
+                        }
+                        Divider().background(Color.adaptiveHairline)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Krishna Path Daily")
+                                .font(.custom("Georgia", size: 14).bold())
+                                .foregroundColor(.adaptiveText)
+                            Text("Ancient Wisdom · Modern Living · A Calmer You")
+                                .font(.system(size: 12))
+                                .foregroundColor(.adaptiveSecondary)
+                        }
+                    }
                 }
-                .pickerStyle(.inline)
-                .labelsHidden()
-            }
-            Section {
-                NavigationLink("Notifications") { Text("Reminders arrive daily at your chosen time. (v1.1)") }
-                NavigationLink("Language") { Text("English · हिन्दी") }
-                NavigationLink("Privacy") { Text("Your journal stays on this device. Nothing leaves your phone.") }
-            }
-            Section("About") {
-                HStack {
-                    Text("Version")
-                    Spacer()
-                    Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.0")
-                        .foregroundColor(.adaptiveSecondary)
-                }
-                Text("Krishna Path Daily\nAncient Wisdom · Modern Living · A Calmer You")
-                    .font(.system(size: 12))
-                    .foregroundColor(.adaptiveSecondary)
+                .padding(20)
             }
         }
         .navigationTitle("Settings")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func settingsGroup<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(title)
+                .font(.system(size: 11, weight: .semibold))
+                .tracking(1.5)
+                .foregroundColor(.adaptiveSecondary)
+                .padding(.leading, 4)
+            VStack(spacing: 14) {
+                content()
+            }
+            .padding(16)
+            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.adaptiveCard))
+            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
+        }
+    }
+
+    private func settingsRow(icon: String, title: String, value: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon)
+                .font(.system(size: 14))
+                .foregroundColor(.adaptiveGold)
+                .frame(width: 24)
+            Text(title)
+                .font(.system(size: 14))
+                .foregroundColor(.adaptiveText)
+            Spacer()
+            Text(value)
+                .font(.system(size: 12))
+                .foregroundColor(.adaptiveSecondary)
+        }
     }
 }
 

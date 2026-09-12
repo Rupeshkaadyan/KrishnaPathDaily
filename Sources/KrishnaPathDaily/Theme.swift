@@ -65,10 +65,19 @@ extension Color {
         })
     }
 
-    // Core adaptive surfaces
-    static let adaptiveBackground = Color.theme(.warmCream, Color(red: 16/255, green: 18/255, blue: 24/255))
-    static let adaptiveCard       = Color.theme(.cardCream, Color(red: 30/255, green: 32/255, blue: 40/255))
+    // Core adaptive surfaces.
+    // Day mode is deliberately WARM (deep cream, never stark white) —
+    // cards and fields are tinted so gold text and soft shadows still read.
+    static let adaptiveBackground = Color.theme(Color(red: 0.949, green: 0.925, blue: 0.867),   // #F2ECDD deep cream
+                                               Color(red: 16/255, green: 18/255, blue: 24/255))
+    static let adaptiveCard       = Color.theme(Color(red: 0.980, green: 0.957, blue: 0.902),   // warm parchment
+                                               Color(red: 30/255, green: 32/255, blue: 40/255))
     static let adaptiveText       = Color.theme(.warmCharcoal, Color(red: 235/255, green: 229/255, blue: 215/255))
-    static let adaptiveSecondary  = Color.theme(.mutedTaupe, Color(red: 168/255, green: 160/255, blue: 148/255))
-    static let adaptiveGold       = Color.theme(.accentGold, Color(red: 224/255, green: 184/255, blue: 110/255))
+    static let adaptiveSecondary  = Color.theme(Color(red: 0.42, green: 0.38, blue: 0.33),      // deeper taupe for legibility
+                                               Color(red: 168/255, green: 160/255, blue: 148/255))
+    static let adaptiveGold       = Color.theme(Color(red: 0.62, green: 0.45, blue: 0.16),      // deep harvest gold (AA on cream)
+                                               Color(red: 224/255, green: 184/255, blue: 110/255))
+    // Tinted hairline for cards in light mode (barely-there, never grey-white)
+    static let adaptiveHairline   = Color.theme(Color(red: 0.82, green: 0.76, blue: 0.62).opacity(0.55),
+                                                Color.white.opacity(0.10))
 }

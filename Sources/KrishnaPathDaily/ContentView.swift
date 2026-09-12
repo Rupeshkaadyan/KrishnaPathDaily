@@ -1,14 +1,82 @@
 import SwiftUI
 
-// MARK: - Root: onboarding or main shell
+// MARK: - Root: splash → onboarding or main shell
 struct ContentView: View {
     @ObservedObject private var store = AppStore.shared
+    @Environment(\.colorScheme) private var scheme
+    @State private var splashDone = false
 
     var body: some View {
-        if store.profile.onboarded {
-            MainShellView()
-        } else {
-            OnboardingFlowView()
+        ZStack {
+            if splashDone {
+                if store.profile.onboarded {
+                    MainShellView()
+                } else {
+                    OnboardingFlowView()
+                }
+            } else {
+                SplashView()
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeOut(duration: 0.5), value: splashDone)
+        .task {
+            // Hold the branded splash just long enough to register, then hand over.
+            try? await Task.sleep(nanoseconds: 1_400_000_000)
+            splashDone = true
+        }
+    }
+}
+
+// MARK: - Splash: full-screen wallpaper (same art as the launch screen) + lotus
+struct SplashView: View {
+    @Environment(\.colorScheme) private var scheme
+    @State private var glow = false
+
+    var body: some View {
+        ZStack {
+            GeometryReader { geo in
+                Image("SplashArt")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: geo.size.width, height: geo.size.height)
+                    .clipped()
+            }
+            .ignoresSafeArea()
+            .overlay(
+                LinearGradient(colors: [.clear, .black.opacity(scheme == .dark ? 0.30 : 0.10)],
+                               startPoint: .top, endPoint: .bottom)
+                    .ignoresSafeArea()
+            )
+
+            VStack(spacing: 16) {
+                Spacer()
+                Image("LogoMark")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 96, height: 96)
+                    .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        .stroke(Color.adaptiveGold.opacity(0.55), lineWidth: 1))
+                    .shadow(color: .black.opacity(0.35), radius: 14, y: 6)
+                    .scaleEffect(glow ? 1.0 : 0.92)
+                    .opacity(glow ? 1.0 : 0.4)
+                Text("Krishna Path Daily")
+                    .font(.custom("Georgia", size: 22).bold())
+                    .foregroundColor(.white)
+                    .shadow(color: .black.opacity(0.45), radius: 3, y: 1)
+                Text("A  C A L M E R  Y O U")
+                    .font(.system(size: 10, weight: .semibold))
+                    .tracking(3)
+                    .foregroundColor(.white.opacity(0.9))
+                    .shadow(color: .black.opacity(0.45), radius: 3, y: 1)
+                Spacer()
+                Spacer()
+            }
+            .padding(.bottom, 60)
+        }
+        .onAppear {
+            withAnimation(.easeOut(duration: 0.7)) { glow = true }
         }
     }
 }
@@ -31,38 +99,55 @@ struct OnboardingFlowView: View {
                 fullImage(pages[page].image)
                 VStack(spacing: 0) {
                     Spacer()
+                    // Scrim makes white type readable on ANY art, day or night.
                     VStack(spacing: 14) {
                         Text(pages[page].title)
-                            .font(.custom("Georgia", size: 30))
+                            .font(.custom("Georgia", size: 30).bold())
                             .multilineTextAlignment(.center)
                             .foregroundColor(.white)
+                            .shadow(color: .black.opacity(0.55), radius: 5, x: 0, y: 2)
                         Text(pages[page].sub)
                             .font(.system(size: 14))
                             .multilineTextAlignment(.center)
-                            .foregroundColor(.white.opacity(0.82))
+                            .foregroundColor(.white.opacity(0.92))
+                            .shadow(color: .black.opacity(0.55), radius: 4, x: 0, y: 1)
                             .padding(.horizontal, 30)
                     }
+                    .padding(.vertical, 18)
+                    .background(
+                        Rectangle()
+                            .fill(LinearGradient(colors: [.clear, .black.opacity(0.38), .black.opacity(0.52)],
+                                                 startPoint: .top, endPoint: .bottom))
+                            .ignoresSafeArea(edges: .bottom)
+                    )
                     .opacity(appear ? 1 : 0)
                     .offset(y: appear ? 0 : 14)
 
                     HStack {
                         Button("Skip") { withAnimation { page = 3 } }
-                            .foregroundColor(.white.opacity(0.75))
+                            .font(.system(size: 14, weight: .medium))
+                            .foregroundColor(.white)
+                            .shadow(color: .black.opacity(0.5), radius: 3, y: 1)
                         Spacer()
                         Button {
+                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
                             withAnimation(.spring(response: 0.5, dampingFraction: 0.9)) { page += 1 }
                         } label: {
                             Image(systemName: "arrow.right")
                                 .font(.system(size: 17, weight: .bold))
                                 .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                                 .frame(width: 52, height: 52)
-                                .background(Circle().fill(Color.adaptiveGold))
+                                .background(Circle().fill(Color(red: 0.976, green: 0.905, blue: 0.686)))
+                                .overlay(Circle().stroke(Color.black.opacity(0.25), lineWidth: 0.5))
+                                .shadow(color: .black.opacity(0.35), radius: 8, y: 4)
                                 .accessibilityLabel("Next page")
                         }
                         .buttonStyle(SmoothPressStyle())
                     }
                     .padding(.horizontal, 28)
+                    .padding(.top, 16)
                     .padding(.bottom, 24)
+                    .background(Color.black.opacity(0.38).ignoresSafeArea(edges: .bottom))
 
                     HStack(spacing: 8) {
                         ForEach(0..<3, id: \.self) { i in
@@ -82,69 +167,93 @@ struct OnboardingFlowView: View {
     }
 
     private func fullImage(_ name: String) -> some View {
-        Image(name)
-            .resizable()
-            .scaledToFill()
-            .ignoresSafeArea()
-            .overlay(Color.black.opacity(0.28).ignoresSafeArea())
-            .id(name)
-            .transition(.opacity)
+        // Pin the layout frame to the screen — scaledToFill on a wide image
+        // would otherwise widen the whole ZStack and push controls off-screen.
+        GeometryReader { geo in
+            Image(name)
+                .resizable()
+                .scaledToFill()
+                .frame(width: geo.size.width, height: geo.size.height)
+                .clipped()
+                .overlay(Color.black.opacity(0.22))
+                .id(name)
+                .transition(.opacity)
+        }
+        .ignoresSafeArea()
     }
 
     private var getStarted: some View {
         ZStack {
-            Image("getstarted_day")
-                .resizable()
-                .scaledToFill()
-                .ignoresSafeArea()
-            VStack(spacing: 18) {
+            GeometryReader { geo in
+                Image("getstarted_day")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: geo.size.width, height: geo.size.height)
+                    .clipped()
+            }
+            .ignoresSafeArea()
+            VStack(spacing: 16) {
                 Spacer()
                 Image("LogoMark")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 90, height: 90)
+                    .frame(width: 88, height: 88)
                     .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous)
+                        .stroke(Color.adaptiveGold.opacity(0.5), lineWidth: 1))
                     .shadow(radius: 10)
                 Text("Begin Your\nJourney")
-                    .font(.custom("Georgia", size: 30))
+                    .font(.custom("Georgia", size: 30).bold())
                     .multilineTextAlignment(.center)
-                    .foregroundColor(.warmCharcoal)
+                    .foregroundColor(Color(red: 0.30, green: 0.20, blue: 0.08))
+                    .shadow(color: .white.opacity(0.5), radius: 3, x: 0, y: 1)
                 Text("A calmer mind. A brighter you.")
                     .font(.system(size: 14))
-                    .foregroundColor(.warmCharcoal.opacity(0.65))
+                    .foregroundColor(Color(red: 0.35, green: 0.26, blue: 0.14))
+                    .shadow(color: .white.opacity(0.45), radius: 2, x: 0, y: 1)
 
                 TextField("Your name (optional)", text: $nameInput)
                     .textFieldStyle(.plain)
                     .multilineTextAlignment(.center)
                     .font(.system(size: 15))
+                    .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.10))
                     .padding(.vertical, 12)
                     .padding(.horizontal, 20)
-                    .background(Capsule().fill(Color.white.opacity(0.75)))
-                    .overlay(Capsule().stroke(Color.adaptiveGold.opacity(0.4), lineWidth: 1))
-                    .padding(.horizontal, 40)
+                    .background(Capsule().fill(Color.white.opacity(0.88)))
+                    .overlay(Capsule().stroke(Color.adaptiveGold.opacity(0.55), lineWidth: 1))
+                    .padding(.horizontal, 44)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.words)
 
                 Button {
+                    UIImpactFeedbackGenerator(style: .medium).impactOccurred()
                     withAnimation(.spring(response: 0.5, dampingFraction: 0.9)) {
                         AppStore.shared.completeOnboarding(name: nameInput)
                     }
                 } label: {
                     Text("Begin with Krishna")
                         .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                        .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
                         .frame(height: 52)
-                        .background(Capsule().fill(Color.adaptiveGold))
-                        .padding(.horizontal, 40)
+                        .background(Capsule().fill(Color(red: 0.075, green: 0.11, blue: 0.20)))
+                        .shadow(color: .black.opacity(0.25), radius: 10, y: 5)
+                        .padding(.horizontal, 44)
                 }
                 .buttonStyle(SmoothPressStyle())
+
+                Button {
+                    AppStore.shared.completeOnboarding(name: nameInput)
+                } label: {
+                    Text("I already have an account")
+                        .font(.system(size: 13))
+                        .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.10))
+                        .underline()
+                }
+                .padding(.top, 2)
                 Spacer()
-                Button("I already have an account") {}
-                    .font(.system(size: 12))
-                    .foregroundColor(.warmCharcoal.opacity(0.5))
             }
-            .padding(.bottom, 20)
+            .padding(.bottom, 24)
         }
     }
 }
@@ -161,7 +270,7 @@ struct MainShellView: View {
             JournalView().tag(2).tabItem { Label("Journal", systemImage: "book.closed.fill") }
             ProfileView(tab: $tab).tag(3).tabItem { Label("Profile", systemImage: "person.crop.circle.fill") }
         }
-        .tint(Color.adaptiveGold)
+        .tint(Color.theme(Color(red: 0.55, green: 0.40, blue: 0.14), Color(red: 224/255, green: 184/255, blue: 110/255)))
         .fullScreenCover(isPresented: $showMood) {
             MoodCoverView()
         }
@@ -225,26 +334,29 @@ struct HomeView: View {
                         NavigationLink { DailyVerseView() } label: {
                             HStack(spacing: 14) {
                                 Image(systemName: "sun.max.fill")
-                                    .font(.system(size: 22))
-                                    .foregroundColor(.adaptiveGold)
+                                    .font(.system(size: 24))
+                                    .foregroundColor(Color(red: 0.42, green: 0.30, blue: 0.08))
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text("Today's Guidance")
-                                        .font(.system(size: 15, weight: .semibold))
-                                        .foregroundColor(.white)
+                                        .font(.system(size: 16, weight: .bold))
+                                        .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.08))
                                     Text("Stay in the present. Your effort is never wasted.")
-                                        .font(.system(size: 12))
-                                        .foregroundColor(.white.opacity(0.75))
+                                        .font(.system(size: 13))
+                                        .foregroundColor(Color(red: 0.32, green: 0.24, blue: 0.11))
                                 }
                                 Spacer()
                                 Image(systemName: "play.circle.fill")
-                                    .font(.system(size: 22))
-                                    .foregroundColor(.white.opacity(0.85))
+                                    .font(.system(size: 24))
+                                    .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.08).opacity(0.85))
                             }
                             .padding(16)
                             .background(RoundedRectangle(cornerRadius: 20, style: .continuous)
-                                .fill(.ultraThinMaterial))
+                                .fill(LinearGradient(colors: [Color(red: 0.984, green: 0.902, blue: 0.741),
+                                                              Color(red: 0.945, green: 0.816, blue: 0.573)],
+                                                     startPoint: .topLeading, endPoint: .bottomTrailing)))
                             .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
-                                .stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1))
+                                .stroke(Color.white.opacity(0.35), lineWidth: 0.7))
+                            .shadow(color: .black.opacity(scheme == .dark ? 0.30 : 0.12), radius: 10, y: 5)
                         }
                         .buttonStyle(SmoothPressStyle())
 
@@ -322,9 +434,11 @@ struct HomeView: View {
                     .frame(maxWidth: .infinity)
                     .frame(height: 130)
                     .background(RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .fill(.ultraThinMaterial))
+                        .fill(scheme == .dark
+                              ? AnyShapeStyle(.ultraThinMaterial)
+                              : AnyShapeStyle(Color(red: 12/255, green: 20/255, blue: 34/255).opacity(0.60))))
                     .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .stroke(Color.adaptiveGold.opacity(0.25), lineWidth: 1))
+                        .stroke(Color.adaptiveGold.opacity(0.28), lineWidth: 1))
                 }
                 .buttonStyle(SmoothPressStyle())
             }
