@@ -79,7 +79,7 @@ struct ContentData {
         ],
         mood(named: "Grateful"): [
             Verse(hindi: "कृतज्ञता मन को हल्का बनाती है और दिल को धन्य बनाती है।", english: "Gratitude lightens the mind and makes the heart thankful.", reference: "Daily Reflection"),
-            Verse(hindi: "जो तुम्हारे पास है, उसे जीना सीखो। 이것이 가장 큰 축복이다.", english: "Learn to live with what you have. That itself is a great blessing.", reference: "Daily Reflection"),
+            Verse(hindi: "जो तुम्हारे पास है, उसे जीना सीखो। यही सबसे बड़ा आशीर्वाद है।", english: "Learn to live with what you have. That itself is a great blessing.", reference: "Daily Reflection"),
             Verse(hindi: "छोटी चीज़ों के लिए धन्यवाद कहना मन को मीठा बनाता है।", english: "Saying thank you for small things makes the heart sweeter.", reference: "Daily Reflection")
         ],
         mood(named: "Focus"): [

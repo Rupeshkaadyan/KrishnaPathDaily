@@ -13,17 +13,48 @@
 		3630BB0638247B28116B0942 /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746C54F6F1004C1B2AEB85F6 /* AudioEngine.swift */; };
 		47B864A1E38C37D1160AE5D2 /* VerseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCAAF512EF27812F8BBF65B4 /* VerseView.swift */; };
 		7190FAD59A205E86D0152177 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE4AD2A18C207A41714EFCEC /* Theme.swift */; };
+		72E7DF4170F1ABA34F108874 /* GitaVerses.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD91F100A15B236A642CE895 /* GitaVerses.swift */; };
 		787D72047B018D334D192DB2 /* DailyBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71F96240CE465D50147D2BAA /* DailyBackground.swift */; };
 		8C8607AF91C163C2C0FE57C4 /* KrishnaGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37A2E9DCB6C41A5E4C2A89C0 /* KrishnaGuide.swift */; };
+		9C647E7E96576EF542927B32 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22699C80C981A7488F2BBECA /* AppLanguage.swift */; };
 		A0537290F9C05F5F0C671DAC /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D70D6254D0114945000B131 /* ContentView.swift */; };
 		A4AE8A07D567BDAB00470FF7 /* Audio in Resources */ = {isa = PBXBuildFile; fileRef = F29836EFF97D86E75CF2A1B1 /* Audio */; };
+		A9AAE7C306CF119D53D9A555 /* KrishnaPathWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AC96FD285941B3C4CAA0A55 /* KrishnaPathWidget.swift */; };
 		AB62ADBFB800B984843C9225 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9C3B40833DA64B1B6BEFFFE /* AppStore.swift */; };
 		B6F60B0548543BE519BB6583 /* MoodPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAF763016A4044DE8C8DC151 /* MoodPickerView.swift */; };
 		B9747C876044FBD7FBD7BBD3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 146E20F1E2B1442EEF872F1A /* Assets.xcassets */; };
+		BBD2F360B04863FF321E6741 /* KrishnaPathWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F933F0DC5A9A64CA1124EF74 /* KrishnaPathWidgets.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		D6018256B217F4C7ADEA5C6F /* AmbientSoundsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 216D1DFFF43E774DF5663D72 /* AmbientSoundsView.swift */; };
 		DA6E88F6558621EBF05A27E6 /* Progress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D47E8D164EB072CC0E1CAA0 /* Progress.swift */; };
 		E86CE234E44E793BE462C3B2 /* KrishnaPathDailyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */; };
+		ED15812B1FCBD2013B6AB8DE /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71537D699E2647B9A9603EE6 /* Store.swift */; };
+		F12DD82AB4B6E93E6C41AA02 /* GitaVerses.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD91F100A15B236A642CE895 /* GitaVerses.swift */; };
+		FA61B75211089032F17A5366 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22699C80C981A7488F2BBECA /* AppLanguage.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		91335245AD01FCCE2F8D0367 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FA1165F566B4429EFBAA7596 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F53745EA52ECD7C3EEAC2E7A;
+			remoteInfo = KrishnaPathWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		1B916AA565B66F05E76DABEC /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				BBD2F360B04863FF321E6741 /* KrishnaPathWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		052F0350C5F6A8BE16AF7E76 /* Features.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features.swift; sourceTree = "<group>"; };
@@ -31,8 +62,11 @@
 		146E20F1E2B1442EEF872F1A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1D47E8D164EB072CC0E1CAA0 /* Progress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Progress.swift; sourceTree = "<group>"; };
 		216D1DFFF43E774DF5663D72 /* AmbientSoundsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientSoundsView.swift; sourceTree = "<group>"; };
+		22699C80C981A7488F2BBECA /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguage.swift; sourceTree = "<group>"; };
 		37A2E9DCB6C41A5E4C2A89C0 /* KrishnaGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaGuide.swift; sourceTree = "<group>"; };
+		3AC96FD285941B3C4CAA0A55 /* KrishnaPathWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaPathWidget.swift; sourceTree = "<group>"; };
 		510BDD3216FB88674368952D /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
+		71537D699E2647B9A9603EE6 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		71F96240CE465D50147D2BAA /* DailyBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyBackground.swift; sourceTree = "<group>"; };
 		72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaPathDailyApp.swift; sourceTree = "<group>"; };
 		746C54F6F1004C1B2AEB85F6 /* AudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngine.swift; sourceTree = "<group>"; };
@@ -42,7 +76,9 @@
 		BCAAF512EF27812F8BBF65B4 /* VerseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerseView.swift; sourceTree = "<group>"; };
 		CAB1DAF42CF069C897D28013 /* KrishnaPathDaily.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = KrishnaPathDaily.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D9C3B40833DA64B1B6BEFFFE /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+		DD91F100A15B236A642CE895 /* GitaVerses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitaVerses.swift; sourceTree = "<group>"; };
 		F29836EFF97D86E75CF2A1B1 /* Audio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Audio; path = Resources/Audio; sourceTree = SOURCE_ROOT; };
+		F933F0DC5A9A64CA1124EF74 /* KrishnaPathWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = KrishnaPathWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -50,6 +86,7 @@
 			isa = PBXGroup;
 			children = (
 				CAB1DAF42CF069C897D28013 /* KrishnaPathDaily.app */,
+				F933F0DC5A9A64CA1124EF74 /* KrishnaPathWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -62,12 +99,31 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
+		28FF4D3D556CB804D7574AFD /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				3AC96FD285941B3C4CAA0A55 /* KrishnaPathWidget.swift */,
+			);
+			name = Widget;
+			path = Sources/Widget;
+			sourceTree = "<group>";
+		};
 		4FBB579E7E269C554CB32BD7 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
 				146E20F1E2B1442EEF872F1A /* Assets.xcassets */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		7482B7C1A7FD3545ADC3C253 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				22699C80C981A7488F2BBECA /* AppLanguage.swift */,
+				DD91F100A15B236A642CE895 /* GitaVerses.swift */,
+			);
+			name = Shared;
+			path = Sources/Shared;
 			sourceTree = "<group>";
 		};
 		8EF56ABC49DC30297851A7E5 /* KrishnaPathDaily */ = {
@@ -84,6 +140,7 @@
 				BAF763016A4044DE8C8DC151 /* MoodPickerView.swift */,
 				510BDD3216FB88674368952D /* Notifications.swift */,
 				1D47E8D164EB072CC0E1CAA0 /* Progress.swift */,
+				71537D699E2647B9A9603EE6 /* Store.swift */,
 				AE4AD2A18C207A41714EFCEC /* Theme.swift */,
 				BCAAF512EF27812F8BBF65B4 /* VerseView.swift */,
 				1E999E31CFE8FD07EF9AD9FA /* Models */,
@@ -98,6 +155,8 @@
 				F29836EFF97D86E75CF2A1B1 /* Audio */,
 				8EF56ABC49DC30297851A7E5 /* KrishnaPathDaily */,
 				4FBB579E7E269C554CB32BD7 /* Resources */,
+				7482B7C1A7FD3545ADC3C253 /* Shared */,
+				28FF4D3D556CB804D7574AFD /* Widget */,
 				1D15DDE7C4C5828F8591D6D9 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -111,10 +170,12 @@
 			buildPhases = (
 				B63F4A15C5E599A6097F4FBB /* Sources */,
 				0E64A334A74E05C4EA8AC2A8 /* Resources */,
+				1B916AA565B66F05E76DABEC /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				4F3850B0A3F73C4A51C51BD1 /* PBXTargetDependency */,
 			);
 			name = KrishnaPathDaily;
 			packageProductDependencies = (
@@ -122,6 +183,23 @@
 			productName = KrishnaPathDaily;
 			productReference = CAB1DAF42CF069C897D28013 /* KrishnaPathDaily.app */;
 			productType = "com.apple.product-type.application";
+		};
+		F53745EA52ECD7C3EEAC2E7A /* KrishnaPathWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 92D7E3CF9E9B4C0B899887FD /* Build configuration list for PBXNativeTarget "KrishnaPathWidgets" */;
+			buildPhases = (
+				1016591182AB0A57A399D6C4 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KrishnaPathWidgets;
+			packageProductDependencies = (
+			);
+			productName = KrishnaPathWidgets;
+			productReference = F933F0DC5A9A64CA1124EF74 /* KrishnaPathWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -133,6 +211,10 @@
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
 					99FE3530D4656A5B980E6134 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					F53745EA52ECD7C3EEAC2E7A = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
@@ -153,6 +235,7 @@
 			projectRoot = "";
 			targets = (
 				99FE3530D4656A5B980E6134 /* KrishnaPathDaily */,
+				F53745EA52ECD7C3EEAC2E7A /* KrishnaPathWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -170,22 +253,35 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		1016591182AB0A57A399D6C4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FA61B75211089032F17A5366 /* AppLanguage.swift in Sources */,
+				F12DD82AB4B6E93E6C41AA02 /* GitaVerses.swift in Sources */,
+				A9AAE7C306CF119D53D9A555 /* KrishnaPathWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B63F4A15C5E599A6097F4FBB /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				D6018256B217F4C7ADEA5C6F /* AmbientSoundsView.swift in Sources */,
+				9C647E7E96576EF542927B32 /* AppLanguage.swift in Sources */,
 				AB62ADBFB800B984843C9225 /* AppStore.swift in Sources */,
 				3630BB0638247B28116B0942 /* AudioEngine.swift in Sources */,
 				0431007F1EB0265572A5D8ED /* Content.swift in Sources */,
 				A0537290F9C05F5F0C671DAC /* ContentView.swift in Sources */,
 				787D72047B018D334D192DB2 /* DailyBackground.swift in Sources */,
 				2FF71B3D508879C02198EBB3 /* Features.swift in Sources */,
+				72E7DF4170F1ABA34F108874 /* GitaVerses.swift in Sources */,
 				8C8607AF91C163C2C0FE57C4 /* KrishnaGuide.swift in Sources */,
 				E86CE234E44E793BE462C3B2 /* KrishnaPathDailyApp.swift in Sources */,
 				B6F60B0548543BE519BB6583 /* MoodPickerView.swift in Sources */,
 				2D01D22BE0A0AC855DAE9B03 /* Notifications.swift in Sources */,
 				DA6E88F6558621EBF05A27E6 /* Progress.swift in Sources */,
+				ED15812B1FCBD2013B6AB8DE /* Store.swift in Sources */,
 				7190FAD59A205E86D0152177 /* Theme.swift in Sources */,
 				47B864A1E38C37D1160AE5D2 /* VerseView.swift in Sources */,
 			);
@@ -193,7 +289,34 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		4F3850B0A3F73C4A51C51BD1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F53745EA52ECD7C3EEAC2E7A /* KrishnaPathWidgets */;
+			targetProxy = 91335245AD01FCCE2F8D0367 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		61D2291D5F7E0FA3B871BF01 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Support/Widget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.krishnapathensemble.krishnapathendaily.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		63591CCD2DBC3391804A237C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -279,6 +402,25 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.krishnapathensemble.krishnapathendaily;
 				SDKROOT = iphoneos;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		ADFC1569A339DC7B79FB0953 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Support/Widget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.krishnapathensemble.krishnapathendaily.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -382,6 +524,15 @@
 			buildConfigurations = (
 				9753F7A2A2DDD4FEB46D1072 /* Debug */,
 				CB67EDB0E03A3645C710D792 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		92D7E3CF9E9B4C0B899887FD /* Build configuration list for PBXNativeTarget "KrishnaPathWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ADFC1569A339DC7B79FB0953 /* Debug */,
+				61D2291D5F7E0FA3B871BF01 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

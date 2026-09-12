@@ -19,9 +19,14 @@ targets:
     platform: iOS
     sources:
       - path: Sources/KrishnaPathDaily
+      - path: Sources/Shared
       - path: Resources/Assets.xcassets
       - path: Resources/Audio
         type: folder
+    dependencies:
+      - target: KrishnaPathWidgets
+        embed: true
+        codeSign: true
     info:
       path: Support/Info.plist
       properties:
@@ -45,3 +50,25 @@ targets:
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: ""
         GENERATE_INFOPLIST_FILE: YES
+
+  KrishnaPathWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Sources/Widget
+      - path: Sources/Shared
+    info:
+      path: Support/Widget-Info.plist
+      properties:
+        CFBundleDisplayName: Krishna Path Widgets
+        CFBundleShortVersionString: "2.1.0"
+        CFBundleVersion: "3"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.krishnapathensemble.krishnapathendaily.widget
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES

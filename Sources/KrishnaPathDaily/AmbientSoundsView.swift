@@ -1,20 +1,22 @@
 import SwiftUI
 
-// MARK: - Ambient Sounds screen (matches showcase #16: category chips, 2-col cards, now playing)
+// MARK: - Ambient Sounds screen (category chips, 2-col cards, now playing)
 struct AmbientSoundsView: View {
     @ObservedObject private var audio = AudioEngine.shared
+    @ObservedObject private var lang = LanguageManager.shared
+    @ObservedObject private var paywall = PaywallStore.shared
     @State private var category = "All"
     @State private var showPlayer = false
 
-    private let categories = ["All", "Temple", "Nature", "Flute", "Night"]
+    private let categories = ["All", "Temple", "Nature", "Meditation", "Night"]
 
     private func matches(_ s: AmbientSound) -> Bool {
         switch category {
-        case "Temple": return s.id == "bells"
-        case "Nature": return s.id == "river" || s.id == "ocean"
-        case "Flute":  return s.id == "flute"
-        case "Night":  return s.id == "night"
-        default:       return true
+        case "Temple":     return s.id == "bells" || s.id == "tanpura"
+        case "Nature":     return s.id == "river" || s.id == "ocean" || s.id == "rain" || s.id == "birds"
+        case "Meditation": return s.id == "flute" || s.id == "tanpura"
+        case "Night":      return s.id == "forest" || s.id == "rain"
+        default:           return true
         }
     }
 
@@ -51,7 +53,9 @@ struct AmbientSoundsView: View {
                     ForEach(AmbientSound.all.filter(matches)) { s in
                         SoundCard(sound: s,
                                   isActive: audio.current?.id == s.id,
-                                  isPlaying: audio.current?.id == s.id && audio.isPlaying) {
+                                  isPlaying: audio.current?.id == s.id && audio.isPlaying,
+                                  isLocked: s.isPro && !paywall.isPro,
+                                  lang: lang.current) {
                             UIImpactFeedbackGenerator(style: .medium).impactOccurred()
                             withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
                                 audio.toggle(s)
@@ -92,6 +96,8 @@ private struct SoundCard: View {
     let sound: AmbientSound
     let isActive: Bool
     let isPlaying: Bool
+    let isLocked: Bool
+    let lang: AppLanguage
     let action: () -> Void
 
     var body: some View {
@@ -107,26 +113,27 @@ private struct SoundCard: View {
                                        startPoint: .center, endPoint: .bottom)
                             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                     )
+                    .opacity(isLocked ? 0.55 : 1.0)
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(sound.title)
+                    Text(sound.title(for: lang))
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundColor(.white)
-                    Text(sound.subtitle)
+                    Text(sound.subtitle(for: lang))
                         .font(.system(size: 11))
                         .foregroundColor(.white.opacity(0.85))
                 }
                 .padding(12)
 
-                // Play/pause indicator
+                // Play/pause — or lock for pro sounds
                 VStack {
                     HStack {
                         Spacer()
                         ZStack {
                             Circle().fill(.ultraThinMaterial).frame(width: 34, height: 34)
-                            Image(systemName: isPlaying ? "pause.fill" : "play.fill")
+                            Image(systemName: isLocked ? "lock.fill" : (isPlaying ? "pause.fill" : "play.fill"))
                                 .font(.system(size: 13, weight: .bold))
-                                .foregroundColor(.white)
+                                .foregroundColor(isLocked ? Color.adaptiveGold : .white)
                         }
                         .padding(10)
                     }
@@ -142,13 +149,14 @@ private struct SoundCard: View {
             .shadow(color: .black.opacity(0.18), radius: 10, y: 5)
         }
         .buttonStyle(SmoothPressStyle())
-        .accessibilityLabel("\(sound.title), \(isPlaying ? "playing" : "play")")
+        .accessibilityLabel("\(sound.title(for: lang)), \(isLocked ? "pro" : (isPlaying ? "playing" : "play"))")
     }
 }
 
 // MARK: - Volume / now-playing sheet
 private struct SoundPlayerSheet: View {
     @ObservedObject private var audio = AudioEngine.shared
+    @ObservedObject private var lang = LanguageManager.shared
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -165,10 +173,10 @@ private struct SoundPlayerSheet: View {
                         .shadow(color: .black.opacity(0.2), radius: 12, y: 6)
 
                     VStack(spacing: 3) {
-                        Text(s.title)
+                        Text(s.title(for: lang.current))
                             .font(.custom("Georgia", size: 19).bold())
                             .foregroundColor(.adaptiveText)
-                        Text(audio.isPlaying ? "Now playing" : "Paused")
+                        Text(audio.isPlaying ? loc(.nowPlaying) : loc(.paused))
                             .font(.system(size: 12))
                             .foregroundColor(.adaptiveSecondary)
                     }

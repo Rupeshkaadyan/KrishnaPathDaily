@@ -108,11 +108,7 @@ final class AppStore: ObservableObject {
     }
 }
 
-// MARK: - Daily rotation (deterministic verse-of-the-day; same all day, new tomorrow)
+// MARK: - Daily rotation lives in Sources/Shared/GitaVerses.swift (shared with the widget)
 enum DailyVerse {
-    static func todays() -> GitaVerse {
-        let all = gitaVersesByMood.values.flatMap { $0 }
-        let day = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 0
-        return all[day % all.count]
-    }
+    static func todays() -> GitaVerse { verseOfTheDay() }
 }

@@ -5,20 +5,29 @@ import SwiftUI
 struct AmbientSound: Identifiable, Equatable {
     let id: String
     let title: String
+    let titleHi: String
     let subtitle: String
+    let subtitleHi: String
     let image: String
-    let file: String // bundle resource name
+    let file: String     // bundle resource name
+    let isPro: Bool
 
     static let all: [AmbientSound] = [
-        AmbientSound(id: "bells", title: "Temple Bells", subtitle: "Sacred atmosphere", image: "SoundBells", file: "sound-bells"),
-        AmbientSound(id: "river", title: "River",       subtitle: "Flowing water",    image: "SoundRiver", file: "sound-river"),
-        AmbientSound(id: "flute", title: "Flute",       subtitle: "Soft melody",      image: "SoundFlute", file: "sound-flute"),
-        AmbientSound(id: "night", title: "Night",       subtitle: "Crickets & calm",  image: "SoundNight", file: "sound-night"),
-        AmbientSound(id: "ocean", title: "Ocean",       subtitle: "Gentle waves",     image: "SoundOcean", file: "sound-ocean")
+        AmbientSound(id: "bells",    title: "Temple Bells", titleHi: "मंदिर की घंटियाँ", subtitle: "Sacred atmosphere", subtitleHi: "पवित्र वातावरण", image: "SoundBells",    file: "sound-bells",    isPro: false),
+        AmbientSound(id: "flute",    title: "Krishna Flute", titleHi: "कृष्ण बाँसुरी",   subtitle: "Soft melody",       subtitleHi: "मधुर धुन",       image: "SoundFlute",    file: "sound-flute",    isPro: false),
+        AmbientSound(id: "river",    title: "River",         titleHi: "नदी",             subtitle: "Flowing water",     subtitleHi: "बहता जल",       image: "SoundRiver",    file: "sound-river",    isPro: false),
+        AmbientSound(id: "ocean",    title: "Ocean",         titleHi: "सागर",            subtitle: "Gentle waves",      subtitleHi: "कोमल लहरें",    image: "SoundOcean",    file: "sound-ocean",    isPro: false),
+        AmbientSound(id: "rain",     title: "Rain",          titleHi: "वर्षा",           subtitle: "Monsoon calm",      subtitleHi: "सावन की शांति", image: "SoundRain",     file: "sound-rain",     isPro: true),
+        AmbientSound(id: "forest",   title: "Forest Night",  titleHi: "वन रात्रि",       subtitle: "Deep stillness",    subtitleHi: "गहरी नीरवता",   image: "SoundForest",   file: "sound-forest",   isPro: true),
+        AmbientSound(id: "tanpura",  title: "Tanpura",       titleHi: "तानपूरा",         subtitle: "Meditation drone",  subtitleHi: "ध्यान की ध्वनि", image: "SoundTanpura",  file: "sound-tanpura",  isPro: true),
+        AmbientSound(id: "birds",    title: "Morning Birds", titleHi: "प्रातः के पक्षी", subtitle: "Dawn chorus",       subtitleHi: "भोर की चहचहाहट", image: "SoundBirds",    file: "sound-birds",    isPro: true)
     ]
+
+    func title(for lang: AppLanguage) -> String { lang == .hindi ? titleHi : title }
+    func subtitle(for lang: AppLanguage) -> String { lang == .hindi ? subtitleHi : subtitle }
 }
 
-// MARK: - Audio Engine (looping ambient player + volume)
+// MARK: - Audio Engine (looping ambient player + volume + pro gating)
 @MainActor
 final class AudioEngine: NSObject, ObservableObject {
     static let shared = AudioEngine()
@@ -47,6 +56,10 @@ final class AudioEngine: NSObject, ObservableObject {
     }
 
     func toggle(_ sound: AmbientSound) {
+        if sound.isPro && !PaywallStore.shared.isPro {
+            PaywallStore.shared.requestPaywall(reason: .proSound)
+            return
+        }
         if current?.id == sound.id, isPlaying {
             pause()
         } else {
@@ -55,7 +68,8 @@ final class AudioEngine: NSObject, ObservableObject {
     }
 
     func play(_ sound: AmbientSound) {
-        guard let url = Bundle.main.url(forResource: sound.file, withExtension: "m4a") else { return }
+        let ext = Bundle.main.url(forResource: sound.file, withExtension: "mp3") != nil ? "mp3" : "m4a"
+        guard let url = Bundle.main.url(forResource: sound.file, withExtension: ext) else { return }
         stopInternal()
         player = try? AVAudioPlayer(contentsOf: url)
         player?.numberOfLoops = -1 // loop forever
@@ -91,6 +105,7 @@ final class AudioEngine: NSObject, ObservableObject {
 // MARK: - Floating "now playing" pill, visible app-wide
 struct NowPlayingBar: View {
     @ObservedObject private var audio = AudioEngine.shared
+    @ObservedObject private var lang = LanguageManager.shared
 
     var body: some View {
         if let s = audio.current {
@@ -100,10 +115,10 @@ struct NowPlayingBar: View {
                     .frame(width: 34, height: 34)
                     .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(s.title)
+                    Text(s.title(for: lang.current))
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundColor(.adaptiveText)
-                    Text(audio.isPlaying ? "Now playing" : "Paused")
+                    Text(audio.isPlaying ? loc(.nowPlaying) : loc(.paused))
                         .font(.system(size: 10))
                         .foregroundColor(.adaptiveSecondary)
                 }
@@ -118,7 +133,7 @@ struct NowPlayingBar: View {
                         .background(Circle().fill(Color.adaptiveGold))
                 }
                 .buttonStyle(SmoothPressStyle())
-                .accessibilityLabel(audio.isPlaying ? "Pause sound" : "Play sound")
+                .accessibilityLabel(audio.isPlaying ? loc(.pauseSound) : loc(.playSound))
 
                 Button {
                     audio.stop()
@@ -130,7 +145,7 @@ struct NowPlayingBar: View {
                         .background(Circle().stroke(Color.adaptiveHairline, lineWidth: 1))
                 }
                 .buttonStyle(SmoothPressStyle())
-                .accessibilityLabel("Stop sound")
+                .accessibilityLabel(loc(.stopSound))
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 10)

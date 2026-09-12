@@ -4,6 +4,7 @@ import SwiftUI
 struct DailyVerseView: View {
     @Environment(\.colorScheme) private var scheme
     @ObservedObject private var store = AppStore.shared
+    @ObservedObject private var lang = LanguageManager.shared
 
     private var verse: GitaVerse { DailyVerse.todays() }
 
@@ -63,21 +64,22 @@ struct DailyVerseView: View {
                 .foregroundColor(.adaptiveGold)
 
             Text(verse.sanskrit)
-                .font(.system(size: 21))
+                .font(.system(size: 22))
                 .multilineTextAlignment(.center)
-                .lineSpacing(10)
+                .lineSpacing(11)
                 .foregroundColor(.adaptiveText)
 
             Rectangle().fill(Color.adaptiveGold.opacity(0.5)).frame(width: 60, height: 1)
 
-            Text(verse.hindi)
-                .font(.system(size: 15))
+            // Primary translation follows the app language
+            Text(lang.current == .hindi ? verse.hindi : verse.english)
+                .font(lang.current == .hindi ? .system(size: 16) : .custom("Georgia", size: 16).italic())
                 .multilineTextAlignment(.center)
-                .lineSpacing(5)
-                .foregroundColor(.adaptiveText.opacity(0.88))
+                .lineSpacing(6)
+                .foregroundColor(.adaptiveText.opacity(0.92))
 
-            Text(verse.english)
-                .font(.custom("Georgia", size: 15).italic())
+            Text(lang.current == .hindi ? verse.english : verse.hindi)
+                .font(lang.current == .hindi ? .custom("Georgia", size: 14).italic() : .system(size: 14))
                 .multilineTextAlignment(.center)
                 .lineSpacing(5)
                 .foregroundColor(.adaptiveSecondary)
@@ -547,6 +549,8 @@ struct SettingsScreen: View {
     @ObservedObject private var theme = ThemeManager.shared
     @ObservedObject private var store = AppStore.shared
     @ObservedObject private var manager = NotificationCenterManager.shared
+    @ObservedObject private var lang = LanguageManager.shared
+    @ObservedObject private var paywall = PaywallStore.shared
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
@@ -576,9 +580,42 @@ struct SettingsScreen: View {
                     .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.adaptiveCard))
                     .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
 
+                    // Krishna Path Pro
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("KRISHNA PATH PRO")
+                            .font(.system(size: 11, weight: .semibold))
+                            .tracking(1.5)
+                            .foregroundColor(.adaptiveSecondary)
+                            .padding(.leading, 4)
+                        Button {
+                            paywall.requestPaywall(reason: .proSound)
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "crown.fill")
+                                    .font(.system(size: 14))
+                                    .foregroundColor(.adaptiveGold)
+                                    .frame(width: 24)
+                                Text(paywall.isPro ? loc(.proOwned) : loc(.upgrade))
+                                    .font(.system(size: 14, weight: paywall.isPro ? .regular : .semibold))
+                                    .foregroundColor(.adaptiveText)
+                                Spacer()
+                                if !paywall.isPro {
+                                    Text("Pro")
+                                        .font(.system(size: 10, weight: .bold))
+                                        .tracking(1)
+                                        .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                                        .padding(.horizontal, 8)
+                                        .padding(.vertical, 4)
+                                        .background(Capsule().fill(Color.adaptiveGold))
+                                }
+                            }
+                        }
+                        .buttonStyle(SmoothPressStyle())
+                    }
+
                     // Appearance
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("APPEARANCE")
+                        Text(loc(.appearance))
                             .font(.system(size: 11, weight: .semibold))
                             .tracking(1.5)
                             .foregroundColor(.adaptiveSecondary)
@@ -612,26 +649,45 @@ struct SettingsScreen: View {
                     }
 
                     // Preferences
-                    settingsGroup(title: "PREFERENCES") {
+                    settingsGroup(title: loc(.preferences)) {
                         NavigationLink { NotificationsView() } label: {
                             settingsRow(icon: "bell.fill", title: "Notifications", value: manager.enabled.values.filter { $0 }.count.description + " on")
                         }
                         Divider().background(Color.adaptiveHairline)
                         NavigationLink { AmbientSoundsView() } label: {
-                            settingsRow(icon: "speaker.wave.2.fill", title: "Ambient Sounds", value: "5 loops")
+                            settingsRow(icon: "speaker.wave.2.fill", title: loc(.sounds), value: "8 loops")
                         }
                         Divider().background(Color.adaptiveHairline)
                         NavigationLink { BookmarksView() } label: {
-                            settingsRow(icon: "bookmark.fill", title: "Saved Verses", value: "\(store.savedVerses.count)")
+                            settingsRow(icon: "bookmark.fill", title: loc(.savedVerses), value: "\(store.savedVerses.count)")
                         }
                         Divider().background(Color.adaptiveHairline)
-                        settingsRow(icon: "globe", title: "Language", value: "English · हिन्दी")
+                        // Language — switches core UI strings app-wide
+                        VStack(alignment: .leading, spacing: 10) {
+                            HStack(spacing: 12) {
+                                Image(systemName: "globe")
+                                    .font(.system(size: 14))
+                                    .foregroundColor(.adaptiveGold)
+                                    .frame(width: 24)
+                                Text(loc(.language))
+                                    .font(.system(size: 14))
+                                    .foregroundColor(.adaptiveText)
+                            }
+                            Picker("", selection: $lang.current) {
+                                ForEach(AppLanguage.allCases) { l in
+                                    Text(l.rawValue).tag(l)
+                                }
+                            }
+                            .pickerStyle(.segmented)
+                            .labelsHidden()
+                            .tint(Color.adaptiveGold)
+                        }
                         Divider().background(Color.adaptiveHairline)
-                        settingsRow(icon: "lock.fill", title: "Privacy", value: "On-device only")
+                        settingsRow(icon: "lock.fill", title: loc(.privacy), value: "On-device only")
                     }
 
                     // About
-                    settingsGroup(title: "ABOUT") {
+                    settingsGroup(title: loc(.about)) {
                         HStack {
                             Text("Version")
                                 .font(.system(size: 14))
@@ -655,7 +711,7 @@ struct SettingsScreen: View {
                 .padding(20)
             }
         }
-        .navigationTitle("Settings")
+        .navigationTitle(loc(.settings))
         .navigationBarTitleDisplayMode(.inline)
     }
 

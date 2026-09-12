@@ -262,17 +262,24 @@ struct OnboardingFlowView: View {
 struct MainShellView: View {
     @State private var tab = 0
     @State private var showMood = false
+    @ObservedObject private var lang = LanguageManager.shared
+    @ObservedObject private var paywall = PaywallStore.shared
 
     var body: some View {
         TabView(selection: $tab) {
-            HomeView(showMood: $showMood, tab: $tab).tag(0).tabItem { Label("Home", systemImage: "house.fill") }
-            MeditationView().tag(1).tabItem { Label("Meditate", systemImage: "wind") }
-            JournalView().tag(2).tabItem { Label("Journal", systemImage: "book.closed.fill") }
-            ProfileView(tab: $tab).tag(3).tabItem { Label("Profile", systemImage: "person.crop.circle.fill") }
+            HomeView(showMood: $showMood, tab: $tab).tag(0).tabItem { Label(loc(.home), systemImage: "house.fill") }
+            MeditationView().tag(1).tabItem { Label(loc(.meditate), systemImage: "wind") }
+            JournalView().tag(2).tabItem { Label(loc(.journal), systemImage: "book.closed.fill") }
+            ProfileView(tab: $tab).tag(3).tabItem { Label(loc(.profile), systemImage: "person.crop.circle.fill") }
         }
         .tint(Color.theme(Color(red: 0.55, green: 0.40, blue: 0.14), Color(red: 224/255, green: 184/255, blue: 110/255)))
         .fullScreenCover(isPresented: $showMood) {
             MoodCoverView()
+        }
+        // Paywall can be requested from anywhere (sounds, settings, guide)
+        .sheet(isPresented: $paywall.showPaywall) {
+            NavigationStack { PaywallView() }
+                .presentationDetents([.large])
         }
     }
 }
@@ -291,6 +298,7 @@ struct HomeView: View {
     @Binding var showMood: Bool
     @Binding var tab: Int
     @ObservedObject private var store = AppStore.shared
+    @ObservedObject private var lang = LanguageManager.shared
     @Environment(\.colorScheme) private var scheme
     @State private var showVerse = false
     @State private var showLearn = false
@@ -339,7 +347,7 @@ struct HomeView: View {
                                     .font(.system(size: 24))
                                     .foregroundColor(Color(red: 0.42, green: 0.30, blue: 0.08))
                                 VStack(alignment: .leading, spacing: 3) {
-                                    Text("Today's Guidance")
+                                    Text(loc(.guidance))
                                         .font(.system(size: 16, weight: .bold))
                                         .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.08))
                                     Text("Stay in the present. Your effort is never wasted.")
@@ -378,16 +386,21 @@ struct HomeView: View {
 
     private var greeting: String {
         let h = Calendar.current.component(.hour, from: Date())
+        let isHi = LanguageManager.shared.current == .hindi
+        if isHi { return h < 12 ? loc(.goodMorning) : h < 17 ? loc(.goodAfternoon) : loc(.goodEvening) }
         return h < 12 ? "Good Morning ☀️" : h < 17 ? "Good Afternoon 🌤" : "Good Evening 🌙"
     }
 
     private var quoteCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("\"\(DailyVerse.todays().english)\"")
-                .font(.custom("Georgia", size: 16))
+        let v = DailyVerse.todays()
+        let isHi = LanguageManager.shared.current == .hindi
+        return VStack(alignment: .leading, spacing: 10) {
+            Text("\"\(isHi ? v.hindi : v.english)\"")
+                .font(isHi ? .system(size: 15) : .custom("Georgia", size: 16))
                 .foregroundColor(.white)
                 .lineSpacing(4)
-            Text("— Bhagavad Gita · \(DailyVerse.todays().ref)")
+                .lineLimit(4)
+            Text("— Bhagavad Gita · \(v.ref)")
                 .font(.system(size: 12))
                 .foregroundColor(Color(red: 0.976, green: 0.905, blue: 0.686))
         }
@@ -401,12 +414,12 @@ struct HomeView: View {
 
     private var sixTileGrid: some View {
         let tiles: [(String, String, Int)] = [
-            ("book.fill", "Daily Verse", -2),
+            ("book.fill", loc(.dailyVerse), -2),
             ("wind", "Meditation", 1),
-            ("heart.text.square.fill", "Mood Check", -1),
-            ("book.closed.fill", "Journal", 2),
-            ("speaker.wave.2.fill", "Sounds", 12),
-            ("sparkles", "Krishna Guide", 13),
+            ("heart.text.square.fill", loc(.moodCheck), -1),
+            ("book.closed.fill", loc(.journal), 2),
+            ("speaker.wave.2.fill", loc(.sounds), 12),
+            ("sparkles", loc(.krishnaGuide), 13),
             ("graduationcap.fill", "Learn", 10),
             ("person.2.fill", "Community", 11)
         ]

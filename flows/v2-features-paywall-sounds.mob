@@ -1,0 +1,27 @@
+app "com.krishnapathensemble.krishnapathendaily"
+assert_exists ~"More Peace" timeout:15000
+tap ~"Next page"
+assert_exists ~"Guidance" timeout:8000
+tap ~"Next page"
+assert_exists ~"Not Alone" timeout:8000
+tap ~"Next page"
+tap ~"Begin with Krishna"
+
+assert_exists ~"Today's Guidance" timeout:10000
+tap ~"Ambient Sounds"
+assert_exists ~"Temple Bells" timeout:8000
+swipe up
+swipe up
+assert_exists ~"Rain" timeout:6000
+tap ~"Rain"
+assert_exists ~"Krishna Path Pro" timeout:8000
+assert_exists ~"Scripture always free" timeout:4000
+screenshot
+tap ~"Close"
+
+tap ~"Profile"
+assert_exists ~"Menu Settings" timeout:6000
+tap ~"Menu Settings"
+assert_exists ~"KRISHNA PATH PRO" timeout:6000
+assert_exists ~"Language" timeout:4000
+screenshot

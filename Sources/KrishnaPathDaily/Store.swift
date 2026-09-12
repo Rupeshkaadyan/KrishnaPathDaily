@@ -1,0 +1,283 @@
+import StoreKit
+import SwiftUI
+
+// MARK: - Paywall store (StoreKit 2). Verses stay free forever —
+// Pro unlocks the wellness layer: 4 premium soundscapes (rain, forest,
+// tanpura, birds) + more coming (offline audio, unlimited reflections).
+@MainActor
+final class PaywallStore: ObservableObject {
+    static let shared = PaywallStore()
+
+    static let monthlyID = "com.krishnapathensemble.krishnapathdaily.pro.monthly"
+    static let yearlyID  = "com.krishnapathensemble.krishnapathdaily.pro.yearly"
+    static let lifetimeID = "com.krishnapathensemble.krishnapathdaily.pro.lifetime"
+    static let productIDs: Set<String> = [monthlyID, yearlyID, lifetimeID]
+
+    @Published var isPro = false
+    @Published var products: [Product] = []
+    @Published var purchasedIDs: Set<String> = []
+    @Published var showPaywall = false
+    @Published var paywallReason: PaywallReason = .proSound
+
+    enum PaywallReason {
+        case proSound
+        var headline: String {
+            switch self {
+            case .proSound: return loc(.upgrade)
+            }
+        }
+        var detail: String {
+            switch self {
+            case .proSound: return "This soundscape is part of Pro. Scripture, moods and journaling stay free — forever."
+            }
+        }
+    }
+
+    private var updatesTask: Task<Void, Never>?
+
+    private init() {
+        updatesTask = Task.detached { [weak self] in
+            for await update in StoreKit.Transaction.updates {
+                await self?.handle(update)
+            }
+        }
+        Task { await load() }
+    }
+
+    deinit { updatesTask?.cancel() }
+
+    func requestPaywall(reason: PaywallReason) {
+        paywallReason = reason
+        showPaywall = true
+    }
+
+    func load() async {
+        do {
+            products = try await Product.products(for: Self.productIDs)
+                .sorted { ($0.price as NSDecimalNumber).doubleValue < ($1.price as NSDecimalNumber).doubleValue }
+        } catch {
+            products = []
+        }
+        await refreshEntitlements()
+    }
+
+    func purchase(_ product: Product) async throws {
+        let result = try await product.purchase()
+        switch result {
+        case .success(let verification):
+            if case .verified(let t) = verification {
+                await t.finish()
+            }
+            await refreshEntitlements()
+        case .userCancelled, .pending:
+            break
+        @unknown default:
+            break
+        }
+    }
+
+    func restore() async {
+        try? await StoreKit.AppStore.sync()
+        await refreshEntitlements()
+    }
+
+    private func handle(_ update: VerificationResult<StoreKit.Transaction>) async {
+        if case .verified(let t) = update {
+            await t.finish()
+            await refreshEntitlements()
+        }
+    }
+
+    private func refreshEntitlements() async {
+        var owned: Set<String> = []
+        for await entitlement in Transaction.currentEntitlements {
+            if case .verified(let t) = entitlement, Self.productIDs.contains(t.productID) {
+                owned.insert(t.productID)
+            }
+        }
+        purchasedIDs = owned
+        isPro = !owned.isEmpty
+        UserDefaults.standard.set(isPro, forKey: "pro.entitled") // fast sync-check for UI
+    }
+
+    func product(for id: String) -> Product? {
+        products.first { $0.id == id }
+    }
+
+    /// Localized price display (falls back to list price when StoreKit hasn't loaded).
+    func displayPrice(_ id: String, fallback: String) -> String {
+        if let p = product(for: id) { return p.displayPrice }
+        return fallback
+    }
+}
+
+// MARK: - Paywall screen (calm, gold, honest — scripture stays free)
+struct PaywallView: View {
+    @ObservedObject private var store = PaywallStore.shared
+    @Environment(\.dismiss) private var dismiss
+    @State private var purchasing = false
+    @State private var message: String?
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 22) {
+                // Lotus emblem
+                ZStack {
+                    Circle()
+                        .fill(LinearGradient(colors: [Color.adaptiveGold.opacity(0.25), .clear],
+                                             startPoint: .top, endPoint: .bottom))
+                        .frame(width: 110, height: 110)
+                    Image("IconLotus")
+                        .resizable().scaledToFit()
+                        .frame(width: 52, height: 52)
+                        .foregroundColor(.adaptiveGold)
+                }
+                .padding(.top, 30)
+
+                VStack(spacing: 6) {
+                    Text(store.paywallReason.headline)
+                        .font(.custom("Georgia", size: 24).bold())
+                        .foregroundColor(.adaptiveText)
+                    Text(store.paywallReason.detail)
+                        .font(.system(size: 13))
+                        .foregroundColor(.adaptiveSecondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 30)
+                }
+
+                // What Pro adds (never scripture)
+                VStack(alignment: .leading, spacing: 12) {
+                    perk(icon: "water.wave.fill", text: "Rain, Forest, Tanpura & Morning Birds soundscapes")
+                    perk(icon: "infinity.fill", text: "New ambient soundscapes added over time")
+                    perk(icon: "arrow.down.circle.fill", text: "Upcoming: offline verse audio & unlimited reflections")
+                }
+                .padding(18)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.adaptiveCard))
+                .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
+                .padding(.horizontal, 22)
+
+                if store.isPro {
+                    VStack(spacing: 10) {
+                        Text(loc(.proOwned))
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundColor(.adaptiveGold)
+                        Button { dismiss() } label: {
+                            Text(loc(.close))
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 50)
+                                .background(Capsule().fill(Color.adaptiveGold))
+                        }
+                        .buttonStyle(SmoothPressStyle())
+                        .padding(.horizontal, 22)
+                    }
+                } else {
+                    // Plans
+                    VStack(spacing: 10) {
+                        planButton(title: "Yearly", price: store.displayPrice(PaywallStore.yearlyID, fallback: "$29.99"),
+                                   note: "Best value — 2 months free", id: PaywallStore.yearlyID, highlight: true)
+                        planButton(title: "Monthly", price: store.displayPrice(PaywallStore.monthlyID, fallback: "$4.99"),
+                                   note: "Cancel anytime", id: PaywallStore.monthlyID, highlight: false)
+                        planButton(title: "Lifetime", price: store.displayPrice(PaywallStore.lifetimeID, fallback: "$59.99"),
+                                   note: "One payment, forever", id: PaywallStore.lifetimeID, highlight: false)
+                    }
+                    .padding(.horizontal, 22)
+
+                    Button {
+                        purchasing = true
+                        Task { await store.restore(); purchasing = false; message = store.isPro ? loc(.proOwned) : nil }
+                    } label: {
+                        Text(loc(.restore))
+                            .font(.system(size: 13))
+                            .foregroundColor(.adaptiveSecondary)
+                    }
+                    .padding(.top, 4)
+                }
+
+                if let message {
+                    Text(message)
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundColor(.adaptiveGold)
+                }
+
+                Text(loc(.scriptureFree))
+                    .font(.system(size: 11, weight: .medium))
+                    .tracking(0.6)
+                    .foregroundColor(.adaptiveSecondary)
+                    .padding(.bottom, 26)
+            }
+        }
+        .background(Color.adaptiveBackground.ignoresSafeArea())
+        .navigationTitle(loc(.proTitle))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button { dismiss() } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: 20))
+                        .foregroundColor(.adaptiveSecondary)
+                }
+                .accessibilityLabel(loc(.close))
+            }
+        }
+    }
+
+    private func perk(icon: String, text: String) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: icon)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundColor(.adaptiveGold)
+                .frame(width: 22)
+            Text(text)
+                .font(.system(size: 13))
+                .foregroundColor(.adaptiveText)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func planButton(title: String, price: String, note: String, id: String, highlight: Bool) -> some View {
+        Button {
+            guard let product = store.product(for: id) else {
+                message = "Store unavailable — try Restore."
+                return
+            }
+            purchasing = true
+            Task {
+                try? await store.purchase(product)
+                purchasing = false
+                message = store.isPro ? loc(.proOwned) : nil
+            }
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundColor(.adaptiveText)
+                    Text(note)
+                        .font(.system(size: 11))
+                        .foregroundColor(.adaptiveSecondary)
+                }
+                Spacer()
+                if purchasing && selectedPlan == id {
+                    ProgressView().tint(.adaptiveGold)
+                } else {
+                    Text(price)
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundColor(.adaptiveGold)
+                }
+            }
+            .padding(.horizontal, 16)
+            .frame(height: 62)
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(highlight ? Color.adaptiveGold.opacity(0.12) : Color.adaptiveCard))
+            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(highlight ? Color.adaptiveGold : Color.adaptiveHairline,
+                        lineWidth: highlight ? 1.6 : 1))
+        }
+        .buttonStyle(SmoothPressStyle())
+    }
+
+    @State private var selectedPlan: String?
+}
