@@ -16,7 +16,7 @@ final class NotificationCenterManager: ObservableObject {
     }
 
     static let reminders: [Reminder] = [
-        Reminder(id: "dailyVerse",  title: "Daily Verse",       body: "Your verse for today is waiting. Take one calm minute. 🪷", defaultHour: 8,  defaultMinute: 0),
+        Reminder(id: "dailyVerse",  title: "Daily Verse",       body: "", defaultHour: 8,  defaultMinute: 0),
         Reminder(id: "meditation",  title: "Meditation Reminder", body: "A few quiet breaths with Krishna will steady your day.",   defaultHour: 20, defaultMinute: 0),
         Reminder(id: "journal",     title: "Journal Reminder",    body: "How was your heart today? Write it down before sleep.",    defaultHour: 21, defaultMinute: 0),
         Reminder(id: "sankalpa",    title: "Sankalpa Check-in",   body: "One small honest step today — did you take it?",           defaultHour: 18, defaultMinute: 30)
@@ -64,7 +64,13 @@ final class NotificationCenterManager: ObservableObject {
         for r in Self.reminders where enabled[r.id] == true {
             let content = UNMutableNotificationContent()
             content.title = r.title
-            content.body  = r.body
+            // Daily Verse notification carries the actual shloka on the lock screen
+            if r.id == "dailyVerse" {
+                let v = verseOfTheDay(Date().addingTimeInterval(60))
+                content.body = "\"\(v.english)\"\n— Gita \(v.ref) 🪷"
+            } else {
+                content.body = r.body
+            }
             content.sound = .default
 
             var comps = DateComponents()

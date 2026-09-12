@@ -1,0 +1,21 @@
+app "com.krishnapathensemble.krishnapathendaily" fresh
+assert_exists ~"More Peace" timeout:15000
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Begin with Krishna"
+assert_exists ~"Today's Guidance" timeout:10000
+assert_exists ~"Sankalpa" timeout:5000
+
+# Meditation: start → pause → resume → end
+tap ~"Meditate"
+assert_exists ~"Krishna Breathing" timeout:6000
+tap ~"Start meditation"
+assert_exists ~"Breathe in" timeout:5000
+tap ~"Pause meditation"
+assert_exists ~"Paused" timeout:5000
+tap ~"Resume meditation"
+assert_exists ~"Breathe in" timeout:5000
+screenshot
+tap ~"End session"
+assert_exists ~"Krishna Breathing" timeout:5000

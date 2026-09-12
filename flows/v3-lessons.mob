@@ -1,0 +1,10 @@
+app "com.krishnapathensemble.krishnapathendaily"
+assert_exists ~"Learn" timeout:10000
+tap ~"Learn"
+assert_exists ~"What is Bhagavad Gita?" timeout:6000
+screenshot
+tap ~"What is Bhagavad Gita?"
+assert_exists ~"The Story" timeout:6000
+assert_exists ~"The Teaching" timeout:3000
+assert_exists ~"Reflect" timeout:3000
+screenshot

@@ -37,6 +37,14 @@ targets:
         UILaunchScreen:
           UIColorName: CreamWarm
           UIImageName: LaunchLogo
+        CFBundleIcons:
+          CFBundleAlternateIcons:
+            AppIconDay:
+              CFBundleIconFiles: [AppIconDay]
+            AppIconNight:
+              CFBundleIconFiles: [AppIconNight]
+          CFBundlePrimaryIcon:
+            CFBundleIconName: AppIcon
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.krishnapathensemble.krishnapathendaily

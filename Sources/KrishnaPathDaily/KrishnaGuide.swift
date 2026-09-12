@@ -14,51 +14,93 @@ struct GuideMessage: Identifiable {
 @MainActor
 enum KrishnaGuideEngine {
 
+    // Suggested follow-up chips shown after each reply (topic = keys[0])
+    static let suggestedChips: [(label: String, query: String)] = [
+        ("I feel stressed", "I feel stressed and overwhelmed"),
+        ("I'm angry", "I am angry at someone"),
+        ("I can't sleep", "I can't sleep at night"),
+        ("Fear of failure", "I have fear of failure in my exam"),
+        ("Career confusion", "I am confused about my career path"),
+        ("Family tension", "There is tension in my family"),
+        ("I feel alone", "I feel lonely and sad"),
+        ("Why meditate?", "Why should I meditate daily"),
+        ("How to focus?", "How do I focus while studying"),
+        ("Grief and loss", "I am grieving the loss of a loved one"),
+        ("How to forgive?", "How do I forgive someone who hurt me"),
+        ("Finding purpose", "I want to find my purpose in life")
+    ]
+
     static func respond(to input: String) -> GuideMessage {
         let q = input.lowercased()
 
-        // Topic table: keyword sets → matched verses + guidance.
+        // Topic table: keyword sets → matched moods + guidance.
         // Ordered from specific to general; first match wins.
         let topics: [(keys: [String], moods: [String], intro: String)] = [
             (["stress", "stressed", "pressure", "overwhelm", "burnout"], ["Worried", "Tired"],
              "I hear you. When the weight feels heavy, remember this:"),
-            (["anxious", "anxiety", "worry", "worried", "afraid", "fear", "scared", "panic", "future"], ["Worried", "Lost"],
+            (["anxious", "anxiety", "worry", "worried", "panic", "overthinking"], ["Worried", "Lost"],
              "Do not carry tomorrow's burden today. Hear this:"),
-            (["sad", "sadness", "depress", "cry", "lonely", "alone", "hurt", "heartbreak", "breakup", "grief", "lost someone"], ["Sad"],
+            (["afraid", "fear", "scared", "terrified"], ["Worried", "Sad"],
+             "Fear loses size when you look at it beside the soul. Hear this:"),
+            (["sad", "sadness", "depress", "cry", "tears", "heartbroken", "breakup"], ["Sad"],
              "Even Arjuna despaired on the battlefield — and he found light. So will you:"),
-            (["angry", "anger", "rage", "furious", "irritated", "frustrated", "mad at"], ["Angry"],
+            (["lonely", "alone", "nobody", "isolated", "no friends"], ["Sad", "Grateful"],
+             "You are not as alone as the silence suggests. Hear this:"),
+            (["grief", "grieving", "lost someone", "passed away", "died", "mourning"], ["Sad", "Lost"],
+             "What you love has not perished — only changed form. This is the deepest consolation:"),
+            (["angry", "anger", "rage", "furious", "irritated", "frustrated", "mad at", "resent"], ["Angry"],
              "Anger is fire that burns its own vessel first. The Gita teaches:"),
-            (["tired", "exhausted", "no energy", "give up", "quit", "can't go on", "weak"], ["Tired"],
+            (["tired", "exhausted", "no energy", "give up", "quit", "can't go on", "drained"], ["Tired"],
              "Rest, but do not abandon the path. Even a little effort protects you:"),
-            (["lost", "direction", "purpose", "confused", "what should i do", "path", "career", "which way", "meaning"], ["Lost", "Focus"],
+            (["lost", "direction", "purpose", "confused", "what should i do", "which way", "meaning of life"], ["Lost", "Focus"],
              "When the road is unclear, your own road is always the right one:"),
+            (["career", "job", "work stress", "boss", "office", "interview", "promotion"], ["Lost", "Focus"],
+             "Your work is your offering — the result was never yours to carry:"),
             (["peace", "calm", "quiet", "still", "peaceful mind"], ["Peaceful"],
              "Peace is not found — it is uncovered, beneath the noise:"),
-            (["focus", "distracted", "concentrate", "study", "procrastinat", "discipline", "mind wanders"], ["Focus"],
+            (["focus", "distracted", "concentrate", "study", "studying", "procrastinat", "discipline", "mind wanders"], ["Focus"],
              "The restless mind is tamed by practice, not by force:"),
+            (["exam", "test", "marks", "result", "failure", "fail", "failures"], ["Focus", "Worried"],
+             "Equal in success and failure — that evenness is Yoga itself:"),
             (["grateful", "gratitude", "thank", "blessed", "happy", "joy"], ["Grateful"],
              "A grateful heart is already walking with Me:"),
-            (["love", "relationship", "partner", "marriage", "friend", "family", "fight with"], ["Peaceful", "Sad"],
+            (["love", "relationship", "partner", "marriage", "girlfriend", "boyfriend", "fight with"], ["Peaceful", "Sad"],
              "Act with love, release the fruit of it. This holds for all bonds:"),
-            (["duty", "work", "job", "karma", "action", "dharma", "responsibility"], ["Focus", "Worried"],
-             "Your work is your offering — the result was never yours to carry:"),
-            (["death", "dying", "die", "immortal", "soul"], ["Lost"],
+            (["family", "parents", "mother", "father", "children", "household", "home tension"], ["Peaceful", "Angry"],
+             "Family is where karma teaches its hardest lessons with its softest faces. Hold this:"),
+            (["forgive", "forgiveness", "grudge", "hate someone", "can't let go"], ["Angry", "Peaceful"],
+             "Forgiveness frees the one who gives it most of all. Hear this:"),
+            (["duty", "karma", "dharma", "responsibility", "obligation"], ["Focus", "Worried"],
+             "Do your part fully — the rest was never your burden:"),
+            (["death", "dying", "die", "immortal", "soul", "afterlife"], ["Lost"],
              "The soul is never slain. This is the deepest consolation:"),
-            (["ego", "pride", "arrogant", "humble", "jealous", "envy"], ["Peaceful"],
+            (["ego", "pride", "arrogant", "humble", "humility", "jealous", "envy", "comparison"], ["Peaceful"],
              "The one free of ego is dear to Me. Reflect on this:"),
-            (["god", "krishna", "devotion", "bhakti", "pray", "faith"], ["Grateful"],
+            (["god", "krishna", "devotion", "bhakti", "pray", "prayer", "faith", "believe"], ["Grateful"],
              "Whatever you do, do it as an offering — and I receive it with love:"),
-            (["success", "fail", "failure", "win", "lose", "result", "exam", "result"], ["Focus", "Worried"],
-             "Equal in success and failure — that evenness is Yoga itself:"),
-            (["sleep", "insomnia", "restless night", "can't sleep"], ["Tired", "Peaceful"],
-             "A mind held in the present rests easily. Before sleep, hold this:")
+            (["success", "win", "achieve", "ambition", "goals"], ["Focus", "Grateful"],
+             "Act with an even mind, and success follows without disturbing you:"),
+            (["sleep", "insomnia", "restless night", "can't sleep", "awake at night"], ["Tired", "Peaceful"],
+             "A mind held in the present rests easily. Before sleep, hold this:"),
+            (["meditate", "meditation", "why meditate", "how to meditate"], ["Peaceful", "Focus"],
+             "Meditation is the art of coming home to yourself. Begin here:"),
+            (["health", "illness", "sick", "pain", "body", "disease"], ["Tired", "Sad"],
+             "The body has its seasons — the soul remains untouched. Hold this:"),
+            (["money", "debt", "financial", "poor", "broke", "wealth"], ["Worried", "Grateful"],
+             "Wealth comes and goes; what you are remains. Steady yourself with this:"),
+            (["discipline", "lazy", "laziness", "motivation", "can't start", "habit"], ["Focus", "Tired"],
+             "Discipline is remembering what you want. Begin small, begin now:"),
+            (["guilt", "regret", "ashamed", "my fault", "mistake"], ["Sad", "Lost"],
+             "The boat of knowledge carries every repentant heart. Hear this:")
         ]
 
         for topic in topics {
             if topic.keys.contains(where: { q.contains($0) }) {
                 let verses = topic.moods.compactMap { gitaVersesByMood[$0] }.flatMap { $0 }
-                if let v = verses.first {
-                    return GuideMessage(isUser: false, text: topic.intro, verse: v)
+                // Rotate through the topic's verses so repeat questions get fresh light
+                if !verses.isEmpty {
+                    let idx = abs(input.hashValue) % verses.count
+                    return GuideMessage(isUser: false, text: topic.intro, verse: verses[idx])
                 }
             }
         }
@@ -102,6 +144,7 @@ struct KrishnaGuideView: View {
                             // Opening welcome (only if chat is empty)
                             if messages.isEmpty {
                                 welcomeCard
+                                starterChips
                             }
                             ForEach(messages) { m in
                                 bubble(m).id(m.id)
@@ -178,6 +221,39 @@ struct KrishnaGuideView: View {
         .padding(.top, 10)
     }
 
+    // Suggested conversation starters (tap to ask)
+    private var starterChips: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Try asking…")
+                .font(.system(size: 11, weight: .semibold))
+                .tracking(1)
+                .foregroundColor(.adaptiveSecondary)
+                .padding(.horizontal, 4)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(KrishnaGuideEngine.suggestedChips.prefix(6), id: \.query) { chip in
+                        Button {
+                            input = chip.query
+                            send()
+                        } label: {
+                            Text(chip.label)
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundColor(.adaptiveText)
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 9)
+                                .background(Capsule().fill(Color.adaptiveCard))
+                                .overlay(Capsule().stroke(Color.adaptiveGold.opacity(0.4), lineWidth: 1))
+                        }
+                        .buttonStyle(SmoothPressStyle())
+                        .accessibilityLabel("Ask: \(chip.label)")
+                    }
+                }
+                .padding(.horizontal, 4)
+            }
+        }
+        .padding(.horizontal, 14)
+    }
+
     // MARK: Message bubbles
     private func bubble(_ m: GuideMessage) -> some View {
         HStack(alignment: .bottom, spacing: 10) {
@@ -229,6 +305,31 @@ struct KrishnaGuideView: View {
                             .stroke(Color.adaptiveGold.opacity(0.3), lineWidth: 1)
                     )
                     .shadow(color: Color.adaptiveGold.opacity(0.12), radius: 12, y: 5)
+
+                    // Follow-up chips after each Krishna reply
+                    if m.id == messages.last?.id, !isTyping {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 8) {
+                                ForEach(KrishnaGuideEngine.suggestedChips.shuffled().prefix(3), id: \.query) { chip in
+                                    Button {
+                                        input = chip.query
+                                        send()
+                                    } label: {
+                                        Text(chip.label)
+                                            .font(.system(size: 12, weight: .medium))
+                                            .foregroundColor(.adaptiveText)
+                                            .padding(.horizontal, 12)
+                                            .padding(.vertical, 7)
+                                            .background(Capsule().fill(Color.adaptiveGold.opacity(0.10)))
+                                            .overlay(Capsule().stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1))
+                                    }
+                                    .buttonStyle(SmoothPressStyle())
+                                    .accessibilityLabel("Ask: \(chip.label)")
+                                }
+                            }
+                        }
+                        .padding(.top, 2)
+                    }
                 }
             }
 

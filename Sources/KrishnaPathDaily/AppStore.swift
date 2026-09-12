@@ -8,6 +8,9 @@ struct UserProfile: Codable, Equatable {
     var meditations: Int = 0
     var onboarded: Bool = false
     var lastOpenDay: String = "" // yyyy-mm-dd for streak tracking
+    var freezesAvailable: Int = 1 // streak freeze: 1 forgiveness per week (max 2)
+    var lastFreezeGrantDay: String = ""
+    var lastMilestone: Int = 0 // highest streak milestone celebrated
 }
 
 // MARK: - Journal entry
@@ -58,20 +61,64 @@ final class AppStore: ObservableObject {
     }
 
     /// Streak: +1 on first open of a new calendar day.
+    /// A missed day consumes a streak freeze (if available) instead of resetting.
     private func touchStreak() {
         let fmt = DateFormatter()
         fmt.dateFormat = "yyyy-MM-dd"
         let today = fmt.string(from: Date())
         guard profile.lastOpenDay != today else { return }
+
+        // Grant one freeze per calendar week (max 2 stored)
+        let weekAgo = fmt.string(from: Calendar.current.date(byAdding: .day, value: -7, to: Date()) ?? Date())
+        if profile.lastFreezeGrantDay < weekAgo, profile.freezesAvailable < 2 {
+            profile.freezesAvailable += 1
+            profile.lastFreezeGrantDay = today
+        }
+
         if let last = fmt.date(from: profile.lastOpenDay),
            let diff = Calendar.current.dateComponents([.day], from: last, to: Date()).day, diff == 1 {
             profile.streakDays += 1
         } else if profile.lastOpenDay.isEmpty {
             profile.streakDays = 1
+        } else if profile.freezesAvailable > 0 {
+            // Streak freeze: keep the streak alive, spend a freeze
+            profile.freezesAvailable -= 1
         } else {
             profile.streakDays = 1
         }
         profile.lastOpenDay = today
+    }
+
+    // MARK: Streak milestones (7 / 21 / 30 / 50 / 100)
+    static let milestones = [7, 21, 30, 50, 100]
+
+    /// The milestone just reached on this open, if any (nil = none new).
+    func newMilestone() -> Int? {
+        let reached = Self.milestones.last { profile.streakDays >= $0 }
+        guard let reached, reached > profile.lastMilestone else { return nil }
+        profile.lastMilestone = reached
+        persist()
+        return reached
+    }
+
+    /// Personalized sankalpa for today (deterministic by date — everyone gets a fresh one each morning).
+    func todaysSankalpa() -> (text: String, hindi: String) {
+        let sankalpas: [(String, String)] = [
+            ("Today I act — without worrying about results.", "आज मैं कर्म करूँगा — फल की चिंता किए बिना।"),
+            ("Today I notice one thing I usually rush past.", "आज मैं एक वह चीज़ देखूँगा जिसे जल्दबाज़ी में छोड़ देता हूँ।"),
+            ("Today I speak one sentence more gently than needed.", "आज मैं ज़रूरत से एक वाक्य अधिक कोमलता से कहूँगा।"),
+            ("Today I let one small annoyance pass without a comment.", "आज मैं एक छोटी चिढ़ को बिना टिप्पणी जाने दूँगा।"),
+            ("Today I do my work as an offering, not a performance.", "आज अपना काम प्रदर्शन नहीं, अर्पण मानकर करूँगा।"),
+            ("Today I pause for three slow breaths before reacting.", "आज प्रतिक्रिया से पहले तीन धीमी साँसें लूँगा।"),
+            ("Today I thank someone for something small and real.", "आज किसी को एक छोटी, सच्ची चीज़ के लिए धन्यवाद दूँगा।"),
+            ("Today I sit with Krishna for two quiet minutes.", "आज मैं कृष्ण के साथ दो शांत मिनट बिताऊँगा।"),
+            ("Today I finish one thing before starting another.", "आज एक काम पूरा करके ही दूसरा शुरू करूँगा।"),
+            ("Today I forgive myself for yesterday's stumble.", "आज मैं कल की लड़खड़ाहट के लिए खुद को क्षमा करूँगा।"),
+            ("Today I choose my own path, not the loudest one.", "आज मैं सबसे ऊँची आवाज़ नहीं, अपना रास्ता चुनूँगा।"),
+            ("Today I rest without guilt when my body asks.", "आज जब शरीर विश्राम माँगे, बिना अपराधबोध के आराम करूँगा।")
+        ]
+        let day = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 0
+        return sankalpas[day % sankalpas.count]
     }
 
     func completeOnboarding(name: String) {

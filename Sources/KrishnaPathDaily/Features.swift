@@ -23,9 +23,21 @@ struct DailyVerseView: View {
     @Environment(\.colorScheme) private var scheme
     @ObservedObject private var store = AppStore.shared
     @ObservedObject private var lang = LanguageManager.shared
-    // Current verse — starts at today's, swipe left/right cycles through all verses
-    @State private var verse: GitaVerse = DailyVerse.todays()
+    var startVerse: GitaVerse? = nil // open on a specific verse (from Search)
+    // Current verse — starts at today's (or the search-selected verse), swipe cycles
+    @State private var verse: GitaVerse
     @State private var swipeDirection: Edge = .trailing
+    @State private var showWhy = false
+    // Dynamic Type: verse text scales with the user's reading preference
+    @ScaledMetric(relativeTo: .title) private var sanskritSize: CGFloat = 20
+    @ScaledMetric(relativeTo: .body) private var primarySize: CGFloat = 17
+    @ScaledMetric(relativeTo: .subheadline) private var secondarySize: CGFloat = 14
+    @ScaledMetric(relativeTo: .footnote) private var commentarySize: CGFloat = 14
+
+    init(startVerse: GitaVerse? = nil) {
+        self.startVerse = startVerse
+        _verse = State(initialValue: startVerse ?? DailyVerse.todays())
+    }
 
     var body: some View {
         GeometryReader { geo in
@@ -99,7 +111,7 @@ struct DailyVerseView: View {
                 .padding(.bottom, 18)
 
             Text(verse.sanskrit)
-                .font(.system(size: isHi ? 21 : 20))
+                .font(.system(size: isHi ? sanskritSize + 1 : sanskritSize))
                 .multilineTextAlignment(.center)
                 .lineSpacing(10)
                 .foregroundColor(.adaptiveText)
@@ -115,7 +127,7 @@ struct DailyVerseView: View {
             .padding(.bottom, 16)
 
             Text(isHi ? verse.hindi : verse.english)
-                .font(isHi ? .system(size: 17) : .custom("Georgia", size: 17).italic())
+                .font(isHi ? .system(size: primarySize) : .custom("Georgia", size: primarySize).italic())
                 .multilineTextAlignment(.center)
                 .lineSpacing(6)
                 .foregroundColor(.adaptiveText.opacity(0.95))
@@ -123,12 +135,60 @@ struct DailyVerseView: View {
                 .padding(.bottom, 10)
 
             Text(isHi ? verse.english : verse.hindi)
-                .font(isHi ? .custom("Georgia", size: 14).italic() : .system(size: 14))
+                .font(isHi ? .custom("Georgia", size: secondarySize).italic() : .system(size: secondarySize))
                 .multilineTextAlignment(.center)
                 .lineSpacing(5)
                 .foregroundColor(.adaptiveSecondary)
                 .padding(.horizontal, 4)
-                .padding(.bottom, 20)
+                .padding(.bottom, 14)
+
+            // "Why this matters" — expandable commentary + practical action
+            Button {
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { showWhy.toggle() }
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            } label: {
+                HStack(spacing: 6) {
+                    Text(isHi ? "इसका महत्त्व" : "Why this matters")
+                        .font(.system(size: 13, weight: .semibold))
+                    Image(systemName: showWhy ? "chevron.up" : "chevron.down")
+                        .font(.system(size: 10, weight: .semibold))
+                }
+                .foregroundColor(.adaptiveGold)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .background(Capsule().stroke(Color.adaptiveGold.opacity(0.45), lineWidth: 1))
+            }
+            .buttonStyle(SmoothPressStyle())
+            .accessibilityLabel(showWhy ? "Hide commentary" : "Show commentary")
+            .padding(.bottom, 6)
+
+            if showWhy {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(isHi ? verse.whyHi : verse.why)
+                        .font(.system(size: commentarySize))
+                        .lineSpacing(5)
+                        .foregroundColor(.adaptiveText.opacity(0.9))
+                        .fixedSize(horizontal: false, vertical: true)
+                    HStack(alignment: .top, spacing: 8) {
+                        Image(systemName: "arrow.right.circle.fill")
+                            .font(.system(size: 14))
+                            .foregroundColor(.adaptiveGold)
+                            .padding(.top, 2)
+                        Text(isHi ? verse.actionHi : verse.action)
+                            .font(.system(size: 13, weight: .medium))
+                            .lineSpacing(4)
+                            .foregroundColor(.adaptiveGold)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .padding(14)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.adaptiveGold.opacity(0.08)))
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.adaptiveGold.opacity(0.2), lineWidth: 1))
+                .padding(.horizontal, 2)
+                .padding(.bottom, 12)
+                .transition(.opacity.combined(with: .move(edge: .top)))
+            }
 
             HStack(spacing: 12) {
                 Button {
@@ -184,14 +244,61 @@ struct DailyVerseCover: View {
     }
 }
 
+// Daily reflection prompt shown in the Journal
+private struct JournalReflectionPrompt: View {
+    private static let prompts = [
+        "What drained you today — and what refilled you?",
+        "If today had a title, what would it be?",
+        "Where did you choose patience today — even for a moment?",
+        "What would you tell yesterday's you?",
+        "What are you carrying that isn't yours?",
+        "Which small thing went better than expected?",
+        "Where did you feel Krishna's presence today — even faintly?",
+        "What did you avoid today, and what would facing it look like?"
+    ]
+
+    var body: some View {
+        let day = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 0
+        let prompt = Self.prompts[day % Self.prompts.count]
+        return HStack(alignment: .top, spacing: 8) {
+            Image(systemName: "questionmark.bubble.fill")
+                .font(.system(size: 13))
+                .foregroundColor(.adaptiveGold)
+                .padding(.top, 2)
+            Text(prompt)
+                .font(.custom("Georgia", size: 13).italic())
+                .foregroundColor(.adaptiveSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.adaptiveGold.opacity(0.07)))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Reflection prompt: \(prompt)")
+    }
+}
+
 // MARK: - Meditation (Krishna Breathing)
 struct MeditationView: View {
     @Environment(\.colorScheme) private var scheme
+    @ObservedObject private var audio = AudioEngine.shared
+    @ObservedObject private var lang = LanguageManager.shared
     @State private var minutes = 5
     @State private var running = false
+    @State private var paused = false
     @State private var remaining = 0
+    @State private var sessionTotal = 0
     @State private var scale: CGFloat = 1.0
-    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    @State private var showComplete = false
+    @State private var selectedSound: AmbientSound? = AmbientSound.all.first { $0.id == "flute" }
+    @State private var timer: Timer?
+
+    // Flexible durations: 3/5/10/15/20/30 min
+    private let durations = [3, 5, 10, 15, 20, 30]
+    private var progress: Double {
+        guard sessionTotal > 0 else { return 0 }
+        return 1.0 - Double(remaining) / Double(sessionTotal)
+    }
 
     var body: some View {
         ZStack {
@@ -201,78 +308,261 @@ struct MeditationView: View {
                 .ignoresSafeArea()
                 .overlay(Color.black.opacity(0.30).ignoresSafeArea())
 
-            VStack(spacing: 26) {
+            VStack(spacing: 22) {
                 Spacer()
+
+                // Breathing circle with progress ring
                 ZStack {
-                    Circle().stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1)
-                        .frame(width: 220, height: 220)
+                    Circle()
+                        .stroke(Color.adaptiveGold.opacity(0.25), lineWidth: 5)
+                        .frame(width: 232, height: 232)
+                    Circle()
+                        .trim(from: 0, to: progress)
+                        .stroke(Color.adaptiveGold, style: StrokeStyle(lineWidth: 5, lineCap: .round))
+                        .frame(width: 232, height: 232)
+                        .rotationEffect(.degrees(-90))
+                        .animation(.linear(duration: 1), value: progress)
                     Circle().fill(Color.adaptiveGold.opacity(0.10))
-                        .frame(width: 190, height: 190)
+                        .frame(width: 196, height: 196)
                     Image("LogoMark")
                         .resizable()
                         .scaledToFill()
-                        .frame(width: 120, height: 120)
+                        .frame(width: 124, height: 124)
                         .clipShape(Circle())
                         .overlay(Circle().stroke(Color.adaptiveGold.opacity(0.5), lineWidth: 1.5))
-                        .scaleEffect(running ? scale : 1.0)
-                        .animation(.easeInOut(duration: 4).repeatForever(autoreverses: true), value: running)
+                        .scaleEffect(running && !paused ? scale : 1.0)
+                        .animation(.easeInOut(duration: 4).repeatForever(autoreverses: true), value: running && !paused)
                 }
-                Text(running ? timeString(remaining) : "Krishna Breathing")
-                    .font(.custom("Georgia", size: 26))
+
+                Text(running || paused ? timeString(remaining) : "Krishna Breathing")
+                    .font(.custom("Georgia", size: 28))
                     .foregroundColor(.white)
-                Text(running ? "Breathe in… and let go." : "Calm your mind. Feel His presence.")
+                    .monospacedDigit()
+                Text(sessionSubtitle)
                     .font(.system(size: 13))
                     .foregroundColor(.white.opacity(0.75))
+                    .multilineTextAlignment(.center)
 
-                if !running {
-                    HStack(spacing: 12) {
-                        ForEach([5, 10, 15], id: \.self) { m in
-                            Button("\(m) min") {
+                if !running && !paused {
+                    // Duration chips: 3–30 min
+                    HStack(spacing: 8) {
+                        ForEach(durations, id: \.self) { m in
+                            Button("\(m)") {
                                 minutes = m
                                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                             }
-                            .font(.system(size: 13, weight: .medium))
+                            .font(.system(size: 13, weight: .semibold))
                             .foregroundColor(minutes == m ? Color(red: 30/255, green: 24/255, blue: 14/255) : .white)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 9)
+                            .frame(width: 42, height: 34)
                             .background(Capsule().fill(minutes == m ? Color.adaptiveGold : Color.white.opacity(0.14)))
+                        }
+                    }
+
+                    // Soundscape picker (optional)
+                    VStack(spacing: 8) {
+                        Text(lang.current == .hindi ? "पृष्ठभूमि ध्वनि (वैकल्पिक)" : "Soundscape (optional)")
+                            .font(.system(size: 11, weight: .medium))
+                            .tracking(1)
+                            .foregroundColor(.white.opacity(0.65))
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 8) {
+                                soundChip(nil, label: lang.current == .hindi ? "कोई नहीं" : "None")
+                                ForEach(AmbientSound.all) { s in
+                                    soundChip(s, label: s.title(for: lang.current))
+                                }
+                            }
+                            .padding(.horizontal, 20)
                         }
                     }
                 }
 
-                Button {
-                    if running { stop() } else { start() }
-                } label: {
-                    Image(running ? "IconPause" : "IconPlay")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 28, height: 28)
-                        .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
-                        .frame(width: 68, height: 68)
-                        .background(Circle().fill(Color.adaptiveGold))
-                        .shadow(color: Color.adaptiveGold.opacity(0.4), radius: 12, y: 4)
+                // Play / Pause / Resume / Restart controls
+                HStack(spacing: 26) {
+                    if running || paused {
+                        // Restart
+                        Button { restart() } label: {
+                            Image(systemName: "arrow.counterclockwise")
+                                .font(.system(size: 18, weight: .semibold))
+                                .foregroundColor(.white)
+                                .frame(width: 50, height: 50)
+                                .background(Circle().fill(Color.white.opacity(0.14)))
+                        }
+                        .buttonStyle(SmoothPressStyle())
+                        .accessibilityLabel(lang.current == .hindi ? "फिर से शुरू करें" : "Restart session")
+                    }
+
+                    // Main button: Start → Pause → Resume
+                    Button {
+                        if running && !paused { pause() } else { start() }
+                    } label: {
+                        Image(running && !paused ? "IconPause" : "IconPlay")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 28, height: 28)
+                            .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                            .frame(width: 72, height: 72)
+                            .background(Circle().fill(Color.adaptiveGold))
+                            .shadow(color: Color.adaptiveGold.opacity(0.4), radius: 12, y: 4)
+                    }
+                    .buttonStyle(SmoothPressStyle())
+                    .accessibilityLabel(!running
+                        ? (lang.current == .hindi ? "ध्यान शुरू करें" : "Start meditation")
+                        : (paused
+                            ? (lang.current == .hindi ? "ध्यान जारी रखें" : "Resume meditation")
+                            : (lang.current == .hindi ? "रोकें" : "Pause meditation")))
+
+                    if running || paused {
+                        // End session
+                        Button { endSession() } label: {
+                            Image(systemName: "xmark")
+                                .font(.system(size: 16, weight: .semibold))
+                                .foregroundColor(.white)
+                                .frame(width: 50, height: 50)
+                                .background(Circle().fill(Color.white.opacity(0.14)))
+                        }
+                        .buttonStyle(SmoothPressStyle())
+                        .accessibilityLabel(lang.current == .hindi ? "सत्र समाप्त करें" : "End session")
+                    }
                 }
-                .buttonStyle(SmoothPressStyle())
                 Spacer()
             }
+
+            // Completion overlay
+            if showComplete {
+                completionOverlay
+            }
         }
-        .onReceive(timer) { _ in
-            guard running else { return }
+        .onAppear { configureTimer() }
+        .onDisappear { timer?.invalidate(); if audio.current != nil && running { audio.pause() } }
+    }
+
+    private var sessionSubtitle: String {
+        if showComplete {
+            return lang.current == .hindi ? "सत्र पूर्ण — शांति तुम्हारे साथ है।" : "Session complete — peace goes with you."
+        }
+        if running && !paused {
+            return lang.current == .hindi ? "साँस लो… और छोड़ दो।" : "Breathe in… and let go."
+        }
+        if paused {
+            return lang.current == .hindi ? "रुका हुआ — जब तैयार हो, जारी रखो।" : "Paused — continue whenever you're ready."
+        }
+        return lang.current == .hindi ? "मन शांत करो। उनकी उपस्थिति महसूस करो।" : "Calm your mind. Feel His presence."
+    }
+
+    private func soundChip(_ s: AmbientSound?, label: String) -> some View {
+        let isSelected = s?.id == selectedSound?.id
+        return Button {
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            selectedSound = s
+        } label: {
+            HStack(spacing: 5) {
+                if let s {
+                    if s.isPro && !PaywallStore.shared.isPro {
+                        Image(systemName: "lock.fill").font(.system(size: 9, weight: .bold))
+                    }
+                }
+                Text(label).font(.system(size: 12, weight: .medium))
+            }
+            .foregroundColor(isSelected ? Color(red: 30/255, green: 24/255, blue: 14/255) : .white)
+            .padding(.horizontal, 13)
+            .padding(.vertical, 8)
+            .background(Capsule().fill(isSelected ? Color.adaptiveGold : Color.white.opacity(0.12)))
+        }
+        .buttonStyle(SmoothPressStyle())
+        .accessibilityLabel("\(label) soundscape")
+    }
+
+    private var completionOverlay: some View {
+        VStack(spacing: 14) {
+            Image("IconLotus")
+                .resizable().scaledToFit()
+                .frame(width: 44, height: 44)
+                .foregroundColor(.adaptiveGold)
+            Text(lang.current == .hindi ? "सत्र पूर्ण 🪷" : "Session complete 🪷")
+                .font(.custom("Georgia", size: 24))
+                .foregroundColor(.white)
+            Text(lang.current == .hindi
+                 ? "\(sessionTotal / 60) मिनट शांति। कृष्ण की ओर एक कदम और।"
+                 : "\(sessionTotal / 60) minutes of stillness. One more step with Krishna.")
+                .font(.system(size: 13))
+                .foregroundColor(.white.opacity(0.8))
+                .multilineTextAlignment(.center)
+            Button {
+                withAnimation { showComplete = false }
+            } label: {
+                Text(lang.current == .hindi ? "धन्यवाद" : "Thank you")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                    .padding(.horizontal, 26)
+                    .padding(.vertical, 11)
+                    .background(Capsule().fill(Color.adaptiveGold))
+            }
+            .buttonStyle(SmoothPressStyle())
+        }
+        .padding(28)
+        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Color(red: 12/255, green: 20/255, blue: 34/255).opacity(0.94)))
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(Color.adaptiveGold.opacity(0.4), lineWidth: 1))
+        .padding(30)
+    }
+
+    private func configureTimer() {
+        timer?.invalidate()
+        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
+            guard running, !paused else { return }
             remaining -= 1
-            if remaining <= 0 { stop(); UINotificationFeedbackGenerator().notificationOccurred(.success) }
+            if remaining <= 0 { complete() }
         }
     }
 
     private func start() {
-        remaining = minutes * 60
+        // Pro gate for locked soundscapes
+        if let s = selectedSound, s.isPro && !PaywallStore.shared.isPro {
+            PaywallStore.shared.requestPaywall(reason: .proSound)
+            return
+        }
+        sessionTotal = minutes * 60
+        remaining = sessionTotal
         running = true
+        paused = false
         scale = 1.12
+        configureTimer()
+        if let s = selectedSound { audio.play(s) }
     }
-    private func stop() {
-        running = false
+
+    /// TRUE pause: keeps remaining time, pauses soundscape + breathing
+    private func pause() {
+        paused = true
         scale = 1.0
-        AppStore.shared.profile.meditations += 1
+        if audio.current != nil { audio.pause() }
     }
+
+    private func restart() {
+        remaining = sessionTotal
+        paused = false
+        scale = 1.12
+        if let s = selectedSound, audio.current?.id != s.id { audio.play(s) }
+        else if selectedSound != nil { audio.resume() }
+    }
+
+    private func endSession() {
+        running = false
+        paused = false
+        scale = 1.0
+        audio.stop()
+        timer?.invalidate()
+    }
+
+    private func complete() {
+        running = false
+        paused = false
+        scale = 1.0
+        audio.stop()
+        AppStore.shared.profile.meditations += 1
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        AudioEngine.playCompletionChime()
+        withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) { showComplete = true }
+    }
+
     private func timeString(_ s: Int) -> String {
         String(format: "%d:%02d", s / 60, s % 60)
     }
@@ -299,6 +589,9 @@ struct JournalView: View {
                         Text("What's on your mind today?")
                             .font(.custom("Georgia", size: 18))
                             .foregroundColor(.adaptiveText)
+
+                        // Reflection prompt — one per day, for when words don't come
+                        JournalReflectionPrompt()
 
                         TextEditor(text: $text)
                             .focused($textEditorFocused)
@@ -736,6 +1029,14 @@ struct SettingsScreen: View {
                         settingsRow(icon: "lock.fill", title: loc(.privacy), value: loc(.onDevice))
                     }
 
+                    // App icon — Day / Night variants
+                    settingsGroup(title: lang.current == .hindi ? "ऐप आइकन" : "App Icon") {
+                        HStack(spacing: 12) {
+                            iconOption(name: "Day", iconSet: "AppIconDay", selected: currentIconName != "AppIconNight")
+                            iconOption(name: "Night", iconSet: "AppIconNight", selected: currentIconName == "AppIconNight")
+                        }
+                    }
+
                     // About — single compact footer, no oversized version block
                     VStack(spacing: 6) {
                         Text("🪷")
@@ -757,6 +1058,39 @@ struct SettingsScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
         .toolbar { ToolbarItem(placement: .navigationBarLeading) { NavigationBackButton() } }
+    }
+
+    private var currentIconName: String? {
+        UIApplication.shared.alternateIconName // nil = primary icon
+    }
+
+    private func iconOption(name: String, iconSet: String, selected: Bool) -> some View {
+        Button {
+            guard UIApplication.shared.alternateIconName != (iconSet == "AppIconNight" ? "AppIconNight" : nil) else { return }
+            let target: String? = iconSet == "AppIconNight" ? "AppIconNight" : nil
+            UIApplication.shared.setAlternateIconName(target) { error in
+                if let error { print("Icon change failed: \(error.localizedDescription)") }
+            }
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        } label: {
+            VStack(spacing: 8) {
+                Image(iconSet == "AppIconNight" ? "LogoMark" : "LogoMark")
+                    .resizable().scaledToFill()
+                    .frame(width: 56, height: 56)
+                    .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 13, style: .continuous)
+                        .stroke(selected ? Color.adaptiveGold : Color.adaptiveHairline, lineWidth: selected ? 2 : 1))
+                Text(name)
+                    .font(.system(size: 12, weight: selected ? .semibold : .regular))
+                    .foregroundColor(selected ? .adaptiveGold : .adaptiveText)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 10)
+            .background(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(selected ? Color.adaptiveGold.opacity(0.08) : Color.clear))
+        }
+        .buttonStyle(SmoothPressStyle())
+        .accessibilityLabel("\(name) app icon\(selected ? ", selected" : "")")
     }
 
     private func settingsGroup<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
@@ -792,6 +1126,124 @@ struct SettingsScreen: View {
     }
 }
 
+// MARK: - Verse Search (find by keyword or feeling)
+struct VerseSearchView: View {
+    @ObservedObject private var lang = LanguageManager.shared
+    @State private var query = ""
+    @State private var selected: GitaVerse?
+    @FocusState private var searchFocused: Bool
+
+    // Feeling shortcuts — one tap fills the query
+    private let feelings: [(String, String)] = [
+        ("duty", "duty"), ("fear", "fear"), ("peace", "peace"),
+        ("anger", "anger"), ("mind", "mind"), ("soul", "soul"),
+        ("कर्तव्य", "कर्तव्य"), ("शांति", "शांति"), ("मन", "मन")
+    ]
+
+    private var results: [GitaVerse] { GitaVerses.search(query) }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            // Search field
+            HStack(spacing: 8) {
+                Image("IconSearch").resizable().scaledToFit().frame(width: 15, height: 15).foregroundColor(.adaptiveSecondary)
+                TextField(lang.current == .hindi ? "श्लोक खोजें…" : "Search verses…", text: $query)
+                    .font(.system(size: 15))
+                    .foregroundColor(.adaptiveText)
+                    .focused($searchFocused)
+                    .submitLabel(.search)
+                    .accessibilityLabel("Search verses")
+                if !query.isEmpty {
+                    Button { query = "" } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .font(.system(size: 14))
+                            .foregroundColor(.adaptiveSecondary)
+                    }
+                    .accessibilityLabel("Clear search")
+                }
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.adaptiveCard))
+            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+
+            // Feeling chips (only when no query)
+            if query.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(feelings, id: \.1) { f in
+                            Button {
+                                query = f.1
+                            } label: {
+                                Text(f.0)
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundColor(.adaptiveText)
+                                    .padding(.horizontal, 14)
+                                    .padding(.vertical, 7)
+                                    .background(Capsule().fill(Color.adaptiveCard))
+                                    .overlay(Capsule().stroke(Color.adaptiveHairline, lineWidth: 1))
+                            }
+                            .buttonStyle(SmoothPressStyle())
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                }
+                .padding(.top, 10)
+            }
+
+            // Results
+            ScrollView {
+                LazyVStack(spacing: 10) {
+                    if !query.isEmpty {
+                        if results.isEmpty {
+                            VStack(spacing: 8) {
+                                Text("🪷")
+                                    .font(.system(size: 30))
+                                Text(lang.current == .hindi ? "कुछ नहीं मिला — दूसरा शब्द आज़माएँ" : "Nothing found — try another word")
+                                    .font(.system(size: 14))
+                                    .foregroundColor(.adaptiveSecondary)
+                            }
+                            .padding(.top, 50)
+                        }
+                        ForEach(results, id: \.ref) { v in
+                            Button { selected = v } label: {
+                                VStack(alignment: .leading, spacing: 5) {
+                                    Text(v.ref)
+                                        .font(.system(size: 11, weight: .semibold))
+                                        .tracking(1)
+                                        .foregroundColor(.adaptiveGold)
+                                    Text(lang.current == .hindi ? v.hindi : v.english)
+                                        .font(lang.current == .hindi ? .system(size: 14) : .custom("Georgia", size: 14))
+                                        .foregroundColor(.adaptiveText)
+                                        .lineLimit(2)
+                                        .multilineTextAlignment(.leading)
+                                }
+                                .padding(14)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.adaptiveCard))
+                                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
+                            }
+                            .buttonStyle(SmoothPressStyle())
+                        }
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+                .padding(.bottom, 24)
+            }
+        }
+        .background(Color.adaptiveBackground.ignoresSafeArea())
+        .navigationTitle(lang.current == .hindi ? "खोज" : "Search")
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear { searchFocused = true }
+        .sheet(item: $selected) { v in
+            NavigationStack { DailyVerseView(startVerse: v) }
+        }
+    }
+}
+
 // MARK: - More (menu from home button)
 struct MoreView: View {
     var body: some View {
@@ -807,11 +1259,58 @@ struct MoreView: View {
                 NavigationLink { CommunityView() } label: { Label("Satsang Community", systemImage: "person.2.fill") }
             }
             Section {
+                NavigationLink { VerseSearchView() } label: { Label("Search Verses", systemImage: "magnifyingglass") }
                 NavigationLink { SettingsScreen() } label: { Label("Settings", systemImage: "gearshape.fill") }
             }
         }
         .navigationTitle("More")
     }
+}
+
+// MARK: - Mini-lesson model (story → teaching → reflection)
+struct MiniLesson: Identifiable, Equatable {
+    let id: String
+    let category: String
+    let title: String
+    let minutes: Int
+    let story: String
+    let teaching: String
+    let reflection: String
+
+    static let all: [MiniLesson] = [
+        MiniLesson(id: "gita-101", category: "Gita", title: "What is Bhagavad Gita?", minutes: 5,
+            story: "Two armies stand ready on the field of Kurukshetra. Between them, one chariot halts. Arjuna — the greatest warrior of his age — looks across the field and sees his own teachers, cousins, and friends on the other side. His bow slips from his hand. \"I cannot fight this,\" he says. The mightiest hero of the story begins it broken, confused, and asking for help.",
+            teaching: "The Gita is not a war manual — it is a conversation between a struggling human and divine wisdom, held at the exact moment of collapse. Krishna does not tell Arjuna \"don't feel.\" He walks him through feeling, duty, self, and surrender, one step at a time. That is why it endures: it begins where every real person begins — stuck.",
+            reflection: "What is your 'Kurukshetra' right now — the situation where you feel frozen between what you must do and what you feel?"),
+        MiniLesson(id: "detachment", category: "Life", title: "Detachment in Daily Life", minutes: 7,
+            story: "A farmer once asked a sage why his crops failed though he worked harder than anyone. The sage said: \"You water them like a servant anxious about payment. Water them like a gardener who loves the work.\" The farmer kept farming — but the terror left his hands. His harvest didn't change that season. His sleep did.",
+            teaching: "Detachment is not caring less — it is releasing your grip on outcomes so your hands are free to do the work well. Krishna's formula: full effort, released result. The anxious farmer and the peaceful farmer do identical tasks; only one of them is also at peace.",
+            reflection: "Where are you gripping an outcome so tightly that it is spoiling the work — and your sleep?"),
+        MiniLesson(id: "fear", category: "Mind", title: "Overcoming Fear", minutes: 6,
+            story: "When Arjuna finally asks Krishna to show His true form, he trembles — and asks for grace. Krishna shows him. But notice what Krishna says first: \"Fear not.\" Even the divine, when revealing something immense, begins by steadying the heart of the one watching. Fear is treated as natural, not shameful.",
+            teaching: "The Gita never says the fearless feel nothing. It says the divine nature begins with fearlessness (16.1) — a quality you build, rep by rep, like strength. Every small brave act is one repetition. Fear shrinks when walked toward, never when waited out.",
+            reflection: "What is the smallest brave step you have been postponing — and what would 'one rep' of it look like today?"),
+        MiniLesson(id: "faith", category: "Relations", title: "The Power of Faith", minutes: 5,
+            story: "Krishna lists four kinds of people who come to Him: the suffering, the curious, the seeker of wealth, and the wise (7.16). He then calls all four \"good.\" Not one is rejected for having a mixed or desperate motive. Even faith that begins broken is welcomed.",
+            teaching: "Faith is not the absence of doubt — it is the willingness to walk with the doubt in your pocket. Krishna treats faith as an engine, not a certificate: whatever brings you honestly toward the good is already holy ground.",
+            reflection: "Have you been waiting to feel 'pure enough' to begin? What would beginning with mixed motives look like?"),
+        MiniLesson(id: "mindful", category: "Life", title: "Mindful Living", minutes: 4,
+            story: "Krishna describes the yogi as a lamp in a windless place — steady, not because the lamp fights the wind, but because the place has been chosen well (6.19). The lamp's stillness is not willpower. It is environment plus practice.",
+            teaching: "Mindfulness is less about forcing attention and more about choosing your winds. Phone placement, morning inputs, who you speak to first — these are the 'place' your lamp burns in. Arrange the room, and the flame steadies itself.",
+            reflection: "Which 'wind' disturbs your flame most days — and can you remove it by one notch this week?"),
+        MiniLesson(id: "dharma", category: "Gita", title: "Dharma & Duty", minutes: 8,
+            story: "Arjuna's final objection is subtle: \"Better to die than kill my teachers.\" Krishna answers with the hardest teaching in the Gita: refusing your own duty because it is painful is still refusal. Your dharma is not chosen by comfort; it is assigned by who you are and where you stand.",
+            teaching: "Dharma is not \"whatever feels right\" — it is \"what is mine to do.\" Krishna's standard: better your own path done imperfectly than another's done perfectly (18.47). The question is never \"is this easy?\" but \"is this mine?\"",
+            reflection: "What duty are you avoiding right now because it is heavy — and is it actually yours to carry?"),
+        MiniLesson(id: "peace", category: "Mind", title: "Finding Inner Peace", minutes: 5,
+            story: "Near the end, Krishna gives His simplest recipe: give Me your mind, your heart, your offerings — \"and you will come to Me. Do not grieve\" (18.65). The whole path, in one sentence, offered at the end of the loudest chapter of the story.",
+            teaching: "Peace, in the Gita, is not an achievement ladder — it is a return road. You do not climb to it; you walk back to it, daily, by remembrance. This is why two quiet minutes work better than a perfect week of self-improvement.",
+            reflection: "What is your shortest route back to peace when the day goes wrong — and can you make it a ritual?"),
+        MiniLesson(id: "compassion", category: "Relations", title: "Living with Compassion", minutes: 6,
+            story: "Krishna's portrait of His dearest devotee begins with: \"Hating none, friendly and compassionate to all\" (12.13). Before discipline, before knowledge, before sacrifice — the first sign on the door is goodwill toward every living being.",
+            teaching: "Compassion in the Gita is not a mood — it is a discipline of sight: the practice of seeing yourself in others (6.32). When you look at someone difficult and find the part of you that could become them, conflict loses its fuel.",
+            reflection: "Think of the person who irritates you most. What fear of yours do they touch? That's where compassion starts.")
+    ]
 }
 
 // MARK: - Learn & Grow (card list with filter chips)
@@ -821,19 +1320,8 @@ struct LearnView: View {
     private let categories = ["All", "Gita", "Life", "Mind", "Relations"]
     @State private var selectedCategory = "All"
 
-    private let items: [(category: String, title: String, minutes: Int)] = [
-        ("Gita", "What is Bhagavad Gita?", 5),
-        ("Life", "Detachment in Daily Life", 7),
-        ("Mind", "Overcoming Fear", 6),
-        ("Relations", "The Power of Faith", 5),
-        ("Life", "Mindful Living", 4),
-        ("Gita", "Dharma & Duty", 8),
-        ("Mind", "Finding Inner Peace", 5),
-        ("Relations", "Living with Compassion", 6)
-    ]
-
-    private var filteredItems: [(category: String, title: String, minutes: Int)] {
-        selectedCategory == "All" ? items : items.filter { $0.category == selectedCategory }
+    private var filteredItems: [MiniLesson] {
+        selectedCategory == "All" ? MiniLesson.all : MiniLesson.all.filter { $0.category == selectedCategory }
     }
 
     var body: some View {
@@ -873,8 +1361,11 @@ struct LearnView: View {
                 // Card list
                 ScrollView {
                     LazyVStack(spacing: 12) {
-                        ForEach(filteredItems, id: \.title) { item in
-                            LearnCard(title: item.title, category: item.category, minutes: item.minutes)
+                        ForEach(filteredItems) { lesson in
+                            NavigationLink { LessonDetailView(lesson: lesson) } label: {
+                                LearnCard(title: lesson.title, category: lesson.category, minutes: lesson.minutes)
+                            }
+                            .buttonStyle(SmoothPressStyle())
                         }
                     }
                     .padding(.horizontal, 16)
@@ -884,6 +1375,97 @@ struct LearnView: View {
         }
         .navigationTitle("Learn & Grow")
         .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+// MARK: - Lesson detail (story → teaching → reflection)
+struct LessonDetailView: View {
+    let lesson: MiniLesson
+    @ObservedObject private var lang = LanguageManager.shared
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                // Header
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(lesson.category.uppercased())
+                        .font(.system(size: 11, weight: .semibold))
+                        .tracking(2)
+                        .foregroundColor(.adaptiveGold)
+                    Text(lesson.title)
+                        .font(.custom("Georgia", size: 26).bold())
+                        .foregroundColor(.adaptiveText)
+                    Text("\(lesson.minutes) min · \(lang.current == .hindi ? "छोटा पाठ" : "mini-lesson")")
+                        .font(.system(size: 12))
+                        .foregroundColor(.adaptiveSecondary)
+                }
+                .padding(.top, 6)
+
+                lessonSection(number: "1",
+                              title: lang.current == .hindi ? "कहानी" : "The Story",
+                              text: lesson.story)
+
+                lessonSection(number: "2",
+                              title: lang.current == .hindi ? "शिक्षा" : "The Teaching",
+                              text: lesson.teaching)
+
+                // Reflection: gold card, feels like a personal question
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 8) {
+                        Image("IconLotus").resizable().scaledToFit().frame(width: 15, height: 15).foregroundColor(.adaptiveGold)
+                        Text(lang.current == .hindi ? "मंथन" : "Reflect")
+                            .font(.system(size: 12, weight: .semibold))
+                            .tracking(1.5)
+                            .foregroundColor(.adaptiveGold)
+                    }
+                    Text(lesson.reflection)
+                        .font(.custom("Georgia", size: 16).italic())
+                        .lineSpacing(5)
+                        .foregroundColor(.adaptiveText)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Color.adaptiveGold.opacity(0.09)))
+                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Color.adaptiveGold.opacity(0.25), lineWidth: 1))
+
+                Text(lang.current == .hindi
+                     ? "इस पर आज भर दिन सोचो — उत्तर जल्दी नहीं, सच्चा चाहिए।"
+                     : "Carry this question with you today. The honest answer matters more than the quick one.")
+                    .font(.system(size: 12))
+                    .foregroundColor(.adaptiveSecondary)
+                    .frame(maxWidth: .infinity)
+                    .multilineTextAlignment(.center)
+                    .padding(.bottom, 24)
+            }
+            .padding(.horizontal, 20)
+        }
+        .background(Color.adaptiveBackground.ignoresSafeArea())
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(true)
+        .toolbar { ToolbarItem(placement: .navigationBarLeading) { NavigationBackButton() } }
+    }
+
+    private func lessonSection(number: String, title: String, text: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Text(number)
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                    .frame(width: 20, height: 20)
+                    .background(Circle().fill(Color.adaptiveGold))
+                Text(title)
+                    .font(.system(size: 12, weight: .semibold))
+                    .tracking(1.5)
+                    .foregroundColor(.adaptiveSecondary)
+            }
+            Text(text)
+                .font(.system(size: 15))
+                .lineSpacing(6)
+                .foregroundColor(.adaptiveText.opacity(0.92))
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 }
 

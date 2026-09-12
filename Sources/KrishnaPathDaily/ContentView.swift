@@ -262,8 +262,10 @@ struct OnboardingFlowView: View {
 struct MainShellView: View {
     @State private var tab = 0
     @State private var showMood = false
+    @State private var milestone: Int?
     @ObservedObject private var lang = LanguageManager.shared
     @ObservedObject private var paywall = PaywallStore.shared
+    @ObservedObject private var store = AppStore.shared
 
     var body: some View {
         TabView(selection: $tab) {
@@ -281,6 +283,91 @@ struct MainShellView: View {
             NavigationStack { PaywallView() }
                 .presentationDetents([.large])
         }
+        // Streak milestone celebration (7/21/30/50/100 days)
+        .onAppear { checkMilestone() }
+        .overlay {
+            if let m = milestone {
+                MilestoneView(days: m) { withAnimation { milestone = nil } }
+                    .transition(.opacity)
+                    .zIndex(10)
+            }
+        }
+    }
+
+    private func checkMilestone() {
+        if let m = store.newMilestone() {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                withAnimation(.easeInOut(duration: 0.35)) { milestone = m }
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
+            }
+        }
+    }
+}
+
+// MARK: - Streak milestone celebration
+struct MilestoneView: View {
+    let days: Int
+    let onDismiss: () -> Void
+    @ObservedObject private var lang = LanguageManager.shared
+    @State private var appeared = false
+
+    private var message: (String, String) {
+        switch days {
+        case 7: return ("A full week of showing up.", "पूरा एक हफ्ता — तुम आए, यही बड़ी बात है।")
+        case 21: return ("21 days — a habit is taking root.", "21 दिन — आदत जड़ें जमा रही है।")
+        case 30: return ("One month of calm. This is who you are now.", "एक महीने की शांति। अब यह तुम्हारी पहचान है।")
+        case 50: return ("50 days. Few reach here — you did.", "50 दिन। यहाँ कम लोग पहुँचते हैं — तुम पहुँचे।")
+        default: return ("100 days of devotion. Krishna is smiling.", "100 दिन की साधना। कृष्ण प्रसन्न हैं।")
+        }
+    }
+
+    var body: some View {
+        ZStack {
+            Color.black.opacity(0.55).ignoresSafeArea()
+                .onTapGesture(perform: onDismiss)
+            VStack(spacing: 16) {
+                Text("🔥")
+                    .font(.system(size: 56))
+                    .scaleEffect(appeared ? 1.0 : 0.3)
+                Text("\(days)")
+                    .font(.custom("Georgia", size: 64).bold())
+                    .foregroundColor(.adaptiveGold)
+                    .scaleEffect(appeared ? 1.0 : 0.5)
+                Text(lang.current == .hindi ? "दिन की बढ़त" : "day streak")
+                    .font(.system(size: 13, weight: .semibold))
+                    .tracking(2)
+                    .foregroundColor(.white.opacity(0.7))
+                Text(lang.current == .hindi ? message.1 : message.0)
+                    .font(.custom("Georgia", size: 17))
+                    .foregroundColor(.white)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 10)
+                Button {
+                    onDismiss()
+                } label: {
+                    Text(lang.current == .hindi ? "आगे बढ़ें 🪷" : "Keep going 🪷")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                        .padding(.horizontal, 30)
+                        .padding(.vertical, 12)
+                        .background(Capsule().fill(Color.adaptiveGold))
+                }
+                .buttonStyle(SmoothPressStyle())
+                .padding(.top, 6)
+            }
+            .padding(32)
+            .background(RoundedRectangle(cornerRadius: 30, style: .continuous)
+                .fill(LinearGradient(colors: [Color(red: 20/255, green: 28/255, blue: 48/255), Color(red: 10/255, green: 16/255, blue: 32/255)], startPoint: .top, endPoint: .bottom)))
+            .overlay(RoundedRectangle(cornerRadius: 30, style: .continuous).stroke(Color.adaptiveGold.opacity(0.5), lineWidth: 1))
+            .shadow(color: .black.opacity(0.4), radius: 30, y: 10)
+            .padding(36)
+            .opacity(appeared ? 1 : 0)
+            .offset(y: appeared ? 0 : 30)
+        }
+        .onAppear {
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.7).delay(0.1)) { appeared = true }
+        }
+        .accessibilityLabel(lang.current == .hindi ? "\(days) दिन की बढ़त पूरी!" : "\(days) day streak milestone!")
     }
 }
 
@@ -336,10 +423,14 @@ struct HomeView: View {
                                     .frame(width: 38, height: 38)
                                     .background(Circle().fill(.ultraThinMaterial))
                             }
+                            .accessibilityLabel("More menu")
                         }
                         .padding(.top, 6)
 
                         quoteCard
+
+                        // Daily Sankalpa — fresh intention every morning
+                        sankalpaCard
 
                         NavigationLink { DailyVerseView() } label: {
                             HStack(spacing: 14) {
@@ -410,6 +501,38 @@ struct HomeView: View {
             .fill(Color(red: 12/255, green: 20/255, blue: 34/255).opacity(0.72)))
         .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous)
             .stroke(Color(red: 0.976, green: 0.905, blue: 0.686).opacity(0.3), lineWidth: 1))
+    }
+
+    // Daily Sankalpa: one small honest intention, deterministic per day
+    private var sankalpaCard: some View {
+        let isHi = lang.current == .hindi
+        let sankalpa = store.todaysSankalpa()
+        return HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "sunrise.fill")
+                .font(.system(size: 18))
+                .foregroundColor(Color.adaptiveGold)
+                .padding(.top, 2)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(isHi ? "आज का संकल्प" : "Today's Sankalpa")
+                    .font(.system(size: 11, weight: .semibold))
+                    .tracking(1.2)
+                    .foregroundColor(Color(red: 0.976, green: 0.905, blue: 0.686))
+                Text(isHi ? sankalpa.hindi : sankalpa.text)
+                    .font(isHi ? .system(size: 14) : .custom("Georgia", size: 14).italic())
+                    .foregroundColor(.white)
+                    .lineSpacing(3)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous)
+            .fill(Color(red: 12/255, green: 20/255, blue: 34/255).opacity(0.55)))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+            .stroke(Color.adaptiveGold.opacity(0.22), lineWidth: 1))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(isHi ? "आज का संकल्प: \(sankalpa.hindi)" : "Today's Sankalpa: \(sankalpa.text)")
     }
 
     private var sixTileGrid: some View {

@@ -114,6 +114,22 @@ final class AudioEngine: NSObject, ObservableObject {
         player?.stop()
         player = nil
     }
+
+    /// Gentle completion bell (synthesized, no asset needed)
+    static func playCompletionChime() {
+        #if !targetEnvironment(simulator)
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback, mode: .default, options: [])
+        try? session.setActive(true)
+        #endif
+        guard let url = Bundle.main.url(forResource: "sound-bells", withExtension: "mp3", subdirectory: "Audio")
+                ?? Bundle.main.url(forResource: "sound-bells", withExtension: "mp3") else { return }
+        let chime = try? AVAudioPlayer(contentsOf: url)
+        chime?.volume = 0.8
+        chime?.play()
+        // Keep it alive long enough to be heard (avoids ARC deallocating mid-play)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 8) { _ = chime }
+    }
 }
 
 // MARK: - Floating "now playing" pill, visible app-wide
