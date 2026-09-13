@@ -130,6 +130,14 @@ struct VerseView: View {
             .offset(x: parallax.offset.width * 0.4, y: parallax.offset.height * 0.4)
             .id(verseIndex)
             .transition(.opacity.combined(with: .offset(y: 10)))
+            .gesture(
+                DragGesture(minimumDistance: 30)
+                    .onEnded { value in
+                        if value.translation.width < -40 { nextVerse() }
+                        else if value.translation.width > 40 { prevVerse() }
+                    }
+            )
+            .accessibilityHint("Swipe left or right for another verse")
 
             Spacer()
 
@@ -174,6 +182,13 @@ struct VerseView: View {
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
         withAnimation(.spring(response: 0.45, dampingFraction: 0.9)) {
             verseIndex = (verseIndex + 1) % verses.count
+        }
+    }
+
+    private func prevVerse() {
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        withAnimation(.spring(response: 0.45, dampingFraction: 0.9)) {
+            verseIndex = (verseIndex - 1 + verses.count) % verses.count
         }
     }
 }

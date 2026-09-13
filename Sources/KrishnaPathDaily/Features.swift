@@ -710,152 +710,19 @@ struct JournalEntryCard: View {
     }
 }
 
-// MARK: - Profile = Krishna sidebar drawer (matches the reference mockup)
+// MARK: - Profile tab = full Settings screen (profile header + all preferences)
 struct ProfileView: View {
-    @ObservedObject private var store = AppStore.shared
     @Binding var tab: Int
-    @State private var path = NavigationPath()
-
-    private let items: [(icon: String, label: String)] = [
-        ("house.fill",          "Home"),
-        ("book.fill",           "Daily Verse"),
-        ("wind",                "Meditation"),
-        ("speaker.wave.2.fill", "Ambient Sounds"),
-        ("sparkles",            "Krishna Guide"),
-        ("square.and.pencil",   "Journal"),
-        ("chart.bar.fill",      "My Progress"),
-        ("graduationcap.fill",  "Learn"),
-        ("person.2.fill",       "Community"),
-        ("gearshape.fill",      "Settings")
-    ]
 
     var body: some View {
-        NavigationStack(path: $path) {
-            ZStack {
-                Color(red: 8/255, green: 16/255, blue: 33/255).ignoresSafeArea()
-
-                HStack(spacing: 0) {
-                    // Krishna art panel (left, like the mockup) — narrower so full labels fit
-                    GeometryReader { geo in
-                        Image("SidebarArt")
-                            .resizable()
-                            .scaledToFill()
-                            .frame(width: min(geo.size.width * 0.38, 300))
-                            .clipped()
-                            .overlay(
-                                LinearGradient(colors: [.clear, Color(red: 8/255, green: 16/255, blue: 33/255).opacity(0.55)],
-                                               startPoint: .center, endPoint: .trailing)
-                            )
-                    }
-                    .frame(maxWidth: .infinity)
-
-                    // Menu panel (right)
-                    VStack(spacing: 0) {
-                        Spacer().frame(height: 34)
-
-                        // Lotus + title
-                        VStack(spacing: 8) {
-                            Image("IconLotus")
-                                .resizable().scaledToFit()
-                                .frame(width: 26, height: 26)
-                                .foregroundColor(Color.adaptiveGold)
-                            Text("Krishna Path")
-                                .font(.custom("Georgia", size: 26))
-                                .foregroundColor(.white)
-                            Text("A  C A L M E R  Y O U")
-                                .font(.system(size: 10, weight: .medium))
-                                .tracking(2.5)
-                                .foregroundColor(.white.opacity(0.75))
-                        }
-                        .padding(.bottom, 14)
-
-                        // Ornament divider
-                        HStack(spacing: 8) {
-                            Rectangle().fill(Color.adaptiveGold.opacity(0.45)).frame(width: 60, height: 0.7)
-                            Image("IconLotus").resizable().scaledToFit().frame(width: 12, height: 12).foregroundColor(Color.adaptiveGold.opacity(0.8))
-                            Rectangle().fill(Color.adaptiveGold.opacity(0.45)).frame(width: 60, height: 0.7)
-                        }
-                        .padding(.bottom, 10)
-
-                        // Nav list (all 10 items fit; compact rows)
-                        ScrollView(showsIndicators: false) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            ForEach(0..<items.count, id: \.self) { i in
-                                Button {
-                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                                    switch i {
-                                    case 0: tab = 0
-                                    case 1: path.append(NavDest.dailyVerse)
-                                    case 2: tab = 1
-                                    case 3: path.append(NavDest.sounds)
-                                    case 4: path.append(NavDest.guide)
-                                    case 5: tab = 2
-                                    case 6: path.append(NavDest.progress)
-                                    case 7: path.append(NavDest.learn)
-                                    case 8: path.append(NavDest.community)
-                                    case 9: path.append(NavDest.settings)
-                                    default: break
-                                    }
-                                } label: {
-                                    HStack(spacing: 12) {
-                                        Image(systemName: items[i].icon)
-                                            .font(.system(size: 17))
-                                            .foregroundColor(Color.adaptiveGold)
-                                            .frame(width: 26)
-                                        Text(items[i].label)
-                                            .font(.custom("Georgia", size: 16))
-                                            .foregroundColor(.white)
-                                            .lineLimit(1)
-                                            .fixedSize(horizontal: true, vertical: false)
-                                        Spacer(minLength: 0)
-                                    }
-                                    .padding(.horizontal, 16)
-                                    .padding(.vertical, 9)
-                                    .contentShape(Rectangle())
-                                }
-                                .buttonStyle(SmoothPressStyle())
-                                .accessibilityLabel("Menu \(items[i].label)")
-                            }
-                        }
-                        .padding(.top, 8)
-                        }
-
-                        Spacer()
-
-                        // Footer quote
-                        VStack(spacing: 10) {
-                            Text("“Be the light, even in darkest times.”")
-                                .font(.custom("Georgia", size: 14).italic())
-                                .foregroundColor(.white.opacity(0.65))
-                                .multilineTextAlignment(.center)
-                            HStack(spacing: 8) {
-                                Rectangle().fill(Color.adaptiveGold.opacity(0.35)).frame(width: 50, height: 0.7)
-                                Image("IconLotus").resizable().scaledToFit().frame(width: 10, height: 10).foregroundColor(Color.adaptiveGold.opacity(0.7))
-                                Rectangle().fill(Color.adaptiveGold.opacity(0.35)).frame(width: 50, height: 0.7)
-                            }
-                        }
-                        .padding(.horizontal, 28)
-                        .padding(.bottom, 24)
-                    }
-                    .frame(maxWidth: .infinity)
-                }
-            }
-            .navigationBarHidden(true)
-            .navigationDestination(for: NavDest.self) { dest in
-                switch dest {
-                case .dailyVerse:    DailyVerseView()
-                case .learn:         LearnView()
-                case .community:     CommunityView()
-                case .settings:      SettingsScreen()
-                case .sounds:        AmbientSoundsView()
-                case .guide:         KrishnaGuideView()
-                case .notifications: NotificationsView()
-                case .progress:      ProgressView2()
-                case .bookmarks:     BookmarksView()
-                }
-            }
+        NavigationStack {
+            SettingsScreen(showsBackButton: false)
         }
     }
+}
+
+private struct SidebarDrawerView: View {
+    var body: some View { EmptyView() }
 }
 
 enum NavDest: Hashable, Identifiable {
@@ -887,8 +754,9 @@ struct BookmarksView: View {
     }
 }
 
-// MARK: - Settings (calm warm list — no stock white Form)
+// MARK: - Settings (also the full Profile tab — hides back button there)
 struct SettingsScreen: View {
+    var showsBackButton: Bool = true
     @ObservedObject private var theme = ThemeManager.shared
     @ObservedObject private var store = AppStore.shared
     @ObservedObject private var manager = NotificationCenterManager.shared
@@ -1057,7 +925,11 @@ struct SettingsScreen: View {
         .navigationTitle(loc(.settings))
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
-        .toolbar { ToolbarItem(placement: .navigationBarLeading) { NavigationBackButton() } }
+        .toolbar {
+            if showsBackButton {
+                ToolbarItem(placement: .navigationBarLeading) { NavigationBackButton() }
+            }
+        }
     }
 
     private var currentIconName: String? {

@@ -17,6 +17,10 @@ extension Color {
     static let peacefulTint = Color.theme(Color(red: 234/255, green: 243/255, blue: 236/255), Color(red: 36/255, green: 54/255, blue: 46/255))
     static let gratefulTint = Color.theme(Color(red: 250/255, green: 243/255, blue: 225/255), Color(red: 64/255, green: 54/255, blue: 32/255))
     static let focusTint    = Color.theme(Color(red: 230/255, green: 242/255, blue: 240/255), Color(red: 34/255, green: 52/255, blue: 52/255))
+    static let lonelyTint   = Color.theme(Color(red: 238/255, green: 242/255, blue: 246/255), Color(red: 42/255, green: 50/255, blue: 62/255))
+    static let hopefulTint  = Color.theme(Color(red: 252/255, green: 246/255, blue: 236/255), Color(red: 70/255, green: 58/255, blue: 34/255))
+    static let overwhelmedTint = Color.theme(Color(red: 242/255, green: 240/255, blue: 246/255), Color(red: 52/255, green: 46/255, blue: 64/255))
+    static let excitedTint  = Color.theme(Color(red: 253/255, green: 240/255, blue: 236/255), Color(red: 72/255, green: 44/255, blue: 34/255))
 }
 
 struct MoodItem: Identifiable, Equatable {
@@ -35,7 +39,11 @@ struct MoodItem: Identifiable, Equatable {
         MoodItem(titleEn: "Lost",     titleHi: "खोया",   iconName: "location.north.circle.fill",   tint: .lostTint),
         MoodItem(titleEn: "Peaceful", titleHi: "शांत",   iconName: "leaf.fill",                    tint: .peacefulTint),
         MoodItem(titleEn: "Grateful", titleHi: "कृतज्ञ", iconName: "sun.max.fill",                 tint: .gratefulTint),
-        MoodItem(titleEn: "Focus",    titleHi: "एकाग्र", iconName: "scope",                        tint: .focusTint)
+        MoodItem(titleEn: "Focus",    titleHi: "एकाग्र", iconName: "scope",                        tint: .focusTint),
+        MoodItem(titleEn: "Lonely",   titleHi: "अकेला",  iconName: "person.fill.questionmark",     tint: .lonelyTint),
+        MoodItem(titleEn: "Hopeful",  titleHi: "आशावान", iconName: "sparkles",                     tint: .hopefulTint),
+        MoodItem(titleEn: "Overwhelmed", titleHi: "व्याकुल", iconName: "wind",                     tint: .overwhelmedTint),
+        MoodItem(titleEn: "Excited",  titleHi: "उत्साहित", iconName: "party.popper.fill",          tint: .excitedTint)
     ]
 }
 
@@ -119,7 +127,8 @@ struct MoodPickerView: View {
     @ObservedObject private var theme = ThemeManager.shared
 
     let moods: [MoodItem] = MoodItem.all
-    let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: 4)
+    @Environment(\.horizontalSizeClass) private var hSize
+    var columns: [GridItem] { Array(repeating: GridItem(.flexible(), spacing: 12), count: hSize == .regular ? 4 : 3) }
 
     var body: some View {
         ZStack {
@@ -247,9 +256,11 @@ struct MoodPickerView: View {
         let map: [String: String] = [
             "Sad": "sad", "Angry": "angry", "Worried": "worried",
             "Tired": "tired", "Lost": "lost", "Peaceful": "peaceful",
-            "Grateful": "grateful", "Focus": "focus"
+            "Grateful": "grateful", "Focus": "focus",
+            "Lonely": "lost", "Hopeful": "grateful", "Overwhelmed": "worried", "Excited": "grateful"
         ]
-        return Image(map[mood.titleEn] ?? "sad")
+        let name = map[mood.titleEn] ?? "peaceful"
+        return Image(uiImage: UIImage(named: name) ?? UIImage())
             .resizable()
             .scaledToFit()
     }
@@ -273,6 +284,7 @@ struct MoodPickerView: View {
             ForEach(moods) { mood in
                 Button {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    AppStore.shared.logMoodPick(mood.titleEn)
                     withAnimation(.spring(response: 0.5, dampingFraction: 0.92)) { selectedMood = mood }
                 } label: {
                     VStack(spacing: 8) {

@@ -17,5 +17,5 @@ screenshot
 tap ~"Chapter 2 · Verse 71"
 assert_exists ~"Why this matters" timeout:5000
 tap ~"Show commentary"
-assert_exists ~"right to act" timeout:4000
+assert_exists ~"grasping stops" timeout:4000
 screenshot

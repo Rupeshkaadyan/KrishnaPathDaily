@@ -9,16 +9,13 @@ tap ~"Begin with Krishna"
 assert_exists ~"Today's Guidance" timeout:10000
 
 tap ~"Profile"
-assert_exists ~"Menu Settings" timeout:6000
-tap ~"Menu Settings"
 assert_exists ~"Language" timeout:6000
 tap ~"हिन्दी"
 assert_exists ~"भाषा" timeout:6000
 assert_exists ~"सेटिंग्स" timeout:5000
 screenshot
 
-tap ~"Back"
-tap ~"Menu Home"
+tap ~"Home"
 assert_exists ~"होम" timeout:6000
 assert_exists ~"आज का मार्गदर्शन" timeout:6000
 screenshot

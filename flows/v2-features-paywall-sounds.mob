@@ -20,8 +20,6 @@ screenshot
 tap ~"Close"
 
 tap ~"Profile"
-assert_exists ~"Menu Settings" timeout:6000
-tap ~"Menu Settings"
 assert_exists ~"KRISHNA PATH PRO" timeout:6000
 assert_exists ~"Language" timeout:4000
 screenshot

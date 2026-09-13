@@ -1,0 +1,35 @@
+# Verify 12-mood picker + new moods open verses correctly
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Complete onboarding (fresh install shows it)
+assert_exists ~"Skip" timeout:8000
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Begin with Krishna"
+
+# Home appears — English default on this simulator locale
+assert_exists ~"Bhagavad Gita" timeout:15000
+
+screenshot /tmp/kpd-home-top.png
+swipe up
+screenshot /tmp/kpd-home-scrolled.png
+
+# Open the mood picker from Home
+tap ~"Mood Check"
+assert_exists ~"How are you feeling today?" timeout:8000
+
+screenshot /tmp/kpd-picker-12moods.png
+
+# New moods are present — open Lonely
+tap ~"Lonely"
+assert_exists ~"अकेला" timeout:8000
+
+screenshot /tmp/kpd-lonely-verse.png
+
+# Back works, then open Excited (also new)
+tap ~"Back to moods"
+tap ~"Excited"
+assert_exists ~"उत्साहित" timeout:8000
+
+screenshot /tmp/kpd-excited-verse.png

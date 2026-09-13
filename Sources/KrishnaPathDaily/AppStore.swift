@@ -11,6 +11,7 @@ struct UserProfile: Codable, Equatable {
     var freezesAvailable: Int = 1 // streak freeze: 1 forgiveness per week (max 2)
     var lastFreezeGrantDay: String = ""
     var lastMilestone: Int = 0 // highest streak milestone celebrated
+    var moodPicks: [String: Int] = [:] // mood name -> lifetime count (self-knowledge)
 }
 
 // MARK: - Journal entry
@@ -133,6 +134,11 @@ final class AppStore: ObservableObject {
     func addJournal(_ entry: JournalEntry) {
         journal.insert(entry, at: 0)
         profile.reflections = journal.count
+    }
+
+    /// Track which feelings the user checks — powers mood-history insight later.
+    func logMoodPick(_ mood: String) {
+        profile.moodPicks[mood, default: 0] += 1
     }
 
     func toggleSaved(_ ref: String) {

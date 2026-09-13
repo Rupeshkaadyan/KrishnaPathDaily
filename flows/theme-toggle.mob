@@ -18,11 +18,12 @@ tap ~"Meditate"
 tap ~"Journal"
 tap ~"Profile"
 
-# Profile shows the Krishna sidebar drawer
-assert_exists ~"Menu Settings" timeout:5000
+# Profile tab now IS the full Settings screen
+assert_exists ~"Appearance" timeout:5000
+assert_exists ~"Language" timeout:3000
 
-# Return Home using the sidebar's own Home entry (unique "Menu Home" label)
-tap ~"Menu Home"
+# Return Home via the Home tab
+tap ~"Home"
 
 assert_exists ~"Today's Guidance" timeout:5000
 
