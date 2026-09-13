@@ -6,19 +6,22 @@ struct UserProfile: Codable, Equatable {
     enum CodingKeys: String, CodingKey {
         case name, streakDays, reflections, meditations, onboarded, lastOpenDay
         case freezesAvailable, lastFreezeGrantDay, lastMilestone, moodPicks
-        case collections, lastKarmaDoneDay, textScale
+        case collections, lastKarmaDoneDay, textScale, moodLogByDay, meditationsByDay
     }
 
     init(name: String = "Seeker", streakDays: Int = 0, reflections: Int = 0, meditations: Int = 0,
          onboarded: Bool = false, lastOpenDay: String = "", freezesAvailable: Int = 1,
          lastFreezeGrantDay: String = "", lastMilestone: Int = 0, moodPicks: [String: Int] = [:],
-         collections: [String: [String]] = [:], lastKarmaDoneDay: String = "", textScale: Double = 1.0) {
+         collections: [String: [String]] = [:], lastKarmaDoneDay: String = "", textScale: Double = 1.0,
+         moodLogByDay: [String: [String]] = [:], meditationsByDay: [String: Int] = [:]) {
         self.name = name; self.streakDays = streakDays; self.reflections = reflections
         self.meditations = meditations; self.onboarded = onboarded; self.lastOpenDay = lastOpenDay
         self.freezesAvailable = freezesAvailable; self.lastFreezeGrantDay = lastFreezeGrantDay
         self.lastMilestone = lastMilestone; self.moodPicks = moodPicks
         self.collections = collections; self.lastKarmaDoneDay = lastKarmaDoneDay
         self.textScale = textScale
+        self.moodLogByDay = moodLogByDay
+        self.meditationsByDay = meditationsByDay
     }
 
     init(from decoder: Decoder) throws {
@@ -36,6 +39,8 @@ struct UserProfile: Codable, Equatable {
         collections = try c.decodeIfPresent([String: [String]].self, forKey: .collections) ?? [:]
         lastKarmaDoneDay = try c.decodeIfPresent(String.self, forKey: .lastKarmaDoneDay) ?? ""
         textScale = try c.decodeIfPresent(Double.self, forKey: .textScale) ?? 1.0
+        moodLogByDay = try c.decodeIfPresent([String: [String]].self, forKey: .moodLogByDay) ?? [:]
+        meditationsByDay = try c.decodeIfPresent([String: Int].self, forKey: .meditationsByDay) ?? [:]
     }
     var name: String
     var streakDays: Int = 0
@@ -50,6 +55,8 @@ struct UserProfile: Codable, Equatable {
     var collections: [String: [String]] = [:] // name -> [verse ref]
     var lastKarmaDoneDay: String = "" // yyyy-mm-dd — today's karma task completed
     var textScale: Double = 1.0 // user text-size preference: 0.9 / 1.0 / 1.15 / 1.3
+    var moodLogByDay: [String: [String]] = [:] // yyyy-mm-dd -> moods picked that day (weekly report)
+    var meditationsByDay: [String: Int] = [:] // yyyy-mm-dd -> sessions completed (weekly report)
 }
 
 // MARK: - Daily karma task (one tiny real-world action per day)
@@ -206,9 +213,74 @@ final class AppStore: ObservableObject {
         profile.reflections = journal.count
     }
 
-    /// Track which feelings the user checks — powers mood-history insight later.
+    /// Track which feelings the user checks — lifetime counts + per-day log for the weekly report.
     func logMoodPick(_ mood: String) {
         profile.moodPicks[mood, default: 0] += 1
+        let fmt = DateFormatter()
+        fmt.dateFormat = "yyyy-MM-dd"
+        let day = fmt.string(from: Date())
+        profile.moodLogByDay[day, default: []].append(mood)
+        // keep only the last 35 days
+        if profile.moodLogByDay.count > 35 {
+            let keep = profile.moodLogByDay.sorted { $0.key > $1.key }.prefix(35).map { ($0.key, $0.value) }
+            profile.moodLogByDay = Dictionary(keep, uniquingKeysWith: { a, _ in a })
+        }
+    }
+
+    /// Called when a meditation session completes.
+    func logMeditation() {
+        profile.meditations += 1
+        let fmt = DateFormatter()
+        fmt.dateFormat = "yyyy-MM-dd"
+        let day = fmt.string(from: Date())
+        profile.meditationsByDay[day, default: 0] += 1
+        if profile.meditationsByDay.count > 35 {
+            let keep = profile.meditationsByDay.sorted { $0.key > $1.key }.prefix(35).map { ($0.key, $0.value) }
+            profile.meditationsByDay = Dictionary(keep, uniquingKeysWith: { a, _ in a })
+        }
+    }
+
+    // MARK: Weekly reflection report
+
+    struct WeeklyReport: Equatable {
+        let totalPicks: Int
+        let topMood: String?
+        let perDay: [Int]      // 7 values, oldest -> today
+        let meditationCount: Int
+        let reflectionCount: Int
+    }
+
+    /// Last 7 days including today.
+    func weeklyReport() -> WeeklyReport {
+        let fmt = DateFormatter()
+        fmt.dateFormat = "yyyy-MM-dd"
+        let cal = Calendar.current
+        var perDay: [Int] = []
+        var all: [String] = []
+        for offset in stride(from: 6, through: 0, by: -1) {
+            let day = fmt.string(from: cal.date(byAdding: .day, value: -offset, to: Date())!)
+            let moods = profile.moodLogByDay[day] ?? []
+            perDay.append(moods.count)
+            all.append(contentsOf: moods)
+        }
+        var top: String?
+        if !all.isEmpty {
+            let counts = Dictionary(grouping: all, by: { $0 }).mapValues(\.count)
+            top = counts.max { $0.value < $1.value }?.key
+        }
+        // meditations this week: counted from daily log too
+        var medThisWeek = 0
+        for offset in stride(from: 6, through: 0, by: -1) {
+            let day = fmt.string(from: cal.date(byAdding: .day, value: -offset, to: Date())!)
+            medThisWeek += profile.meditationsByDay[day] ?? 0
+        }
+        let reflectionsThisWeek = journal.filter { entry in
+            guard let d = cal.dateInterval(of: .day, for: entry.date)?.start else { return false }
+            return cal.dateInterval(of: .day, for: Date())!.contains(d) ||
+                   (cal.dateComponents([.day], from: entry.date, to: Date()).day ?? 99) < 7
+        }.count
+        return WeeklyReport(totalPicks: all.count, topMood: top, perDay: perDay,
+                            meditationCount: medThisWeek, reflectionCount: reflectionsThisWeek)
     }
 
     func toggleSaved(_ ref: String, text: String? = nil) {

@@ -20,145 +20,187 @@ struct VerseProvider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<VerseEntry>) -> Void) {
         let now = Date()
         let entry = VerseEntry(date: now, verse: verseOfTheDay(now))
-        // Reload shortly after local midnight so the new day's verse lands.
         let nextMidnight = Calendar.current.startOfDay(for: now).addingTimeInterval(86_400 + 120)
         completion(Timeline(entries: [entry], policy: .after(nextMidnight)))
+    }
+}
+
+// MARK: - Shared widget palette (day parchment / night navy — mirrors the app)
+struct WidgetTheme {
+    let bgTop: Color, bgBottom: Color
+    let text: Color, secondary: Color, gold: Color
+    let isDark: Bool
+
+    static func theme(_ scheme: ColorScheme) -> WidgetTheme {
+        scheme == .dark
+            ? WidgetTheme(bgTop: Color(red: 13/255, green: 20/255, blue: 38/255),
+                          bgBottom: Color(red: 24/255, green: 33/255, blue: 56/255),
+                          text: Color(red: 0.94, green: 0.91, blue: 0.85),
+                          secondary: Color(red: 0.94, green: 0.91, blue: 0.85).opacity(0.62),
+                          gold: Color(red: 224/255, green: 184/255, blue: 110/255),
+                          isDark: true)
+            : WidgetTheme(bgTop: Color(red: 0.976, green: 0.961, blue: 0.918),
+                          bgBottom: Color(red: 0.949, green: 0.925, blue: 0.859),
+                          text: Color(red: 0.173, green: 0.157, blue: 0.145),
+                          secondary: Color(red: 0.42, green: 0.38, blue: 0.33),
+                          gold: Color(red: 0.62, green: 0.45, blue: 0.16),
+                          isDark: false)
+    }
+}
+
+// Tiny drawn lotus (self-contained — no asset dependency)
+struct MiniLotus: Shape {
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        let w = rect.width, h = rect.height, cx = w / 2
+        // center petal
+        p.move(to: CGPoint(x: cx, y: 0))
+        p.addQuadCurve(to: CGPoint(x: cx, y: h), control: CGPoint(x: cx + w * 0.34, y: h * 0.55))
+        p.addQuadCurve(to: CGPoint(x: cx, y: 0), control: CGPoint(x: cx - w * 0.34, y: h * 0.55))
+        // side petals
+        p.move(to: CGPoint(x: cx, y: h * 0.25))
+        p.addQuadCurve(to: CGPoint(x: w * 0.06, y: h), control: CGPoint(x: w * 0.02, y: h * 0.45))
+        p.addQuadCurve(to: CGPoint(x: cx, y: h * 0.25), control: CGPoint(x: w * 0.3, y: h * 0.9))
+        p.move(to: CGPoint(x: cx, y: h * 0.25))
+        p.addQuadCurve(to: CGPoint(x: w * 0.94, y: h), control: CGPoint(x: w * 0.98, y: h * 0.45))
+        p.addQuadCurve(to: CGPoint(x: cx, y: h * 0.25), control: CGPoint(x: w * 0.7, y: h * 0.9))
+        return p
     }
 }
 
 // MARK: - Widget view
 struct VerseEntryView: View {
     @Environment(\.widgetFamily) private var family
+    @Environment(\.colorScheme) private var scheme
     let entry: VerseEntry
 
     private var v: GitaVerse { entry.verse }
+    private var t: WidgetTheme { WidgetTheme.theme(scheme) }
 
     var body: some View {
         content
-            .widgetBackground()
+            .widgetBackground(t)
+            .widgetURL(URL(string: "kpd://verse"))
+    }
+
+    // "Chapter 2 · Verse 47" -> "2.47"
+    private var shortRef: String {
+        let parts = v.ref.split(whereSeparator: { !$0.isNumber })
+        return parts.isEmpty ? v.ref : parts.map(String.init).joined(separator: ".")
     }
 
     @ViewBuilder
     private var content: some View {
         switch family {
+        case .systemSmall:
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(spacing: 4) {
+                    MiniLotus().fill(t.gold).frame(width: 12, height: 11)
+                    Text(shortRef)
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundColor(t.gold)
+                    Spacer()
+                    Text("DAILY")
+                        .font(.system(size: 8, weight: .bold))
+                        .tracking(1.2)
+                        .foregroundColor(t.secondary)
+                }
+                Rectangle().fill(t.gold.opacity(0.4)).frame(height: 0.8).padding(.vertical, 7)
+                Text(v.english)
+                    .font(.custom("Georgia", size: 14).italic())
+                    .foregroundColor(t.text)
+                    .lineLimit(5)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 4)
+                HStack(spacing: 4) {
+                    Rectangle().fill(t.gold.opacity(0.5)).frame(width: 10, height: 0.8)
+                    Text("Krishna Path Daily")
+                        .font(.system(size: 9, weight: .semibold))
+                        .foregroundColor(t.secondary)
+                }
+            }
+            .padding(2)
+
+        case .systemMedium:
+            HStack(alignment: .top, spacing: 13) {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 5) {
+                        MiniLotus().fill(t.gold).frame(width: 13, height: 12)
+                        Text(v.ref.replacingOccurrences(of: "Chapter ", with: "Ch. "))
+                            .font(.system(size: 11, weight: .bold))
+                            .foregroundColor(t.gold)
+                    }
+                    Rectangle().fill(t.gold.opacity(0.4)).frame(width: 30, height: 0.8)
+                    Text(v.english)
+                        .font(.custom("Georgia", size: 14).italic())
+                        .foregroundColor(t.text)
+                        .lineLimit(4)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Rectangle().fill(t.gold.opacity(0.35)).frame(width: 0.8)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("हिन्दी")
+                        .font(.system(size: 9, weight: .bold))
+                        .tracking(1)
+                        .foregroundColor(t.secondary)
+                    Text(v.hindi)
+                        .font(.system(size: 13.5))
+                        .foregroundColor(t.text.opacity(0.92))
+                        .lineLimit(7)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(width: 122, alignment: .leading)
+            }
+
         case .accessoryCircular:
             ZStack {
-                Circle().stroke(gold.opacity(0.5), lineWidth: 1)
-                VStack(spacing: 1) {
-                    Text("🪷").font(.system(size: 11))
+                Circle().stroke(t.gold.opacity(0.55), lineWidth: 1.2)
+                VStack(spacing: 1.5) {
+                    MiniLotus().fill(t.gold).frame(width: 15, height: 13)
                     Text(shortRef)
-                        .font(.system(size: 8, weight: .semibold))
-                        .foregroundColor(gold)
+                        .font(.system(size: 9, weight: .bold))
+                        .foregroundColor(t.text)
                         .minimumScaleFactor(0.7)
                         .lineLimit(1)
                 }
             }
-        case .accessoryRectangular:
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 3) {
-                    Text("🪷").font(.system(size: 9))
+
+        case .accessoryInline:
+            // Single text slot on the Lock Screen
+            Text("🪷 \(shortRef) · \(v.english)")
+                .font(.system(size: 13).italic())
+                .lineLimit(1)
+
+        default: // accessoryRectangular + anything new
+            VStack(alignment: .leading, spacing: 2.5) {
+                HStack(spacing: 4) {
+                    MiniLotus().fill(t.gold).frame(width: 11, height: 10)
                     Text(v.ref.replacingOccurrences(of: "Chapter ", with: "Ch. "))
-                        .font(.system(size: 10, weight: .semibold))
-                        .foregroundColor(gold)
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundColor(t.gold)
                 }
                 Text(v.english)
-                    .font(.custom("Georgia", size: 12).italic())
+                    .font(.custom("Georgia", size: 12.5).italic())
                     .lineLimit(3)
                     .multilineTextAlignment(.leading)
             }
-        case .systemSmall:
-            VStack(alignment: .leading, spacing: 6) {
-                HStack(spacing: 4) {
-                    Text("🪷")
-                        .font(.system(size: 10))
-                    Text(v.ref.replacingOccurrences(of: "Chapter ", with: "Ch. "))
-                        .font(.system(size: 10, weight: .semibold))
-                        .foregroundColor(gold)
-                    Spacer()
-                    Text("🪷")
-                        .font(.system(size: 9))
-                        .opacity(0.5)
-                }
-                Spacer(minLength: 2)
-                // Soft ornament line above the verse
-                Rectangle()
-                    .fill(gold.opacity(0.35))
-                    .frame(width: 26, height: 1)
-                    .padding(.bottom, 4)
-                Text(v.english)
-                    .font(.custom("Georgia", size: 13).italic())
-                    .foregroundColor(cream)
-                    .lineLimit(5)
-                    .multilineTextAlignment(.leading)
-                Spacer(minLength: 2)
-                HStack(spacing: 4) {
-                    Rectangle().fill(gold.opacity(0.4)).frame(width: 12, height: 0.7)
-                    Text("Krishna Path Daily")
-                        .font(.system(size: 9, weight: .semibold))
-                        .foregroundColor(cream.opacity(0.55))
-                }
-            }
-        default: // systemMedium
-            HStack(alignment: .top, spacing: 12) {
-                VStack(alignment: .leading, spacing: 5) {
-                    HStack(spacing: 4) {
-                        Text("🪷")
-                            .font(.system(size: 11))
-                        Text(v.ref.replacingOccurrences(of: "Chapter ", with: "Ch. "))
-                            .font(.system(size: 11, weight: .semibold))
-                            .foregroundColor(gold)
-                    }
-                    Rectangle()
-                        .fill(gold.opacity(0.35))
-                        .frame(width: 30, height: 1)
-                        .padding(.top, 2)
-                    Text(v.english)
-                        .font(.custom("Georgia", size: 14).italic())
-                        .foregroundColor(cream)
-                        .lineLimit(4)
-                        .multilineTextAlignment(.leading)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                Divider()
-                    .overlay(gold.opacity(0.35))
-                Text(v.hindi)
-                    .font(.system(size: 11))
-                    .foregroundColor(cream.opacity(0.85))
-                    .lineLimit(6)
-                    .multilineTextAlignment(.leading)
-                    .frame(width: 118, alignment: .leading)
-            }
         }
-    }
-
-    private let gold = Color(red: 224/255, green: 184/255, blue: 110/255)
-    private let cream = Color(red: 0.94, green: 0.91, blue: 0.85)
-
-    // "Chapter 2 · Verse 47" -> "2.47" for tiny Lock Screen layout
-    private var shortRef: String {
-        let nums = v.ref.compactMap { $0.isNumber ? $0 : nil }
-        guard nums.count >= 2 else { return v.ref }
-        let parts = v.ref.split(whereSeparator: { !$0.isNumber })
-        return parts.map(String.init).joined(separator: ".")
     }
 }
 
 extension View {
-    // iOS 17 requires .containerBackground; iOS 16 uses the plain background.
+    // iOS 17 containerBackground; iOS 16 plain gradient. Themes mirror the app.
     @ViewBuilder
-    func widgetBackground() -> some View {
+    func widgetBackground(_ t: WidgetTheme) -> some View {
+        let grad = LinearGradient(colors: [t.bgTop, t.bgBottom], startPoint: .top, endPoint: .bottom)
         if #available(iOSApplicationExtension 17.0, *) {
-            containerBackground(for: .widget) {
-                LinearGradient(colors: [Color(red: 13/255, green: 20/255, blue: 38/255),
-                                        Color(red: 22/255, green: 30/255, blue: 52/255)],
-                               startPoint: .top, endPoint: .bottom)
-            }
+            containerBackground(for: .widget) { grad }
         } else {
-            background(
-                LinearGradient(colors: [Color(red: 13/255, green: 20/255, blue: 38/255),
-                                        Color(red: 22/255, green: 30/255, blue: 52/255)],
-                               startPoint: .top, endPoint: .bottom)
-            )
+            background(grad)
         }
     }
 }
@@ -170,8 +212,8 @@ struct DailyVerseWidget: Widget {
             VerseEntryView(entry: entry)
         }
         .configurationDisplayName("Verse of the Day")
-        .description("A new shloka every day — always in sync with the app.")
-        .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular])
+        .description("A new shloka every day — English & Hindi, matching your day and night theme. Tap to read more.")
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }
 

@@ -266,6 +266,7 @@ struct MainShellView: View {
     @ObservedObject private var lang = LanguageManager.shared
     @ObservedObject private var paywall = PaywallStore.shared
     @ObservedObject private var store = AppStore.shared
+    @ObservedObject private var deepLink = DeepLink.shared
 
     var body: some View {
         TabView(selection: $tab) {
@@ -273,6 +274,16 @@ struct MainShellView: View {
             MeditationView().tag(1).tabItem { Label(loc(.meditate), systemImage: "wind") }
             JournalView().tag(2).tabItem { Label(loc(.journal), systemImage: "book.closed.fill") }
             ProfileView(tab: $tab).tag(3).tabItem { Label(loc(.profile), systemImage: "person.crop.circle.fill") }
+        }
+        .onChange(of: deepLink.pendingRoute) { route in
+            guard let route else { return }
+            switch route {
+            case .meditate: tab = 1
+            case .journal:  tab = 2
+            case .mood:     showMood = true   // MoodPickerView consumes pendingMood
+            case .verse:    break             // Home quote card is the verse surface
+            }
+            deepLink.pendingRoute = nil
         }
         .tint(Color.theme(Color(red: 0.55, green: 0.40, blue: 0.14), Color(red: 224/255, green: 184/255, blue: 110/255)))
         .fullScreenCover(isPresented: $showMood) {

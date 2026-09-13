@@ -32,6 +32,9 @@ targets:
       properties:
         CFBundleDisplayName: Krishna Path Daily
         LSApplicationCategoryType: public.app-category.health-fitness
+        CFBundleURLTypes:
+          - CFBundleURLName: com.krishnapathensemble.krishnapathendaily
+            CFBundleURLSchemes: [kpd]
         NSSpeechRecognitionUsageDescription: Not used.
         NSMotionUsageDescription: Motion is used for a gentle parallax effect on wallpapers.
         UILaunchScreen:

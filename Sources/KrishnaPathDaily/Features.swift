@@ -314,8 +314,9 @@ struct MeditationView: View {
     @State private var timer: Timer?
     @State private var breathPhase: BreathPhase = .inhale
 
-    // Flexible durations: 3/5/10/15/20/30 min
+    // Flexible durations: 3/5/10/15 free — 20/30 Pro
     private let durations = [3, 5, 10, 15, 20, 30]
+    @ObservedObject private var paywallGate = PaywallStore.shared
     private var progress: Double {
         guard sessionTotal > 0 else { return 0 }
         return 1.0 - Double(remaining) / Double(sessionTotal)
@@ -361,14 +362,28 @@ struct MeditationView: View {
                     // Duration chips: 3–30 min
                     HStack(spacing: 8) {
                         ForEach(durations, id: \.self) { m in
-                            Button("\(m)") {
+                            Button {
+                                if m > 15 && !paywallGate.isPro {
+                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                    paywallGate.requestPaywall(reason: .longMeditation)
+                                    return
+                                }
                                 minutes = m
                                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                            } label: {
+                                HStack(spacing: 2) {
+                                    Text("\(m)")
+                                    if m > 15 && !paywallGate.isPro {
+                                        Image(systemName: "lock.fill").font(.system(size: 8, weight: .bold))
+                                    }
+                                }
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundColor(minutes == m ? Color(red: 30/255, green: 24/255, blue: 14/255) : .white)
+                                .frame(width: 42, height: 34)
                             }
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundColor(minutes == m ? Color(red: 30/255, green: 24/255, blue: 14/255) : .white)
-                            .frame(width: 42, height: 34)
                             .background(Capsule().fill(minutes == m ? Color.adaptiveGold : Color.white.opacity(0.14)))
+                            .buttonStyle(SmoothPressStyle())
+                            .accessibilityLabel("\(m) minutes" + (m > 15 && !paywallGate.isPro ? " — Pro" : ""))
                         }
                     }
 
@@ -571,7 +586,7 @@ struct MeditationView: View {
         paused = false
         scale = 1.0
         audio.stop()
-        AppStore.shared.profile.meditations += 1
+        AppStore.shared.logMeditation()
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         AudioEngine.playCompletionChime()
         withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) { showComplete = true }
@@ -912,6 +927,9 @@ struct SettingsScreen: View {
                     .padding(16)
                     .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.adaptiveCard))
                     .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
+
+                    // Weekly reflection report — moods, meditations, journal this week
+                    WeeklyReportCard()
 
                     // Krishna Path Pro
                     VStack(alignment: .leading, spacing: 12) {
@@ -1566,3 +1584,76 @@ struct CommunityView: View {
     }
 }
 
+
+
+// MARK: - Weekly reflection report (Profile)
+struct WeeklyReportCard: View {
+    @ObservedObject private var store = AppStore.shared
+    @ObservedObject private var lang = LanguageManager.shared
+
+    var body: some View {
+        let report = store.weeklyReport()
+        let isHi = lang.current == .hindi
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
+                Image(systemName: "chart.bar.fill")
+                    .font(.system(size: 13))
+                    .foregroundColor(.adaptiveGold)
+                Text(isHi ? "आपका सप्ताह" : "Your Week")
+                    .font(.system(size: 11, weight: .semibold))
+                    .tracking(1.5)
+                    .foregroundColor(.adaptiveSecondary)
+                Spacer()
+                Text(Date.now.formatted(.dateTime.week()))
+                    .font(.system(size: 10))
+                    .foregroundColor(.adaptiveSecondary)
+            }
+
+            if report.totalPicks == 0 {
+                Text(isHi ? "इस हफ्ते कोई भावना नहीं चुकी — जब मन करे, फीलिंग चुनें।"
+                          : "No feelings checked this week yet — tap Mood Check when you like.")
+                    .font(.system(size: 12))
+                    .foregroundColor(.adaptiveSecondary)
+            } else {
+                // 7-day mini bars
+                HStack(alignment: .bottom, spacing: 7) {
+                    ForEach(0..<7, id: \.self) { i in
+                        let h = report.perDay[i]
+                        RoundedRectangle(cornerRadius: 3)
+                            .fill(Color.adaptiveGold.opacity(h == 0 ? 0.18 : 0.75))
+                            .frame(height: CGFloat(6 + min(h, 5) * 8))
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+                .frame(height: 46)
+
+                HStack(spacing: 6) {
+                    Text(isHi ? "\(report.totalPicks) भावनाएँ"
+                              : "\(report.totalPicks) mood check\(report.totalPicks == 1 ? "" : "s")")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundColor(.adaptiveText)
+                    if let top = report.topMood {
+                        Text(isHi ? "· सबसे अधिक: \(top)" : "· most felt: \(top)")
+                            .font(.system(size: 12))
+                            .foregroundColor(.adaptiveSecondary)
+                    }
+                    if report.meditationCount > 0 {
+                        Text(isHi ? "· \(report.meditationCount) ध्यान" : "· \(report.meditationCount) meditation\(report.meditationCount == 1 ? "" : "s")")
+                            .font(.system(size: 12))
+                            .foregroundColor(.adaptiveSecondary)
+                    }
+                }
+
+                if report.reflectionCount > 0 {
+                    Text(isHi ? "\(report.reflectionCount) चिंतन इस हफ्ते — शाबाश।"
+                              : "\(report.reflectionCount) journal reflections this week — beautiful.")
+                        .font(.system(size: 11))
+                        .foregroundColor(.adaptiveSecondary)
+                }
+            }
+        }
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.adaptiveCard))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
+    }
+}

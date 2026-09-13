@@ -46,6 +46,9 @@ struct VerseView: View {
     @State private var verseIndex = 0
     @ObservedObject private var parallax = ParallaxMotion.shared
     @ObservedObject private var store = AppStore.shared
+    @ObservedObject private var narration = NarrationEngine.shared
+    @ObservedObject private var paywall = PaywallStore.shared
+    @ObservedObject private var lang2 = LanguageManager.shared
 
     var body: some View {
         let verse = verses[verseIndex]
@@ -144,23 +147,49 @@ struct VerseView: View {
 
             Spacer()
 
-            // Next button
-            Button(action: nextVerse) {
-                HStack(spacing: 8) {
-                    Text("Next")
-                        .font(.system(size: 15, weight: .medium))
-                    Image(systemName: "arrow.right")
-                        .font(.system(size: 13, weight: .semibold))
+            // Listen (Pro) + Next
+            HStack(spacing: 14) {
+                Button {
+                    if !paywall.isPro {
+                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                        paywall.requestPaywall(reason: .narration)
+                        return
+                    }
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    narration.speak(verse: verses[verseIndex], hindiLanguage: lang2.current == .hindi)
+                } label: {
+                    Image(systemName: narration.isSpeaking ? "stop.fill" : "speaker.wave.2.fill")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundColor(paywall.isPro ? Color(red: 30/255, green: 24/255, blue: 14/255) : .adaptiveText)
+                        .frame(width: 44, height: 44)
+                        .background(
+                            Capsule().fill(paywall.isPro ? Color.adaptiveGold : Color.adaptiveCard.opacity(0.9))
+                                .shadow(color: Color.adaptiveGold.opacity(0.25), radius: 8, x: 0, y: 3)
+                        )
+                        .overlay(Capsule().stroke(Color.adaptiveGold.opacity(paywall.isPro ? 0 : 0.5), lineWidth: 1))
                 }
-                .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
-                .frame(width: 140, height: 44)
-                .background(
-                    Capsule().fill(Color.adaptiveGold)
-                        .shadow(color: Color.adaptiveGold.opacity(0.35), radius: 10, x: 0, y: 4)
-                )
+                .buttonStyle(SmoothPressStyle())
+                .accessibilityLabel(narration.isSpeaking ? "Stop narration" : "Listen to this verse")
+                .accessibilityHint("Krishna Path Pro feature")
+
+                Button(action: nextVerse) {
+                    HStack(spacing: 8) {
+                        Text("Next")
+                            .font(.system(size: 15, weight: .medium))
+                        Image(systemName: "arrow.right")
+                            .font(.system(size: 13, weight: .semibold))
+                    }
+                    .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                    .frame(width: 140, height: 44)
+                    .background(
+                        Capsule().fill(Color.adaptiveGold)
+                            .shadow(color: Color.adaptiveGold.opacity(0.35), radius: 10, x: 0, y: 4)
+                    )
+                }
+                .buttonStyle(SmoothPressStyle())
             }
-            .buttonStyle(SmoothPressStyle())
             .padding(.bottom, 90)
+            .onDisappear { narration.stop() }
         }
         // Wallpaper owns the FULL frame — ignoresSafeArea inside .background
         // bleeds under the status bar AND home indicator, so no cream/river

@@ -23,6 +23,13 @@ extension Color {
     static let excitedTint  = Color.theme(Color(red: 253/255, green: 240/255, blue: 236/255), Color(red: 72/255, green: 44/255, blue: 34/255))
 }
 
+
+private extension String {
+    func equalsIgnoringCase(_ other: String) -> Bool {
+        compare(other, options: .caseInsensitive) == .orderedSame
+    }
+}
+
 struct MoodItem: Identifiable, Equatable {
     let titleEn: String
     let titleHi: String
@@ -328,7 +335,7 @@ struct MoodPickerView: View {
         .padding(.horizontal, 20)
     }
 
-    /// Debug helper: launch with `--show-verse` to open the verse screen directly.
+    /// Deep link / Siri entry: open directly on the requested feeling.
     private func handleDebugLaunch() {
         #if DEBUG
         if selectedMood == nil, ProcessInfo.processInfo.arguments.contains("--show-verse") {
@@ -337,6 +344,13 @@ struct MoodPickerView: View {
             }
         }
         #endif
+        // Widget tap or "Hey Siri, I'm feeling sad" lands here
+        if selectedMood == nil, let name = DeepLink.shared.consumeInitialMood(),
+           let mood = moods.first(where: { $0.titleEn.equalsIgnoringCase(name) }) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                withAnimation(.spring(response: 0.5, dampingFraction: 0.92)) { selectedMood = mood }
+            }
+        }
     }
 }
 

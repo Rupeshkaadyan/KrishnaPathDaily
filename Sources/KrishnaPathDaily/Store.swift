@@ -21,14 +21,21 @@ final class PaywallStore: ObservableObject {
 
     enum PaywallReason {
         case proSound
+        case narration
+        case longMeditation
+
         var headline: String {
             switch self {
             case .proSound: return loc(.upgrade)
+            case .narration: return "Listen to the Gita"
+            case .longMeditation: return "Go deeper"
             }
         }
         var detail: String {
             switch self {
             case .proSound: return "This soundscape is part of Pro. Scripture, moods and journaling stay free — forever."
+            case .narration: return "Soft spoken narration of every shloka is part of Pro. Verses stay free to read — forever."
+            case .longMeditation: return "20 and 30 minute sessions are part of Pro. 3–15 minutes stay free — forever."
             }
         }
     }
@@ -148,8 +155,10 @@ struct PaywallView: View {
                 // What Pro adds (never scripture)
                 VStack(alignment: .leading, spacing: 12) {
                     perk(icon: "water.wave.fill", text: "Rain, Forest, Tanpura & Morning Birds soundscapes")
-                    perk(icon: "infinity.fill", text: "New ambient soundscapes added over time")
-                    perk(icon: "arrow.down.circle.fill", text: "Upcoming: offline verse audio & unlimited reflections")
+                    perk(icon: "speaker.wave.2.fill", text: "Soft voice narration of every verse")
+                    perk(icon: "clock.arrow.circlepath", text: "20 & 30 minute deep meditation sessions")
+                    perk(icon: "square.on.square", text: "Premium share-card themes for your verses")
+                    perk(icon: "folder.badge.plus", text: "Unlimited verse collections")
                 }
                 .padding(18)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -176,7 +185,7 @@ struct PaywallView: View {
                 } else {
                     // Plans
                     VStack(spacing: 10) {
-                        planButton(title: "Yearly", price: store.displayPrice(PaywallStore.yearlyID, fallback: "$29.99"),
+                        planButton(title: "Yearly  ·  MOST POPULAR", price: store.displayPrice(PaywallStore.yearlyID, fallback: "$29.99"),
                                    note: "Best value — 2 months free", id: PaywallStore.yearlyID, highlight: true)
                         planButton(title: "Monthly", price: store.displayPrice(PaywallStore.monthlyID, fallback: "$4.99"),
                                    note: "Cancel anytime", id: PaywallStore.monthlyID, highlight: false)
@@ -206,7 +215,15 @@ struct PaywallView: View {
                     .font(.system(size: 11, weight: .medium))
                     .tracking(0.6)
                     .foregroundColor(.adaptiveSecondary)
-                    .padding(.bottom, 26)
+
+                HStack(spacing: 18) {
+                    Link("Terms of Use", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
+                    Link("Privacy Policy", destination: URL(string: "https://www.apple.com/privacy/")!)
+                }
+                .font(.system(size: 11))
+                .tint(.adaptiveSecondary)
+                .padding(.top, 6)
+                .padding(.bottom, 26)
             }
         }
         .background(Color.adaptiveBackground.ignoresSafeArea())
@@ -243,11 +260,15 @@ struct PaywallView: View {
                 message = "Store unavailable — try Restore."
                 return
             }
+            selectedPlan = id
             purchasing = true
             Task {
                 try? await store.purchase(product)
                 purchasing = false
-                message = store.isPro ? loc(.proOwned) : nil
+                if store.isPro {
+                    UINotificationFeedbackGenerator().notificationOccurred(.success)
+                    message = loc(.proOwned)
+                }
             }
         } label: {
             HStack {
