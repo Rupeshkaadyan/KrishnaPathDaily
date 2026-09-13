@@ -325,6 +325,9 @@ struct MilestoneView: View {
         ZStack {
             Color.black.opacity(0.55).ignoresSafeArea()
                 .onTapGesture(perform: onDismiss)
+            PetalFallView()
+                .ignoresSafeArea()
+                .zIndex(1)
             VStack(spacing: 16) {
                 Text("🔥")
                     .font(.system(size: 56))
@@ -400,6 +403,11 @@ struct HomeView: View {
                     .resizable()
                     .scaledToFill()
                     .ignoresSafeArea()
+                // Time-of-day tint: warm mornings, clear midday, amber evening, deep night
+                LinearGradient(colors: [timeOfDayTint.opacity(0.85), timeOfDayTint.opacity(0.4)],
+                               startPoint: .top, endPoint: .bottom)
+                    .ignoresSafeArea()
+                    .allowsHitTesting(false)
                 LinearGradient(colors: [.clear, .black.opacity(scheme == .dark ? 0.45 : 0.18)],
                                startPoint: .top, endPoint: .bottom)
                     .ignoresSafeArea()
@@ -431,6 +439,9 @@ struct HomeView: View {
 
                         // Daily Sankalpa — fresh intention every morning
                         sankalpaCard
+
+                        // Daily karma — one tiny real-world act of devotion
+                        karmaCard
 
                         NavigationLink { DailyVerseView() } label: {
                             HStack(spacing: 14) {
@@ -533,6 +544,70 @@ struct HomeView: View {
             .stroke(Color.adaptiveGold.opacity(0.22), lineWidth: 1))
         .accessibilityElement(children: .combine)
         .accessibilityLabel(isHi ? "आज का संकल्प: \(sankalpa.hindi)" : "Today's Sankalpa: \(sankalpa.text)")
+    }
+
+    // Time-of-day wallpaper tint — the app feels alive with the day
+    private var timeOfDayTint: Color {
+        let hour = Calendar.current.component(.hour, from: Date())
+        switch hour {
+        case 5..<11:  return Color(red: 1.0, green: 0.85, blue: 0.55).opacity(0.14)  // sunrise gold
+        case 11..<17: return Color.clear                                              // clear midday
+        case 17..<20: return Color(red: 0.95, green: 0.6, blue: 0.35).opacity(0.16)  // amber evening
+        default:      return Color(red: 0.1, green: 0.15, blue: 0.3).opacity(0.22)   // deep night
+        }
+    }
+
+    // Daily karma task — one tiny real-world act, checked off for the day
+    private var karmaCard: some View {
+        let isHi = lang.current == .hindi
+        let karma = store.todaysKarma()
+        let done = store.karmaDoneToday
+        return Button {
+            guard !done else { return }
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) { store.completeKarma() }
+        } label: {
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: done ? "checkmark.circle.fill" : "hands.sparkles.fill")
+                    .font(.system(size: 18))
+                    .foregroundColor(done ? Color.green.opacity(0.9) : Color.adaptiveGold)
+                    .padding(.top, 2)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(isHi ? "आज का कर्म" : "Today's Karma")
+                        .font(.system(size: 11, weight: .semibold))
+                        .tracking(1.2)
+                        .foregroundColor(Color(red: 0.976, green: 0.905, blue: 0.686))
+                    Text(isHi ? karma.hindi : karma.text)
+                        .font(isHi ? .system(size: 14) : .custom("Georgia", size: 14).italic())
+                        .foregroundColor(.white)
+                        .lineSpacing(3)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if done {
+                        Text(isHi ? "आज के लिए पूर्ण 🪷" : "Done for today 🪷")
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundColor(.green.opacity(0.9))
+                            .padding(.top, 2)
+                            .transition(.opacity)
+                    } else {
+                        Text(isHi ? "पूरा करने के लिए टैप करें" : "Tap when done")
+                            .font(.system(size: 11))
+                            .foregroundColor(.white.opacity(0.55))
+                            .padding(.top, 2)
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(Color(red: 12/255, green: 20/255, blue: 34/255).opacity(0.55)))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .stroke(Color.adaptiveGold.opacity(done ? 0.12 : 0.22), lineWidth: 1))
+        }
+        .buttonStyle(SmoothPressStyle())
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(isHi ? "आज का कर्म: \(karma.hindi)" : "Today's Karma: \(karma.text)")
+        .accessibilityHint(done ? "Already completed" : "Double-tap to mark as done")
     }
 
     private var sixTileGrid: some View {

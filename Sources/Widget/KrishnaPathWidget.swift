@@ -41,6 +41,31 @@ struct VerseEntryView: View {
     @ViewBuilder
     private var content: some View {
         switch family {
+        case .accessoryCircular:
+            ZStack {
+                Circle().stroke(gold.opacity(0.5), lineWidth: 1)
+                VStack(spacing: 1) {
+                    Text("🪷").font(.system(size: 11))
+                    Text(shortRef)
+                        .font(.system(size: 8, weight: .semibold))
+                        .foregroundColor(gold)
+                        .minimumScaleFactor(0.7)
+                        .lineLimit(1)
+                }
+            }
+        case .accessoryRectangular:
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 3) {
+                    Text("🪷").font(.system(size: 9))
+                    Text(v.ref.replacingOccurrences(of: "Chapter ", with: "Ch. "))
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundColor(gold)
+                }
+                Text(v.english)
+                    .font(.custom("Georgia", size: 12).italic())
+                    .lineLimit(3)
+                    .multilineTextAlignment(.leading)
+            }
         case .systemSmall:
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 4) {
@@ -108,6 +133,14 @@ struct VerseEntryView: View {
 
     private let gold = Color(red: 224/255, green: 184/255, blue: 110/255)
     private let cream = Color(red: 0.94, green: 0.91, blue: 0.85)
+
+    // "Chapter 2 · Verse 47" -> "2.47" for tiny Lock Screen layout
+    private var shortRef: String {
+        let nums = v.ref.compactMap { $0.isNumber ? $0 : nil }
+        guard nums.count >= 2 else { return v.ref }
+        let parts = v.ref.split(whereSeparator: { !$0.isNumber })
+        return parts.map(String.init).joined(separator: ".")
+    }
 }
 
 extension View {
@@ -138,7 +171,7 @@ struct DailyVerseWidget: Widget {
         }
         .configurationDisplayName("Verse of the Day")
         .description("A new shloka every day — always in sync with the app.")
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular])
     }
 }
 

@@ -18,6 +18,7 @@ assert_exists ~"Choose a mood" timeout:6000
 tap ~"Close"
 
 assert_exists ~"Daily Verse" timeout:8000
+swipe up
 tap ~"Sounds"
 assert_exists ~"Temple Bells" timeout:8000
 assert_exists ~"Krishna Flute" timeout:4000

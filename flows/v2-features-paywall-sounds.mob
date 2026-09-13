@@ -8,6 +8,7 @@ tap ~"Next page"
 tap ~"Begin with Krishna"
 
 assert_exists ~"Today's Guidance" timeout:10000
+swipe up
 tap ~"Ambient Sounds"
 assert_exists ~"Temple Bells" timeout:8000
 swipe up

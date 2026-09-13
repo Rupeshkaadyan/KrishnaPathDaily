@@ -1,0 +1,14 @@
+app "com.krishnapathensemble.krishnapathendaily" fresh
+assert_exists ~"More Peace" timeout:15000
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Begin with Krishna"
+assert_exists ~"Today's Guidance" timeout:10000
+
+# Karma card: tap to complete today's task
+swipe up
+assert_exists ~"Today's Karma" timeout:8000
+tap ~"Today's Karma"
+assert_exists ~"Done for today" timeout:6000
+screenshot

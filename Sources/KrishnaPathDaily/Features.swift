@@ -24,6 +24,12 @@ struct DailyVerseView: View {
     @ObservedObject private var store = AppStore.shared
     @ObservedObject private var lang = LanguageManager.shared
     var startVerse: GitaVerse? = nil // open on a specific verse (from Search)
+    // Share card state
+    @State private var showingShareCard = false
+    @State private var shareCardText = ""
+    @State private var shareCardRef = ""
+    @State private var shareCardHindi = ""
+    @State private var shareCardSanskrit = ""
     // Current verse — starts at today's (or the search-selected verse), swipe cycles
     @State private var verse: GitaVerse
     @State private var swipeDirection: Edge = .trailing
@@ -208,7 +214,13 @@ struct DailyVerseView: View {
                 .buttonStyle(SmoothPressStyle())
                 .accessibilityLabel(store.isSaved(verse.ref) ? "Saved" : "Save verse")
 
-                ShareLink(item: "\(verse.sanskrit)\n\n\(verse.hindi)\n\n\(verse.english)\n\n— Bhagavad Gita \(verse.ref)") {
+                Button {
+                    shareCardSanskrit = verse.sanskrit
+                    shareCardHindi = verse.hindi
+                    shareCardText = verse.english
+                    shareCardRef = verse.ref
+                    showingShareCard = true
+                } label: {
                     HStack(spacing: 5) {
                         Image("IconShare").resizable().scaledToFit().frame(width: 15, height: 15).foregroundColor(.adaptiveText)
                         Text(lang.current == .hindi ? "साझा करें" : "Share")
@@ -227,6 +239,14 @@ struct DailyVerseView: View {
             .stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1))
         .shadow(color: .black.opacity(0.18), radius: 18, y: 8)
         .id(verse.ref) // lets the swipe animation treat each verse as a fresh view
+        .sheet(isPresented: $showingShareCard) {
+            VerseShareSheet(
+                sanskrit: shareCardSanskrit,
+                hindi: shareCardHindi,
+                english: shareCardText,
+                ref: shareCardRef
+            )
+        }
     }
 }
 
@@ -292,6 +312,7 @@ struct MeditationView: View {
     @State private var showComplete = false
     @State private var selectedSound: AmbientSound? = AmbientSound.all.first { $0.id == "flute" }
     @State private var timer: Timer?
+    @State private var breathPhase: BreathPhase = .inhale
 
     // Flexible durations: 3/5/10/15/20/30 min
     private let durations = [3, 5, 10, 15, 20, 30]
@@ -324,14 +345,7 @@ struct MeditationView: View {
                         .animation(.linear(duration: 1), value: progress)
                     Circle().fill(Color.adaptiveGold.opacity(0.10))
                         .frame(width: 196, height: 196)
-                    Image("LogoMark")
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: 124, height: 124)
-                        .clipShape(Circle())
-                        .overlay(Circle().stroke(Color.adaptiveGold.opacity(0.5), lineWidth: 1.5))
-                        .scaleEffect(running && !paused ? scale : 1.0)
-                        .animation(.easeInOut(duration: 4).repeatForever(autoreverses: true), value: running && !paused)
+                    BreathLotus(isRunning: running && !paused, phase: $breathPhase)
                 }
 
                 Text(running || paused ? timeString(remaining) : "Krishna Breathing")
@@ -732,25 +746,133 @@ enum NavDest: Hashable, Identifiable {
 // MARK: - Bookmarks (saved verses)
 struct BookmarksView: View {
     @ObservedObject private var store = AppStore.shared
+    @State private var showingNewCollection = false
+    @State private var newCollectionName = ""
 
     var body: some View {
         Group {
-            if store.savedVerses.isEmpty {
+            if store.savedVerses.isEmpty && store.profile.collections.isEmpty {
                 Text("Your saved verses will appear here.")
                     .foregroundColor(.adaptiveSecondary)
             } else {
-                List(store.savedVerses) { v in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Bhagavad Gita \(v.id)").font(.system(size: 14, weight: .medium)).foregroundColor(.adaptiveText)
-                        Text("Saved \(v.date.formatted(date: .abbreviated, time: .omitted))")
-                            .font(.system(size: 11)).foregroundColor(.adaptiveSecondary)
+                List {
+                    // Collections
+                    if !store.profile.collections.isEmpty {
+                        Section("Collections") {
+                            ForEach(store.profile.collections.keys.sorted(), id: \.self) { name in
+                                NavigationLink {
+                                    CollectionDetailView(name: name)
+                                } label: {
+                                    HStack {
+                                        Image(systemName: "books.vertical.fill")
+                                            .foregroundColor(.adaptiveGold)
+                                        Text(name).foregroundColor(.adaptiveText)
+                                        Spacer()
+                                        Text("\(store.profile.collections[name]?.count ?? 0)")
+                                            .font(.system(size: 12))
+                                            .foregroundColor(.adaptiveSecondary)
+                                    }
+                                }
+                            }
+                            .onDelete { idx in
+                                let names = store.profile.collections.keys.sorted()
+                                for i in idx { store.profile.collections.removeValue(forKey: names[i]) }
+                            }
+                        }
                     }
-                    .listRowBackground(Color.adaptiveCard)
+
+                    // Saved verses
+                    Section("Saved Verses") {
+                        ForEach(store.savedVerses) { v in
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Bhagavad Gita \(v.id)").font(.system(size: 14, weight: .medium)).foregroundColor(.adaptiveText)
+                                if let text = v.text {
+                                    Text(text)
+                                        .font(.custom("Georgia", size: 12).italic())
+                                        .foregroundColor(.adaptiveSecondary)
+                                        .lineLimit(2)
+                                }
+                                Text("Saved \(v.date.formatted(date: .abbreviated, time: .omitted))")
+                                    .font(.system(size: 11)).foregroundColor(.adaptiveSecondary)
+                            }
+                            .contextMenu {
+                                Menu {
+                                    ForEach(store.profile.collections.keys.sorted(), id: \.self) { name in
+                                        Button { store.addToCollection(name, verse: v.id) } label: {
+                                            Label(name, systemImage: "folder.badge.plus")
+                                        }
+                                    }
+                                } label: {
+                                    Label("Add to collection", systemImage: "folder.badge.plus")
+                                }
+                            }
+                        }
+                        .onDelete { idx in
+                            for i in idx { store.savedVerses.remove(at: i) }
+                        }
+                    }
                 }
             }
         }
         .background(Color.adaptiveBackground)
         .navigationTitle("Bookmarks")
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button {
+                    showingNewCollection = true
+                } label: {
+                    Image(systemName: "folder.badge.plus")
+                }
+                .accessibilityLabel("New collection")
+            }
+        }
+        .alert("New Collection", isPresented: $showingNewCollection) {
+            TextField("Name", text: $newCollectionName)
+            Button("Create") {
+                let name = newCollectionName.trimmingCharacters(in: .whitespaces)
+                if !name.isEmpty { store.profile.collections[name] = store.profile.collections[name] ?? [] }
+                newCollectionName = ""
+            }
+            Button("Cancel", role: .cancel) { newCollectionName = "" }
+        } message: {
+            Text("Group saved verses — Bedtime, Morning, Courage…")
+        }
+    }
+}
+
+// One collection: its verses with text, removable
+struct CollectionDetailView: View {
+    let name: String
+    @ObservedObject private var store = AppStore.shared
+
+    var body: some View {
+        Group {
+            let refs = store.verses(inCollection: name)
+            if refs.isEmpty {
+                Text("Long-press a saved verse to add it here.")
+                    .foregroundColor(.adaptiveSecondary)
+            } else {
+                List {
+                    ForEach(refs, id: \.self) { ref in
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Bhagavad Gita \(ref)")
+                                .font(.system(size: 14, weight: .medium))
+                                .foregroundColor(.adaptiveText)
+                            if let saved = store.savedVerses.first(where: { $0.id == ref }), let text = saved.text {
+                                Text(text)
+                                    .font(.custom("Georgia", size: 12).italic())
+                                    .foregroundColor(.adaptiveSecondary)
+                            }
+                        }
+                    }
+                    .onDelete { idx in
+                        for i in idx { store.removeFromCollection(name, verse: refs[i]) }
+                    }
+                }
+            }
+        }
+        .background(Color.adaptiveBackground)
+        .navigationTitle(name)
     }
 }
 
