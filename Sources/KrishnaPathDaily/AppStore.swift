@@ -1,8 +1,43 @@
 import SwiftUI
 
 // MARK: - Profile (lightweight, offline, no accounts)
+// Tolerant decoding: missing or extra fields never wipe a user's data.
 struct UserProfile: Codable, Equatable {
-    var name: String = "Seeker"
+    enum CodingKeys: String, CodingKey {
+        case name, streakDays, reflections, meditations, onboarded, lastOpenDay
+        case freezesAvailable, lastFreezeGrantDay, lastMilestone, moodPicks
+        case collections, lastKarmaDoneDay, textScale
+    }
+
+    init(name: String = "Seeker", streakDays: Int = 0, reflections: Int = 0, meditations: Int = 0,
+         onboarded: Bool = false, lastOpenDay: String = "", freezesAvailable: Int = 1,
+         lastFreezeGrantDay: String = "", lastMilestone: Int = 0, moodPicks: [String: Int] = [:],
+         collections: [String: [String]] = [:], lastKarmaDoneDay: String = "", textScale: Double = 1.0) {
+        self.name = name; self.streakDays = streakDays; self.reflections = reflections
+        self.meditations = meditations; self.onboarded = onboarded; self.lastOpenDay = lastOpenDay
+        self.freezesAvailable = freezesAvailable; self.lastFreezeGrantDay = lastFreezeGrantDay
+        self.lastMilestone = lastMilestone; self.moodPicks = moodPicks
+        self.collections = collections; self.lastKarmaDoneDay = lastKarmaDoneDay
+        self.textScale = textScale
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        name = try c.decodeIfPresent(String.self, forKey: .name) ?? "Seeker"
+        streakDays = try c.decodeIfPresent(Int.self, forKey: .streakDays) ?? 0
+        reflections = try c.decodeIfPresent(Int.self, forKey: .reflections) ?? 0
+        meditations = try c.decodeIfPresent(Int.self, forKey: .meditations) ?? 0
+        onboarded = try c.decodeIfPresent(Bool.self, forKey: .onboarded) ?? false
+        lastOpenDay = try c.decodeIfPresent(String.self, forKey: .lastOpenDay) ?? ""
+        freezesAvailable = try c.decodeIfPresent(Int.self, forKey: .freezesAvailable) ?? 1
+        lastFreezeGrantDay = try c.decodeIfPresent(String.self, forKey: .lastFreezeGrantDay) ?? ""
+        lastMilestone = try c.decodeIfPresent(Int.self, forKey: .lastMilestone) ?? 0
+        moodPicks = try c.decodeIfPresent([String: Int].self, forKey: .moodPicks) ?? [:]
+        collections = try c.decodeIfPresent([String: [String]].self, forKey: .collections) ?? [:]
+        lastKarmaDoneDay = try c.decodeIfPresent(String.self, forKey: .lastKarmaDoneDay) ?? ""
+        textScale = try c.decodeIfPresent(Double.self, forKey: .textScale) ?? 1.0
+    }
+    var name: String
     var streakDays: Int = 0
     var reflections: Int = 0
     var meditations: Int = 0
@@ -14,6 +49,7 @@ struct UserProfile: Codable, Equatable {
     var moodPicks: [String: Int] = [:] // mood name -> lifetime count (self-knowledge)
     var collections: [String: [String]] = [:] // name -> [verse ref]
     var lastKarmaDoneDay: String = "" // yyyy-mm-dd — today's karma task completed
+    var textScale: Double = 1.0 // user text-size preference: 0.9 / 1.0 / 1.15 / 1.3
 }
 
 // MARK: - Daily karma task (one tiny real-world action per day)

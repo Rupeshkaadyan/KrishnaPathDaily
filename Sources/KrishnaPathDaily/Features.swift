@@ -1016,6 +1016,33 @@ struct SettingsScreen: View {
                             .tint(Color.adaptiveGold)
                         }
                         Divider().background(Color.adaptiveHairline)
+                        // Text size — makes verses & readings comfortable for every eye
+                        VStack(alignment: .leading, spacing: 10) {
+                            HStack(spacing: 12) {
+                                Image(systemName: "textformat.size")
+                                    .font(.system(size: 14))
+                                    .foregroundColor(.adaptiveGold)
+                                    .frame(width: 24)
+                                Text(lang.current == .hindi ? "टेक्स्ट आकार" : "Text Size")
+                                    .font(.system(size: 14))
+                                    .foregroundColor(.adaptiveText)
+                            }
+                            Picker("", selection: Binding(
+                                get: { store.profile.textScale },
+                                set: { newValue in
+                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                    store.profile.textScale = newValue
+                                })) {
+                                Text("A").tag(0.9)
+                                Text("A").tag(1.0)
+                                Text("A").tag(1.15)
+                                Text("A").tag(1.3)
+                            }
+                            .pickerStyle(.segmented)
+                            .labelsHidden()
+                            .tint(Color.adaptiveGold)
+                        }
+                        Divider().background(Color.adaptiveHairline)
                         settingsRow(icon: "lock.fill", title: loc(.privacy), value: loc(.onDevice))
                     }
 

@@ -38,6 +38,7 @@ struct BreathLotus: View {
     @ObservedObject private var lang = LanguageManager.shared
 
     @State private var openness: CGFloat = 0.15
+    @State private var currentCycle: Task<Void, Never>?
 
     static let petalGold = Color(red: 0.88, green: 0.72, blue: 0.43)
 
@@ -90,8 +91,12 @@ struct BreathLotus: View {
         .task(id: isRunning) { await runBreathCycle() }
         .onChange(of: isRunning) { running in
             guard !running else { return }
+            currentCycle?.cancel() // stop mid-phase immediately
             withAnimation(.easeInOut(duration: 1.2)) { openness = 0.15 }
             phase = .inhale
+        }
+        .onDisappear {
+            currentCycle?.cancel()
         }
     }
 
@@ -102,18 +107,28 @@ struct BreathLotus: View {
 
     @MainActor
     private func runBreathCycle() async {
-        while isRunning {
-            phase = .inhale
-            withAnimation(.easeInOut(duration: 4)) { openness = 1.0 }
-            try? await Task.sleep(nanoseconds: 4_000_000_000)
-            guard isRunning else { return }
-            phase = .hold
-            try? await Task.sleep(nanoseconds: 4_000_000_000)
-            guard isRunning else { return }
-            phase = .exhale
-            withAnimation(.easeInOut(duration: 6)) { openness = 0.12 }
-            try? await Task.sleep(nanoseconds: 6_000_000_000)
-            guard isRunning else { return }
+        // One cancellable Task per breath cycle. Pause/end cancels it mid-phase,
+        // so loops can never stack (the old try? version kept running after cancel
+        // and each resume added another loop -> phases flipping faster and faster).
+        while !Task.isCancelled {
+            let cycle = Task { @MainActor in
+                // inhale
+                phase = .inhale
+                withAnimation(.easeInOut(duration: 4)) { openness = 1.0 }
+                try? await Task.sleep(nanoseconds: 4_000_000_000)
+                guard !Task.isCancelled else { return }
+                // hold
+                phase = .hold
+                try? await Task.sleep(nanoseconds: 4_000_000_000)
+                guard !Task.isCancelled else { return }
+                // exhale
+                phase = .exhale
+                withAnimation(.easeInOut(duration: 6)) { openness = 0.12 }
+                try? await Task.sleep(nanoseconds: 6_000_000_000)
+            }
+            currentCycle = cycle
+            await cycle.value
+            if Task.isCancelled { return }
         }
     }
 }

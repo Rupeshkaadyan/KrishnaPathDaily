@@ -402,6 +402,7 @@ struct HomeView: View {
                 Image(scheme == .dark ? "home_night" : "home_day")
                     .resizable()
                     .scaledToFill()
+                    .compositingGroup()
                     .ignoresSafeArea()
                 // Time-of-day tint: warm mornings, clear midday, amber evening, deep night
                 LinearGradient(colors: [timeOfDayTint.opacity(0.85), timeOfDayTint.opacity(0.4)],

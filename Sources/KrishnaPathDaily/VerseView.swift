@@ -13,14 +13,17 @@ final class ParallaxMotion: ObservableObject {
 
     func start() {
         guard manager.isDeviceMotionAvailable, !manager.isDeviceMotionActive else { return }
-        manager.deviceMotionUpdateInterval = 1.0 / 30.0
+        manager.deviceMotionUpdateInterval = 1.0 / 24.0
         manager.startDeviceMotionUpdates(to: .main) { [weak self] motion, _ in
             Task { @MainActor [weak self] in
                 guard let self, let motion else { return }
                 let roll = CGFloat(min(max(motion.attitude.roll, -0.5), 0.5))
                 let pitch = CGFloat(min(max(motion.attitude.pitch, -0.5), 0.5))
-                self.offset = CGSize(width: -roll / 0.5 * self.maxShift,
-                                     height: pitch / 0.5 * self.maxShift)
+                let nx = -roll / 0.5 * self.maxShift
+                let ny = pitch / 0.5 * self.maxShift
+                // Deadband: ignore sub-point jitter so the view never re-renders for noise
+                guard abs(nx - self.offset.width) > 0.35 || abs(ny - self.offset.height) > 0.35 else { return }
+                self.offset = CGSize(width: nx, height: ny)
             }
         }
     }
@@ -42,6 +45,7 @@ struct VerseView: View {
 
     @State private var verseIndex = 0
     @ObservedObject private var parallax = ParallaxMotion.shared
+    @ObservedObject private var store = AppStore.shared
 
     var body: some View {
         let verse = verses[verseIndex]
@@ -88,7 +92,7 @@ struct VerseView: View {
                     .foregroundColor(.adaptiveSecondary)
 
                 Text(verse.sanskrit)
-                    .font(.system(size: 17, weight: .regular))
+                    .font(.system(size: 17 * store.profile.textScale, weight: .regular))
                     .multilineTextAlignment(.center)
                     .lineSpacing(9)
                     .foregroundColor(.adaptiveText)
@@ -102,13 +106,13 @@ struct VerseView: View {
                     .padding(.vertical, 2)
 
                 Text(verse.hindi)
-                    .font(.system(size: 13))
+                    .font(.system(size: 13 * store.profile.textScale))
                     .multilineTextAlignment(.center)
                     .lineSpacing(4)
                     .foregroundColor(.adaptiveText.opacity(0.78))
 
                 Text(verse.english)
-                    .font(.custom("Georgia", size: 13).italic())
+                    .font(.custom("Georgia", size: 13 * store.profile.textScale).italic())
                     .multilineTextAlignment(.center)
                     .lineSpacing(4)
                     .foregroundColor(.adaptiveSecondary)
@@ -119,8 +123,7 @@ struct VerseView: View {
             .background(
                 RoundedRectangle(cornerRadius: 26, style: .continuous)
                     .fill(Color.adaptiveCard.opacity(0.94))
-                    .shadow(color: Color.adaptiveGold.opacity(0.20), radius: 22, x: 0, y: 10)
-                    .shadow(color: Color.black.opacity(0.05), radius: 10, x: 0, y: 4)
+                    .shadow(color: Color.adaptiveGold.opacity(0.18), radius: 18, x: 0, y: 8)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 26, style: .continuous)
