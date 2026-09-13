@@ -3,6 +3,7 @@ options:
   bundleIdPrefix: com.krishnapathensemble
   deploymentTarget:
     iOS: "16.1"
+    watchOS: "9.0"
   xcodeVersion: "15.0"
 
 settings:
@@ -61,6 +62,25 @@ targets:
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: ""
         GENERATE_INFOPLIST_FILE: YES
+
+  KrishnaPathWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: Sources/Watch
+      - path: Sources/Shared
+    info:
+      path: Support/Watch-Info.plist
+      properties:
+        CFBundleDisplayName: Krishna Path
+        WKApplication: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.krishnapathensemble.krishnapathendaily.watchkitapp
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
 
   KrishnaPathWidgets:
     type: app-extension

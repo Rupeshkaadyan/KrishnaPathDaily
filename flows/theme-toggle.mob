@@ -6,6 +6,7 @@ tap ~"Next page"
 tap ~"Next page"
 tap ~"Next page"
 tap ~"Begin with Krishna"
+tap ~"Not now"
 assert_exists ~"Today's Guidance" timeout:8000
 
 # Home shows the daily quote card (deterministic verse of the day)
@@ -20,6 +21,7 @@ tap ~"Profile"
 
 # Profile tab now IS the full Settings screen
 assert_exists ~"Appearance" timeout:5000
+swipe up
 assert_exists ~"Language" timeout:3000
 
 # Return Home via the Home tab

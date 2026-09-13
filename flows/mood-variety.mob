@@ -6,6 +6,7 @@ tap ~"Next page"
 tap ~"Next page"
 tap ~"Next page"
 tap ~"Begin with Krishna"
+tap ~"Not now"
 assert_exists ~"Today's Guidance" timeout:8000
 
 # Home → Mood Check → Peaceful → back → close

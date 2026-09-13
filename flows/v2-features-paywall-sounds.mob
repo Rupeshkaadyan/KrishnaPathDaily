@@ -6,6 +6,7 @@ tap ~"Next page"
 assert_exists ~"Not Alone" timeout:8000
 tap ~"Next page"
 tap ~"Begin with Krishna"
+tap ~"Not now"
 
 assert_exists ~"Today's Guidance" timeout:10000
 swipe up
@@ -22,5 +23,6 @@ tap ~"Close"
 
 tap ~"Profile"
 assert_exists ~"KRISHNA PATH PRO" timeout:6000
+swipe up
 assert_exists ~"Language" timeout:4000
 screenshot

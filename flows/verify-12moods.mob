@@ -7,6 +7,7 @@ tap ~"Next page"
 tap ~"Next page"
 tap ~"Next page"
 tap ~"Begin with Krishna"
+tap ~"Not now"
 
 # Home appears — English default on this simulator locale
 assert_exists ~"Bhagavad Gita" timeout:15000

@@ -81,11 +81,12 @@ struct SplashView: View {
     }
 }
 
-// MARK: - Onboarding: 3 pages + Get Started
+// MARK: - Onboarding: 3 pages + Get Started + gentle notification ask
 struct OnboardingFlowView: View {
     @State private var page = 0
     @State private var nameInput = ""
     @State private var appear = false
+    @State private var notifAsk = false
 
     private let pages: [(image: String, title: String, sub: String)] = [
         ("onboarding_01_night", "More Peace\nIn Your Daily Life", "Find clarity, strength and happiness with timeless wisdom."),
@@ -95,7 +96,10 @@ struct OnboardingFlowView: View {
 
     var body: some View {
         ZStack {
-            if page < 3 {
+            if notifAsk {
+                NotifAskView(name: nameInput)
+                    .transition(.opacity)
+            } else if page < 3 {
                 fullImage(pages[page].image)
                 VStack(spacing: 0) {
                     Spacer()
@@ -163,6 +167,7 @@ struct OnboardingFlowView: View {
                 getStarted
             }
         }
+        .animation(.easeInOut(duration: 0.3), value: notifAsk)
         .ignoresSafeArea()
     }
 
@@ -227,9 +232,7 @@ struct OnboardingFlowView: View {
 
                 Button {
                     UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                    withAnimation(.spring(response: 0.5, dampingFraction: 0.9)) {
-                        AppStore.shared.completeOnboarding(name: nameInput)
-                    }
+                    finishOnboarding()
                 } label: {
                     Text("Begin with Krishna")
                         .font(.system(size: 16, weight: .semibold))
@@ -243,7 +246,7 @@ struct OnboardingFlowView: View {
                 .buttonStyle(SmoothPressStyle())
 
                 Button {
-                    AppStore.shared.completeOnboarding(name: nameInput)
+                    finishOnboarding()
                 } label: {
                     Text("I already have an account")
                         .font(.system(size: 13))
@@ -256,10 +259,92 @@ struct OnboardingFlowView: View {
             .padding(.bottom, 24)
         }
     }
+
+    /// Onboarding finish now routes through the gentle notification ask,
+    /// so the daily verse can actually reach the lock screen.
+    private func finishOnboarding() {
+        // Dismiss the name field's keyboard before presenting the sheet.
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        notifAsk = true
+    }
 }
 
-// MARK: - Main shell: 4 tabs
+// MARK: - One-time notification permission moment (Apple HIG-friendly:
+// custom in-app context first, real system prompt only on explicit yes)
+struct NotifAskView: View {
+    let name: String
+    @ObservedObject private var lang = LanguageManager.shared
+    @State private var asking = false
+
+    var body: some View {
+        let isHi = lang.current == .hindi
+        ZStack {
+            Color.adaptiveBackground.ignoresSafeArea()
+            VStack(spacing: 18) {
+                Spacer()
+                Image(systemName: "bell.badge.fill")
+                    .font(.system(size: 40))
+                    .foregroundColor(.adaptiveGold)
+                    .padding(26)
+                    .background(Circle().fill(Color.adaptiveGold.opacity(0.13)))
+                    .scaleEffect(asking ? 0.97 : 1.0)
+                Text(isHi ? "हर सुबह एक कोमल स्मरण" : "A gentle reminder\neach morning")
+                    .font(.custom("Georgia", size: 22).bold())
+                    .multilineTextAlignment(.center)
+                    .foregroundColor(.adaptiveText)
+                Text(isHi ? "एक शांत श्लोक, हर सुबह। कभी स्पैम नहीं — कभी भी बंद कर सकते हैं।"
+                          : "One quiet verse at sunrise. No spam, ever — turn it off anytime.")
+                    .font(.system(size: 14))
+                    .multilineTextAlignment(.center)
+                    .foregroundColor(.adaptiveSecondary)
+                    .padding(.horizontal, 30)
+                Spacer()
+
+                Button {
+                    asking = true
+                    Task {
+                        _ = await NotificationCenterManager.shared.requestAccess()
+                        // Completing onboarding flips the parent state; this view swaps out.
+                        AppStore.shared.completeOnboarding(name: name)
+                    }
+                } label: {
+                    HStack(spacing: 8) {
+                        if asking { ProgressView().tint(Color(red: 30/255, green: 24/255, blue: 14/255)) }
+                        Text(isHi ? "स्मरण चालू करें" : "Allow Reminders")
+                            .font(.system(size: 16, weight: .semibold))
+                    }
+                    .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 52)
+                    .background(Capsule().fill(Color.adaptiveGold))
+                }
+                .buttonStyle(SmoothPressStyle())
+                .disabled(asking)
+                .padding(.horizontal, 28)
+
+                Button {
+                    AppStore.shared.completeOnboarding(name: name)
+                } label: {
+                    Text(isHi ? "अभी नहीं" : "Not now")
+                        .font(.system(size: 14))
+                        .foregroundColor(.adaptiveSecondary)
+                        .padding(.vertical, 10)
+                }
+                .padding(.bottom, 26)
+
+                Text(isHi ? "सेटिंग्स → सूचनाएँ से कभी भी बदलें।"
+                          : "Change anytime in Settings → Notifications.")
+                    .font(.system(size: 11))
+                    .foregroundColor(.adaptiveSecondary.opacity(0.7))
+                    .padding(.bottom, 16)
+            }
+        }
+    }
+}
+
+// MARK: - Main shell: TabView on iPhone, sidebar split view on iPad
 struct MainShellView: View {
+    @Environment(\.horizontalSizeClass) private var hSize
     @State private var tab = 0
     @State private var showMood = false
     @State private var milestone: Int?
@@ -269,39 +354,100 @@ struct MainShellView: View {
     @ObservedObject private var deepLink = DeepLink.shared
 
     var body: some View {
-        TabView(selection: $tab) {
-            HomeView(showMood: $showMood, tab: $tab).tag(0).tabItem { Label(loc(.home), systemImage: "house.fill") }
-            MeditationView().tag(1).tabItem { Label(loc(.meditate), systemImage: "wind") }
-            JournalView().tag(2).tabItem { Label(loc(.journal), systemImage: "book.closed.fill") }
-            ProfileView(tab: $tab).tag(3).tabItem { Label(loc(.profile), systemImage: "person.crop.circle.fill") }
-        }
-        .onChange(of: deepLink.pendingRoute) { route in
-            guard let route else { return }
-            switch route {
-            case .meditate: tab = 1
-            case .journal:  tab = 2
-            case .mood:     showMood = true   // MoodPickerView consumes pendingMood
-            case .verse:    break             // Home quote card is the verse surface
+        shell
+            .onChange(of: deepLink.pendingRoute) { route in
+                guard let route else { return }
+                switch route {
+                case .meditate: tab = 1
+                case .journal:  tab = 2
+                case .mood:     showMood = true   // MoodPickerView consumes pendingMood
+                case .verse:    break             // Home quote card is the verse surface
+                }
+                deepLink.pendingRoute = nil
             }
-            deepLink.pendingRoute = nil
-        }
-        .tint(Color.theme(Color(red: 0.55, green: 0.40, blue: 0.14), Color(red: 224/255, green: 184/255, blue: 110/255)))
-        .fullScreenCover(isPresented: $showMood) {
-            MoodCoverView()
-        }
-        // Paywall can be requested from anywhere (sounds, settings, guide)
-        .sheet(isPresented: $paywall.showPaywall) {
-            NavigationStack { PaywallView() }
-                .presentationDetents([.large])
-        }
-        // Streak milestone celebration (7/21/30/50/100 days)
-        .onAppear { checkMilestone() }
-        .overlay {
-            if let m = milestone {
-                MilestoneView(days: m) { withAnimation { milestone = nil } }
-                    .transition(.opacity)
-                    .zIndex(10)
+            .tint(Color.theme(Color(red: 0.55, green: 0.40, blue: 0.14), Color(red: 224/255, green: 184/255, blue: 110/255)))
+            .fullScreenCover(isPresented: $showMood) {
+                MoodCoverView()
             }
+            // Paywall can be requested from anywhere (sounds, settings, guide)
+            .sheet(isPresented: $paywall.showPaywall) {
+                NavigationStack { PaywallView() }
+                    .presentationDetents([.large])
+            }
+            // Streak milestone celebration (7/21/30/50/100 days)
+            .onAppear { checkMilestone() }
+            .overlay {
+                if let m = milestone {
+                    MilestoneView(days: m) { withAnimation { milestone = nil } }
+                        .transition(.opacity)
+                        .zIndex(10)
+                }
+            }
+    }
+
+    @ViewBuilder
+    private var shell: some View {
+        if hSize == .regular {
+            iPadSidebar
+        } else {
+            TabView(selection: $tab) {
+                HomeView(showMood: $showMood, tab: $tab).tag(0).tabItem { Label(loc(.home), systemImage: "house.fill") }
+                MeditationView().tag(1).tabItem { Label(loc(.meditate), systemImage: "wind") }
+                JournalView().tag(2).tabItem { Label(loc(.journal), systemImage: "book.closed.fill") }
+                ProfileView(tab: $tab).tag(3).tabItem { Label(loc(.profile), systemImage: "person.crop.circle.fill") }
+            }
+        }
+    }
+
+    // iPad: real split view — sidebar navigation, detail content. iPhone keeps TabView.
+    private var iPadSidebar: some View {
+        NavigationSplitView {
+            List {
+                Section("Practice") {
+                    sidebarButton(loc(.home), icon: "house.fill", index: 0)
+                    sidebarButton(loc(.meditate), icon: "wind", index: 1)
+                    sidebarButton(loc(.journal), icon: "book.closed.fill", index: 2)
+                    sidebarButton(loc(.profile), icon: "person.crop.circle.fill", index: 3)
+                }
+                Section("Explore") {
+                    NavigationLink { MoodCoverHost() } label: { Label(loc(.moodCheck), systemImage: "heart.text.square.fill") }
+                    NavigationLink { DailyVerseView() } label: { Label(loc(.dailyVerse), systemImage: "book.fill") }
+                    NavigationLink { AmbientSoundsView() } label: { Label(loc(.sounds), systemImage: "speaker.wave.2.fill") }
+                    NavigationLink { KrishnaGuideView() } label: { Label(loc(.krishnaGuide), systemImage: "sparkles") }
+                    NavigationLink { LearnView() } label: { Label(loc(.learnGrow), systemImage: "graduationcap.fill") }
+                    NavigationLink { CommunityView() } label: { Label(loc(.community), systemImage: "person.2.fill") }
+                }
+                Section("You") {
+                    NavigationLink { ProgressView2() } label: { Label(loc(.myProgress), systemImage: "chart.line.uptrend.xyaxis") }
+                    NavigationLink { BookmarksView() } label: { Label(loc(.savedVerses), systemImage: "bookmark.fill") }
+                    NavigationLink { NotificationsView() } label: { Label(loc(.notifications), systemImage: "bell.fill") }
+                }
+            }
+            .navigationTitle("Krishna Path Daily")
+            .listStyle(.sidebar)
+        } detail: {
+            detail
+        }
+    }
+
+    private func sidebarButton(_ title: String, icon: String, index: Int) -> some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.25)) { tab = index }
+        } label: {
+            Label(title, systemImage: icon)
+                .foregroundColor(tab == index ? Color.adaptiveGold : Color.primary)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(tab == index ? [.isSelected] : [])
+    }
+
+    @ViewBuilder
+    private var detail: some View {
+        switch tab {
+        case 0: HomeView(showMood: $showMood, tab: $tab)
+        case 1: MeditationView()
+        case 2: JournalView()
+        default: ProfileView(tab: $tab)
         }
     }
 
@@ -387,6 +533,15 @@ struct MilestoneView: View {
 
 // MARK: - Mood picker presented as its own full screen
 struct MoodCoverView: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        MoodPickerView { dismiss() }
+    }
+}
+
+// iPad sidebar pushes the picker; its Back button pops the NavigationStack
+struct MoodCoverHost: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {

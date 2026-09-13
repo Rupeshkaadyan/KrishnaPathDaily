@@ -8,6 +8,7 @@ tap ~"Next page"
 
 assert_exists ~"Begin with Krishna" timeout:8000
 tap ~"Begin with Krishna"
+tap ~"Not now"
 
 # Home should appear
 assert_exists ~"Today's Guidance" timeout:8000

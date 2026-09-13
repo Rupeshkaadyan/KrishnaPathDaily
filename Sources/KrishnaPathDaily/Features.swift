@@ -624,7 +624,7 @@ struct JournalView: View {
 
                         TextEditor(text: $text)
                             .focused($textEditorFocused)
-                            .frame(height: 130)
+                            .frame(minHeight: 130)
                             .padding(10)
                             .scrollContentBackground(.hidden)
                             .background(RoundedRectangle(cornerRadius: 16).fill(Color.adaptiveCard))
@@ -930,6 +930,9 @@ struct SettingsScreen: View {
 
                     // Weekly reflection report — moods, meditations, journal this week
                     WeeklyReportCard()
+
+                    // Mood journey — 7-day check-in pattern
+                    MoodJourneyCard()
 
                     // Krishna Path Pro
                     VStack(alignment: .leading, spacing: 12) {
@@ -1655,5 +1658,92 @@ struct WeeklyReportCard: View {
         .padding(16)
         .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.adaptiveCard))
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
+    }
+}
+
+// MARK: - Mood Journey: 7-day mood check-in pattern (from the mood log)
+struct MoodJourneyCard: View {
+    @ObservedObject private var store = AppStore.shared
+    @ObservedObject private var lang = LanguageManager.shared
+
+    private var days: [(label: String, count: Int, isToday: Bool)] {
+        let cal = Calendar.current
+        let fmt = DateFormatter(); fmt.dateFormat = "yyyy-MM-dd"
+        let lbl = DateFormatter(); lbl.dateFormat = "E"
+        return (0..<7).reversed().map { off in
+            let d = cal.date(byAdding: .day, value: -off, to: Date())!
+            let key = fmt.string(from: d)
+            return (lbl.string(from: d), store.profile.moodLogByDay[key]?.count ?? 0, off == 0)
+        }
+    }
+
+    private var topMood: String? {
+        let cal = Calendar.current
+        let fmt = DateFormatter(); fmt.dateFormat = "yyyy-MM-dd"
+        var counts: [String: Int] = [:]
+        for off in 0..<7 {
+            let key = fmt.string(from: cal.date(byAdding: .day, value: -off, to: Date())!)
+            for m in store.profile.moodLogByDay[key] ?? [] { counts[m, default: 0] += 1 }
+        }
+        return counts.max { $0.value < $1.value }?.key
+    }
+
+    var body: some View {
+        let isHi = lang.current == .hindi
+        let total = days.reduce(0) { $0 + $1.count }
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
+                Image(systemName: "chart.xyaxis.line")
+                    .font(.system(size: 13))
+                    .foregroundColor(.adaptiveGold)
+                Text(isHi ? "आपकी भावना यात्रा" : "Your Mood Journey")
+                    .font(.system(size: 11, weight: .semibold))
+                    .tracking(1.5)
+                    .foregroundColor(.adaptiveSecondary)
+                Spacer()
+            }
+
+            if total == 0 {
+                Text(isHi ? "फीलिंग चुनना शुरू करें — यहाँ आपका हफ़्ता दिखेगा।"
+                          : "Start checking in with your feelings — your week will appear here.")
+                    .font(.system(size: 12))
+                    .foregroundColor(.adaptiveSecondary)
+            } else {
+                HStack(alignment: .bottom, spacing: 7) {
+                    ForEach(days.indices, id: \.self) { i in
+                        let d = days[i]
+                        VStack(spacing: 5) {
+                            RoundedRectangle(cornerRadius: 4, style: .continuous)
+                                .fill(d.count > 0
+                                      ? AnyShapeStyle(Color.adaptiveGold.opacity(d.isToday ? 1.0 : 0.55))
+                                      : AnyShapeStyle(Color.adaptiveHairline))
+                                .frame(height: d.count > 0 ? CGFloat(14 + min(d.count, 5) * 11) : 5)
+                            Text(d.label)
+                                .font(.system(size: 9, weight: d.isToday ? .bold : .regular))
+                                .foregroundColor(d.isToday ? .adaptiveText : .adaptiveSecondary)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("\(d.label): \(d.count) mood check\(d.count == 1 ? "" : "s")")
+                    }
+                }
+                .frame(height: 82, alignment: .bottom)
+
+                HStack(spacing: 6) {
+                    Text(isHi ? "\(total) चेक-इन इस हफ़्ते" : "\(total) check-in\(total == 1 ? "" : "s") this week")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundColor(.adaptiveText)
+                    if let top = topMood {
+                        Text(isHi ? "· सबसे अधिक: \(top)" : "· most felt: \(top)")
+                            .font(.system(size: 12))
+                            .foregroundColor(.adaptiveSecondary)
+                    }
+                }
+            }
+        }
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.adaptiveCard))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
+        .accessibilityElement(children: .contain)
     }
 }

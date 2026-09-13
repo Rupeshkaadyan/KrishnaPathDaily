@@ -4,6 +4,7 @@ tap ~"Next page"
 tap ~"Next page"
 tap ~"Next page"
 tap ~"Begin with Krishna"
+tap ~"Not now"
 assert_exists ~"Today's Guidance" timeout:10000
 
 # Lessons: More → Learn & Grow → open first lesson

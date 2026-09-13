@@ -9,9 +9,12 @@
 /* Begin PBXBuildFile section */
 		0431007F1EB0265572A5D8ED /* Content.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C519997292A2D5B713604C4 /* Content.swift */; };
 		1CA47A7FA62906A70AC7A32A /* NarrationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBD43007F58B8AEBA4072339 /* NarrationEngine.swift */; };
+		29C3CD286C6AC076BDAE7E1F /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22699C80C981A7488F2BBECA /* AppLanguage.swift */; };
 		2D01D22BE0A0AC855DAE9B03 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 510BDD3216FB88674368952D /* Notifications.swift */; };
 		2FF71B3D508879C02198EBB3 /* Features.swift in Sources */ = {isa = PBXBuildFile; fileRef = 052F0350C5F6A8BE16AF7E76 /* Features.swift */; };
 		3630BB0638247B28116B0942 /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746C54F6F1004C1B2AEB85F6 /* AudioEngine.swift */; };
+		37D5427516517526207D3D55 /* KrishnaPathWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 566C0BF62C4ACC7147461067 /* KrishnaPathWatchApp.swift */; };
+		45792D7299858F2B958D1E25 /* GitaVerses.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD91F100A15B236A642CE895 /* GitaVerses.swift */; };
 		47B864A1E38C37D1160AE5D2 /* VerseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCAAF512EF27812F8BBF65B4 /* VerseView.swift */; };
 		4BBFC3000AD2180A12EE5CA0 /* PetalFall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3311B128FEC4F8392A0E9A6C /* PetalFall.swift */; };
 		7190FAD59A205E86D0152177 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE4AD2A18C207A41714EFCEC /* Theme.swift */; };
@@ -71,7 +74,9 @@
 		3311B128FEC4F8392A0E9A6C /* PetalFall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetalFall.swift; sourceTree = "<group>"; };
 		37A2E9DCB6C41A5E4C2A89C0 /* KrishnaGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaGuide.swift; sourceTree = "<group>"; };
 		3AC96FD285941B3C4CAA0A55 /* KrishnaPathWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaPathWidget.swift; sourceTree = "<group>"; };
+		451B2D7524A7A42AACC908BA /* KrishnaPathWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KrishnaPathWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		510BDD3216FB88674368952D /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
+		566C0BF62C4ACC7147461067 /* KrishnaPathWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaPathWatchApp.swift; sourceTree = "<group>"; };
 		71537D699E2647B9A9603EE6 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		71F96240CE465D50147D2BAA /* DailyBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyBackground.swift; sourceTree = "<group>"; };
 		72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaPathDailyApp.swift; sourceTree = "<group>"; };
@@ -96,6 +101,7 @@
 			isa = PBXGroup;
 			children = (
 				CAB1DAF42CF069C897D28013 /* KrishnaPathDaily.app */,
+				451B2D7524A7A42AACC908BA /* KrishnaPathWatch.app */,
 				F933F0DC5A9A64CA1124EF74 /* KrishnaPathWidgets.appex */,
 			);
 			name = Products;
@@ -124,6 +130,15 @@
 				146E20F1E2B1442EEF872F1A /* Assets.xcassets */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		732934BDF8906B181A958F44 /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				566C0BF62C4ACC7147461067 /* KrishnaPathWatchApp.swift */,
+			);
+			name = Watch;
+			path = Sources/Watch;
 			sourceTree = "<group>";
 		};
 		7482B7C1A7FD3545ADC3C253 /* Shared */ = {
@@ -171,6 +186,7 @@
 				8EF56ABC49DC30297851A7E5 /* KrishnaPathDaily */,
 				4FBB579E7E269C554CB32BD7 /* Resources */,
 				7482B7C1A7FD3545ADC3C253 /* Shared */,
+				732934BDF8906B181A958F44 /* Watch */,
 				28FF4D3D556CB804D7574AFD /* Widget */,
 				1D15DDE7C4C5828F8591D6D9 /* Products */,
 			);
@@ -179,6 +195,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		32196D9877DE75AE4AF960F8 /* KrishnaPathWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CABC096B3BF515D9FE557A03 /* Build configuration list for PBXNativeTarget "KrishnaPathWatch" */;
+			buildPhases = (
+				A61F39B9BE920FC635478552 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KrishnaPathWatch;
+			packageProductDependencies = (
+			);
+			productName = KrishnaPathWatch;
+			productReference = 451B2D7524A7A42AACC908BA /* KrishnaPathWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 		99FE3530D4656A5B980E6134 /* KrishnaPathDaily */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 84947AAD758BF272BC4A3CC0 /* Build configuration list for PBXNativeTarget "KrishnaPathDaily" */;
@@ -225,6 +258,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
+					32196D9877DE75AE4AF960F8 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
 					99FE3530D4656A5B980E6134 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
@@ -250,6 +287,7 @@
 			projectRoot = "";
 			targets = (
 				99FE3530D4656A5B980E6134 /* KrishnaPathDaily */,
+				32196D9877DE75AE4AF960F8 /* KrishnaPathWatch */,
 				F53745EA52ECD7C3EEAC2E7A /* KrishnaPathWidgets */,
 			);
 		};
@@ -275,6 +313,16 @@
 				FA61B75211089032F17A5366 /* AppLanguage.swift in Sources */,
 				F12DD82AB4B6E93E6C41AA02 /* GitaVerses.swift in Sources */,
 				A9AAE7C306CF119D53D9A555 /* KrishnaPathWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A61F39B9BE920FC635478552 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				29C3CD286C6AC076BDAE7E1F /* AppLanguage.swift in Sources */,
+				45792D7299858F2B958D1E25 /* GitaVerses.swift in Sources */,
+				37D5427516517526207D3D55 /* KrishnaPathWatchApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -395,10 +443,10 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
 			};
 			name = Debug;
 		};
@@ -425,6 +473,22 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
+		};
+		A5C34764F3DA3B775430653C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Support/Watch-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = com.krishnapathensemble.krishnapathendaily.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
 		};
 		ADFC1569A339DC7B79FB0953 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -496,10 +560,10 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
 			};
 			name = Release;
 		};
@@ -527,6 +591,22 @@
 			};
 			name = Release;
 		};
+		D6D372C52D106992DD80864B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Support/Watch-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = com.krishnapathensemble.krishnapathendaily.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -553,6 +633,15 @@
 			buildConfigurations = (
 				ADFC1569A339DC7B79FB0953 /* Debug */,
 				61D2291D5F7E0FA3B871BF01 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CABC096B3BF515D9FE557A03 /* Build configuration list for PBXNativeTarget "KrishnaPathWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D6D372C52D106992DD80864B /* Debug */,
+				A5C34764F3DA3B775430653C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

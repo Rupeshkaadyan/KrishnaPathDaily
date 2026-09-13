@@ -44,6 +44,8 @@ struct VerseView: View {
     }
 
     @State private var verseIndex = 0
+    @ScaledMetric(relativeTo: .body) private var sanskritSize: CGFloat = 17
+    @ScaledMetric(relativeTo: .body) private var hindiSize: CGFloat = 13
     @ObservedObject private var parallax = ParallaxMotion.shared
     @ObservedObject private var store = AppStore.shared
     @ObservedObject private var narration = NarrationEngine.shared
@@ -95,7 +97,7 @@ struct VerseView: View {
                     .foregroundColor(.adaptiveSecondary)
 
                 Text(verse.sanskrit)
-                    .font(.system(size: 17 * store.profile.textScale, weight: .regular))
+                    .font(.system(size: sanskritSize * store.profile.textScale, weight: .regular))
                     .multilineTextAlignment(.center)
                     .lineSpacing(9)
                     .foregroundColor(.adaptiveText)
@@ -109,13 +111,13 @@ struct VerseView: View {
                     .padding(.vertical, 2)
 
                 Text(verse.hindi)
-                    .font(.system(size: 13 * store.profile.textScale))
+                    .font(.system(size: hindiSize * store.profile.textScale))
                     .multilineTextAlignment(.center)
                     .lineSpacing(4)
                     .foregroundColor(.adaptiveText.opacity(0.78))
 
                 Text(verse.english)
-                    .font(.custom("Georgia", size: 13 * store.profile.textScale).italic())
+                    .font(.custom("Georgia", size: 13 * store.profile.textScale, relativeTo: .body).italic())
                     .multilineTextAlignment(.center)
                     .lineSpacing(4)
                     .foregroundColor(.adaptiveSecondary)

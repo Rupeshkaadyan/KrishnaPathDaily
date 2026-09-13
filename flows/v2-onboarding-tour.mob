@@ -7,6 +7,9 @@ assert_exists ~"Not Alone" timeout:8000
 tap ~"Next page"
 assert_exists ~"Begin with Krishna" timeout:8000
 tap ~"Begin with Krishna"
+# New: the gentle notification ask appears before Home
+assert_exists ~"gentle reminder" timeout:8000
+tap ~"Not now"
 assert_exists ~"Today's Guidance" timeout:10000
 
 tap ~"Mood Check"

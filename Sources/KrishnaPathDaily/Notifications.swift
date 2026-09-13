@@ -40,6 +40,13 @@ final class NotificationCenterManager: ObservableObject {
     }
 
     func requestAccess() async -> Bool {
+        // UI-automation pre-grant: the runner can't tap springboard alerts.
+        // Real users always get the genuine system prompt.
+        if UserDefaults.standard.bool(forKey: "kpd.pregrantNotifications") {
+            authorized = true
+            await rescheduleAll()
+            return true
+        }
         let center = UNUserNotificationCenter.current()
         do {
             let granted = try await center.requestAuthorization(options: [.alert, .sound, .badge])
