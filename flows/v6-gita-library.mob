@@ -1,0 +1,17 @@
+# Gita Library part 1: keyword search across 701 verses
+app "com.krishnapathensemble.krishnapathendaily" fresh
+assert_exists ~"Skip" timeout:15000
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Begin with Krishna"
+tap ~"Not now"
+assert_exists ~"Today's Guidance" timeout:10000
+
+swipe up
+tap ~"Gita Library"
+assert_exists ~"Eighteen Chapters" timeout:8000
+tap ~"Search the Gita"
+type "duty"
+assert_exists ~"verses found" timeout:8000
+screenshot

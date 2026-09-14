@@ -1,0 +1,17 @@
+app "com.krishnapathensemble.krishnapathendaily" fresh
+assert_exists ~"More Peace" timeout:15000
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Begin with Krishna"
+tap ~"Not now"
+assert_exists ~"Today's Guidance" timeout:10000
+# Japa Mala: open from Home grid, count beads, verify counter
+swipe up
+tap ~"Japa Mala"
+assert_exists ~"beads today" timeout:8000
+tap ~"Count one bead"
+tap ~"Count one bead"
+tap ~"Count one bead"
+assert_exists ~"3" timeout:5000
+screenshot

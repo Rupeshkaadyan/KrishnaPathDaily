@@ -11,6 +11,9 @@ final class DeepLink: ObservableObject {
         case meditate       // breathing tab
         case journal        // journal tab
         case mood(String)   // verse for a feeling
+        case mala           // japa mala counter
+        case library        // full Gita library
+        case gratitude      // gratitude jar
 
         static func parse(_ url: URL) -> Route? {
             guard url.scheme == "kpd" else { return nil }
@@ -18,6 +21,9 @@ final class DeepLink: ObservableObject {
             case "verse": return .verse
             case "meditate", "breathe": return .meditate
             case "journal": return .journal
+            case "mala": return .mala
+            case "library", "gita": return .library
+            case "gratitude": return .gratitude
             case "mood":
                 let comps = URLComponents(url: url, resolvingAgainstBaseURL: false)
                 let name = comps?.queryItems?.first(where: { $0.name == "name" })?.value ?? ""
@@ -29,6 +35,7 @@ final class DeepLink: ObservableObject {
 
     @Published var pendingMood: String?   // consumed by MoodPickerView
     @Published var pendingRoute: Route?   // consumed by MainShellView
+    @Published var pendingHomeNav: Route? // consumed by HomeView (mala / library / gratitude)
 
     /// Handle a kpd:// URL (widget taps, Siri, links).
     func open(_ url: URL) {
@@ -36,6 +43,8 @@ final class DeepLink: ObservableObject {
         switch route {
         case .mood(let name):
             pendingMood = name
+        case .mala, .library, .gratitude:
+            pendingHomeNav = route
         default:
             break
         }

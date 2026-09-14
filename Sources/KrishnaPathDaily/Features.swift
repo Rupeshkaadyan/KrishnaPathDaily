@@ -30,6 +30,7 @@ struct DailyVerseView: View {
     @State private var shareCardRef = ""
     @State private var shareCardHindi = ""
     @State private var shareCardSanskrit = ""
+    @State private var showingWallpaper = false
     // Current verse — starts at today's (or the search-selected verse), swipe cycles
     @State private var verse: GitaVerse
     @State private var swipeDirection: Edge = .trailing
@@ -219,6 +220,24 @@ struct DailyVerseView: View {
                     shareCardHindi = verse.hindi
                     shareCardText = verse.english
                     shareCardRef = verse.ref
+                    showingWallpaper = true
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: "photo.on.rectangle.angled")
+                            .font(.system(size: 13, weight: .medium)).foregroundColor(.adaptiveText)
+                        Text(lang.current == .hindi ? "\u{0935}\u{0949}\u{0932}\u{092a}\u{0947}\u{092a}\u{0930}" : "Wallpaper")
+                            .font(.system(size: 13, weight: .medium)).foregroundColor(.adaptiveText)
+                    }
+                    .padding(.horizontal, 20).padding(.vertical, 11)
+                    .background(Capsule().stroke(Color.adaptiveGold.opacity(0.6), lineWidth: 1))
+                }
+                .accessibilityLabel("Make wallpaper from verse")
+
+                Button {
+                    shareCardSanskrit = verse.sanskrit
+                    shareCardHindi = verse.hindi
+                    shareCardText = verse.english
+                    shareCardRef = verse.ref
                     showingShareCard = true
                 } label: {
                     HStack(spacing: 5) {
@@ -246,6 +265,9 @@ struct DailyVerseView: View {
                 english: shareCardText,
                 ref: shareCardRef
             )
+        }
+        .sheet(isPresented: $showingWallpaper) {
+            WallpaperMakerSheet(sanskrit: shareCardSanskrit, english: shareCardText, ref: shareCardRef)
         }
     }
 }
@@ -303,6 +325,7 @@ struct MeditationView: View {
     @Environment(\.colorScheme) private var scheme
     @ObservedObject private var audio = AudioEngine.shared
     @ObservedObject private var lang = LanguageManager.shared
+    @ObservedObject private var liveActivity = LiveActivityManager.shared
     @State private var minutes = 5
     @State private var running = false
     @State private var paused = false
@@ -347,6 +370,9 @@ struct MeditationView: View {
                     Circle().fill(Color.adaptiveGold.opacity(0.10))
                         .frame(width: 196, height: 196)
                     BreathLotus(isRunning: running && !paused, phase: $breathPhase)
+                }
+                .onChange(of: breathPhase) { phase in
+                    liveActivity.update(phase: phase, paused: paused)
                 }
 
                 Text(running || paused ? timeString(remaining) : "Krishna Breathing")
@@ -556,6 +582,8 @@ struct MeditationView: View {
         scale = 1.12
         configureTimer()
         if let s = selectedSound { audio.play(s) }
+        liveActivity.startSession(minutes: minutes,
+                                  soundName: selectedSound?.title(for: lang.current) ?? (lang.current == .hindi ? "शांत" : "Silent"))
     }
 
     /// TRUE pause: keeps remaining time, pauses soundscape + breathing
@@ -563,6 +591,7 @@ struct MeditationView: View {
         paused = true
         scale = 1.0
         if audio.current != nil { audio.pause() }
+        liveActivity.update(phase: breathPhase, paused: true)
     }
 
     private func restart() {
@@ -571,6 +600,7 @@ struct MeditationView: View {
         scale = 1.12
         if let s = selectedSound, audio.current?.id != s.id { audio.play(s) }
         else if selectedSound != nil { audio.resume() }
+        liveActivity.update(phase: breathPhase, paused: false)
     }
 
     private func endSession() {
@@ -579,6 +609,7 @@ struct MeditationView: View {
         scale = 1.0
         audio.stop()
         timer?.invalidate()
+        liveActivity.endSession()
     }
 
     private func complete() {
@@ -586,6 +617,7 @@ struct MeditationView: View {
         paused = false
         scale = 1.0
         audio.stop()
+        liveActivity.endSession()
         AppStore.shared.logMeditation()
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         AudioEngine.playCompletionChime()
@@ -696,7 +728,46 @@ struct JournalView: View {
             }
         }
         .navigationTitle("My Journal")
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button {
+                    exportJournal()
+                } label: {
+                    Image(systemName: "square.and.arrow.up")
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundColor(.adaptiveGold)
+                }
+                .accessibilityLabel("Export journal")
+                .disabled(store.journal.isEmpty)
+            }
+        }
+        .sheet(isPresented: $showingExport) {
+            if let url = journalExportURL {
+                ShareCardActivityView(items: [url])
+            }
+        }
     }
+
+    /// Share all journal entries as a text file (safety + trust — your words are yours).
+    private func exportJournal() {
+        let fmt = DateFormatter()
+        fmt.dateStyle = .long
+        var out = "Krishna Path Daily — My Journal\n\(fmt.string(from: Date()))\n\n"
+        for e in store.journal {
+            out += "--- \(fmt.string(from: e.date)) ---\n"
+            if let m = e.mood { out += "Felt: \(m)\n" }
+            if !e.gratitude.isEmpty { out += "Grateful for: \(e.gratitude)\n" }
+            if !e.text.isEmpty { out += "\(e.text)\n" }
+            out += "\n"
+        }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("KrishnaPathJournal.txt")
+        try? out.write(to: url, atomically: true, encoding: .utf8)
+        journalExportURL = url
+        showingExport = true
+    }
+
+    @State private var showingExport = false
+    @State private var journalExportURL: URL?
 }
 
 // MARK: - Journal Entry Card
@@ -930,6 +1001,7 @@ struct SettingsScreen: View {
 
                     // Weekly reflection report — moods, meditations, journal this week
                     WeeklyReportCard()
+                    MonthlyInsightCard()
 
                     // Mood journey — 7-day check-in pattern
                     MoodJourneyCard()

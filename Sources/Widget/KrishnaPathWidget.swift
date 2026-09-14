@@ -1,5 +1,8 @@
 import WidgetKit
 import SwiftUI
+#if canImport(ActivityKit)
+import ActivityKit
+#endif
 
 // MARK: - Timeline entry
 struct VerseEntry: TimelineEntry {
@@ -156,6 +159,48 @@ struct VerseEntryView: View {
                 .frame(width: 122, alignment: .leading)
             }
 
+        case .systemLarge:
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 5) {
+                    MiniLotus().fill(t.gold).frame(width: 15, height: 14)
+                    Text(v.ref.replacingOccurrences(of: "Chapter ", with: "Ch. "))
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundColor(t.gold)
+                    Spacer()
+                    Text("DAILY VERSE")
+                        .font(.system(size: 8, weight: .bold))
+                        .tracking(1.2)
+                        .foregroundColor(t.secondary)
+                }
+                Rectangle().fill(t.gold.opacity(0.4)).frame(height: 0.8)
+                Text(v.english)
+                    .font(.custom("Georgia", size: 16).italic())
+                    .foregroundColor(t.text)
+                    .lineLimit(4)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(v.hindi)
+                    .font(.system(size: 14))
+                    .foregroundColor(t.text.opacity(0.9))
+                    .lineLimit(3)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 2)
+                HStack(spacing: 6) {
+                    Image(systemName: "hands.sparkles.fill")
+                        .font(.system(size: 10))
+                        .foregroundColor(t.gold)
+                    Text(todaysKarmaTask().text)
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundColor(t.secondary)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(8)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(t.gold.opacity(0.08)))
+            }
+
         case .accessoryCircular:
             ZStack {
                 Circle().stroke(t.gold.opacity(0.55), lineWidth: 1.2)
@@ -213,7 +258,7 @@ struct DailyVerseWidget: Widget {
         }
         .configurationDisplayName("Verse of the Day")
         .description("A new shloka every day — English & Hindi, matching your day and night theme. Tap to read more.")
-        .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }
 
@@ -221,5 +266,8 @@ struct DailyVerseWidget: Widget {
 struct KrishnaPathWidgets: WidgetBundle {
     var body: some Widget {
         DailyVerseWidget()
+        #if canImport(ActivityKit)
+        MeditationLiveActivity()
+        #endif
     }
 }

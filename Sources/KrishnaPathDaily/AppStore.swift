@@ -7,13 +7,16 @@ struct UserProfile: Codable, Equatable {
         case name, streakDays, reflections, meditations, onboarded, lastOpenDay
         case freezesAvailable, lastFreezeGrantDay, lastMilestone, moodPicks
         case collections, lastKarmaDoneDay, textScale, moodLogByDay, meditationsByDay
+        case malaBeadsToday, malaLastCountDay, malaRoundsLifetime, malaRoundsByDay, gratitudeEntries
     }
 
     init(name: String = "Seeker", streakDays: Int = 0, reflections: Int = 0, meditations: Int = 0,
          onboarded: Bool = false, lastOpenDay: String = "", freezesAvailable: Int = 1,
          lastFreezeGrantDay: String = "", lastMilestone: Int = 0, moodPicks: [String: Int] = [:],
          collections: [String: [String]] = [:], lastKarmaDoneDay: String = "", textScale: Double = 1.0,
-         moodLogByDay: [String: [String]] = [:], meditationsByDay: [String: Int] = [:]) {
+         moodLogByDay: [String: [String]] = [:], meditationsByDay: [String: Int] = [:],
+         malaBeadsToday: Int = 0, malaLastCountDay: String = "", malaRoundsLifetime: Int = 0,
+         malaRoundsByDay: [String: Int] = [:], gratitudeEntries: [GratitudeEntry] = []) {
         self.name = name; self.streakDays = streakDays; self.reflections = reflections
         self.meditations = meditations; self.onboarded = onboarded; self.lastOpenDay = lastOpenDay
         self.freezesAvailable = freezesAvailable; self.lastFreezeGrantDay = lastFreezeGrantDay
@@ -22,6 +25,11 @@ struct UserProfile: Codable, Equatable {
         self.textScale = textScale
         self.moodLogByDay = moodLogByDay
         self.meditationsByDay = meditationsByDay
+        self.malaBeadsToday = malaBeadsToday
+        self.malaLastCountDay = malaLastCountDay
+        self.malaRoundsLifetime = malaRoundsLifetime
+        self.malaRoundsByDay = malaRoundsByDay
+        self.gratitudeEntries = gratitudeEntries
     }
 
     init(from decoder: Decoder) throws {
@@ -41,6 +49,11 @@ struct UserProfile: Codable, Equatable {
         textScale = try c.decodeIfPresent(Double.self, forKey: .textScale) ?? 1.0
         moodLogByDay = try c.decodeIfPresent([String: [String]].self, forKey: .moodLogByDay) ?? [:]
         meditationsByDay = try c.decodeIfPresent([String: Int].self, forKey: .meditationsByDay) ?? [:]
+        malaBeadsToday = try c.decodeIfPresent(Int.self, forKey: .malaBeadsToday) ?? 0
+        malaLastCountDay = try c.decodeIfPresent(String.self, forKey: .malaLastCountDay) ?? ""
+        malaRoundsLifetime = try c.decodeIfPresent(Int.self, forKey: .malaRoundsLifetime) ?? 0
+        malaRoundsByDay = try c.decodeIfPresent([String: Int].self, forKey: .malaRoundsByDay) ?? [:]
+        gratitudeEntries = try c.decodeIfPresent([GratitudeEntry].self, forKey: .gratitudeEntries) ?? []
     }
     var name: String
     var streakDays: Int = 0
@@ -57,26 +70,22 @@ struct UserProfile: Codable, Equatable {
     var textScale: Double = 1.0 // user text-size preference: 0.9 / 1.0 / 1.15 / 1.3
     var moodLogByDay: [String: [String]] = [:] // yyyy-mm-dd -> moods picked that day (weekly report)
     var meditationsByDay: [String: Int] = [:] // yyyy-mm-dd -> sessions completed (weekly report)
+    var malaBeadsToday: Int = 0 // beads counted today (0-108)
+    var malaLastCountDay: String = "" // yyyy-mm-dd — for daily reset
+    var malaRoundsLifetime: Int = 0 // completed 108s
+    var malaRoundsByDay: [String: Int] = [:] // yyyy-mm-dd -> rounds (mala streak)
+    var gratitudeEntries: [GratitudeEntry] = [] // one line a day, the jar
 }
 
-// MARK: - Daily karma task (one tiny real-world action per day)
-struct KarmaTask: Equatable {
-    let text: String
-    let hindi: String
+// MARK: - Gratitude entry (evening ritual)
+struct GratitudeEntry: Identifiable, Codable, Equatable {
+    let id: UUID
+    let date: Date
+    var text: String
+    init(id: UUID = UUID(), date: Date = Date(), text: String) {
+        self.id = id; self.date = date; self.text = text
+    }
 }
-
-let karmaTasks: [KarmaTask] = [
-    KarmaTask(text: "Message someone you miss — two lines are enough.", hindi: "किसी उस व्यक्ति को मैसेज करो जिसकी याद आती है — दो लाइनें भी काफ़ी हैं।"),
-    KarmaTask(text: "Eat one meal today without your phone.", hindi: "आज एक भोजन बिना फ़ोन के करो।"),
-    KarmaTask(text: "Give someone your full attention for five minutes.", hindi: "किसी को पाँच मिनट अपना पूरा ध्यान दो।"),
-    KarmaTask(text: "Do one small chore nobody asked you to do.", hindi: "एक छोटा काम करो जो किसी ने नहीं माँगा।"),
-    KarmaTask(text: "Say thank you to someone who is usually invisible to you.", hindi: "किसी उस व्यक्ति को धन्यवाद कहो जो तुम्हें अक्सर दिखता नहीं।"),
-    KarmaTask(text: "Water a plant, or simply sit near one for a minute.", hindi: "किसी पौधे को पानी दो, या एक मिनट उसके पास बैठो।"),
-    KarmaTask(text: "Forgive one person in your head — fully, today.", hindi: "मन में किसी एक को क्षमा करो — पूरी तरह, आज।"),
-    KarmaTask(text: "Speak to one elder today — even a short call.", hindi: "आज किसी बड़े से बात करो — छोटी सी कॉल भी चलेगी।"),
-    KarmaTask(text: "Let one harsh comment pass without replying.", hindi: "किसी कड़ी बात को बिना जवाब दिए जाने दो।"),
-    KarmaTask(text: "Give something away you no longer use.", hindi: "कोई चीज़ दान करो जो अब तुम्हारे काम नहीं आती।"),
-]
 
 // MARK: - Journal entry
 struct JournalEntry: Identifiable, Codable, Equatable {
@@ -313,11 +322,8 @@ final class AppStore: ObservableObject {
 
     // MARK: Daily karma task
 
-    /// Today's karma task, deterministic by date.
-    func todaysKarma() -> KarmaTask {
-        let day = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 0
-        return karmaTasks[day % karmaTasks.count]
-    }
+    /// Today's karma task, deterministic by date (model lives in Shared for the widget).
+    func todaysKarma() -> KarmaTask { todaysKarmaTask() }
 
     var karmaDoneToday: Bool {
         let fmt = DateFormatter()
@@ -329,6 +335,108 @@ final class AppStore: ObservableObject {
         let fmt = DateFormatter()
         fmt.dateFormat = "yyyy-MM-dd"
         profile.lastKarmaDoneDay = fmt.string(from: Date())
+    }
+
+    // MARK: Japa Mala (108-bead counter)
+
+    struct MalaState: Equatable {
+        var beadsToday: Int
+        var roundsToday: Int
+        var roundsLifetime: Int
+        var roundJustCompleted: Bool
+    }
+
+    /// Current mala position. Beads reset when the calendar day changes.
+    func malaState() -> MalaState {
+        let fmt = DateFormatter()
+        fmt.dateFormat = "yyyy-MM-dd"
+        let today = fmt.string(from: Date())
+        let beads = profile.malaLastCountDay == today ? profile.malaBeadsToday : 0
+        return MalaState(beadsToday: beads,
+                         roundsToday: profile.malaRoundsByDay[today] ?? 0,
+                         roundsLifetime: profile.malaRoundsLifetime,
+                         roundJustCompleted: beads == 107) // this tap completes the round
+    }
+
+    /// One bead per tap. Returns true when this tap completed a full round (108).
+    @discardableResult
+    func countMalaBead() -> Bool {
+        let fmt = DateFormatter()
+        fmt.dateFormat = "yyyy-MM-dd"
+        let today = fmt.string(from: Date())
+        if profile.malaLastCountDay != today {
+            profile.malaBeadsToday = 0
+            profile.malaLastCountDay = today
+        }
+        profile.malaBeadsToday += 1
+        if profile.malaBeadsToday >= 108 {
+            profile.malaBeadsToday = 0
+            profile.malaRoundsLifetime += 1
+            profile.malaRoundsByDay[today, default: 0] += 1
+            return true
+        }
+        return false
+    }
+
+    /// Long-press reset: clear today's beads without counting a round.
+    func resetMalaToday() {
+        profile.malaBeadsToday = 0
+    }
+
+    // MARK: Gratitude jar (evening ritual)
+
+    func addGratitude(_ text: String) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        profile.gratitudeEntries.insert(GratitudeEntry(text: trimmed), at: 0)
+        if profile.gratitudeEntries.count > 365 {
+            profile.gratitudeEntries = Array(profile.gratitudeEntries.prefix(365))
+        }
+    }
+
+    /// Lines written today (for the jar UI).
+    func gratitudeWrittenToday() -> [GratitudeEntry] {
+        let cal = Calendar.current
+        return profile.gratitudeEntries.filter { cal.isDateInToday($0.date) }
+    }
+
+    // MARK: Monthly insight
+
+    struct MonthlyReport: Equatable {
+        let moodCheckins: Int
+        let topMood: String?
+        let meditations: Int
+        let reflections: Int
+        let malaRounds: Int
+        let gratitudeLines: Int
+    }
+
+    func monthlyReport() -> MonthlyReport {
+        let fmt = DateFormatter()
+        fmt.dateFormat = "yyyy-MM-dd"
+        let cal = Calendar.current
+        let monthStart = cal.dateInterval(of: .month, for: Date())!.start
+        var moodCount = 0
+        var allMoods: [String] = []
+        for (day, moods) in profile.moodLogByDay {
+            if let d = fmt.date(from: day), d >= monthStart {
+                moodCount += moods.count
+                allMoods.append(contentsOf: moods)
+            }
+        }
+        var medCount = 0
+        var malaCount = 0
+        for (day, n) in profile.meditationsByDay {
+            if let d = fmt.date(from: day), d >= monthStart { medCount += n }
+        }
+        for (day, n) in profile.malaRoundsByDay {
+            if let d = fmt.date(from: day), d >= monthStart { malaCount += n }
+        }
+        let reflectionCount = journal.filter { $0.date >= monthStart }.count
+        let gratitudeCount = profile.gratitudeEntries.filter { $0.date >= monthStart }.count
+        let top = allMoods.isEmpty ? nil : Dictionary(grouping: allMoods, by: { $0 }).max { $0.value.count < $1.value.count }?.key
+        return MonthlyReport(moodCheckins: moodCount, topMood: top, meditations: medCount,
+                             reflections: reflectionCount, malaRounds: malaCount, gratitudeLines: gratitudeCount)
     }
 
     func isSaved(_ ref: String) -> Bool {

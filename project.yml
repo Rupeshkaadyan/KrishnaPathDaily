@@ -36,8 +36,19 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: com.krishnapathensemble.krishnapathendaily
             CFBundleURLSchemes: [kpd]
+        UIApplicationShortcutItems:
+          - UIApplicationShortcutItemType: com.krishnapathensemble.krishnapathdaily.verse
+            UIApplicationShortcutItemTitle: Today's Verse
+            UIApplicationShortcutItemIconSymbolName: book.fill
+          - UIApplicationShortcutItemType: com.krishnapathensemble.krishnapathdaily.mood
+            UIApplicationShortcutItemTitle: Check My Mood
+            UIApplicationShortcutItemIconSymbolName: heart.text.square.fill
+          - UIApplicationShortcutItemType: com.krishnapathensemble.krishnapathdaily.breathe
+            UIApplicationShortcutItemTitle: Breathe
+            UIApplicationShortcutItemIconSymbolName: wind
         NSSpeechRecognitionUsageDescription: Not used.
         NSMotionUsageDescription: Motion is used for a gentle parallax effect on wallpapers.
+        NSPhotoLibraryAddUsageDescription: Krishna Path Daily saves your verse wallpapers to Photos (add-only).
         UILaunchScreen:
           UIColorName: CreamWarm
           UIImageName: LaunchLogo

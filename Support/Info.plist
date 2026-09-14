@@ -60,8 +60,37 @@
 	<string>public.app-category.health-fitness</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Motion is used for a gentle parallax effect on wallpapers.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Krishna Path Daily saves your verse wallpapers to Photos (add-only).</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Not used.</string>
+	<key>UIApplicationShortcutItems</key>
+	<array>
+		<dict>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>book.fill</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Today's Verse</string>
+			<key>UIApplicationShortcutItemType</key>
+			<string>com.krishnapathensemble.krishnapathdaily.verse</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>heart.text.square.fill</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Check My Mood</string>
+			<key>UIApplicationShortcutItemType</key>
+			<string>com.krishnapathensemble.krishnapathdaily.mood</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>wind</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Breathe</string>
+			<key>UIApplicationShortcutItemType</key>
+			<string>com.krishnapathensemble.krishnapathdaily.breathe</string>
+		</dict>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

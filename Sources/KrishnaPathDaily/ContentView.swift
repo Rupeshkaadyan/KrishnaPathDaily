@@ -362,6 +362,8 @@ struct MainShellView: View {
                 case .journal:  tab = 2
                 case .mood:     showMood = true   // MoodPickerView consumes pendingMood
                 case .verse:    break             // Home quote card is the verse surface
+                case .mala, .library, .gratitude:
+                    tab = 0                        // HomeView consumes pendingHomeNav
                 }
                 deepLink.pendingRoute = nil
             }
@@ -416,6 +418,9 @@ struct MainShellView: View {
                     NavigationLink { KrishnaGuideView() } label: { Label(loc(.krishnaGuide), systemImage: "sparkles") }
                     NavigationLink { LearnView() } label: { Label(loc(.learnGrow), systemImage: "graduationcap.fill") }
                     NavigationLink { CommunityView() } label: { Label(loc(.community), systemImage: "person.2.fill") }
+                    NavigationLink { JapaMalaView() } label: { Label("Japa Mala", systemImage: "circle.grid.cross") }
+                    NavigationLink { GitaLibraryView() } label: { Label("Gita Library", systemImage: "books.vertical.fill") }
+                    NavigationLink { GratitudeJarView() } label: { Label("Gratitude", systemImage: "hands.and.sparkles.fill") }
                 }
                 Section("You") {
                     NavigationLink { ProgressView2() } label: { Label(loc(.myProgress), systemImage: "chart.line.uptrend.xyaxis") }
@@ -554,6 +559,7 @@ struct HomeView: View {
     @Binding var showMood: Bool
     @Binding var tab: Int
     @ObservedObject private var store = AppStore.shared
+    @ObservedObject private var deepLink = DeepLink.shared
     @ObservedObject private var lang = LanguageManager.shared
     @Environment(\.colorScheme) private var scheme
     @State private var showVerse = false
@@ -561,6 +567,10 @@ struct HomeView: View {
     @State private var showCommunity = false
     @State private var showSounds = false
     @State private var showGuide = false
+    @State private var showMala = false
+    @State private var showLibrary = false
+    @State private var showGratitude = false
+    @State private var showSleep = false
 
     var body: some View {
         NavigationStack {
@@ -607,6 +617,45 @@ struct HomeView: View {
                         // Daily Sankalpa — fresh intention every morning
                         sankalpaCard
 
+                        // Festival mode — special verse card on holy days
+                        if let f = FestivalEngine.today() {
+                            FestivalCard(festival: f)
+                        }
+
+                        // Sleep mode — after 10pm the app winds down with you
+                        if let sleep = SleepBannerModel.current(isHi: lang.current == .hindi) {
+                            Button { showSleep = true } label: {
+                                HStack(spacing: 12) {
+                                    Image("IconMoon").resizable().scaledToFit()
+                                        .frame(width: 26, height: 26)
+                                        .foregroundColor(VerseShareCard.paleGold)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(sleep.title)
+                                            .font(.system(size: 14, weight: .semibold))
+                                            .foregroundColor(.white)
+                                        Text(sleep.subtitle)
+                                            .font(.system(size: 11))
+                                            .foregroundColor(.white.opacity(0.7))
+                                            .lineLimit(2)
+                                    }
+                                    Spacer()
+                                    Text(sleep.cta)
+                                        .font(.system(size: 11, weight: .semibold))
+                                        .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                                        .padding(.horizontal, 12)
+                                        .padding(.vertical, 7)
+                                        .background(Capsule().fill(VerseShareCard.gold))
+                                }
+                                .padding(13)
+                                .background(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                    .fill(Color(red: 10/255, green: 14/255, blue: 28/255).opacity(0.72)))
+                                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                    .stroke(VerseShareCard.gold.opacity(0.4), lineWidth: 1))
+                            }
+                            .buttonStyle(SmoothPressStyle())
+                            .accessibilityLabel(sleep.title)
+                        }
+
                         // Daily karma — one tiny real-world act of devotion
                         karmaCard
 
@@ -649,8 +698,21 @@ struct HomeView: View {
             .navigationDestination(isPresented: $showCommunity) { CommunityView() }
             .navigationDestination(isPresented: $showSounds) { AmbientSoundsView() }
             .navigationDestination(isPresented: $showGuide) { KrishnaGuideView() }
+            .navigationDestination(isPresented: $showMala) { JapaMalaView() }
+            .navigationDestination(isPresented: $showLibrary) { GitaLibraryView() }
+            .navigationDestination(isPresented: $showGratitude) { GratitudeJarView() }
         }
         .fullScreenCover(isPresented: $showVerse) { DailyVerseCover() }
+        .fullScreenCover(isPresented: $showSleep) { SleepRitualView() }
+        .onReceive(deepLink.$pendingHomeNav) { route in
+            guard let route else { return }
+            withAnimation(.easeInOut(duration: 0.25)) {
+                if route == .mala { showMala = true }
+                if route == .library { showLibrary = true }
+                if route == .gratitude { showGratitude = true }
+            }
+            deepLink.pendingHomeNav = nil
+        }
     }
 
     private var greeting: String {
@@ -786,7 +848,10 @@ struct HomeView: View {
             ("speaker.wave.2.fill", loc(.sounds), 12),
             ("sparkles", loc(.krishnaGuide), 13),
             ("graduationcap.fill", "Learn", 10),
-            ("person.2.fill", "Community", 11)
+            ("person.2.fill", "Community", 11),
+            ("circle.grid.cross", "Japa Mala", 14),
+            ("books.vertical.fill", "Gita Library", 15),
+            ("hands.and.sparkles.fill", "Gratitude", 16)
         ]
         let cols = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
         return LazyVGrid(columns: cols, spacing: 12) {
@@ -801,6 +866,9 @@ struct HomeView: View {
                     case 11: showCommunity = true
                     case 12: showSounds = true
                     case 13: showGuide = true
+                    case 14: showMala = true
+                    case 15: showLibrary = true
+                    case 16: showGratitude = true
                     default: break
                     }
                 } label: {
