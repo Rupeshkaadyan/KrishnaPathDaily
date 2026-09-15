@@ -1,74 +1,82 @@
 <div align="center">
 
+<img src="assets/icon/icon-256.png" width="96" alt="Krishna Path Daily app icon"/>
+
 # 🪷 Krishna Path Daily
 
 **A calm iOS app that gives one Krishna/Gita reflection for how you feel today.**
 
 *Open the app → choose your mood → receive one verse. A small honest step, every day.*
 
+`SwiftUI` · `iOS 16.1+` · `iPhone + iPad + Apple Watch` · `Widgets` · `Day & Night`
+
 </div>
 
 ---
 
-## ✨ What it is
-
-Krishna Path Daily is built around one simple ritual:
-
-1. **Open the app** — warm, quiet, no clutter
-2. **Pick how you feel** — Sad, Angry, Worried, Tired, Lost, Peaceful, Grateful, or Focus
-3. **Receive one reflection** — a Krishna/Gita path in Hindi + English, made for that feeling
-
-No accounts. No ads on open. No endless scrolling. Just one calm moment.
-
 ## 📱 Screens
 
-| Mood Picker | Verse View |
-|:---:|:---:|
-| ![Mood Picker](design/approved-mood-picker-reference.png) | ![Verse](assets/screen-verse-main-01.png) |
+| Home | Mood Picker | Verse |
+|:---:|:---:|:---:|
+| ![Home](assets/screens/03-home.jpg) | ![Mood Picker](assets/screens/04-moodpicker.jpg) | ![Verse](assets/screens/05-verse.jpg) |
+
+| Gita Library | Japa Mala | Guided Meditation |
+|:---:|:---:|:---:|
+| ![Library](assets/screens/06-library.jpg) | ![Mala](assets/screens/08-mala.jpg) | ![Guided](assets/screens/09-guided.jpg) |
+
+| Meditation | Journal | Profile |
+|:---:|:---:|:---:|
+| ![Meditation](assets/screens/10-meditation.jpg) | ![Journal](assets/screens/11-journal.jpg) | ![Profile](assets/screens/12-profile.jpg) |
+
+## ✨ The ritual
+
+1. **Open the app** — a warm wallpaper, a greeting, today's intention. No clutter.
+2. **Pick how you feel** — 12 moods, from Sad and Angry to Peaceful and Excited.
+3. **Receive one reflection** — a real Gita verse in Sanskrit, Hindi + English, with a plain-life meaning and one practical step for the day.
+
+No accounts. No ads. No endless scrolling. One calm moment.
+
+## 🧘 What's inside
+
+- **12 moods → 60+ curated verses** — each with Sanskrit shloka, Hindi, English, real-life meaning and a small daily action
+- **Full Gita library** — all 18 chapters, 701 verses, searchable (Sanskrit, transliteration, English), with chapter intros and a journey map of what you've explored
+- **Japa Mala** — a real 108-bead counter with haptics, daily and lifetime rounds
+- **Guided meditations** — 5/10/15-minute narrated sessions over ambient sound
+- **16 ambient sounds** — Krishna flute, temple bells, rain, river, tanpura and more, layerable with narration
+- **Daily rituals** — verse of the day, daily intention (sankalpa), one small karma task, gratitude jar
+- **Breathing + streaks** — paced breathing with Live Activity on the Lock Screen, streak milestones, streak freeze so one missed day never resets you
+- **Journal** — free writing, mood tags, undo-delete, export
+- **Home-screen widgets** — daily verse and mala counter, day & night styles
+- **Apple Watch app** — today's verse and breathing from the wrist
+- **Siri + quick actions** — "Hey Siri, I'm feeling sad", long-press shortcuts, Spotlight search
+- **Hindi + English** — full interface in both languages
+- **Day & Night themes** — follow the system, or choose manually; alternate day/night app icons
+- **100% on-device** — no account, no analytics, no tracking. [Privacy policy](PRIVACY_POLICY.md)
 
 ## 🎨 Design language
 
-- **Warm cream** background `#F7F4EE`
-- **Warm charcoal** text `#2C2825`
-- **Muted taupe** secondary text `#8C827A`
-- **Accent gold** `#C5A059`
-- Soft pastel mood-card tints, Georgia serif headings, SF Symbol icons
+- **Warm cream** day background `#F7F4EE` · deep warm **night**
+- **Warm charcoal** text `#2C2825` · **accent gold** `#C5A059`
+- Soft pastel mood-card tints, Georgia serif headings, SF Symbols
 - One focal point per screen — if it doesn't add calm, it doesn't ship
-
-## 🧘 The 8 moods
-
-| Mood | Hindi | Icon |
-|---|---|---|
-| Sad | उदासीन | drop |
-| Angry | गुस्सा | flame |
-| Worried | चिंतित | cloud |
-| Tired | थका | moon.zzz |
-| Lost | खोया | compass |
-| Peaceful | शांत | leaf |
-| Grateful | कृतज्ञ | sun |
-| Focus | एकाग्र | lines |
-
-Each mood carries **3 curated reflections** in Hindi + English.
 
 ## 🛠 Tech
 
-- **SwiftUI**, iOS 16.1+
-- iPhone + iPad
-- Light mode only (by design — this is a calm app)
-- XcodeGen for project generation (`project.yml`)
+- **SwiftUI** (iOS 16.1+), **WidgetKit** extension, **watchOS 9** companion app
+- **AVFoundation** audio engine — independent narration + ambient layers
+- **StoreKit 2** — verses and journal are free forever; Pro unlocks sound layering, long sessions, unlimited collections
+- **StoreKit-free core** — all content ships in the bundle, fully offline
+- **XcodeGen** for project generation, **XCTest** unit suite (45 tests) over verse data, mala, streaks and store logic
 
 ```bash
 brew install xcodegen
 xcodegen generate
-open KrishnaPathDaily.xcodeproj
+open KrishnaPathDaily.xcodeproj   # ⌘U runs the test suite
 ```
 
 ## 🗺 Roadmap
 
-- [x] v0.1 — mood picker + verse view, working flow
-- [ ] v0.2 — bottom hero background image, daily reminder
-- [ ] v0.3 — widget (home screen daily verse)
-- [ ] v1.0 — App Store polish, saved favorites
+See [ROADMAP.md](ROADMAP.md) — v1 complete. Next: App Store screenshots, launch checklist.
 
 ## ⚠️ License & permissions
 
