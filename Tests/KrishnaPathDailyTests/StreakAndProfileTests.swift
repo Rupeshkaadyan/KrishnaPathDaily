@@ -121,3 +121,22 @@ final class StreakAndProfileTests: XCTestCase {
         XCTAssertNil(store.product(for: PaywallStore.yearlyID))
     }
 }
+
+// MARK: - Journal protection (v3.0: journal lives in a Complete-File-Protection file)
+
+@MainActor
+final class JournalStorageTests: XCTestCase {
+    func testJournalPersistsToProtectedFileAndMigrates() throws {
+        UserDefaults.standard.removeObject(forKey: "kpd.profile")
+        let store = AppStore()
+        store.journal = [JournalEntry(text: "protected entry")]
+        store.persist()
+
+        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        let url = dir.appendingPathComponent("journal.json")
+        let data = try Data(contentsOf: url)
+        let back = try JSONDecoder().decode([JournalEntry].self, from: data)
+        XCTAssertEqual(back.first?.text, "protected entry")
+        XCTAssertNil(UserDefaults.standard.data(forKey: "kpd.journal"), "legacy copy must be migrated away")
+    }
+}

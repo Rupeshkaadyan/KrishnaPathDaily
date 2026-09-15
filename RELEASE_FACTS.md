@@ -1,0 +1,35 @@
+# RELEASE FACTS — Single Source of Truth
+Derived from the shipped code/build (not from any doc). Update HERE first; every other doc must match.
+Audited: 2026-09-16, against commit ce98aa6 + this wave.
+
+| Fact | Value | Verified from |
+|---|---|---|
+| App name | Krishna Path Daily (20 chars — under Apple's 30 limit) | project.yml |
+| Subtitle | A calmer you | README |
+| Marketing version | 3.0.0 (this release) | project.yml |
+| Build number | 4 | project.yml |
+| Moods | 12 | MoodPickerView.swift |
+| Mood verses (curated pools) | 80 across 12 pools | Sources/Shared/GitaVerses.swift |
+| Gita library | 701 verses, 18 chapters | Sources/Shared/GitaLibrary.swift |
+| Journal | SHIPPED (Features.swift JournalView) | code |
+| Verse narration | SHIPPED (NarrationEngine, Pro) | code |
+| Guided meditations | SHIPPED (5/10/15 min, 10/15 Pro) | code |
+| Ambient audio | 39 bundled audio files (16+ sounds) | Resources/Audio/ |
+| Widget | SHIPPED (system + lock styles) | Sources/Widget |
+| Watch app | SHIPPED (watchOS 9) | Sources/Watch |
+| Siri/Shortcuts | SHIPPED (AppShortcuts + Info.plist items) | code |
+| Languages | English + Hindi full UI | AppLanguage.swift |
+| Pricing | Pro: monthly + yearly + lifetime (StoreKit 2). Scripture, journal, moods, library free | Store.swift |
+| Privacy | 100% on-device. Zero third-party packages. Zero networking code. No analytics/ads/tracking. Journal stored with complete file protection | grep audit of Sources/ + project.yml |
+| iOS target | 16.1 · watchOS 9 · iPhone + iPad | project.yml |
+| Category | Health & Fitness | project.yml |
+| Age rating | Complete Apple's current questionnaire at submission; content = wellness/spiritual guidance, no UGC, no medical claims | — |
+| Tests | 45 unit tests + 23 UI flows | Tests/, flows/ |
+
+## Verdicts on old contradictions
+- "8 moods" -> WRONG, 12 shipped.
+- "60+/80+ verses" -> 80 curated mood verses + 701-verse library.
+- "Version 3.0 / 2.0 / 2.1" -> unified to 3.0.0 (build 4) across app + widget.
+- "Journal is v2" -> WRONG, shipped since v1.
+- "Narration is v2" -> WRONG, shipped (Pro-gated).
+- "Lifestyle category" -> WRONG, Health & Fitness.

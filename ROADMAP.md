@@ -14,12 +14,12 @@
 | 2 | **Free daily-verse widget** (WidgetKit, small + medium + large) | ✅ | Basic widget free for everyone; premium themes/sizes paid (DECIDED) |
 | 3 | **Onboarding** — notification permission moment + daily reminder toggle | ✅ | Ties to Settings reminder toggle |
 | 4 | **Paywall + StoreKit 2** | ✅ | Free forever: verses. Paid: ambient soundscapes, saved-reflection history. $4.99/mo · $29.99/yr · lifetime (~$49.99 / ₹2,499). INR pricing: ₹99/mo · ₹499/yr |
-| 5 | **Ambient audio** — calm loops (AVFoundation) | ✅ | v1 = ambient loops only; narration/chanting voice = v2 |
+| 5 | **Ambient audio** — calm loops (AVFoundation) | ✅ | ambient loops + verse narration (deep voice) shipped in v3 |
 | 6 | Accessibility pass (Dynamic Type, VoiceOver) | ✅ | Before TestFlight |
 
 **Dropped from v1 (decided):**
 - Krishna AI chat — API cost per query, no backend in v1. Revisit after launch (v2).
-- Journal — moved to v2.
+- Journal — SHIPPED (v1): entries, mood tags, undo-delete, export.
 - iCloud sync — after launch.
 
 **Ship order:** verses → widget → onboarding/reminder → paywall → audio → accessibility. Stage by stage, not all at once.

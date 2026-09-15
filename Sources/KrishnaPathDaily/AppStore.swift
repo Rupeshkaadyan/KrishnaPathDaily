@@ -170,10 +170,7 @@ final class AppStore: ObservableObject {
         } else {
             profile = UserProfile(name: UserDefaults.standard.string(forKey: "kpd.name") ?? "Seeker")
         }
-        if let data = d.data(forKey: "kpd.journal"),
-           let j = try? JSONDecoder().decode([JournalEntry].self, from: data) {
-            journal = j
-        } else { journal = [] }
+        journal = Self.loadJournal()
         if let data = d.data(forKey: "kpd.saved"),
            let s = try? JSONDecoder().decode([SavedVerse].self, from: data) {
             savedVerses = s
@@ -486,8 +483,38 @@ final class AppStore: ObservableObject {
     func persist() {
         let d = UserDefaults.standard
         if let data = try? JSONEncoder().encode(profile) { d.set(data, forKey: "kpd.profile") }
-        if let data = try? JSONEncoder().encode(journal) { d.set(data, forKey: "kpd.journal") }
+        Self.saveJournal(journal)
         if let data = try? JSONEncoder().encode(savedVerses) { d.set(data, forKey: "kpd.saved") }
+    }
+
+    // MARK: Journal storage — a file with Complete File Protection.
+    // The journal is the most private thing in the app; UserDefaults cannot
+    // set data-protection classes, so it lives in Application Support instead.
+    // The file is unreadable while the device is locked (NSFileProtectionComplete).
+    private static var journalURL: URL {
+        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir.appendingPathComponent("journal.json")
+    }
+
+    private static func saveJournal(_ entries: [JournalEntry]) {
+        guard let data = try? JSONEncoder().encode(entries) else { return }
+        try? data.write(to: journalURL, options: [.atomic, .completeFileProtection])
+    }
+
+    private static func loadJournal() -> [JournalEntry] {
+        // Primary: protected file. Fallback: pre-3.0 UserDefaults copy (one-time migration).
+        if let data = try? Data(contentsOf: journalURL),
+           let j = try? JSONDecoder().decode([JournalEntry].self, from: data) {
+            return j
+        }
+        if let data = UserDefaults.standard.data(forKey: "kpd.journal"),
+           let j = try? JSONDecoder().decode([JournalEntry].self, from: data) {
+            saveJournal(j)   // migrate to the protected file, then remove the old copy
+            UserDefaults.standard.removeObject(forKey: "kpd.journal")
+            return j
+        }
+        return []
     }
 }
 

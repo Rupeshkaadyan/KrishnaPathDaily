@@ -38,7 +38,7 @@ No accounts. No ads. No endless scrolling. One calm moment.
 
 ## 🧘 What's inside
 
-- **12 moods → 60+ curated verses** — each with Sanskrit shloka, Hindi, English, real-life meaning and a small daily action
+- **12 moods → 80 curated verses** — each with Sanskrit shloka, Hindi, English, real-life meaning and a small daily action
 - **Full Gita library** — all 18 chapters, 701 verses, searchable (Sanskrit, transliteration, English), with chapter intros and a journey map of what you've explored
 - **Japa Mala** — a real 108-bead counter with haptics, daily and lifetime rounds
 - **Guided meditations** — 5/10/15-minute narrated sessions over ambient sound

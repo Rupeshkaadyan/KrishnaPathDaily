@@ -22,14 +22,14 @@ gita,bhagavad,krishna,meditation,hindu,mantra,japa,mala,verse,spiritual,devotion
 
 ## Description
 
-You don't need another app that dumps 700 verses on you and leaves.
+You don't need another app that dumps a 701-verse library on you and leaves.
 
 **Krishna Path Daily starts with how you feel.**
 
 Tap your mood — Sad, Angry, Worried, Tired, Lost, Peaceful, Grateful, Focus — and Krishna's guidance from the Bhagavad Gita opens as one calm verse, in Sanskrit, Hindi, and plain English, with a "why this matters" note and one practical action for your day.
 
 **YOUR DAILY COMPANION**
-• Mood → verse guidance: 8 moods, 80+ hand-picked verses, always a fresh one
+• Mood → verse guidance: 12 moods, 80 hand-picked verses, always a fresh one
 • Full Gita Library: all 18 chapters, 701 verses, searchable ("duty", "fear", "peace"…)
 • Verse of the Day + home-screen widgets (small, medium, large, Lock Screen)
 • Verse narration: let a soft voice read the shloka to you
@@ -61,7 +61,7 @@ The scripture is free forever. Krishna Path Pro adds narration, deep ambient sou
 
 ---
 
-## What's New (version 3.0)
+## What's New (version 3.0.0)
 
 > 🪷 Big update!
 > • **Full Gita Library** — all 18 chapters, 701 verses, now searchable
@@ -79,7 +79,7 @@ Data **Not Collected** — the honest and correct answer for every field:
 - No Data Linked to You
 - No Data Not Linked to You
 
-Category: Lifestyle (secondary: Books)
+Category: Health & Fitness (secondary: Lifestyle)
 
 ## Screenshot shot-list (6.7" + 6.1" + iPad)
 

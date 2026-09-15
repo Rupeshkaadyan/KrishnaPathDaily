@@ -577,6 +577,8 @@ struct HomeView: View {
     @State private var showGuided = false
     @State private var showSleep = false
     @State private var breatheIn = false   // slow Ken Burns + glow rhythm
+    /// Gentle return after 3+ days away — no guilt, no streak talk.
+    @State private var welcomeBack = false
     /// Infinite ambient animations keep XCUITest from reaching quiescence,
     /// so they run only for real users — tests get a still, deterministic UI.
     private var isUITesting: Bool { NSClassFromString("XCTestCase") != nil }
@@ -600,7 +602,19 @@ struct HomeView: View {
                                startPoint: .top, endPoint: .bottom)
                     .ignoresSafeArea()
 
-                .onAppear { if !isUITesting { breatheIn = true } }
+                .onAppear {
+                    if !isUITesting { breatheIn = true }
+                    if let last = UserDefaults.standard.string(forKey: "kpd.profile"),
+                       let data = last.data(using: .utf8),
+                       let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                       let lastDay = obj["lastOpenDay"] as? String, !lastDay.isEmpty {
+                        let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"
+                        if let then = f.date(from: lastDay),
+                           let gap = Calendar.current.dateComponents([.day], from: then, to: Date()).day, gap >= 3 {
+                            welcomeBack = true
+                        }
+                    }
+                }
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
@@ -658,6 +672,58 @@ struct HomeView: View {
                             .accessibilityLabel("Tip: tap any feeling below")
                             .transition(.opacity)
                         }
+
+                        // WELCOME BACK — after 3+ days away. No guilt, just a door back in.
+                        if welcomeBack {
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(lang.current == .hindi ? "वापस आने के लिए 🪷" : "Welcome back 🪷")
+                                    .font(.custom("Georgia", size: 18).bold())
+                                    .foregroundColor(.white)
+                                Text(lang.current == .hindi
+                                     ? "कोई शर्म नहीं। आज बस एक शांत पल।"
+                                     : "No guilt. Take one quiet moment today.")
+                                    .font(.system(size: 13))
+                                    .foregroundColor(.white.opacity(0.85))
+                            }
+                            .padding(16)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(RoundedRectangle(cornerRadius: 20, style: .continuous)
+                                .fill(Color.adaptiveGold.opacity(0.22)))
+                            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
+                                .stroke(Color.adaptiveGold.opacity(0.4), lineWidth: 1))
+                            .transition(.opacity.combined(with: .move(edge: .top)))
+                        }
+
+                        // THE CORE LOOP — how are you feeling? Everything else is secondary.
+                        Button { showMood = true } label: {
+                            HStack(spacing: 14) {
+                                Image(systemName: "heart.text.square.fill")
+                                    .font(.system(size: 26))
+                                    .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.08))
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(lang.current == .hindi ? "आज आप कैसा महसूस कर रहे हैं?" : "How are you feeling today?")
+                                        .font(.custom("Georgia", size: 17).bold())
+                                        .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.08))
+                                    Text(lang.current == .hindi ? "एक भावना चुनें — कृष्ण उत्तर देंगे" : "Choose a feeling — Krishna answers with a verse")
+                                        .font(.system(size: 12.5))
+                                        .foregroundColor(Color(red: 0.32, green: 0.24, blue: 0.11))
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 15, weight: .bold))
+                                    .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.08))
+                            }
+                            .padding(16)
+                            .background(RoundedRectangle(cornerRadius: 22, style: .continuous)
+                                .fill(LinearGradient(colors: [Color(red: 0.984, green: 0.902, blue: 0.741),
+                                                              Color(red: 0.945, green: 0.816, blue: 0.573)],
+                                                     startPoint: .topLeading, endPoint: .bottomTrailing)))
+                            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous)
+                                .stroke(Color.white.opacity(0.4), lineWidth: 0.7))
+                            .shadow(color: .black.opacity(scheme == .dark ? 0.30 : 0.14), radius: 12, y: 5)
+                        }
+                        .buttonStyle(SmoothPressStyle())
+                        .accessibilityLabel("How are you feeling today? Open the mood picker")
 
                         quoteCard
 

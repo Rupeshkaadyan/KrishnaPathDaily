@@ -1246,7 +1246,7 @@ struct SettingsScreen: View {
                     VStack(spacing: 6) {
                         Text("🪷")
                             .font(.system(size: 16))
-                        Text("Krishna Path Daily · \(loc(.version)) \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.0")")
+                        Text("Krishna Path Daily · \(loc(.version)) \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")")
                             .font(.system(size: 11))
                             .foregroundColor(.adaptiveSecondary)
                         Text("Ancient Wisdom · Modern Living · A Calmer You")
