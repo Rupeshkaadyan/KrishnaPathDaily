@@ -19,6 +19,6 @@ This folder holds the design source we chose.
 
 # Work plan
 
-1. Generate matching app assets from this approved image using Gemini or ChatGPT prompts.
+1. Generate matching app assets from this approved image (image-generation prompts kept in background-scene-prompt.txt).
 2. Build the app screens to match this design closely.
 3. Verify visually before moving on.
