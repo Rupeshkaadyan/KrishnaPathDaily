@@ -346,6 +346,7 @@ struct NotifAskView: View {
 struct MainShellView: View {
     @Environment(\.horizontalSizeClass) private var hSize
     @State private var tab = UserDefaults.standard.integer(forKey: "kpd.lastTab")
+    @ObservedObject private var journalLock = JournalLockManager.shared
     @State private var showMood = false
     @State private var milestone: Int?
     @ObservedObject private var lang = LanguageManager.shared
@@ -397,8 +398,20 @@ struct MainShellView: View {
             TabView(selection: $tab) {
                 HomeView(showMood: $showMood, tab: $tab).tag(0).tabItem { Label(loc(.home), systemImage: "house.fill") }
                 MeditationView().tag(1).tabItem { Label(loc(.meditate), systemImage: "wind") }
-                JournalView().tag(2).tabItem { Label(loc(.journal), systemImage: "book.closed.fill") }
+                ZStack {
+                    JournalView()
+                    if !journalLock.isUnlocked { JournalLockView() }
+                }
+                .tag(2)
+                .tabItem { Label(loc(.journal), systemImage: "book.closed.fill") }
                 ProfileView(tab: $tab).tag(3).tabItem { Label(loc(.profile), systemImage: "person.crop.circle.fill") }
+            }
+            .onAppear { journalLock.evaluateInitialLock() }
+            .onChange(of: tab) { newTab in
+                // Arriving at a locked Journal triggers one authentication prompt.
+                if newTab == 2 && !journalLock.isUnlocked {
+                    journalLock.authenticate()
+                }
             }
         }
     }

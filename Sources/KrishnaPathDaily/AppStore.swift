@@ -8,7 +8,7 @@ struct UserProfile: Codable, Equatable {
         case freezesAvailable, lastFreezeGrantDay, lastMilestone, moodPicks
         case collections, lastKarmaDoneDay, textScale, moodLogByDay, meditationsByDay
         case malaBeadsToday, malaLastCountDay, malaRoundsLifetime, malaRoundsByDay, gratitudeEntries
-        case soundEffectsEnabled, visitedChapters
+        case soundEffectsEnabled, visitedChapters, journalLockEnabled
         case coachMoodTipSeen
     }
 
@@ -20,6 +20,7 @@ struct UserProfile: Codable, Equatable {
          malaBeadsToday: Int = 0, malaLastCountDay: String = "", malaRoundsLifetime: Int = 0,
          malaRoundsByDay: [String: Int] = [:], gratitudeEntries: [GratitudeEntry] = [],
          soundEffectsEnabled: Bool = true, visitedChapters: [Int] = [],
+         journalLockEnabled: Bool = false,
          coachMoodTipSeen: Bool = false) {
         self.name = name; self.streakDays = streakDays; self.reflections = reflections
         self.meditations = meditations; self.onboarded = onboarded; self.lastOpenDay = lastOpenDay
@@ -35,6 +36,7 @@ struct UserProfile: Codable, Equatable {
         self.malaRoundsByDay = malaRoundsByDay
         self.gratitudeEntries = gratitudeEntries
         self.soundEffectsEnabled = soundEffectsEnabled
+        self.journalLockEnabled = journalLockEnabled
         self.visitedChapters = visitedChapters
         self.coachMoodTipSeen = coachMoodTipSeen
     }
@@ -62,6 +64,7 @@ struct UserProfile: Codable, Equatable {
         malaRoundsByDay = try c.decodeIfPresent([String: Int].self, forKey: .malaRoundsByDay) ?? [:]
         gratitudeEntries = try c.decodeIfPresent([GratitudeEntry].self, forKey: .gratitudeEntries) ?? []
         soundEffectsEnabled = try c.decodeIfPresent(Bool.self, forKey: .soundEffectsEnabled) ?? true
+        journalLockEnabled = try c.decodeIfPresent(Bool.self, forKey: .journalLockEnabled) ?? false
         visitedChapters = try c.decodeIfPresent([Int].self, forKey: .visitedChapters) ?? []
         coachMoodTipSeen = try c.decodeIfPresent(Bool.self, forKey: .coachMoodTipSeen) ?? false
     }
@@ -87,6 +90,7 @@ struct UserProfile: Codable, Equatable {
     var gratitudeEntries: [GratitudeEntry] = [] // one line a day, the jar
     var soundEffectsEnabled: Bool = true // UI sound effects toggle (Settings)
     var visitedChapters: [Int] = [] // Gita journey map: chapters browsed
+    var journalLockEnabled: Bool = false // Face ID lock over the Journal tab (Settings → Privacy)
     var coachMoodTipSeen: Bool = false // first-run hint bar on Home shown/tapped once
 
     /// Effective text scale. 0.0 = Auto: follow the user's system Dynamic Type

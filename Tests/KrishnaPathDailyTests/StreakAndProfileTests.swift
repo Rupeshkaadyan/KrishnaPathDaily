@@ -140,3 +140,17 @@ final class JournalStorageTests: XCTestCase {
         XCTAssertNil(UserDefaults.standard.data(forKey: "kpd.journal"), "legacy copy must be migrated away")
     }
 }
+
+// MARK: - Journal lock preference (v3.0: opt-in Face ID lock)
+
+@MainActor
+final class JournalLockPrefTests: XCTestCase {
+    func testOldProfilesDecodeWithLockDisabled() throws {
+        let oldJSON = """
+        {"name":"Seeker","streakDays":1,"reflections":0,"meditations":0,
+         "onboarded":true,"lastOpenDay":"","freezesAvailable":1}
+        """.data(using: .utf8)!
+        let p = try JSONDecoder().decode(UserProfile.self, from: oldJSON)
+        XCTAssertFalse(p.journalLockEnabled, "old profiles must default to lock OFF")
+    }
+}

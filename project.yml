@@ -49,6 +49,7 @@ targets:
         NSSpeechRecognitionUsageDescription: Not used.
         NSMotionUsageDescription: Motion is used for a gentle parallax effect on wallpapers.
         NSPhotoLibraryAddUsageDescription: Krishna Path Daily saves your verse wallpapers to Photos (add-only).
+        NSFaceIDUsageDescription: Face ID protects your private journal.
         UILaunchScreen:
           UIColorName: CreamWarm
           UIImageName: LaunchLogo

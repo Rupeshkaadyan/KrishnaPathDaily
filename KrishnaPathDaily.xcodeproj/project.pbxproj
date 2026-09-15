@@ -31,6 +31,7 @@
 		47B864A1E38C37D1160AE5D2 /* VerseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCAAF512EF27812F8BBF65B4 /* VerseView.swift */; };
 		4BBFC3000AD2180A12EE5CA0 /* PetalFall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3311B128FEC4F8392A0E9A6C /* PetalFall.swift */; };
 		5095CB9B99B11ADA4E85430C /* AppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11761D8EFCF5FDC440CA6B41 /* AppShortcuts.swift */; };
+		5F9B58E630D7C392367ED1AA /* JournalLock.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6BDE27CD3F97D59E9A9818B /* JournalLock.swift */; };
 		6D9334C9AAEAA90B87CFE010 /* PrivacyPolicyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F18188C8991CAF1629ECC59 /* PrivacyPolicyView.swift */; };
 		7190FAD59A205E86D0152177 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE4AD2A18C207A41714EFCEC /* Theme.swift */; };
 		72885B16F7E9F4D7B6FA220A /* Karma.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05A03940D6E87D94DA2FFC73 /* Karma.swift */; };
@@ -148,6 +149,7 @@
 		F0CB1EBF33D567BFDB93DF93 /* SoundEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundEffects.swift; sourceTree = "<group>"; };
 		F29836EFF97D86E75CF2A1B1 /* Audio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Audio; path = Resources/Audio; sourceTree = SOURCE_ROOT; };
 		F30D22E8D75DEC62EFFA5B05 /* StreakAndProfileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakAndProfileTests.swift; sourceTree = "<group>"; };
+		F6BDE27CD3F97D59E9A9818B /* JournalLock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalLock.swift; sourceTree = "<group>"; };
 		F933F0DC5A9A64CA1124EF74 /* KrishnaPathWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = KrishnaPathWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		FF42340274EE4FAB1A8446FF /* JapaMalaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JapaMalaView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -243,6 +245,7 @@
 				57E5D5620F0F775013CBA4C2 /* GuidedMeditationView.swift */,
 				ADCF8AFB8B92FD6CEDE429B9 /* HelpFAQView.swift */,
 				FF42340274EE4FAB1A8446FF /* JapaMalaView.swift */,
+				F6BDE27CD3F97D59E9A9818B /* JournalLock.swift */,
 				37A2E9DCB6C41A5E4C2A89C0 /* KrishnaGuide.swift */,
 				72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */,
 				64CC50DFE1A81A4BD54A6586 /* LiveActivityManager.swift */,
@@ -478,6 +481,7 @@
 				0D7B42092A0D261FAF1A9A9E /* GuidedMeditationView.swift in Sources */,
 				1951D49FCA66F9D4CE894A75 /* HelpFAQView.swift in Sources */,
 				15F6A097B31CBA4646120671 /* JapaMalaView.swift in Sources */,
+				5F9B58E630D7C392367ED1AA /* JournalLock.swift in Sources */,
 				72885B16F7E9F4D7B6FA220A /* Karma.swift in Sources */,
 				8C8607AF91C163C2C0FE57C4 /* KrishnaGuide.swift in Sources */,
 				E86CE234E44E793BE462C3B2 /* KrishnaPathDailyApp.swift in Sources */,

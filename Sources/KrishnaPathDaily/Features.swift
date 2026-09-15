@@ -1223,6 +1223,25 @@ struct SettingsScreen: View {
                         }
                         .tint(Color.adaptiveGold)
                         Divider().background(Color.adaptiveHairline)
+                        Toggle(isOn: Binding(
+                            get: { store.profile.journalLockEnabled },
+                            set: { on in
+                                store.profile.journalLockEnabled = on
+                                store.persist()
+                                if on {
+                                    // Confirm the lock works the moment it's enabled.
+                                    JournalLockManager.shared.isUnlocked = false
+                                    JournalLockManager.shared.authenticate()
+                                } else {
+                                    JournalLockManager.shared.isUnlocked = true
+                                }
+                            })) {
+                            settingsRow(icon: "faceid",
+                                        title: lang.current == .hindi ? "डायरी लॉक (Face ID)" : "Journal Lock (Face ID)",
+                                        value: lang.current == .hindi ? "प्राइवेसी" : "Privacy")
+                        }
+                        .tint(Color.adaptiveGold)
+                        Divider().background(Color.adaptiveHairline)
                         NavigationLink { PrivacyPolicyView() } label: {
                             settingsRow(icon: "lock.fill", title: loc(.privacy), value: loc(.onDevice))
                         }
