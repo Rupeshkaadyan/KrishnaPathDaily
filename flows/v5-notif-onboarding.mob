@@ -15,10 +15,9 @@ assert_exists ~"gentle reminder" timeout:8000
 tap ~"Allow Reminders"
 assert_exists ~"Today's Guidance" timeout:10000
 
-# Reminder engine should be reachable from Profile → Notifications
-tap ~"Profile"
-swipe up
-assert_exists ~"Notifications" timeout:8000
+# Reminder engine reachable from Home → More → Notifications (no scroll needed)
+tap ~"More menu"
+assert_exists ~"My Progress" timeout:8000
 tap ~"Notifications"
-assert_exists ~"Daily Verse" timeout:8000
+assert_exists ~"Meditation Reminder" timeout:15000
 screenshot

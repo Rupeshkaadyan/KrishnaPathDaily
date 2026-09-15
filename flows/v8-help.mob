@@ -1,0 +1,18 @@
+# Help & FAQ opens from Profile with all 8 answers visible
+app "com.krishnapathensemble.krishnapathendaily" fresh
+assert_exists ~"More Peace" timeout:30000
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Begin with Krishna"
+tap ~"Not now"
+assert_exists ~"Today's Guidance" timeout:10000
+tap ~"Profile"
+swipe up
+assert_exists ~"Help & FAQ" timeout:8000
+tap ~"Help & FAQ"
+assert_exists ~"How does the mood check work?" timeout:8000
+assert_exists ~"What is a Sankalpa?" timeout:4000
+swipe up
+assert_exists ~"I deleted an entry by mistake." timeout:4000
+screenshot

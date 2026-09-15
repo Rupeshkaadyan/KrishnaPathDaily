@@ -9,6 +9,7 @@ struct UserProfile: Codable, Equatable {
         case collections, lastKarmaDoneDay, textScale, moodLogByDay, meditationsByDay
         case malaBeadsToday, malaLastCountDay, malaRoundsLifetime, malaRoundsByDay, gratitudeEntries
         case soundEffectsEnabled, visitedChapters
+        case coachMoodTipSeen
     }
 
     init(name: String = "Seeker", streakDays: Int = 0, reflections: Int = 0, meditations: Int = 0,
@@ -18,7 +19,8 @@ struct UserProfile: Codable, Equatable {
          moodLogByDay: [String: [String]] = [:], meditationsByDay: [String: Int] = [:],
          malaBeadsToday: Int = 0, malaLastCountDay: String = "", malaRoundsLifetime: Int = 0,
          malaRoundsByDay: [String: Int] = [:], gratitudeEntries: [GratitudeEntry] = [],
-         soundEffectsEnabled: Bool = true, visitedChapters: [Int] = []) {
+         soundEffectsEnabled: Bool = true, visitedChapters: [Int] = [],
+         coachMoodTipSeen: Bool = false) {
         self.name = name; self.streakDays = streakDays; self.reflections = reflections
         self.meditations = meditations; self.onboarded = onboarded; self.lastOpenDay = lastOpenDay
         self.freezesAvailable = freezesAvailable; self.lastFreezeGrantDay = lastFreezeGrantDay
@@ -34,6 +36,7 @@ struct UserProfile: Codable, Equatable {
         self.gratitudeEntries = gratitudeEntries
         self.soundEffectsEnabled = soundEffectsEnabled
         self.visitedChapters = visitedChapters
+        self.coachMoodTipSeen = coachMoodTipSeen
     }
 
     init(from decoder: Decoder) throws {
@@ -60,6 +63,7 @@ struct UserProfile: Codable, Equatable {
         gratitudeEntries = try c.decodeIfPresent([GratitudeEntry].self, forKey: .gratitudeEntries) ?? []
         soundEffectsEnabled = try c.decodeIfPresent(Bool.self, forKey: .soundEffectsEnabled) ?? true
         visitedChapters = try c.decodeIfPresent([Int].self, forKey: .visitedChapters) ?? []
+        coachMoodTipSeen = try c.decodeIfPresent(Bool.self, forKey: .coachMoodTipSeen) ?? false
     }
     var name: String
     var streakDays: Int = 0
@@ -83,6 +87,27 @@ struct UserProfile: Codable, Equatable {
     var gratitudeEntries: [GratitudeEntry] = [] // one line a day, the jar
     var soundEffectsEnabled: Bool = true // UI sound effects toggle (Settings)
     var visitedChapters: [Int] = [] // Gita journey map: chapters browsed
+    var coachMoodTipSeen: Bool = false // first-run hint bar on Home shown/tapped once
+
+    /// Effective text scale. 0.0 = Auto: follow the user's system Dynamic Type
+    /// (xLarge body ≈ 1.15, accessibility sizes go higher). Custom picks pass through.
+    var effectiveTextScale: Double {
+        guard textScale > 0 else {
+            switch UIApplication.shared.preferredContentSizeCategory {
+            case .extraSmall, .small, .medium, .large: return 1.0
+            case .extraLarge: return 1.1
+            case .extraExtraLarge: return 1.2
+            case .extraExtraExtraLarge: return 1.3
+            case .accessibilityMedium: return 1.45
+            case .accessibilityLarge: return 1.6
+            case .accessibilityExtraLarge: return 1.75
+            case .accessibilityExtraExtraLarge: return 1.9
+            case .accessibilityExtraExtraExtraLarge: return 2.05
+            default: return 1.0
+            }
+        }
+        return textScale
+    }
 }
 
 // MARK: - Gratitude entry (evening ritual)
@@ -457,7 +482,7 @@ final class AppStore: ObservableObject {
         savedVerses.contains { $0.id == ref }
     }
 
-    private func persist() {
+    func persist() {
         let d = UserDefaults.standard
         if let data = try? JSONEncoder().encode(profile) { d.set(data, forKey: "kpd.profile") }
         if let data = try? JSONEncoder().encode(journal) { d.set(data, forKey: "kpd.journal") }

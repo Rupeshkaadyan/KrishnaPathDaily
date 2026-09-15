@@ -345,7 +345,7 @@ struct NotifAskView: View {
 // MARK: - Main shell: TabView on iPhone, sidebar split view on iPad
 struct MainShellView: View {
     @Environment(\.horizontalSizeClass) private var hSize
-    @State private var tab = 0
+    @State private var tab = UserDefaults.standard.integer(forKey: "kpd.lastTab")
     @State private var showMood = false
     @State private var milestone: Int?
     @ObservedObject private var lang = LanguageManager.shared
@@ -368,6 +368,7 @@ struct MainShellView: View {
                 deepLink.pendingRoute = nil
             }
             .tint(Color.theme(Color(red: 0.55, green: 0.40, blue: 0.14), Color(red: 224/255, green: 184/255, blue: 110/255)))
+            .onChange(of: tab) { newValue in UserDefaults.standard.set(newValue, forKey: "kpd.lastTab") }
             .fullScreenCover(isPresented: $showMood) {
                 MoodCoverView()
             }
@@ -385,6 +386,7 @@ struct MainShellView: View {
                         .zIndex(10)
                 }
             }
+            .overlay { ToastOverlay().zIndex(11) }
     }
 
     @ViewBuilder
@@ -418,7 +420,7 @@ struct MainShellView: View {
                     NavigationLink { KrishnaGuideView() } label: { Label(loc(.krishnaGuide), systemImage: "sparkles") }
                     NavigationLink { LearnView() } label: { Label(loc(.learnGrow), systemImage: "graduationcap.fill") }
                     NavigationLink { CommunityView() } label: { Label(loc(.community), systemImage: "person.2.fill") }
-                    NavigationLink { JapaMalaView() } label: { Label("Japa Mala", systemImage: "circle.grid.cross") }
+                    NavigationLink { JapaMalaView() } label: { Label("Japa Mala · Prayer Counter", systemImage: "circle.grid.cross") }
                     NavigationLink { GitaLibraryView() } label: { Label("Gita Library", systemImage: "books.vertical.fill") }
                     NavigationLink { GratitudeJarView() } label: { Label("Gratitude", systemImage: "hands.and.sparkles.fill") }
                     NavigationLink { GuidedMeditationView() } label: { Label(LanguageManager.shared.current == .hindi ? "मार्गदर्शित ध्यान" : "Guided", systemImage: "figure.meditation") }
@@ -615,6 +617,40 @@ struct HomeView: View {
                         }
                         .padding(.top, 6)
 
+                        // First-run coach tip — vanishes forever after the first mood pick
+                        if !store.profile.coachMoodTipSeen {
+                            Button {
+                                withAnimation(.easeOut(duration: 0.3)) { store.profile.coachMoodTipSeen = true }
+                                store.persist()
+                                showMood = true
+                            } label: {
+                                HStack(spacing: 10) {
+                                    Image(systemName: "hand.tap.fill")
+                                        .font(.system(size: 14))
+                                        .foregroundColor(.adaptiveGold)
+                                    Text(lang.current == .hindi
+                                         ? "नीचे कोई भी भावना दबाएं — कृष्ण उत्तर देंगे 🪷"
+                                         : "Tap any feeling below — Krishna answers with a verse 🪷")
+                                        .font(.system(size: 12, weight: .medium))
+                                        .foregroundColor(.white)
+                                        .multilineTextAlignment(.leading)
+                                    Spacer(minLength: 0)
+                                    Image(systemName: "chevron.down")
+                                        .font(.system(size: 11, weight: .semibold))
+                                        .foregroundColor(.adaptiveGold)
+                                }
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 10)
+                                .background(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                    .fill(Color(red: 12/255, green: 20/255, blue: 34/255).opacity(0.6)))
+                                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                    .stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1))
+                            }
+                            .buttonStyle(SmoothPressStyle())
+                            .accessibilityLabel("Tip: tap any feeling below")
+                            .transition(.opacity)
+                        }
+
                         quoteCard
 
                         // Daily Sankalpa — fresh intention every morning
@@ -758,7 +794,7 @@ struct HomeView: View {
                 .foregroundColor(Color.adaptiveGold)
                 .padding(.top, 2)
             VStack(alignment: .leading, spacing: 4) {
-                Text(isHi ? "आज का संकल्प" : "Today's Sankalpa")
+                Text(isHi ? "आज का संकल्प" : "TODAY'S INTENTION · SANKALPA")
                     .font(.system(size: 11, weight: .semibold))
                     .tracking(1.2)
                     .foregroundColor(Color(red: 0.976, green: 0.905, blue: 0.686))
@@ -777,7 +813,7 @@ struct HomeView: View {
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
             .stroke(Color.adaptiveGold.opacity(0.22), lineWidth: 1))
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(isHi ? "आज का संकल्प: \(sankalpa.hindi)" : "Today's Sankalpa: \(sankalpa.text)")
+        .accessibilityLabel(isHi ? "आज का संकल्प: \(sankalpa.hindi)" : "Today's Intention: \(sankalpa.text)")
     }
 
     // Time-of-day wallpaper tint — the app feels alive with the day
@@ -854,7 +890,7 @@ struct HomeView: View {
             ("sparkles", loc(.krishnaGuide), 13),
             ("graduationcap.fill", "Learn", 10),
             ("person.2.fill", "Community", 11),
-            ("circle.grid.cross", "Japa Mala", 14),
+            ("circle.grid.cross", LanguageManager.shared.current == .hindi ? "जप माला" : "Japa Mala · Prayer Counter", 14),
             ("books.vertical.fill", "Gita Library", 15),
             ("hands.and.sparkles.fill", "Gratitude", 16),
             ("figure.meditation", LanguageManager.shared.current == .hindi ? "मार्गदर्शित ध्यान" : "Guided", 17)

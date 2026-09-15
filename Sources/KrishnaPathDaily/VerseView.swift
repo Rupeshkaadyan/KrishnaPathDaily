@@ -97,7 +97,7 @@ struct VerseView: View {
                     .foregroundColor(.adaptiveSecondary)
 
                 Text(verse.sanskrit)
-                    .font(.system(size: sanskritSize * store.profile.textScale, weight: .regular))
+                    .font(.system(size: sanskritSize * store.profile.effectiveTextScale, weight: .regular))
                     .multilineTextAlignment(.center)
                     .lineSpacing(9)
                     .foregroundColor(.adaptiveText)
@@ -111,13 +111,13 @@ struct VerseView: View {
                     .padding(.vertical, 2)
 
                 Text(verse.hindi)
-                    .font(.system(size: hindiSize * store.profile.textScale))
+                    .font(.system(size: hindiSize * store.profile.effectiveTextScale))
                     .multilineTextAlignment(.center)
                     .lineSpacing(4)
                     .foregroundColor(.adaptiveText.opacity(0.78))
 
                 Text(verse.english)
-                    .font(.custom("Georgia", size: 13 * store.profile.textScale, relativeTo: .body).italic())
+                    .font(.custom("Georgia", size: 13 * store.profile.effectiveTextScale, relativeTo: .body).italic())
                     .multilineTextAlignment(.center)
                     .lineSpacing(4)
                     .foregroundColor(.adaptiveSecondary)

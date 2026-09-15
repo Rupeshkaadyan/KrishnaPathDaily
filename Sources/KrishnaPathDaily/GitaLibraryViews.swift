@@ -250,7 +250,7 @@ struct LibraryVerseDetail: View {
 
                     // Sanskrit (tap to hide words in memorize mode)
                     Text(sanskritDisplay)
-                        .font(.system(size: sanskritSize * store.profile.textScale, weight: .regular))
+                        .font(.system(size: sanskritSize * store.profile.effectiveTextScale, weight: .regular))
                         .multilineTextAlignment(.center)
                         .lineSpacing(8)
                         .foregroundColor(sanskritDisplay.isEmpty ? .adaptiveGold : .adaptiveText)
@@ -268,7 +268,7 @@ struct LibraryVerseDetail: View {
                         .foregroundColor(.adaptiveGold.opacity(0.85))
 
                     Text(verse.english)
-                        .font(.custom("Georgia", size: 14 * store.profile.textScale, relativeTo: .body).italic())
+                        .font(.custom("Georgia", size: 14 * store.profile.effectiveTextScale, relativeTo: .body).italic())
                         .lineSpacing(4)
                         .multilineTextAlignment(.center)
                         .foregroundColor(.adaptiveSecondary)

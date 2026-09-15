@@ -1,0 +1,18 @@
+# First-run coach tip shows on fresh install and disappears after first mood pick
+app "com.krishnapathensemble.krishnapathendaily" fresh
+assert_exists ~"More Peace" timeout:30000
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Begin with Krishna"
+tap ~"Not now"
+assert_exists ~"Today's Guidance" timeout:10000
+assert_exists ~"Tap any feeling below" timeout:10000
+# Tapping the tip opens the mood picker AND marks the tip as seen
+tap ~"Tap any feeling below"
+assert_exists ~"How are you feeling today?" timeout:8000
+assert_exists ~"Close moods" timeout:6000
+tap ~"Close moods"
+# Tip must be gone forever now
+assert_not_exists ~"Tap any feeling below" timeout:6000
+screenshot

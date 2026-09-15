@@ -13,6 +13,7 @@
 		0B2E0EB525FD5B82F05C3F9B /* MeditationActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51879487F36CBD46E090B2B9 /* MeditationActivity.swift */; };
 		0D7B42092A0D261FAF1A9A9E /* GuidedMeditationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57E5D5620F0F775013CBA4C2 /* GuidedMeditationView.swift */; };
 		15F6A097B31CBA4646120671 /* JapaMalaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF42340274EE4FAB1A8446FF /* JapaMalaView.swift */; };
+		1951D49FCA66F9D4CE894A75 /* HelpFAQView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADCF8AFB8B92FD6CEDE429B9 /* HelpFAQView.swift */; };
 		1A42C6EF017D95E1F4A9E85D /* GitaLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDDB325B76D6A9CED95E034 /* GitaLibrary.swift */; };
 		1BBB667DDD8EE9DE5D30547A /* WallpaperMaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C260DD9F0DB5AFDEF525ACEE /* WallpaperMaker.swift */; };
 		1CA47A7FA62906A70AC7A32A /* NarrationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBD43007F58B8AEBA4072339 /* NarrationEngine.swift */; };
@@ -50,6 +51,7 @@
 		B9747C876044FBD7FBD7BBD3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 146E20F1E2B1442EEF872F1A /* Assets.xcassets */; };
 		BBD2F360B04863FF321E6741 /* KrishnaPathWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F933F0DC5A9A64CA1124EF74 /* KrishnaPathWidgets.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		D6018256B217F4C7ADEA5C6F /* AmbientSoundsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 216D1DFFF43E774DF5663D72 /* AmbientSoundsView.swift */; };
+		D75B4F26450A94B0DBDCDF3A /* Toasts.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5D38034805C322D7E49CCB3 /* Toasts.swift */; };
 		DA6E88F6558621EBF05A27E6 /* Progress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D47E8D164EB072CC0E1CAA0 /* Progress.swift */; };
 		E86CE234E44E793BE462C3B2 /* KrishnaPathDailyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */; };
 		EB9BC605145B61EDC0241086 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64CC50DFE1A81A4BD54A6586 /* LiveActivityManager.swift */; };
@@ -116,6 +118,8 @@
 		8D70D6254D0114945000B131 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		913BFEE124B34E7B9720F66F /* GratitudeAndInsight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GratitudeAndInsight.swift; sourceTree = "<group>"; };
 		972D32268E1D3A97C19A5348 /* BreathingLotus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingLotus.swift; sourceTree = "<group>"; };
+		A5D38034805C322D7E49CCB3 /* Toasts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Toasts.swift; sourceTree = "<group>"; };
+		ADCF8AFB8B92FD6CEDE429B9 /* HelpFAQView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpFAQView.swift; sourceTree = "<group>"; };
 		AE4AD2A18C207A41714EFCEC /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		B1C83F2FC66EBD5230F26C10 /* VerseShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerseShareSheet.swift; sourceTree = "<group>"; };
 		BAF763016A4044DE8C8DC151 /* MoodPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodPickerView.swift; sourceTree = "<group>"; };
@@ -208,6 +212,7 @@
 				746F58C43C91F80F32ABDC51 /* GitaLibraryViews.swift */,
 				913BFEE124B34E7B9720F66F /* GratitudeAndInsight.swift */,
 				57E5D5620F0F775013CBA4C2 /* GuidedMeditationView.swift */,
+				ADCF8AFB8B92FD6CEDE429B9 /* HelpFAQView.swift */,
 				FF42340274EE4FAB1A8446FF /* JapaMalaView.swift */,
 				37A2E9DCB6C41A5E4C2A89C0 /* KrishnaGuide.swift */,
 				72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */,
@@ -221,6 +226,7 @@
 				F0CB1EBF33D567BFDB93DF93 /* SoundEffects.swift */,
 				71537D699E2647B9A9603EE6 /* Store.swift */,
 				AE4AD2A18C207A41714EFCEC /* Theme.swift */,
+				A5D38034805C322D7E49CCB3 /* Toasts.swift */,
 				B1C83F2FC66EBD5230F26C10 /* VerseShareSheet.swift */,
 				BCAAF512EF27812F8BBF65B4 /* VerseView.swift */,
 				C260DD9F0DB5AFDEF525ACEE /* WallpaperMaker.swift */,
@@ -406,6 +412,7 @@
 				72E7DF4170F1ABA34F108874 /* GitaVerses.swift in Sources */,
 				09A7C03E34DE4C2FEE523304 /* GratitudeAndInsight.swift in Sources */,
 				0D7B42092A0D261FAF1A9A9E /* GuidedMeditationView.swift in Sources */,
+				1951D49FCA66F9D4CE894A75 /* HelpFAQView.swift in Sources */,
 				15F6A097B31CBA4646120671 /* JapaMalaView.swift in Sources */,
 				72885B16F7E9F4D7B6FA220A /* Karma.swift in Sources */,
 				8C8607AF91C163C2C0FE57C4 /* KrishnaGuide.swift in Sources */,
@@ -421,6 +428,7 @@
 				2263A6040E07897D5AFE5932 /* SoundEffects.swift in Sources */,
 				ED15812B1FCBD2013B6AB8DE /* Store.swift in Sources */,
 				7190FAD59A205E86D0152177 /* Theme.swift in Sources */,
+				D75B4F26450A94B0DBDCDF3A /* Toasts.swift in Sources */,
 				ED0F93F5EF886DF2052A4FCC /* VerseShareSheet.swift in Sources */,
 				47B864A1E38C37D1160AE5D2 /* VerseView.swift in Sources */,
 				1BBB667DDD8EE9DE5D30547A /* WallpaperMaker.swift in Sources */,

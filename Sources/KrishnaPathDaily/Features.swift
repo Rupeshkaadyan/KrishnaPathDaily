@@ -652,6 +652,34 @@ struct JournalView: View {
                             .font(.custom("Georgia", size: 18))
                             .foregroundColor(.adaptiveText)
 
+                        if store.journal.isEmpty {
+                            VStack(spacing: 10) {
+                                Image(systemName: "feather")
+                                    .font(.system(size: 30))
+                                    .foregroundColor(.adaptiveGold.opacity(0.8))
+                                Text("Your words are safe here — private, only on your device.")
+                                    .font(.system(size: 13))
+                                    .multilineTextAlignment(.center)
+                                    .foregroundColor(.adaptiveSecondary)
+                                Button {
+                                    textEditorFocused = true
+                                } label: {
+                                    Text("Write your first line ✍️")
+                                        .font(.system(size: 14, weight: .semibold))
+                                        .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                                        .padding(.horizontal, 18)
+                                        .padding(.vertical, 10)
+                                        .background(Capsule().fill(Color.adaptiveGold))
+                                }
+                                .buttonStyle(SmoothPressStyle())
+                                .accessibilityLabel("Write your first line")
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 18)
+                            .background(RoundedRectangle(cornerRadius: 16).fill(Color.adaptiveCard))
+                            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.adaptiveGold.opacity(0.2), lineWidth: 1))
+                        }
+
                         // Reflection prompt — one per day, for when words don't come
                         JournalReflectionPrompt()
 
@@ -801,14 +829,25 @@ struct JournalEntryCard: View {
         .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.adaptiveGold.opacity(0.15), lineWidth: 1))
         .contextMenu {
             Button(role: .destructive) {
-                store.journal.removeAll { $0.id == entry.id }
+                deleteWithUndo()
             } label: {
                 Label("Delete entry", systemImage: "trash")
             }
         }
         .accessibilityAction(named: "Delete entry") {
-            store.journal.removeAll { $0.id == entry.id }
+            deleteWithUndo()
         }
+    }
+
+    /// Confirm-free delete with a 5-second Undo toast — forgiving by design.
+    private func deleteWithUndo() {
+        guard let idx = store.journal.firstIndex(where: { $0.id == entry.id }) else { return }
+        let removed = store.journal[idx]
+        store.journal.remove(at: idx)
+        ToastCenter.shared.show(
+            "Entry deleted",
+            undo: ("Undo", { store.journal.insert(removed, at: min(idx, store.journal.count)) })
+        )
     }
 }
 
@@ -840,8 +879,29 @@ struct BookmarksView: View {
     var body: some View {
         Group {
             if store.savedVerses.isEmpty && store.profile.collections.isEmpty {
-                Text("Your saved verses will appear here.")
-                    .foregroundColor(.adaptiveSecondary)
+                VStack(spacing: 12) {
+                    Image(systemName: "bookmark.fill")
+                        .font(.system(size: 32))
+                        .foregroundColor(.adaptiveGold.opacity(0.8))
+                    Text("Tap ♥ on any verse to keep it here.")
+                        .font(.system(size: 14))
+                        .multilineTextAlignment(.center)
+                        .foregroundColor(.adaptiveSecondary)
+                    NavigationLink {
+                        GitaLibraryView()
+                    } label: {
+                        Text("Browse the Gita")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 10)
+                            .background(Capsule().fill(Color.adaptiveGold))
+                    }
+                    .buttonStyle(SmoothPressStyle())
+                    .accessibilityLabel("Browse the Gita")
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .padding(30)
             } else {
                 List {
                     // Collections
@@ -1130,7 +1190,9 @@ struct SettingsScreen: View {
                                 set: { newValue in
                                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                                     store.profile.textScale = newValue
+                                    store.persist()
                                 })) {
+                                Text(lang.current == .hindi ? "स्वतः" : "Auto").tag(0.0)
                                 Text("A").tag(0.9)
                                 Text("A").tag(1.0)
                                 Text("A").tag(1.15)
@@ -1163,6 +1225,12 @@ struct SettingsScreen: View {
                         Divider().background(Color.adaptiveHairline)
                         NavigationLink { PrivacyPolicyView() } label: {
                             settingsRow(icon: "lock.fill", title: loc(.privacy), value: loc(.onDevice))
+                        }
+                        Divider().background(Color.adaptiveHairline)
+                        NavigationLink { HelpFAQView() } label: {
+                            settingsRow(icon: "question.circle.fill",
+                                        title: lang.current == .hindi ? "सहायता और सामान्य प्रश्न" : "Help & FAQ",
+                                        value: lang.current == .hindi ? "8 उत्तर" : "8 answers")
                         }
                     }
 

@@ -20,8 +20,8 @@ tap ~"Journal"
 tap ~"Profile"
 
 # Profile tab now IS the full Settings screen
-assert_exists ~"Appearance" timeout:5000
 swipe up
+assert_exists ~"Text Size" timeout:5000
 assert_exists ~"Language" timeout:3000
 
 # Return Home via the Home tab
