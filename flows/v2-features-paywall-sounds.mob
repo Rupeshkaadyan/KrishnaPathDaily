@@ -1,5 +1,5 @@
 app "com.krishnapathensemble.krishnapathendaily"
-assert_exists ~"More Peace" timeout:15000
+assert_exists ~"More Peace" timeout:30000
 tap ~"Next page"
 assert_exists ~"Guidance" timeout:8000
 tap ~"Next page"

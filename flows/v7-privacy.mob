@@ -1,0 +1,24 @@
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Complete onboarding (fresh install always shows it)
+assert_exists ~"Skip" timeout:25000
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Next page"
+
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+tap ~"Not now"
+
+assert_exists ~"Today's Guidance" timeout:8000
+
+# Profile tab is the full Settings screen
+tap ~"Profile"
+swipe up
+assert_exists ~"Preferences" timeout:8000
+swipe up
+tap ~"Privacy"
+assert_exists ~"Your journey stays yours" timeout:8000
+assert_exists ~"What we collect" timeout:5000
+assert_exists ~"Nothing. No account, no analytics" timeout:5000
+screenshot

@@ -1,0 +1,27 @@
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Complete onboarding (fresh install always shows it)
+assert_exists ~"Skip" timeout:25000
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Next page"
+
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+tap ~"Not now"
+
+assert_exists ~"Today's Guidance" timeout:8000
+
+swipe up
+tap ~"Gita Library"
+assert_exists ~"Eighteen Chapters" timeout:8000
+tap ~"Arjuna's Dilemma"
+assert_exists ~"Ch. 1" timeout:8000
+tap ~"Gita Library"
+assert_exists ~"Eighteen Chapters" timeout:6000
+tap ~"Back"
+assert_exists ~"Today's Guidance" timeout:6000
+tap ~"Profile"
+assert_exists ~"GITA JOURNEY" timeout:8000
+assert_exists ~"1 / 18" timeout:5000
+screenshot

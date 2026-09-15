@@ -169,6 +169,14 @@ struct MoodPickerView: View {
             }
         }
         .animation(.spring(response: 0.5, dampingFraction: 0.92), value: selectedMood)
+        // Mood sound bed — soft ambience under the verse art, restores user's music on exit
+        .onChange(of: selectedMood) { mood in
+            if let mood {
+                AudioEngine.shared.startMoodBed(forMood: mood.titleEn)
+            } else {
+                AudioEngine.shared.stopMoodBed()
+            }
+        }
         .onAppear(perform: handleDebugLaunch)
         .overlay(alignment: .topTrailing) { themeToggle }
         .overlay(alignment: .topLeading) { closeButton }
@@ -291,6 +299,7 @@ struct MoodPickerView: View {
             ForEach(moods) { mood in
                 Button {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    SoundEffects.moodSelected()
                     AppStore.shared.logMoodPick(mood.titleEn)
                     withAnimation(.spring(response: 0.5, dampingFraction: 0.92)) { selectedMood = mood }
                 } label: {
@@ -361,5 +370,8 @@ struct SmoothPressStyle: ButtonStyle {
             .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
             .opacity(configuration.isPressed ? 0.9 : 1.0)
             .animation(.spring(response: 0.3, dampingFraction: 0.7), value: configuration.isPressed)
+            .onChange(of: configuration.isPressed) { pressed in
+                if pressed { SoundEffects.tap() }
+            }
     }
 }

@@ -23,12 +23,16 @@ final class PaywallStore: ObservableObject {
         case proSound
         case narration
         case longMeditation
+        case guidedMeditation
+        case collections
 
         var headline: String {
             switch self {
             case .proSound: return loc(.upgrade)
             case .narration: return "Listen to the Gita"
             case .longMeditation: return "Go deeper"
+            case .guidedMeditation: return "Journey with a guide"
+            case .collections: return "Keep every collection"
             }
         }
         var detail: String {
@@ -36,6 +40,8 @@ final class PaywallStore: ObservableObject {
             case .proSound: return "This soundscape is part of Pro. Scripture, moods and journaling stay free — forever."
             case .narration: return "Soft spoken narration of every shloka is part of Pro. Verses stay free to read — forever."
             case .longMeditation: return "20 and 30 minute sessions are part of Pro. 3–15 minutes stay free — forever."
+            case .guidedMeditation: return "The 10 and 15-minute guided journeys are part of Pro. The 5-minute session stays free — forever."
+            case .collections: return "Unlimited saved collections are part of Pro. Your first three stay free — forever."
             }
         }
     }
@@ -235,6 +241,7 @@ struct PaywallView: View {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 20))
                         .foregroundColor(.adaptiveSecondary)
+                        .accessibilityLabel("Close paywall")
                 }
                 .accessibilityLabel(loc(.close))
             }

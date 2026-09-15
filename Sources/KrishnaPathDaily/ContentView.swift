@@ -362,7 +362,7 @@ struct MainShellView: View {
                 case .journal:  tab = 2
                 case .mood:     showMood = true   // MoodPickerView consumes pendingMood
                 case .verse:    break             // Home quote card is the verse surface
-                case .mala, .library, .gratitude:
+                case .mala, .library, .gratitude, .guided:
                     tab = 0                        // HomeView consumes pendingHomeNav
                 }
                 deepLink.pendingRoute = nil
@@ -421,6 +421,7 @@ struct MainShellView: View {
                     NavigationLink { JapaMalaView() } label: { Label("Japa Mala", systemImage: "circle.grid.cross") }
                     NavigationLink { GitaLibraryView() } label: { Label("Gita Library", systemImage: "books.vertical.fill") }
                     NavigationLink { GratitudeJarView() } label: { Label("Gratitude", systemImage: "hands.and.sparkles.fill") }
+                    NavigationLink { GuidedMeditationView() } label: { Label(LanguageManager.shared.current == .hindi ? "मार्गदर्शित ध्यान" : "Guided", systemImage: "figure.meditation") }
                 }
                 Section("You") {
                     NavigationLink { ProgressView2() } label: { Label(loc(.myProgress), systemImage: "chart.line.uptrend.xyaxis") }
@@ -460,6 +461,7 @@ struct MainShellView: View {
         if let m = store.newMilestone() {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
                 withAnimation(.easeInOut(duration: 0.35)) { milestone = m }
+                SoundEffects.streak()
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
             }
         }
@@ -570,6 +572,7 @@ struct HomeView: View {
     @State private var showMala = false
     @State private var showLibrary = false
     @State private var showGratitude = false
+    @State private var showGuided = false
     @State private var showSleep = false
 
     var body: some View {
@@ -701,6 +704,7 @@ struct HomeView: View {
             .navigationDestination(isPresented: $showMala) { JapaMalaView() }
             .navigationDestination(isPresented: $showLibrary) { GitaLibraryView() }
             .navigationDestination(isPresented: $showGratitude) { GratitudeJarView() }
+            .navigationDestination(isPresented: $showGuided) { GuidedMeditationView() }
         }
         .fullScreenCover(isPresented: $showVerse) { DailyVerseCover() }
         .fullScreenCover(isPresented: $showSleep) { SleepRitualView() }
@@ -710,6 +714,7 @@ struct HomeView: View {
                 if route == .mala { showMala = true }
                 if route == .library { showLibrary = true }
                 if route == .gratitude { showGratitude = true }
+                if route == .guided { showGuided = true }
             }
             deepLink.pendingHomeNav = nil
         }
@@ -851,7 +856,8 @@ struct HomeView: View {
             ("person.2.fill", "Community", 11),
             ("circle.grid.cross", "Japa Mala", 14),
             ("books.vertical.fill", "Gita Library", 15),
-            ("hands.and.sparkles.fill", "Gratitude", 16)
+            ("hands.and.sparkles.fill", "Gratitude", 16),
+            ("figure.meditation", LanguageManager.shared.current == .hindi ? "मार्गदर्शित ध्यान" : "Guided", 17)
         ]
         let cols = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
         return LazyVGrid(columns: cols, spacing: 12) {
@@ -869,6 +875,7 @@ struct HomeView: View {
                     case 14: showMala = true
                     case 15: showLibrary = true
                     case 16: showGratitude = true
+                    case 17: showGuided = true
                     default: break
                     }
                 } label: {

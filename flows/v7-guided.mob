@@ -1,0 +1,29 @@
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Complete onboarding (fresh install always shows it)
+assert_exists ~"Skip" timeout:25000
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Next page"
+
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+tap ~"Not now"
+
+assert_exists ~"Today's Guidance" timeout:8000
+
+swipe up
+tap ~"Guided"
+assert_exists ~"Sit with Krishna" timeout:8000
+assert_exists ~"Finding Stillness" timeout:5000
+assert_exists ~"Act Without Fear" timeout:4000
+assert_exists ~"Surrender to Sleep" timeout:4000
+# Locked 10-min session raises the paywall, not the player
+tap ~"Act Without Fear"
+assert_exists ~"Journey with a guide" timeout:8000
+tap ~"Close"
+assert_exists ~"Finding Stillness" timeout:6000
+# Free 5-min session opens the full-screen player
+tap ~"Finding Stillness"
+assert_exists ~"Welcome. Find a comfortable seat" timeout:12000
+screenshot

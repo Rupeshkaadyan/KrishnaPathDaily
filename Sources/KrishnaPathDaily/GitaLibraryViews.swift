@@ -33,6 +33,9 @@ struct GitaLibraryView: View {
                                     chapterCard(ch)
                                 }
                                 .buttonStyle(SmoothPressStyle())
+                                .simultaneousGesture(TapGesture().onEnded {
+                                    AppStore.shared.markChapterVisited(ch.number)
+                                })
                             }
                         }
                     }

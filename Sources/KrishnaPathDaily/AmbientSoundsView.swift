@@ -12,10 +12,10 @@ struct AmbientSoundsView: View {
 
     private func matches(_ s: AmbientSound) -> Bool {
         switch category {
-        case "Temple":     return s.id == "bells" || s.id == "tanpura"
-        case "Nature":     return s.id == "river" || s.id == "ocean" || s.id == "rain" || s.id == "birds"
-        case "Meditation": return s.id == "flute" || s.id == "tanpura"
-        case "Night":      return s.id == "forest" || s.id == "rain"
+        case "Temple":     return ["bells", "tanpura", "templeAir", "nightChimes"].contains(s.id)
+        case "Nature":     return ["river", "ocean", "rain", "birds", "riverFlute", "forestDawn", "sunriseGlow"].contains(s.id)
+        case "Meditation": return ["flute", "tanpura", "breathCalm", "deepMeditation", "rainTanpura"].contains(s.id)
+        case "Night":      return ["forest", "rain", "nightChimes", "deepMeditation"].contains(s.id)
         default:           return true
         }
     }

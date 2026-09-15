@@ -208,7 +208,10 @@ struct VerseView: View {
             }
             .ignoresSafeArea()
         )
-        .onAppear { parallax.start() }
+        .onAppear {
+            parallax.start()
+            SoundEffects.guidance()
+        }
         .onDisappear { parallax.stop() }
     }
 

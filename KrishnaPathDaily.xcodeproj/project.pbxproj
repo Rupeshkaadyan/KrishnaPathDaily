@@ -11,10 +11,13 @@
 		09A7C03E34DE4C2FEE523304 /* GratitudeAndInsight.swift in Sources */ = {isa = PBXBuildFile; fileRef = 913BFEE124B34E7B9720F66F /* GratitudeAndInsight.swift */; };
 		09EE775000BF029D08811856 /* GitaLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDDB325B76D6A9CED95E034 /* GitaLibrary.swift */; };
 		0B2E0EB525FD5B82F05C3F9B /* MeditationActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51879487F36CBD46E090B2B9 /* MeditationActivity.swift */; };
+		0D7B42092A0D261FAF1A9A9E /* GuidedMeditationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57E5D5620F0F775013CBA4C2 /* GuidedMeditationView.swift */; };
 		15F6A097B31CBA4646120671 /* JapaMalaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF42340274EE4FAB1A8446FF /* JapaMalaView.swift */; };
 		1A42C6EF017D95E1F4A9E85D /* GitaLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDDB325B76D6A9CED95E034 /* GitaLibrary.swift */; };
 		1BBB667DDD8EE9DE5D30547A /* WallpaperMaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C260DD9F0DB5AFDEF525ACEE /* WallpaperMaker.swift */; };
 		1CA47A7FA62906A70AC7A32A /* NarrationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBD43007F58B8AEBA4072339 /* NarrationEngine.swift */; };
+		1FA4CA4D51B77F78D6D566D9 /* GitaJourneyMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B41DB450FF7AF4970805277 /* GitaJourneyMap.swift */; };
+		2263A6040E07897D5AFE5932 /* SoundEffects.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0CB1EBF33D567BFDB93DF93 /* SoundEffects.swift */; };
 		29C3CD286C6AC076BDAE7E1F /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22699C80C981A7488F2BBECA /* AppLanguage.swift */; };
 		2D01D22BE0A0AC855DAE9B03 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 510BDD3216FB88674368952D /* Notifications.swift */; };
 		2FF71B3D508879C02198EBB3 /* Features.swift in Sources */ = {isa = PBXBuildFile; fileRef = 052F0350C5F6A8BE16AF7E76 /* Features.swift */; };
@@ -27,6 +30,7 @@
 		47B864A1E38C37D1160AE5D2 /* VerseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCAAF512EF27812F8BBF65B4 /* VerseView.swift */; };
 		4BBFC3000AD2180A12EE5CA0 /* PetalFall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3311B128FEC4F8392A0E9A6C /* PetalFall.swift */; };
 		5095CB9B99B11ADA4E85430C /* AppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11761D8EFCF5FDC440CA6B41 /* AppShortcuts.swift */; };
+		6D9334C9AAEAA90B87CFE010 /* PrivacyPolicyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F18188C8991CAF1629ECC59 /* PrivacyPolicyView.swift */; };
 		7190FAD59A205E86D0152177 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE4AD2A18C207A41714EFCEC /* Theme.swift */; };
 		72885B16F7E9F4D7B6FA220A /* Karma.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05A03940D6E87D94DA2FFC73 /* Karma.swift */; };
 		72E7DF4170F1ABA34F108874 /* GitaVerses.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD91F100A15B236A642CE895 /* GitaVerses.swift */; };
@@ -86,6 +90,7 @@
 		05A03940D6E87D94DA2FFC73 /* Karma.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Karma.swift; sourceTree = "<group>"; };
 		05FAECDE31EBCE474D4CFF26 /* MeditationLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationLiveActivity.swift; sourceTree = "<group>"; };
 		0C519997292A2D5B713604C4 /* Content.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Content.swift; sourceTree = "<group>"; };
+		0F18188C8991CAF1629ECC59 /* PrivacyPolicyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyPolicyView.swift; sourceTree = "<group>"; };
 		11761D8EFCF5FDC440CA6B41 /* AppShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShortcuts.swift; sourceTree = "<group>"; };
 		146E20F1E2B1442EEF872F1A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1D47E8D164EB072CC0E1CAA0 /* Progress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Progress.swift; sourceTree = "<group>"; };
@@ -95,9 +100,11 @@
 		37A2E9DCB6C41A5E4C2A89C0 /* KrishnaGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaGuide.swift; sourceTree = "<group>"; };
 		3AC96FD285941B3C4CAA0A55 /* KrishnaPathWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaPathWidget.swift; sourceTree = "<group>"; };
 		451B2D7524A7A42AACC908BA /* KrishnaPathWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KrishnaPathWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4B41DB450FF7AF4970805277 /* GitaJourneyMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitaJourneyMap.swift; sourceTree = "<group>"; };
 		510BDD3216FB88674368952D /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
 		51879487F36CBD46E090B2B9 /* MeditationActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationActivity.swift; sourceTree = "<group>"; };
 		566C0BF62C4ACC7147461067 /* KrishnaPathWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaPathWatchApp.swift; sourceTree = "<group>"; };
+		57E5D5620F0F775013CBA4C2 /* GuidedMeditationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuidedMeditationView.swift; sourceTree = "<group>"; };
 		64CC50DFE1A81A4BD54A6586 /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
 		6BDDB325B76D6A9CED95E034 /* GitaLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitaLibrary.swift; sourceTree = "<group>"; };
 		71537D699E2647B9A9603EE6 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
@@ -119,6 +126,7 @@
 		D66D2FD87A662D3A3B84733C /* FestivalsAndSleep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalsAndSleep.swift; sourceTree = "<group>"; };
 		D9C3B40833DA64B1B6BEFFFE /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
 		DD91F100A15B236A642CE895 /* GitaVerses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitaVerses.swift; sourceTree = "<group>"; };
+		F0CB1EBF33D567BFDB93DF93 /* SoundEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundEffects.swift; sourceTree = "<group>"; };
 		F29836EFF97D86E75CF2A1B1 /* Audio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Audio; path = Resources/Audio; sourceTree = SOURCE_ROOT; };
 		F933F0DC5A9A64CA1124EF74 /* KrishnaPathWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = KrishnaPathWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		FF42340274EE4FAB1A8446FF /* JapaMalaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JapaMalaView.swift; sourceTree = "<group>"; };
@@ -196,8 +204,10 @@
 				8B35ABB3EE2DB361F01BC628 /* DeepLink.swift */,
 				052F0350C5F6A8BE16AF7E76 /* Features.swift */,
 				D66D2FD87A662D3A3B84733C /* FestivalsAndSleep.swift */,
+				4B41DB450FF7AF4970805277 /* GitaJourneyMap.swift */,
 				746F58C43C91F80F32ABDC51 /* GitaLibraryViews.swift */,
 				913BFEE124B34E7B9720F66F /* GratitudeAndInsight.swift */,
+				57E5D5620F0F775013CBA4C2 /* GuidedMeditationView.swift */,
 				FF42340274EE4FAB1A8446FF /* JapaMalaView.swift */,
 				37A2E9DCB6C41A5E4C2A89C0 /* KrishnaGuide.swift */,
 				72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */,
@@ -206,7 +216,9 @@
 				CBD43007F58B8AEBA4072339 /* NarrationEngine.swift */,
 				510BDD3216FB88674368952D /* Notifications.swift */,
 				3311B128FEC4F8392A0E9A6C /* PetalFall.swift */,
+				0F18188C8991CAF1629ECC59 /* PrivacyPolicyView.swift */,
 				1D47E8D164EB072CC0E1CAA0 /* Progress.swift */,
+				F0CB1EBF33D567BFDB93DF93 /* SoundEffects.swift */,
 				71537D699E2647B9A9603EE6 /* Store.swift */,
 				AE4AD2A18C207A41714EFCEC /* Theme.swift */,
 				B1C83F2FC66EBD5230F26C10 /* VerseShareSheet.swift */,
@@ -388,10 +400,12 @@
 				EC272AA65A3D41E55EDFAE48 /* DeepLink.swift in Sources */,
 				2FF71B3D508879C02198EBB3 /* Features.swift in Sources */,
 				9C6FED6CBD9EFA14E096BEF7 /* FestivalsAndSleep.swift in Sources */,
+				1FA4CA4D51B77F78D6D566D9 /* GitaJourneyMap.swift in Sources */,
 				09EE775000BF029D08811856 /* GitaLibrary.swift in Sources */,
 				F488694034BD5B3B4CBEB7BA /* GitaLibraryViews.swift in Sources */,
 				72E7DF4170F1ABA34F108874 /* GitaVerses.swift in Sources */,
 				09A7C03E34DE4C2FEE523304 /* GratitudeAndInsight.swift in Sources */,
+				0D7B42092A0D261FAF1A9A9E /* GuidedMeditationView.swift in Sources */,
 				15F6A097B31CBA4646120671 /* JapaMalaView.swift in Sources */,
 				72885B16F7E9F4D7B6FA220A /* Karma.swift in Sources */,
 				8C8607AF91C163C2C0FE57C4 /* KrishnaGuide.swift in Sources */,
@@ -402,7 +416,9 @@
 				1CA47A7FA62906A70AC7A32A /* NarrationEngine.swift in Sources */,
 				2D01D22BE0A0AC855DAE9B03 /* Notifications.swift in Sources */,
 				4BBFC3000AD2180A12EE5CA0 /* PetalFall.swift in Sources */,
+				6D9334C9AAEAA90B87CFE010 /* PrivacyPolicyView.swift in Sources */,
 				DA6E88F6558621EBF05A27E6 /* Progress.swift in Sources */,
+				2263A6040E07897D5AFE5932 /* SoundEffects.swift in Sources */,
 				ED15812B1FCBD2013B6AB8DE /* Store.swift in Sources */,
 				7190FAD59A205E86D0152177 /* Theme.swift in Sources */,
 				ED0F93F5EF886DF2052A4FCC /* VerseShareSheet.swift in Sources */,

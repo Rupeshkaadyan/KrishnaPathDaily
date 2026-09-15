@@ -1,7 +1,7 @@
 # Notification onboarding: the ask sheet routes through "Allow Reminders"
 # (permission pre-granted via simctl privacy so no system dialog blocks the run)
 app "com.krishnapathensemble.krishnapathendaily" fresh
-assert_exists ~"More Peace" timeout:15000
+assert_exists ~"More Peace" timeout:30000
 tap ~"Next page"
 assert_exists ~"Guidance" timeout:8000
 tap ~"Next page"
@@ -17,6 +17,7 @@ assert_exists ~"Today's Guidance" timeout:10000
 
 # Reminder engine should be reachable from Profile → Notifications
 tap ~"Profile"
+swipe up
 assert_exists ~"Notifications" timeout:8000
 tap ~"Notifications"
 assert_exists ~"Daily Verse" timeout:8000

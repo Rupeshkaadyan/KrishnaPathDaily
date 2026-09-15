@@ -619,6 +619,7 @@ struct MeditationView: View {
         audio.stop()
         liveActivity.endSession()
         AppStore.shared.logMeditation()
+        SoundEffects.sessionComplete()
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         AudioEngine.playCompletionChime()
         withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) { showComplete = true }
@@ -690,6 +691,7 @@ struct JournalView: View {
                     Button {
                         let entry = JournalEntry(text: text, gratitude: gratitude, mood: mood)
                         store.addJournal(entry)
+                        SoundEffects.journalSaved()
                         text = ""; gratitude = ""; mood = nil
                         UINotificationFeedbackGenerator().notificationOccurred(.success)
                         textEditorFocused = false
@@ -1006,6 +1008,9 @@ struct SettingsScreen: View {
                     // Mood journey — 7-day check-in pattern
                     MoodJourneyCard()
 
+                    // Gita journey — 18-chapter golden path
+                    GitaJourneyCard()
+
                     // Krishna Path Pro
                     VStack(alignment: .leading, spacing: 12) {
                         Text("KRISHNA PATH PRO")
@@ -1136,7 +1141,29 @@ struct SettingsScreen: View {
                             .tint(Color.adaptiveGold)
                         }
                         Divider().background(Color.adaptiveHairline)
-                        settingsRow(icon: "lock.fill", title: loc(.privacy), value: loc(.onDevice))
+                        // Sound effects — soft UI sounds on tap/save/complete
+                        Toggle(isOn: Binding(
+                            get: { store.profile.soundEffectsEnabled },
+                            set: { on in
+                                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                store.profile.soundEffectsEnabled = on
+                                if on { DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { SoundEffects.tap() } }
+                            })) {
+                            HStack(spacing: 12) {
+                                Image(systemName: "speaker.wave.1.fill")
+                                    .font(.system(size: 14))
+                                    .foregroundColor(.adaptiveGold)
+                                    .frame(width: 24)
+                                Text(lang.current == .hindi ? "ध्वनि प्रभाव" : "Sound Effects")
+                                    .font(.system(size: 14))
+                                    .foregroundColor(.adaptiveText)
+                            }
+                        }
+                        .tint(Color.adaptiveGold)
+                        Divider().background(Color.adaptiveHairline)
+                        NavigationLink { PrivacyPolicyView() } label: {
+                            settingsRow(icon: "lock.fill", title: loc(.privacy), value: loc(.onDevice))
+                        }
                     }
 
                     // App icon — Day / Night variants

@@ -20,7 +20,16 @@ struct AmbientSound: Identifiable, Equatable {
         AmbientSound(id: "rain",     title: "Rain",          titleHi: "वर्षा",           subtitle: "Monsoon calm",      subtitleHi: "सावन की शांति", image: "SoundRain",     file: "sound-rain",     isPro: true),
         AmbientSound(id: "forest",   title: "Forest Night",  titleHi: "वन रात्रि",       subtitle: "Deep stillness",    subtitleHi: "गहरी नीरवता",   image: "SoundForest",   file: "sound-forest",   isPro: true),
         AmbientSound(id: "tanpura",  title: "Tanpura",       titleHi: "तानपूरा",         subtitle: "Meditation drone",  subtitleHi: "ध्यान की ध्वनि", image: "SoundTanpura",  file: "sound-tanpura",  isPro: true),
-        AmbientSound(id: "birds",    title: "Morning Birds", titleHi: "प्रातः के पक्षी", subtitle: "Dawn chorus",       subtitleHi: "भोर की चहचहाहट", image: "SoundBirds",    file: "sound-birds",    isPro: true)
+        AmbientSound(id: "birds",    title: "Morning Birds", titleHi: "प्रातः के पक्षी", subtitle: "Dawn chorus",      subtitleHi: "भोर की चहचहाहट", image: "SoundBirds",    file: "sound-birds",    isPro: true),
+        // v3 — original Krishna Path recordings (license-clean, generated)
+        AmbientSound(id: "riverFlute",     title: "River Flute",      titleHi: "नदी बाँसुरी",        subtitle: "Flute over water",     subtitleHi: "जल पर धुन",          image: "SoundRiverFlute",     file: "river_flute",      isPro: false),
+        AmbientSound(id: "templeAir",     title: "Temple Air",       titleHi: "मंदिर वातावरण",      subtitle: "Morning courtyard",   subtitleHi: "प्रातः का आँगन",     image: "SoundTempleAir",      file: "temple_air",       isPro: false),
+        AmbientSound(id: "sunriseGlow",   title: "Sunrise Glow",     titleHi: "सूर्योदय आभा",       subtitle: "First light",          subtitleHi: "पहली किरण",         image: "SoundSunriseGlow",    file: "sunrise_glow",     isPro: false),
+        AmbientSound(id: "breathCalm",    title: "Breath Calm",      titleHi: "श्वास शांति",        subtitle: "Slow breathing bed",  subtitleHi: "धीमी साँसों का संगीत", image: "SoundBreathCalm",   file: "breath_calm",      isPro: true),
+        AmbientSound(id: "deepMeditation", title: "Deep Meditation", titleHi: "गहन ध्यान",          subtitle: "For long sittings",    subtitleHi: "लंबे सत्रों हेतु",    image: "SoundDeepMeditation", file: "deep_meditation",  isPro: true),
+        AmbientSound(id: "nightChimes",   title: "Night Chimes",     titleHi: "रात्रि झंकार",       subtitle: "Temple bells at night", subtitleHi: "रात की घंटियाँ",   image: "SoundNightChimes",    file: "night_chimes",     isPro: true),
+        AmbientSound(id: "rainTanpura",   title: "Rain & Tanpura",   titleHi: "वर्षा तानपूरा",      subtitle: "Monsoon drone",        subtitleHi: "सावन की धुन",       image: "SoundRainTanpura",    file: "rain_tanpura",     isPro: true),
+        AmbientSound(id: "forestDawn",    title: "Forest Dawn",      titleHi: "वन भोर",            subtitle: "Birds at first light", subtitleHi: "भोर के पक्षी",      image: "SoundForestDawn",     file: "forest_dawn",      isPro: true)
     ]
 
     func title(for lang: AppLanguage) -> String { lang == .hindi ? titleHi : title }
@@ -113,6 +122,55 @@ final class AudioEngine: NSObject, ObservableObject {
     private func stopInternal() {
         player?.stop()
         player = nil
+    }
+
+    // MARK: Mood sound bed — a second, quieter player under the mood art.
+    // Independent of the ambient loop: pauses it while the bed plays and
+    // restores it on exit so the user's music choice is never lost.
+    private var bedPlayer: AVAudioPlayer?
+    private var bedWasPlayingAmbient: AmbientSound?
+
+    func startMoodBed(forMood moodTitle: String) {
+        let file = moodBedFile(moodTitle)
+        guard let url = Bundle.main.url(forResource: file, withExtension: "m4a") else { return }
+        stopMoodBed(restoreAmbient: false)
+        bedWasPlayingAmbient = (current != nil && isPlaying) ? current : nil
+        if bedWasPlayingAmbient != nil { pause() }
+        guard let p = try? AVAudioPlayer(contentsOf: url) else { return }
+        p.numberOfLoops = -1
+        p.volume = 0.0
+        p.prepareToPlay()
+        p.play()
+        p.setVolume(0.32, fadeDuration: 1.6)
+        bedPlayer = p
+    }
+
+    func stopMoodBed(restoreAmbient: Bool = true) {
+        guard bedPlayer != nil else { return }
+        bedPlayer?.setVolume(0, fadeDuration: 0.7)
+        let p = bedPlayer
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.75) { p?.stop() }
+        bedPlayer = nil
+        if restoreAmbient, let s = bedWasPlayingAmbient {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) { [weak self] in
+                self?.play(s)
+            }
+        }
+        bedWasPlayingAmbient = nil
+    }
+
+    private func moodBedFile(_ mood: String) -> String {
+        switch mood {
+        case "Sad": return "sad"
+        case "Angry": return "angry"
+        case "Worried": return "worried"
+        case "Tired": return "tired"
+        case "Lost": return "lost"
+        case "Peaceful": return "peaceful"
+        case "Grateful": return "grateful"
+        case "Focus": return "focus"
+        default: return "peaceful"
+        }
     }
 
     /// Gentle completion bell (synthesized, no asset needed)

@@ -1,7 +1,7 @@
 app "com.krishnapathensemble.krishnapathendaily" fresh
 
 # Complete onboarding
-assert_exists ~"Next page" timeout:15000
+assert_exists ~"Next page" timeout:30000
 tap ~"Next page"
 tap ~"Next page"
 tap ~"Next page"

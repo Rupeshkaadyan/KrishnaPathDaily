@@ -8,6 +8,7 @@ struct UserProfile: Codable, Equatable {
         case freezesAvailable, lastFreezeGrantDay, lastMilestone, moodPicks
         case collections, lastKarmaDoneDay, textScale, moodLogByDay, meditationsByDay
         case malaBeadsToday, malaLastCountDay, malaRoundsLifetime, malaRoundsByDay, gratitudeEntries
+        case soundEffectsEnabled, visitedChapters
     }
 
     init(name: String = "Seeker", streakDays: Int = 0, reflections: Int = 0, meditations: Int = 0,
@@ -16,7 +17,8 @@ struct UserProfile: Codable, Equatable {
          collections: [String: [String]] = [:], lastKarmaDoneDay: String = "", textScale: Double = 1.0,
          moodLogByDay: [String: [String]] = [:], meditationsByDay: [String: Int] = [:],
          malaBeadsToday: Int = 0, malaLastCountDay: String = "", malaRoundsLifetime: Int = 0,
-         malaRoundsByDay: [String: Int] = [:], gratitudeEntries: [GratitudeEntry] = []) {
+         malaRoundsByDay: [String: Int] = [:], gratitudeEntries: [GratitudeEntry] = [],
+         soundEffectsEnabled: Bool = true, visitedChapters: [Int] = []) {
         self.name = name; self.streakDays = streakDays; self.reflections = reflections
         self.meditations = meditations; self.onboarded = onboarded; self.lastOpenDay = lastOpenDay
         self.freezesAvailable = freezesAvailable; self.lastFreezeGrantDay = lastFreezeGrantDay
@@ -30,6 +32,8 @@ struct UserProfile: Codable, Equatable {
         self.malaRoundsLifetime = malaRoundsLifetime
         self.malaRoundsByDay = malaRoundsByDay
         self.gratitudeEntries = gratitudeEntries
+        self.soundEffectsEnabled = soundEffectsEnabled
+        self.visitedChapters = visitedChapters
     }
 
     init(from decoder: Decoder) throws {
@@ -54,6 +58,8 @@ struct UserProfile: Codable, Equatable {
         malaRoundsLifetime = try c.decodeIfPresent(Int.self, forKey: .malaRoundsLifetime) ?? 0
         malaRoundsByDay = try c.decodeIfPresent([String: Int].self, forKey: .malaRoundsByDay) ?? [:]
         gratitudeEntries = try c.decodeIfPresent([GratitudeEntry].self, forKey: .gratitudeEntries) ?? []
+        soundEffectsEnabled = try c.decodeIfPresent(Bool.self, forKey: .soundEffectsEnabled) ?? true
+        visitedChapters = try c.decodeIfPresent([Int].self, forKey: .visitedChapters) ?? []
     }
     var name: String
     var streakDays: Int = 0
@@ -75,6 +81,8 @@ struct UserProfile: Codable, Equatable {
     var malaRoundsLifetime: Int = 0 // completed 108s
     var malaRoundsByDay: [String: Int] = [:] // yyyy-mm-dd -> rounds (mala streak)
     var gratitudeEntries: [GratitudeEntry] = [] // one line a day, the jar
+    var soundEffectsEnabled: Bool = true // UI sound effects toggle (Settings)
+    var visitedChapters: [Int] = [] // Gita journey map: chapters browsed
 }
 
 // MARK: - Gratitude entry (evening ritual)
@@ -237,6 +245,12 @@ final class AppStore: ObservableObject {
     }
 
     /// Called when a meditation session completes.
+    /// Gita journey map: remember that the user browsed this chapter (idempotent per chapter).
+    func markChapterVisited(_ number: Int) {
+        guard !profile.visitedChapters.contains(number) else { return }
+        profile.visitedChapters.append(number)
+    }
+
     func logMeditation() {
         profile.meditations += 1
         let fmt = DateFormatter()

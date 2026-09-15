@@ -148,6 +148,7 @@ struct JapaMalaView: View {
         if completed {
             // Round done — celebrate
             UINotificationFeedbackGenerator().notificationOccurred(.success)
+            SoundEffects.malaRound()
             AudioEngine.playCompletionChime()
             withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { burst = true }
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) {
