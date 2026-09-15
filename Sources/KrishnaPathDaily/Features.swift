@@ -1458,6 +1458,7 @@ struct MoreView: View {
     var body: some View {
         List {
             Section {
+                NavigationLink { MoodCoverHost() } label: { Label("Mood Check", systemImage: "heart.text.square.fill") }
                 NavigationLink { AmbientSoundsView() } label: { Label("Ambient Sounds", systemImage: "speaker.wave.2.fill") }
                 NavigationLink { KrishnaGuideView() } label: { Label("Krishna Guide", systemImage: "sparkles") }
                 NavigationLink { NotificationsView() } label: { Label("Notifications", systemImage: "bell.fill") }

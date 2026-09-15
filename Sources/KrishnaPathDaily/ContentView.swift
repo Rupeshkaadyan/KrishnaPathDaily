@@ -576,6 +576,10 @@ struct HomeView: View {
     @State private var showGratitude = false
     @State private var showGuided = false
     @State private var showSleep = false
+    @State private var breatheIn = false   // slow Ken Burns + glow rhythm
+    /// Infinite ambient animations keep XCUITest from reaching quiescence,
+    /// so they run only for real users — tests get a still, deterministic UI.
+    private var isUITesting: Bool { NSClassFromString("XCTestCase") != nil }
 
     var body: some View {
         NavigationStack {
@@ -584,6 +588,8 @@ struct HomeView: View {
                     .resizable()
                     .scaledToFill()
                     .compositingGroup()
+                    .scaleEffect(breatheIn ? 1.06 : 1.0)
+                    .animation(!isUITesting ? .easeInOut(duration: 7.0).repeatForever(autoreverses: true) : nil, value: breatheIn)
                     .ignoresSafeArea()
                 // Time-of-day tint: warm mornings, clear midday, amber evening, deep night
                 LinearGradient(colors: [timeOfDayTint.opacity(0.85), timeOfDayTint.opacity(0.4)],
@@ -593,6 +599,8 @@ struct HomeView: View {
                 LinearGradient(colors: [.clear, .black.opacity(scheme == .dark ? 0.45 : 0.18)],
                                startPoint: .top, endPoint: .bottom)
                     .ignoresSafeArea()
+
+                .onAppear { if !isUITesting { breatheIn = true } }
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {

@@ -1,6 +1,30 @@
 import AVFoundation
 import SwiftUI
 
+// MARK: - Guided narration voice: best installed premium/enhanced, masculine-leaning
+enum GuidedVoice {
+    static func best(isHi: Bool) -> AVSpeechSynthesisVoice? {
+        let lang = isHi ? "hi-IN" : "en-IN"
+        let candidates = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix(lang) }
+        guard !candidates.isEmpty else { return AVSpeechSynthesisVoice(language: lang) }
+        let masculine = ["aarav", "madhur", "hemant", "prabhat", "daniel", "alex",
+                         "arthur", "gordon", "rishi", "aaron", "nathan", "tom",
+                         "oliver", "srinivas", "ravi", "aman"]
+        func score(_ v: AVSpeechSynthesisVoice) -> Int {
+            var s = 0
+            switch v.quality {
+            case .premium: s += 100
+            case .enhanced: s += 80
+            default: break
+            }
+            if masculine.contains(v.name.lowercased()) { s += 25 }
+            if v.language == lang { s += 10 }
+            return s
+        }
+        return candidates.max { score($0) < score($1) }
+    }
+}
+
 // MARK: - Guided Meditations (narrated journeys)
 // Three sessions (5/10/15 min): welcome → paced breath guidance → Gita
 // reflection → closing bell. Narrated with the system voice at a calm rate
@@ -293,10 +317,11 @@ private struct GuidedPlayerView: View {
 
     private func speak(line: String) {
         let u = AVSpeechUtterance(string: line)
-        u.voice = isHi ? AVSpeechSynthesisVoice(language: "hi-IN")
-                       : (AVSpeechSynthesisVoice(language: "en-IN") ?? AVSpeechSynthesisVoice(language: "en-US"))
-        u.rate = 0.42
-        u.pitchMultiplier = 0.95
+        u.voice = GuidedVoice.best(isHi: isHi)
+        u.rate = 0.40
+        u.pitchMultiplier = 0.82   // deep, calm, human
+        u.preUtteranceDelay = 0.2
+        u.postUtteranceDelay = 0.4
         synth.speak(u)
     }
 

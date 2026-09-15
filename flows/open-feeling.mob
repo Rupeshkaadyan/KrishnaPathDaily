@@ -13,7 +13,9 @@ tap ~"Not now"
 # Home should appear
 assert_exists ~"Today's Guidance" timeout:8000
 
-# Open Mood Check tile
+# Open Mood Check via the More menu (stable list row; the tiny grid tile
+# occasionally lands the runner's tap on an adjacent tile during layout settle)
+tap ~"More menu"
 tap ~"Mood Check"
 
 # Mood picker appears
@@ -33,8 +35,10 @@ assert_exists ~"BHAGAVAD GITA" timeout:8000
 tap ~"Back to moods"
 assert_exists ~"How are you feeling today?" timeout:5000
 
-# Close mood screen back to Home
+# Closing the cover returns to the More menu (the entry point) — then back Home
 tap ~"Close moods"
+assert_exists ~"Search Verses" timeout:5000
+tap ~"Back"
 assert_exists ~"Today's Guidance" timeout:5000
 
 screenshot

@@ -44,6 +44,10 @@ struct VerseView: View {
     }
 
     @State private var verseIndex = 0
+    // Verse Reveal Ritual: a breath of light, then the shloka, then the hands.
+    @State private var glowIn = false
+    @State private var cardIn = false
+    @State private var controlsIn = false
     @ScaledMetric(relativeTo: .body) private var sanskritSize: CGFloat = 17
     @ScaledMetric(relativeTo: .body) private var hindiSize: CGFloat = 13
     @ObservedObject private var parallax = ParallaxMotion.shared
@@ -146,6 +150,9 @@ struct VerseView: View {
                     }
             )
             .accessibilityHint("Swipe left or right for another verse")
+            .opacity(cardIn ? 1 : 0)
+            .scaleEffect(cardIn ? 1 : 0.93)
+            .blur(radius: cardIn ? 0 : 8)
 
             Spacer()
 
@@ -191,6 +198,8 @@ struct VerseView: View {
                 .buttonStyle(SmoothPressStyle())
             }
             .padding(.bottom, 90)
+            .opacity(controlsIn ? 1 : 0)
+            .offset(y: controlsIn ? 0 : 12)
             .onDisappear { narration.stop() }
         }
         // Wallpaper owns the FULL frame — ignoresSafeArea inside .background
@@ -205,17 +214,33 @@ struct VerseView: View {
                     .clipped()
                     .offset(x: parallax.offset.width, y: parallax.offset.height)
                     .scaleEffect(1.12) // headroom so parallax never reveals edges
+                    .overlay(
+                        // The ritual's breath of light: a slow gold bloom behind the card
+                        RadialGradient(colors: [Color.adaptiveGold.opacity(glowIn ? 0.30 : 0.0), .clear],
+                                       center: .center, startRadius: 30, endRadius: 340)
+                            .blendMode(.plusLighter)
+                            .animation(NSClassFromString("XCTestCase") != nil ? nil : .easeInOut(duration: 2.4).repeatForever(autoreverses: true), value: glowIn)
+                    )
             }
             .ignoresSafeArea()
         )
         .onAppear {
             parallax.start()
             SoundEffects.guidance()
+            withAnimation(.easeIn(duration: 0.9)) { glowIn = true }
+            withAnimation(.spring(response: 0.8, dampingFraction: 0.85).delay(0.55)) { cardIn = true }
+            withAnimation(.easeOut(duration: 0.45).delay(1.35)) { controlsIn = true }
         }
         .onDisappear { parallax.stop() }
+        .simultaneousGesture(TapGesture().onEnded { completeReveal() })  // tap anywhere = skip
+    }
+
+    private func completeReveal() {
+        glowIn = true; cardIn = true; controlsIn = true
     }
 
     private func nextVerse() {
+        completeReveal()
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
         withAnimation(.spring(response: 0.45, dampingFraction: 0.9)) {
             verseIndex = (verseIndex + 1) % verses.count
@@ -223,6 +248,7 @@ struct VerseView: View {
     }
 
     private func prevVerse() {
+        completeReveal()
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
         withAnimation(.spring(response: 0.45, dampingFraction: 0.9)) {
             verseIndex = (verseIndex - 1 + verses.count) % verses.count

@@ -20,6 +20,28 @@ final class NarrationEngine: NSObject, ObservableObject, AVSpeechSynthesizerDele
         synth.delegate = self
     }
 
+    /// Deep, natural voice: prefer premium/enhanced-quality voices actually
+    /// installed on this device, leaning masculine (reads as calm and grounded).
+    private static func bestVoice(language: String) -> AVSpeechSynthesisVoice? {
+        let candidates = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix(language) }
+        guard !candidates.isEmpty else { return AVSpeechSynthesisVoice(language: language) }
+        let masculine = ["aarav", "madhur", "hemant", "prabhat", "daniel", "alex",
+                         "arthur", "gordon", "rishi", "aaron", "nathan", "tom",
+                         "oliver", "srinivas", "ravi", "aman"]
+        func score(_ v: AVSpeechSynthesisVoice) -> Int {
+            var s = 0
+            switch v.quality {
+            case .premium: s += 100
+            case .enhanced: s += 80
+            default: break
+            }
+            if masculine.contains(v.name.lowercased()) { s += 25 }
+            if v.language == language { s += 10 }
+            return s
+        }
+        return candidates.max { score($0) < score($1) }
+    }
+
     /// Speak the whole verse: Sanskrit-ish (Hindi voice reads Devanagari best), then Hindi, then English.
     func speak(verse: GitaVerse, hindiLanguage: Bool) {
         guard !isSpeaking else { stop(); return }
@@ -27,28 +49,34 @@ final class NarrationEngine: NSObject, ObservableObject, AVSpeechSynthesizerDele
         wasAmbientPlaying = AudioEngine.shared.current != nil
         if wasAmbientPlaying { AudioEngine.shared.pause() }
 
-        let hindiVoice = AVSpeechSynthesisVoice(language: "hi-IN")
-        let englishVoice = AVSpeechSynthesisVoice(language: "en-IN") ?? AVSpeechSynthesisVoice(language: "en-US")
+        let hindiVoice = Self.bestVoice(language: "hi-IN")
+        let englishVoice = Self.bestVoice(language: "en-IN") ?? Self.bestVoice(language: "en-US")
+        let baseRate: Float = 0.40
+        let deepPitch: Float = 0.82   // warmer, deeper chest voice
 
         if let v = hindiVoice {
             let u = AVSpeechUtterance(string: verse.sanskrit.replacingOccurrences(of: "\n", with: " "))
             u.voice = v
-            u.rate = 0.42
-            u.pitchMultiplier = 0.95
-            u.postUtteranceDelay = 0.6
+            u.rate = baseRate
+            u.pitchMultiplier = deepPitch
+            u.preUtteranceDelay = 0.3
+            u.postUtteranceDelay = 0.9
             synth.speak(u)
         }
         if let v = hindiVoice {
             let u = AVSpeechUtterance(string: verse.hindi)
             u.voice = v
-            u.rate = 0.42
-            u.postUtteranceDelay = 0.8
+            u.rate = baseRate
+            u.pitchMultiplier = deepPitch
+            u.postUtteranceDelay = 1.0
             synth.speak(u)
         }
         if let v = englishVoice {
             let u = AVSpeechUtterance(string: verse.english)
             u.voice = v
-            u.rate = 0.40
+            u.rate = baseRate - 0.02
+            u.pitchMultiplier = deepPitch
+            u.postUtteranceDelay = 0.5
             synth.speak(u)
         }
         isSpeaking = true
