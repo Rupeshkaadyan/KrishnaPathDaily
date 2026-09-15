@@ -1,0 +1,371 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><style>
+@page { size: A4; margin: 0; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: Georgia, 'Times New Roman', serif; color:#2C2825; font-size:10.5pt; line-height:1.5; }
+.page { width:210mm; height:297mm; padding:16mm 14mm; page-break-after:always; position:relative; }
+.page:last-child { page-break-after:auto; }
+.kicker { font-family:Helvetica,Arial,sans-serif; font-size:7.5pt; letter-spacing:2.5px; color:#C5A059; font-weight:700; text-transform:uppercase; }
+h1 { font-size:30pt; line-height:1.15; margin:6px 0 10px; }
+h2 { font-size:19pt; margin:2px 0 6px; }
+h3 { font-family:Helvetica,Arial,sans-serif; font-size:10pt; margin:10px 0 4px; color:#8A6A34; }
+p { margin:5px 0; }
+.rule { height:2px; background:linear-gradient(90deg,#C5A059,transparent); margin:8px 0 12px; }
+.card { background:#F7F4EE; border:1px solid #E5DAC0; border-radius:10px; padding:10px 12px; margin:8px 0; }
+.gold { color:#C5A059; }
+.muted { color:#8C827A; }
+code, pre { font-family:'SF Mono','Menlo',monospace; }
+pre { background:#221E19; color:#F3E9D2; border-radius:8px; padding:9px 11px; font-size:8pt; line-height:1.5; overflow:hidden; }
+.shots { display:flex; gap:10px; justify-content:center; margin:14px 0; }
+.shots img { width:44mm; border-radius:14px; border:1px solid #E5DAC0; box-shadow:0 4px 14px rgba(44,40,37,.12); }
+.toc-item { display:flex; justify-content:space-between; border-bottom:1px dotted #D8CCB4; padding:5px 2px; font-size:11pt; }
+.toc-item .n { color:#C5A059; font-weight:700; width:28px; }
+.concept { border-left:3px solid #C5A059; padding:6px 12px; margin:8px 0; background:#FBF8F2; border-radius:0 8px 8px 0; }
+.try { background:#F4EFE3; border-radius:10px; padding:9px 12px; margin:10px 0 0; }
+.try b { font-family:Helvetica,Arial,sans-serif; font-size:8.5pt; letter-spacing:1.2px; color:#8A6A34; }
+.screen { display:flex; gap:12px; align-items:flex-start; }
+.screen img { width:47mm; border-radius:16px; border:1px solid #E5DAC0; box-shadow:0 4px 14px rgba(44,40,37,.12); flex-shrink:0; }
+.screen .txt { flex:1; }
+.pill { display:inline-block; font-family:Helvetica,Arial,sans-serif; font-size:7.5pt; font-weight:700; letter-spacing:1px; color:#FBF8F2; background:#C5A059; border-radius:20px; padding:2px 9px; margin-bottom:4px; }
+ul { margin:4px 0 4px 16px; }
+li { margin:2.5px 0; }
+.foot { position:absolute; bottom:8mm; left:14mm; right:14mm; display:flex; justify-content:space-between; font-family:Helvetica,Arial,sans-serif; font-size:7.5pt; color:#B0A392; border-top:1px solid #E5DAC0; padding-top:5px; }
+big-quote { font-size:13pt; }
+</style></head><body>
+<div class="page" style="display:flex;flex-direction:column;justify-content:center;text-align:center;background:linear-gradient(180deg,#F7F4EE 0%,#FBF8F2 100%)">
+  <div style="font-size:54pt;margin-bottom:8px">🪷</div>
+  <div class="kicker">A Learning Book</div>
+  <h1 style="font-size:34pt">How I Built<br>Krishna Path Daily</h1>
+  <p class="muted" style="font-size:12pt">Every screen of my real iOS app, explained the easy way —<br>for my own journey learning Swift &amp; SwiftUI.</p>
+  <div style="display:flex;justify-content:center;gap:8px;margin:18px 0">
+    <img src="../assets/screens/03-home.jpg" style="width:40mm;border-radius:14px;border:1px solid #E5DAC0">
+    <img src="../assets/screens/05-verse.jpg" style="width:40mm;border-radius:14px;border:1px solid #E5DAC0">
+    <img src="../assets/screens/08-mala.jpg" style="width:40mm;border-radius:14px;border:1px solid #E5DAC0">
+  </div>
+  <p class="muted">Rupesh Kadyan · September 2026 · All rights reserved</p>
+</div>
+<div class="page">
+  <div class="kicker">Start Here</div>
+  <h2>What this book is</h2><div class="rule"></div>
+  <p>You built a real, shipping iOS app — 12 moods, 701 Gita verses, a prayer counter, guided meditations, widgets and a Watch app. This book walks through <b>every screen with a screenshot</b>, shows the exact file it lives in, and teaches the one SwiftUI idea each screen demonstrates. Read one page a day with Xcode open beside you.</p>
+  <h3>How to use it</h3>
+  <div class="concept"><b>1.</b> Look at the screenshot and use the app feeling that screen. &nbsp;<b>2.</b> Open the file in Xcode and find the struct. &nbsp;<b>3.</b> Change one small thing and run it. &nbsp;<b>4.</b> Do the "Try this" exercise.</div>
+  <h3>The app in one picture</h3>
+  <div class="shots">
+    <img src="../assets/screens/04-moodpicker.jpg"><img src="../assets/screens/05-verse.jpg"><img src="../assets/screens/06-library.jpg"><img src="../assets/screens/08-mala.jpg">
+  </div>
+  <h3>Contents</h3>
+  <div class="toc-item"><span><span class="n">01</span> Onboarding — first run, three pages</span><span>3</span></div>
+  <div class="toc-item"><span><span class="n">02</span> Get Started — state that decides what shows</span><span>4</span></div>
+  <div class="toc-item"><span><span class="n">03</span> Home — the calm dashboard</span><span>5</span></div>
+  <div class="toc-item"><span><span class="n">04</span> Mood Picker — the core loop</span><span>6</span></div>
+  <div class="toc-item"><span><span class="n">05</span> Verse — the signature moment</span><span>7</span></div>
+  <div class="toc-item"><span><span class="n">06–07</span> Gita Library + Chapters — data &amp; lists</span><span>8</span></div>
+  <div class="toc-item"><span><span class="n">08</span> Japa Mala — gesture, haptics, state</span><span>9</span></div>
+  <div class="toc-item"><span><span class="n">09</span> Guided Meditation — timers &amp; audio</span><span>10</span></div>
+  <div class="toc-item"><span><span class="n">10</span> Meditation + Live Activity</span><span>11</span></div>
+  <div class="toc-item"><span><span class="n">11</span> Journal — forms &amp; persistence</span><span>12</span></div>
+  <div class="toc-item"><span><span class="n">12</span> Profile/Settings — app-wide options</span><span>13</span></div>
+  <div class="toc-item"><span><span class="n">A</span> Architecture map, glossary &amp; practice plan</span><span>14+</span></div>
+  <div class="foot"><span>Krishna Path Daily — Learning Book</span><span>2 / 16</span></div>
+</div>
+<div class="page">
+  <div class="kicker">Part One · Concepts</div>
+  <h2>Six ideas that build the whole app</h2><div class="rule"></div>
+  <p>SwiftUI feels big, but this app really runs on six ideas. Master these and every screen becomes readable.</p>
+  <div class="concept"><b>1 · Views are functions of state.</b> You never "update the screen". You change <code>@State</code>/<code>@Published</code> data, and SwiftUI re-draws. Every screen here is just <code>var body</code> reacting to data.</div>
+  <div class="concept"><b>2 · One source of truth.</b> <code>AppStore.shared</code> (AppStore.swift) holds profile, journal, mala, streaks. Screens observe it with <code>@ObservedObject</code> — change it anywhere, every screen updates.</div>
+  <div class="concept"><b>3 · Stacks, grids and scrolls.</b> <code>VStack/HStack/ZStack</code> arrange; <code>LazyVGrid</code> makes the mood grid and Home tile grid; <code>ScrollView</code> lets content flow.</div>
+  <div class="concept"><b>4 · Navigation is a value, not a segue.</b> <code>NavigationStack</code> pushes views; our mood picker is a <code>fullScreenCover</code> — a screen presented edge-to-edge with its own close button.</div>
+  <div class="concept"><b>5 · Modifiers are the styling language.</b> <code>.padding .background .cornerRadius .shadow .opacity .animation</code> — read them top-to-bottom like a recipe. The verse card is ~12 modifiers on a VStack.</div>
+  <div class="concept"><b>6 · Small reusable pieces.</b> <code>SmoothPressStyle</code> (MoodPickerView.swift:367) is one ButtonStyle used by every button in the app. Write once, use everywhere.</div>
+  <h3>The three languages of the app</h3>
+  <ul>
+    <li><b>SwiftUI</b> — every screen you will see in Part Two (all the pixels).</li>
+    <li><b>Foundation</b> — the data: verse pools, streak math, date formatting (Sources/Shared).</li>
+    <li><b>Frameworks</b> — AVFoundation (sound), UserNotifications (reminders), WidgetKit (widgets), StoreKit 2 (Pro), CoreHaptics (mala).</li>
+  </ul>
+  <div class="card"><b>The one habit that matters:</b> never read a whole file. Find a struct with <code>⌘⇧O</code>, read one <code>var body</code>, change one line, press <code>⌘R</code>. Small loops, many times.</div>
+  <div class="foot"><span>Part One · Concepts</span><span>Learn these first</span></div>
+</div>
+<div class="page">
+  <div class="kicker">Screen 01 · Guided Tour</div>
+  <h2>Onboarding — the first hello</h2><div class="rule"></div>
+  <div class="screen">
+    <img src="../assets/screens/01-onboarding.jpg">
+    <div class="txt">
+      <span class="pill">WHERE TO LOOK</span>
+      <p class="muted" style="font-size:9.5pt"><b>ContentView.swift</b> → <code>OnboardingFlowView</code> (near the top of the file), shown by <code>ContentView</code> when <code>profile.onboarded == false</code>.</p>
+      <h3>The SwiftUI idea</h3>
+      <p>A 3-page <code>TabView</code> with <code>.tabViewStyle(.page)</code> — the standard swipeable pager. Each page is one <code>VStack</code>: image, title, lines. State <code>@State page</code> drives it.</p>
+      <ul><li>A TabView with .page style gives you the dot-pager for free.</li><li>Each page = wallpaper image + Georgia serif title + short copy.</li><li>The End button sets <code>profile.onboarded = true</code> — the app itself decides what to show next.</li><li>Copy lives in two languages — <code>AppLanguage</code> picks Hindi or English strings.</li></ul>
+      <pre>TabView(selection: $page) {
+  Page1().tag(0); Page2().tag(1); Page3().tag(2)
+}
+.tabViewStyle(.page)</pre>
+    </div>
+  </div>
+  <div class="try"><b>TRY THIS</b> — Change the third page's title text and run the app — you just shipped your first UI change.</div>
+  <div class="foot"><span>Krishna Path Daily — Learning Book</span><span>01 / 12 screens</span></div>
+</div>
+<div class="page">
+  <div class="kicker">Screen 02 · Guided Tour</div>
+  <h2>Get Started — state decides everything</h2><div class="rule"></div>
+  <div class="screen">
+    <img src="../assets/screens/02-onboarding-last.jpg">
+    <div class="txt">
+      <span class="pill">WHERE TO LOOK</span>
+      <p class="muted" style="font-size:9.5pt"><b>ContentView.swift</b> → <code>getStarted</code> inside <code>OnboardingFlowView</code>.</p>
+      <h3>The SwiftUI idea</h3>
+      <p>One <code>@State</code> boolean switches the whole screen's meaning. The gold button writes a setting; a second run never shows onboarding again because the app reads what's saved.</p>
+      <ul><li>The button calls into AppStore, which saves to disk (UserDefaults).</li><li>Persistence = your app remembers between launches — no database needed yet.</li><li>This screen is also where notification permission is asked (Notifications.swift).</li></ul>
+      <pre>Button(&quot;Begin with Krishna&quot;) {
+  store.profile.onboarded = true   // saved automatically
+}</pre>
+    </div>
+  </div>
+  <div class="try"><b>TRY THIS</b> — Delete the app from the Simulator and run again — you'll land here. That's 'fresh install' testing.</div>
+  <div class="foot"><span>Krishna Path Daily — Learning Book</span><span>02 / 12 screens</span></div>
+</div>
+<div class="page">
+  <div class="kicker">Screen 03 · Guided Tour</div>
+  <h2>Home — one calm dashboard</h2><div class="rule"></div>
+  <div class="screen">
+    <img src="../assets/screens/03-home.jpg">
+    <div class="txt">
+      <span class="pill">WHERE TO LOOK</span>
+      <p class="muted" style="font-size:9.5pt"><b>ContentView.swift</b> → <code>HomeView</code> (line ~562). Tiles defined in <code>sixTileGrid</code>, tab bar at the file's end.</p>
+      <h3>The SwiftUI idea</h3>
+      <p>A <code>ZStack</code>: breathing wallpaper behind, <code>ScrollView</code> of cards in front. Data (streak, intention, karma task) is read from AppStore — the screen is pure display.</p>
+      <ul><li>Wallpaper drifts with a slow repeatForever animation — the app 'breathes'.</li><li>Cards: today's verse, intention (sankalpa), karma task, streak.</li><li>The tile grid is a LazyVGrid with 4 flexible columns — 12 tiles, one loop.</li><li>Coach tip appears once for new users, stored in the profile.</li></ul>
+      <pre>ZStack {
+  Image(&quot;home_day&quot;).resizable().scaledToFill()
+  ScrollView { VStack { Greeting(); VerseCard(); Tiles() } }
+}</pre>
+    </div>
+  </div>
+  <div class="try"><b>TRY THIS</b> — Reorder two tiles in <code>sixTileGrid</code> and run. The whole grid reflows — that's declarative UI.</div>
+  <div class="foot"><span>Krishna Path Daily — Learning Book</span><span>03 / 12 screens</span></div>
+</div>
+<div class="page">
+  <div class="kicker">Screen 04 · Guided Tour</div>
+  <h2>Mood Picker — the core loop</h2><div class="rule"></div>
+  <div class="screen">
+    <img src="../assets/screens/04-moodpicker.jpg">
+    <div class="txt">
+      <span class="pill">WHERE TO LOOK</span>
+      <p class="muted" style="font-size:9.5pt"><b>MoodPickerView.swift</b> → <code>MoodPickerView</code> (line 130). Presented as a full-screen cover from Home.</p>
+      <h3>The SwiftUI idea</h3>
+      <p>The mood data is a simple Swift array of <code>MoodItem</code> structs; the UI maps over it with <code>ForEach</code>. Twelve cards, one loop — add a mood to the array and the grid grows itself.</p>
+      <ul><li>MoodItem: title, Hindi title, SF Symbol icon, pastel tint — data, not UI.</li><li>LazyVGrid 4 columns x 3 rows, cards animate in with a stagger.</li><li>Tapping a mood sets selection → opens VerseView with that mood.</li><li>SmoothPressStyle gives every card the same soft press feel + tick sound.</li></ul>
+      <pre>LazyVGrid(columns: cols, spacing: 12) {
+  ForEach(moods) { mood in MoodCard(mood) }
+}</pre>
+    </div>
+  </div>
+  <div class="try"><b>TRY THIS</b> — Add a 13th mood to the array (e.g. Anxious / चिंता). The grid adjusts — then check the verse pool it needs in GitaVerses.swift.</div>
+  <div class="foot"><span>Krishna Path Daily — Learning Book</span><span>04 / 12 screens</span></div>
+</div>
+<div class="page">
+  <div class="kicker">Screen 05 · Guided Tour</div>
+  <h2>Verse — the signature moment</h2><div class="rule"></div>
+  <div class="screen">
+    <img src="../assets/screens/05-verse.jpg">
+    <div class="txt">
+      <span class="pill">WHERE TO LOOK</span>
+      <p class="muted" style="font-size:9.5pt"><b>VerseView.swift</b> → <code>VerseView</code> (line 38). Small and worth reading top to bottom — only ~250 lines.</p>
+      <h3>The SwiftUI idea</h3>
+      <p>Everything this app cares about is in one screen: state changes animate the reveal, a drag gesture cycles verses, parallax comes from CoreMotion, and narration comes from AVSpeechSynthesizer.</p>
+      <ul><li>Verse Reveal: three @State booleans (glow, card, controls) flip in sequence — animation is just state + .animation.</li><li>Swipe: DragGesture.onEnded checks translation ±40 → next/prev verse.</li><li>Parallax: ParallaxMotion (top of this file) listens to device tilt and offsets the wallpaper a few points.</li><li>The speaker button is a Pro perk — PaywallStore gates it and shows the paywall.</li></ul>
+      <pre>.gesture(DragGesture(minimumDistance: 30).onEnded { v in
+  if v.translation.width &lt; -40 { nextVerse() } })</pre>
+    </div>
+  </div>
+  <div class="try"><b>TRY THIS</b> — Change the reveal: make the card slide from the left instead of blurring in. Edit the .transition line.</div>
+  <div class="foot"><span>Krishna Path Daily — Learning Book</span><span>05 / 12 screens</span></div>
+</div>
+<div class="page">
+  <div class="kicker">Screen 06 · Guided Tour</div>
+  <h2>Gita Library — browsing data</h2><div class="rule"></div>
+  <div class="screen">
+    <img src="../assets/screens/06-library.jpg">
+    <div class="txt">
+      <span class="pill">WHERE TO LOOK</span>
+      <p class="muted" style="font-size:9.5pt"><b>GitaLibraryViews.swift</b> → <code>GitaLibraryView</code> (line 6). The verses live in <b>Sources/Shared/GitaLibrary.swift</b>.</p>
+      <h3>The SwiftUI idea</h3>
+      <p>701 verses are one big Swift array of <code>GitaLibraryVerse</code>. The screen is a <code>List</code> of 18 chapters; tapping pushes a detail view. Data separate from views = testable and reusable (the Watch app reads the same file!).</p>
+      <ul><li>Chapter rows show name + verse count from <code>gitaChapterInfos</code>.</li><li>Your visited chapters are tracked in the profile — the Journey Map on Profile reads it.</li><li>Shared/ folder = code compiled into the app, widgets AND watch app.</li></ul>
+      <pre>NavigationStack {
+  List(gitaChapterInfos) { ch in ChapterRow(ch) }
+}</pre>
+    </div>
+  </div>
+  <div class="try"><b>TRY THIS</b> — Use search: type 'duty' in the library search — notice it searches Sanskrit, Hindi and English at once.</div>
+  <div class="foot"><span>Krishna Path Daily — Learning Book</span><span>06 / 12 screens</span></div>
+</div>
+<div class="page">
+  <div class="kicker">Screen 07 · Guided Tour</div>
+  <h2>Chapter Detail — long lists, fast</h2><div class="rule"></div>
+  <div class="screen">
+    <img src="../assets/screens/07-chapter.jpg">
+    <div class="txt">
+      <span class="pill">WHERE TO LOOK</span>
+      <p class="muted" style="font-size:9.5pt"><b>GitaLibraryViews.swift</b> → <code>ChapterDetailView</code> (line 133).</p>
+      <h3>The SwiftUI idea</h3>
+      <p>One chapter can have 72 verses. <code>LazyVStack</code> only builds rows near the viewport — that's why it scrolls smoothly. Reading position is remembered via AppStorage.</p>
+      <ul><li>Each verse row: Sanskrit shloka, transliteration, English — a plain VStack.</li><li>Tap a verse to save it (heart) — goes to profile.savedVerses.</li><li>'Why this matters' expands inline — disclosure state is just another @State.</li></ul>
+      <pre>ScrollView { LazyVStack(spacing: 14) {
+  ForEach(verses) { v in VerseRow(v) } } }</pre>
+    </div>
+  </div>
+  <div class="try"><b>TRY THIS</b> — Bookmark three verses, then open Profile → Saved Verses. Follow the data: heart tap → profile → other screen.</div>
+  <div class="foot"><span>Krishna Path Daily — Learning Book</span><span>07 / 12 screens</span></div>
+</div>
+<div class="page">
+  <div class="kicker">Screen 08 · Guided Tour</div>
+  <h2>Japa Mala — state, haptics, loops</h2><div class="rule"></div>
+  <div class="screen">
+    <img src="../assets/screens/08-mala.jpg">
+    <div class="txt">
+      <span class="pill">WHERE TO LOOK</span>
+      <p class="muted" style="font-size:9.5pt"><b>JapaMalaView.swift</b> → <code>JapaMalaView</code> (line 7). Only 172 lines — the best file to read fully.</p>
+      <h3>The SwiftUI idea</h3>
+      <p>The ring is a <code>Circle().trim(to:)</code> whose trim amount is beadsToday/108. One tap = one state change = ring, counter and haptic all update. The logic you unit-tested lives in AppStore.countMalaBead().</p>
+      <ul><li>trim(from: 0, to: progress) draws the gold arc — no drawing framework needed.</li><li>UIImpactFeedbackGenerator gives the bead tap its physical click.</li><li>108th tap → chime + gold burst + lifetime rounds +1 (roundJustCompleted).</li><li>Beads reset at midnight: the store compares 'yyyy-MM-dd' strings.</li></ul>
+      <pre>Circle().trim(from: 0, to: progress)
+  .stroke(Color.adaptiveGold, lineWidth: 10)</pre>
+    </div>
+  </div>
+  <div class="try"><b>TRY THIS</b> — Count 5 beads, kill the app, reopen — still 5. Find the exact line in AppStore.swift that makes that true.</div>
+  <div class="foot"><span>Krishna Path Daily — Learning Book</span><span>08 / 12 screens</span></div>
+</div>
+<div class="page">
+  <div class="kicker">Screen 09 · Guided Tour</div>
+  <h2>Guided Meditation — timers & audio</h2><div class="rule"></div>
+  <div class="screen">
+    <img src="../assets/screens/09-guided.jpg">
+    <div class="txt">
+      <span class="pill">WHERE TO LOOK</span>
+      <p class="muted" style="font-size:9.5pt"><b>GuidedMeditationView.swift</b> → <code>GuidedMeditationView</code> (line 93) + <code>GuidedVoice</code> (line 5).</p>
+      <h3>The SwiftUI idea</h3>
+      <p>A <code>Timer.publish</code> every second drives everything: elapsed seconds pick the script line to speak, the breathing phase, and when to end. The session is data — a list of (time, line) — so the player is generic.</p>
+      <ul><li>BreathLotus scales with the phase — animation follows the timer, not a fixed loop.</li><li>Narration: AVSpeechUtterance with the deep voice picker you shipped (pitch 0.82, half speed).</li><li>Ambient bed keeps playing under the voice — two independent audio layers (AudioEngine.swift).</li><li>10/15-minute sessions are Pro — same paywall gate as narration.</li></ul>
+      <pre>Timer.publish(every: 1, on: .main, in: .common)
+  .autoconnect().assign(to: &amp;$elapsed)</pre>
+    </div>
+  </div>
+  <div class="try"><b>TRY THIS</b> — Start the 5-min session, pause, resume — you rebuilt pause/resume once. Watch the phase text sync with the lotus.</div>
+  <div class="foot"><span>Krishna Path Daily — Learning Book</span><span>09 / 12 screens</span></div>
+</div>
+<div class="page">
+  <div class="kicker">Screen 10 · Guided Tour</div>
+  <h2>Meditation + Live Activity</h2><div class="rule"></div>
+  <div class="screen">
+    <img src="../assets/screens/10-meditation.jpg">
+    <div class="txt">
+      <span class="pill">WHERE TO LOOK</span>
+      <p class="muted" style="font-size:9.5pt"><b>Features.swift</b> → <code>MeditationView</code> (line 324); Lock Screen magic in <b>LiveActivityManager.swift</b>.</p>
+      <h3>The SwiftUI idea</h3>
+      <p>The timer UI is the same pattern as guided — but this screen also starts a <b>Live Activity</b>: a small SwiftUI view that iOS shows on the Lock Screen while you meditate.</p>
+      <ul><li>ActivityKit needs an Info.plist flag + a shared widget UI — see the widget target.</li><li>Session completion increments profile.meditations and feeds the weekly report.</li><li>The pause/play bug you found and fixed taught the same lesson: state must have one owner.</li></ul>
+      <pre>Activity.request(attributes:attr, content:state) { result in ... }</pre>
+    </div>
+  </div>
+  <div class="try"><b>TRY THIS</b> — Start a meditation on a real iPhone and lock the screen — your app is now ON the Lock Screen. That's a pro iOS feature.</div>
+  <div class="foot"><span>Krishna Path Daily — Learning Book</span><span>10 / 12 screens</span></div>
+</div>
+<div class="page">
+  <div class="kicker">Screen 11 · Guided Tour</div>
+  <h2>Journal — forms & undo</h2><div class="rule"></div>
+  <div class="screen">
+    <img src="../assets/screens/11-journal.jpg">
+    <div class="txt">
+      <span class="pill">WHERE TO LOOK</span>
+      <p class="muted" style="font-size:9.5pt"><b>Features.swift</b> → <code>JournalView</code> (line 634).</p>
+      <h3>The SwiftUI idea</h3>
+      <p>A <code>TextEditor</code> + mood chips + Save button = a form. Entries are <code>Codable</code> structs, JSON-encoded into UserDefaults by AppStore — persistence in ~10 lines, no database.</p>
+      <ul><li>Empty state has an action button ('Write your first line') — empty is an opportunity, not a dead end.</li><li>Delete shows a Toast with 5-second Undo (Toasts.swift) instead of a scary confirm dialog.</li><li>Reflection prompts rotate daily — same date-seeded pattern as the karma task.</li><li>The keyboard bug you fixed = .scrollDismissesKeyboard(.interactively).</li></ul>
+      <pre>TextEditor(text: $draft)
+  .scrollDismissesKeyboard(.interactively)</pre>
+    </div>
+  </div>
+  <div class="try"><b>TRY THIS</b> — Write an entry, delete it, tap Undo within 5s. Then find that logic in Toasts.swift and JournalView.</div>
+  <div class="foot"><span>Krishna Path Daily — Learning Book</span><span>11 / 12 screens</span></div>
+</div>
+<div class="page">
+  <div class="kicker">Screen 12 · Guided Tour</div>
+  <h2>Profile & Settings — app-wide options</h2><div class="rule"></div>
+  <div class="screen">
+    <img src="../assets/screens/12-profile.jpg">
+    <div class="txt">
+      <span class="pill">WHERE TO LOOK</span>
+      <p class="muted" style="font-size:9.5pt"><b>Features.swift</b> → <code>ProfileView</code> (line 855) + <code>SettingsScreen</code> (line 1028). Help: <b>HelpFAQView.swift</b>, Privacy: <b>PrivacyPolicyView.swift</b>.</p>
+      <h3>The SwiftUI idea</h3>
+      <p>Everything app-wide lives here as forms bound to AppStore: theme picker, language, text size, notifications, Pro, Help, Privacy. Settings are just UI over the same store every other screen uses.</p>
+      <ul><li>Theme (Auto/Day/Night) → Theme.swift publishes colorScheme overrides everywhere.</li><li>Text Size Auto = system Dynamic Type via @ScaledMetric on reading screens.</li><li>Weekly/Monthly reports are computed from moodLogByDay — no extra storage.</li><li>Pro screen: StoreKit 2 products + restore button (Store.swift).</li></ul>
+      <pre>Picker(&quot;Theme&quot;, selection: $theme.mode) { ... }
+  .pickerStyle(.segmented)</pre>
+    </div>
+  </div>
+  <div class="try"><b>TRY THIS</b> — Flip theme to Night and watch EVERY screen adapt. One published value — that's the power of one source of truth.</div>
+  <div class="foot"><span>Krishna Path Daily — Learning Book</span><span>12 / 12 screens</span></div>
+</div>
+<div class="page">
+  <div class="kicker">Part Three · The Big Picture</div>
+  <h2>Architecture — how it all connects</h2><div class="rule"></div>
+  <pre style="font-size:8.5pt">┌─────────────────────────────────────────────────────┐
+│  THREE TARGETS (one repo, XcodeGen project.yml)     │
+│  📱 App        🧩 Widget extension   ⌚ Watch app    │
+└──────────────┬──────────────────────────────────────┘
+               │ all three compile…
+      ┌────────┴─────────┐
+      │   Sources/Shared │  GitaLibrary, GitaVerses,
+      │                  │  Karma, AppLanguage, LiveActivity
+      └────────┬─────────┘
+               │ used by…
+      ┌────────┴──────────────────────────────┐
+      │  Sources/KrishnaPathDaily (32 files)  │
+      │  AppStore.swift  ← ONE source of truth│
+      │  screens… (everything in this book)   │
+      │  engines… Audio, Narration, Theme,    │
+      │           StoreKit, Notifications     │
+      └───────────────────────────────────────┘</pre>
+  <h3>Build &amp; check pipeline (your daily loop)</h3>
+  <ul>
+    <li><code>xcodegen generate</code> → Xcode project from project.yml (no hand-editing pbxproj!)</li>
+    <li><b>Unit tests</b> (Tests/…) — 45 tests: verse pools, mala 108-round math, streaks, decoding. <code>⌘U</code></li>
+    <li><b>UI flows</b> (flows/*.mob) — scripted simulator walks of every screen, run before every commit</li>
+  </ul>
+  <div class="card"><b>Why this matters for learning:</b> features you can prove are features you can change fearlessly. Every new thing you learn to test is one more thing you can refactor without fear.</div>
+  <h3>What shipped in each version (the real learning path)</h3>
+  <ul>
+    <li><b>v0.1</b> — mood grid + verse screen (SwiftUI basics: state, grid, navigation)</li>
+    <li><b>v0.2–0.4</b> — wallpapers, day/night themes, parallax (modifiers, environments)</li>
+    <li><b>v1</b> — widget, onboarding, paywall, sounds (extensions, StoreKit, AVFoundation)</li>
+    <li><b>v2</b> — full Gita library, mala, festivals (data modeling, big lists)</li>
+    <li><b>v3+</b> — Live Activity, Siri, Watch, guided meditations, tests (platform powers)</li>
+  </ul>
+  <div class="foot"><span>Part Three · Big Picture</span><span>One repo, three targets</span></div>
+</div>
+<div class="page">
+  <div class="kicker">Part Four · Keep Going</div>
+  <h2>Glossary — the 12 words you'll hear everywhere</h2><div class="rule"></div>
+  <div class="toc-item"><span><span class="n">01</span> <b>struct</b> — Swift's main building block; every View is a struct</span></div>
+  <div class="toc-item"><span><span class="n">02</span> <b>@State</b> — small, screen-local data; changing it redraws the screen</span></div>
+  <div class="toc-item"><span><span class="n">03</span> <b>@Published / ObservableObject</b> — shared data many screens watch</span></div>
+  <div class="toc-item"><span><span class="n">04</span> <b>@Environment</b> — system-provided values (colorScheme, dismiss)</span></div>
+  <div class="toc-item"><span><span class="n">05</span> <b>modifier</b> — .font/.padding/.background… each returns a new view</span></div>
+  <div class="toc-item"><span><span class="n">06</span> <b>ForEach</b> — loop over data to make views (moods, tiles, verses)</span></div>
+  <div class="toc-item"><span><span class="n">07</span> <b>NavigationStack</b> — push/pop screens with a back button</span></div>
+  <div class="toc-item"><span><span class="n">08</span> <b>fullScreenCover</b> — present a screen edge-to-edge (our mood picker)</span></div>
+  <div class="toc-item"><span><span class="n">09</span> <b>Codable</b> — turn structs ↔ JSON for saving (journal, profile)</span></div>
+  <div class="toc-item"><span><span class="n">10</span> <b>UserDefaults</b> — tiny key-value storage (settings, small data)</span></div>
+  <div class="toc-item"><span><span class="n">11</span> <b>@ScaledMetric</b> — sizes that respect the user's text size setting</span></div>
+  <div class="toc-item"><span><span class="n">12</span> <b>XCTest</b> — automated tests; your 45-test safety net</span></div>
+  <h2 style="margin-top:16px">Your 4-week practice plan</h2><div class="rule"></div>
+  <div class="concept"><b>Week 1 — Read &amp; tweak.</b> One screen-page a day from this book. Change one color, one string, one spacing. Run every time.</div>
+  <div class="concept"><b>Week 2 — Own the mala.</b> JapaMalaView is only 172 lines. Rebuild it from scratch in a playground without looking. You'll know SwiftUI after this one file.</div>
+  <div class="concept"><b>Week 3 — Add a feature.</b> Add a 13th mood end-to-end: data → grid → verse pool → test. That's the full vertical slice of app-making.</div>
+  <div class="concept"><b>Week 4 — Break &amp; fix.</b> Change streak logic, run unit tests, watch them catch it. Fix. You are now maintaining real software.</div>
+  <div class="card"><b>Remember:</b> this whole app started as two screens — a grid and a verse. Nobody writes 32 files on day one. Ship small, ship often. 🪷</div>
+  <div class="foot"><span>Part Four · Keep Going</span><span>Made from your own app</span></div>
+</div></body></html>
