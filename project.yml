@@ -93,6 +93,20 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
 
+  KrishnaPathDailyTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/KrishnaPathDailyTests
+    dependencies:
+      - target: KrishnaPathDaily
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.krishnapathensemble.krishnapathendaily.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+
   KrishnaPathWidgets:
     type: app-extension
     platform: iOS
@@ -114,3 +128,16 @@ targets:
         DEVELOPMENT_TEAM: ""
         GENERATE_INFOPLIST_FILE: NO
         SKIP_INSTALL: YES
+
+schemes:
+  KrishnaPathDaily:
+    build:
+      targets:
+        KrishnaPathDaily: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - KrishnaPathDailyTests

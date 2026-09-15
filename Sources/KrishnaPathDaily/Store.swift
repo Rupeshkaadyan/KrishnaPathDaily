@@ -48,7 +48,8 @@ final class PaywallStore: ObservableObject {
 
     private var updatesTask: Task<Void, Never>?
 
-    private init() {
+    /// Internal (not private) so unit tests can construct isolated stores.
+    init() {
         updatesTask = Task.detached { [weak self] in
             for await update in StoreKit.Transaction.updates {
                 await self?.handle(update)

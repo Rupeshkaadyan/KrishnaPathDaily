@@ -161,7 +161,8 @@ final class AppStore: ObservableObject {
     @Published var journal: [JournalEntry] { didSet { persist() } }
     @Published var savedVerses: [SavedVerse] { didSet { persist() } }
 
-    private init() {
+    /// Internal (not private) so unit tests can construct isolated stores.
+    init() {
         let d = UserDefaults.standard
         if let data = d.data(forKey: "kpd.profile"),
            let p = try? JSONDecoder().decode(UserProfile.self, from: data) {
@@ -222,7 +223,7 @@ final class AppStore: ObservableObject {
     }
 
     /// Personalized sankalpa for today (deterministic by date — everyone gets a fresh one each morning).
-    func todaysSankalpa() -> (text: String, hindi: String) {
+    func todaysSankalpa(_ now: Date = Date()) -> (text: String, hindi: String) {
         let sankalpas: [(String, String)] = [
             ("Today I act — without worrying about results.", "आज मैं कर्म करूँगा — फल की चिंता किए बिना।"),
             ("Today I notice one thing I usually rush past.", "आज मैं एक वह चीज़ देखूँगा जिसे जल्दबाज़ी में छोड़ देता हूँ।"),
@@ -237,7 +238,7 @@ final class AppStore: ObservableObject {
             ("Today I choose my own path, not the loudest one.", "आज मैं सबसे ऊँची आवाज़ नहीं, अपना रास्ता चुनूँगा।"),
             ("Today I rest without guilt when my body asks.", "आज जब शरीर विश्राम माँगे, बिना अपराधबोध के आराम करूँगा।")
         ]
-        let day = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 0
+        let day = Calendar.current.ordinality(of: .day, in: .year, for: now) ?? 0
         return sankalpas[day % sankalpas.count]
     }
 
