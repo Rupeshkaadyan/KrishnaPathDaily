@@ -56,6 +56,12 @@ final class PaywallStore: ObservableObject {
             }
         }
         Task { await load() }
+        #if DEBUG
+        // Developer convenience: restore local Pro flag (debug unlock persists).
+        if UserDefaults.standard.bool(forKey: "debug.pro.unlocked") {
+            isPro = true
+        }
+        #endif
     }
 
     deinit { updatesTask?.cancel() }
@@ -117,6 +123,17 @@ final class PaywallStore: ObservableObject {
     func product(for id: String) -> Product? {
         products.first { $0.id == id }
     }
+
+    #if DEBUG
+    /// Developer-only: unlock Pro locally to test every paid surface without
+    /// StoreKit. Compiled ONLY into debug builds — never ships to TestFlight
+    /// or the App Store. Shown as a long-press action on the Profile header.
+    func debugTogglePro() {
+        isPro.toggle()
+        UserDefaults.standard.set(isPro, forKey: "debug.pro.unlocked")
+    }
+
+    #endif
 
     /// Localized price display (falls back to list price when StoreKit hasn't loaded).
     func displayPrice(_ id: String, fallback: String) -> String {

@@ -373,11 +373,11 @@ struct MainShellView: View {
             .fullScreenCover(isPresented: $showMood) {
                 MoodCoverView()
             }
-            // Paywall can be requested from anywhere (sounds, settings, guide)
-            .sheet(isPresented: $paywall.showPaywall) {
-                NavigationStack { PaywallView() }
-                    .presentationDetents([.large])
-            }
+            // Paywall is attached at the ROOT level, not to the shell — a sheet
+            // attached under a presented fullScreenCover is silently suppressed by
+            // UIKit, which made the verse speaker button (inside MoodCoverView)
+            // feel completely dead. Root attachment presents above everything.
+            PaywallSheetHost()
             // Streak milestone celebration (7/21/30/50/100 days)
             .onAppear { checkMilestone() }
             .overlay {
@@ -583,6 +583,20 @@ struct MoodCoverHost: View {
     }
 }
 
+/// Root-level paywall presentation so it can appear over ANY fullScreenCover
+/// (mood picker, verse, sleep ritual) — a sheet on a covered view never shows.
+struct PaywallSheetHost: View {
+    @ObservedObject private var paywall = PaywallStore.shared
+    var body: some View {
+        Color.clear
+            .frame(width: 0, height: 0)
+            .sheet(isPresented: $paywall.showPaywall) {
+                NavigationStack { PaywallView() }
+                    .presentationDetents([.large])
+            }
+    }
+}
+
 // MARK: - Home (showcase: wallpaper, greeting, quote card, guidance, 6-tile grid)
 struct HomeView: View {
     @Binding var showMood: Bool
@@ -611,13 +625,10 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             ZStack {
+                // Static wallpaper — the user asked for NO movement. Stillness reads as calm.
                 Image(scheme == .dark ? "home_night" : "home_day")
                     .resizable()
                     .scaledToFill()
-                    .compositingGroup()
-                    .scaleEffect(breatheIn ? 1.06 : 1.0)
-                    .animation(!isUITesting && !UIAccessibility.isReduceMotionEnabled
-                           ? .easeInOut(duration: 7.0).repeatForever(autoreverses: true) : nil, value: breatheIn)
                     .ignoresSafeArea()
                 // Time-of-day tint: warm mornings, clear midday, amber evening, deep night
                 LinearGradient(colors: [timeOfDayTint.opacity(0.85), timeOfDayTint.opacity(0.4)],

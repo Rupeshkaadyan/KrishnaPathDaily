@@ -77,6 +77,7 @@ final class NarrationEngine: NSObject, ObservableObject, AVSpeechSynthesizerDele
             u.rate = baseRate - 0.02
             u.pitchMultiplier = deepPitch
             u.postUtteranceDelay = 0.5
+            u.volume = 0.9
             synth.speak(u)
         }
         isSpeaking = true

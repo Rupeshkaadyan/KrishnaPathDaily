@@ -35,7 +35,9 @@ struct VerseWallpaperCard: View {
                     .lineSpacing(12)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.white)
-                    .padding(.horizontal, 36)
+                    .frame(maxWidth: 330) // bounded: long shlokas wrap, never overflow
+                    .minimumScaleFactor(0.6) // always fully visible, never clipped
+                    .padding(.horizontal, 20)
 
                 Image("IconLotus")
                     .resizable().scaledToFit()
@@ -48,7 +50,9 @@ struct VerseWallpaperCard: View {
                     .lineSpacing(8)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.white.opacity(0.88))
-                    .padding(.horizontal, 40)
+                    .frame(maxWidth: 330)
+                    .minimumScaleFactor(0.7)
+                    .padding(.horizontal, 20)
 
                 Spacer()
 
@@ -69,7 +73,46 @@ struct VerseWallpaperCard: View {
             english: WallpaperPayload.english,
             ref: WallpaperPayload.ref))
         renderer.scale = 3
-        return renderer.uiImage ?? UIImage()
+        if let img = renderer.uiImage, img.size.width > 10 {
+            return img
+        }
+        // ImageRenderer failed (can happen when offscreen image decode fails) —
+        // draw a calm gradient wallpaper with UIKit text instead. Never crash,
+        // never save an empty image.
+        return renderFallback()
+    }
+
+    /// UIKit-drawn fallback: solid serene gradient + centered text. Cannot fail.
+    @MainActor
+    private static func renderFallback() -> UIImage {
+        let size = CGSize(width: 1179, height: 2556)
+        let fmt = UIGraphicsImageRendererFormat()
+        fmt.scale = 1
+        let renderer = UIGraphicsImageRenderer(size: size, format: fmt)
+        return renderer.image { ctx in
+            let cg = ctx.cgContext
+            let colors = [UIColor(red: 0.16, green: 0.12, blue: 0.07, alpha: 1).cgColor,
+                          UIColor(red: 0.05, green: 0.07, blue: 0.12, alpha: 1).cgColor] as CFArray
+            if let grad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: [0, 1]) {
+                cg.drawLinearGradient(grad, start: .zero, end: CGPoint(x: 0, y: size.height), options: [])
+            }
+            func draw(_ text: String, font: UIFont, color: UIColor, y: CGFloat) {
+                let para = NSMutableParagraphStyle()
+                para.alignment = .center
+                para.lineSpacing = 10
+                (text as NSString).draw(
+                    in: CGRect(x: 60, y: y, width: size.width - 120, height: size.height * 0.5),
+                    withAttributes: [.font: font, .foregroundColor: color, .paragraphStyle: para])
+            }
+            draw("KRISHNA PATH DAILY", font: .systemFont(ofSize: 44, weight: .semibold),
+                 color: UIColor(red: 0.86, green: 0.72, blue: 0.43, alpha: 0.9), y: size.height * 0.16)
+            draw(WallpaperPayload.sanskrit, font: .systemFont(ofSize: 88, weight: .medium),
+                 color: .white, y: size.height * 0.34)
+            draw(WallpaperPayload.english, font: .italicSystemFont(ofSize: 56),
+                 color: UIColor(white: 1, alpha: 0.88), y: size.height * 0.62)
+            draw("— \(WallpaperPayload.ref) —", font: .systemFont(ofSize: 42, weight: .medium),
+                 color: UIColor(red: 0.86, green: 0.72, blue: 0.43, alpha: 0.9), y: size.height * 0.82)
+        }
     }
 }
 
@@ -164,21 +207,37 @@ struct WallpaperMakerSheet: View {
         WallpaperPayload.ref = ref
         state = .saving
         let image = VerseWallpaperCard.render()
-        PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
-            DispatchQueue.main.async {
-                guard status == .authorized || status == .limited else {
-                    state = .preview
-                    authDenied = true
-                    return
-                }
-                PHPhotoLibrary.shared().performChanges {
-                    PHAssetChangeRequest.creationRequestForAsset(from: image)
-                } completionHandler: { ok, _ in
-                    DispatchQueue.main.async {
-                        state = ok ? .saved : .preview
-                        if ok { UINotificationFeedbackGenerator().notificationOccurred(.success) }
-                    }
-                }
+        Task {
+            let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
+            guard status == .authorized || status == .limited else {
+                state = .preview
+                authDenied = true
+                return
+            }
+            // The change block MUST run nonisolated (Photos calls it on its own
+            // queue — inheriting MainActor here is what tripped the runtime
+            // isolation check). awaiting from MainActor afterwards is safe.
+            let result = await Self.performSave(image: image)
+            if result {
+                state = .saved
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
+            } else {
+                state = .preview
+                ToastCenter.shared.show(
+                    LanguageManager.shared.current == .hindi
+                        ? "सेव नहीं हो सका — फिर कोशिश करें"
+                        : "Couldn't save — please try again")
+            }
+        }
+    }
+
+    /// Nonisolated: runs entirely off the main actor, safe for Photos' queues.
+    private nonisolated static func performSave(image: UIImage) async -> Bool {
+        await withCheckedContinuation { cont in
+            PHPhotoLibrary.shared().performChanges({
+                PHAssetChangeRequest.creationRequestForAsset(from: image)
+            }) { ok, _ in
+                cont.resume(returning: ok)
             }
         }
     }

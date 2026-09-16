@@ -1,0 +1,25 @@
+app "com.krishnapathensemble.krishnapathendaily"
+
+# Onboarding
+assert_exists ~"Skip" timeout:25000
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Begin with Krishna"
+tap ~"Not now"
+
+assert_exists ~"Today's Guidance" timeout:8000
+
+# Daily Verse from the More menu
+tap ~"More menu"
+tap ~"Daily Verse"
+assert_exists ~"Swipe for more" timeout:8000
+
+# Open the wallpaper maker and save
+tap ~"Make wallpaper from verse"
+screenshot
+assert_exists ~"Save verse wallpaper to Photos" timeout:10000
+screenshot
+tap ~"Save verse wallpaper to Photos"
+assert_exists ~"Saved" timeout:10000
+screenshot

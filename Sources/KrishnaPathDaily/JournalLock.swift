@@ -55,7 +55,34 @@ final class JournalLockManager: ObservableObject {
         }
     }
 
-    /// The user chose to disable the lock from the "no passcode" screen.
+    /// Turning the lock OFF must also verify identity — otherwise anyone
+    /// holding an unlocked phone could strip the protection silently.
+    /// Returns true when the toggle change is confirmed.
+    func verifyBeforeDisabling(onConfirmed: @escaping @Sendable () -> Void) {
+        let context = LAContext()
+        var error: NSError?
+        guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) else {
+            // No passcode: cannot verify — surface the honest state instead.
+            requiresPasscode = true
+            isUnlocked = false
+            return
+        }
+        isAuthenticating = true
+        context.evaluatePolicy(.deviceOwnerAuthentication,
+                               localizedReason: "Confirm to turn off Journal Lock") { [weak self] success, _ in
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                self.isAuthenticating = false
+                if success {
+                    onConfirmed()
+                    self.refreshPasscodeRequirement()
+                }
+            }
+        }
+    }
+
+    /// The user confirmed (with identity) to disable the lock from the
+    /// "no passcode" screen.
     func disableLockFromSettings() {
         AppStore.shared.profile.journalLockEnabled = false
         AppStore.shared.persist()
@@ -98,7 +125,9 @@ struct JournalLockView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 8)
             Button {
-                JournalLockManager.shared.disableLockFromSettings()
+                JournalLockManager.shared.verifyBeforeDisabling {
+                    JournalLockManager.shared.disableLockFromSettings()
+                }
             } label: {
                 Text(isHi ? "लॉक बंद करें" : "Turn off journal lock")
                     .font(.system(size: 14, weight: .semibold))

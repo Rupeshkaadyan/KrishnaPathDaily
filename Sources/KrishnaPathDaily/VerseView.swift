@@ -87,8 +87,8 @@ struct VerseView: View {
             .padding(.horizontal, 20)
             .padding(.top, 6)
 
-            Spacer()
-
+            GeometryReader { scrollGeo in
+            ScrollView(showsIndicators: false) {
             // The glowing card with the real shloka
             VStack(spacing: 14) {
                 Text("BHAGAVAD GITA")
@@ -125,6 +125,44 @@ struct VerseView: View {
                     .multilineTextAlignment(.center)
                     .lineSpacing(4)
                     .foregroundColor(.adaptiveSecondary)
+
+                // The bridge from scripture to life — inside the card so the
+                // meaning is ALWAYS visually attached to the verse, never
+                // floating loosely below it. Presented as reflection, never
+                // as the literal words of Krishna.
+                if !verse.why.isEmpty {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("WHY THIS MATTERS TODAY")
+                            .font(.system(size: 9.5, weight: .semibold))
+                            .tracking(1.6)
+                            .foregroundColor(.adaptiveGold)
+                        Text(lang2.current == .hindi ? verse.whyHi : verse.why)
+                            .font(.system(size: 13 * store.profile.effectiveTextScale))
+                            .lineSpacing(4)
+                            .multilineTextAlignment(.leading)
+                            .foregroundColor(.adaptiveText.opacity(0.9))
+                            .fixedSize(horizontal: false, vertical: true)
+                        if !verse.action.isEmpty {
+                            HStack(alignment: .top, spacing: 7) {
+                                Image(systemName: "arrow.right.circle.fill")
+                                    .font(.system(size: 13))
+                                    .foregroundColor(.adaptiveGold)
+                                    .padding(.top, 2)
+                                Text(lang2.current == .hindi ? verse.actionHi : verse.action)
+                                    .font(.system(size: 13 * store.profile.effectiveTextScale, weight: .medium))
+                                    .lineSpacing(4)
+                                    .multilineTextAlignment(.leading)
+                                    .foregroundColor(.adaptiveText)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
+                    .padding(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.adaptiveGold.opacity(0.08)))
+                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.adaptiveGold.opacity(0.2), lineWidth: 1))
+                    .padding(.top, 6)
+                }
             }
             .padding(.horizontal, 22)
             .padding(.vertical, 28)
@@ -139,6 +177,8 @@ struct VerseView: View {
                     .stroke(Color.adaptiveGold.opacity(0.25), lineWidth: 1)
             )
             .padding(.horizontal, 26)
+            .padding(.top, 14)
+            .padding(.bottom, 20)
             .offset(x: parallax.offset.width * 0.4, y: parallax.offset.height * 0.4)
             .id(verseIndex)
             .transition(.opacity.combined(with: .offset(y: 10)))
@@ -153,42 +193,10 @@ struct VerseView: View {
             .opacity(cardIn ? 1 : 0)
             .scaleEffect(cardIn ? 1 : 0.93)
             .blur(radius: cardIn ? 0 : 8)
-
-            // "Why this matters" + "One small step" — the bridge from
-            // scripture to life. Presented as reflection, never as the
-            // literal words of Krishna.
-            if !verse.why.isEmpty {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("WHY THIS MATTERS TODAY")
-                        .font(.system(size: 10, weight: .semibold))
-                        .tracking(1.6)
-                        .foregroundColor(.adaptiveGold)
-                    Text(lang2.current == .hindi ? verse.whyHi : verse.why)
-                        .font(.system(size: 13.5 * store.profile.effectiveTextScale))
-                        .lineSpacing(4)
-                        .multilineTextAlignment(.leading)
-                        .foregroundColor(.adaptiveText.opacity(0.9))
-                    if !verse.action.isEmpty {
-                        Text("ONE SMALL STEP")
-                            .font(.system(size: 10, weight: .semibold))
-                            .tracking(1.6)
-                            .foregroundColor(.adaptiveGold)
-                            .padding(.top, 2)
-                        Text(lang2.current == .hindi ? verse.actionHi : verse.action)
-                            .font(.system(size: 13.5 * store.profile.effectiveTextScale, weight: .medium))
-                            .lineSpacing(4)
-                            .multilineTextAlignment(.leading)
-                            .foregroundColor(.adaptiveText)
-                    }
-                }
-                .padding(.horizontal, 30)
-                .padding(.top, 14)
-                .frame(maxWidth: 380, alignment: .leading)
-                .opacity(controlsIn ? 1 : 0)
-                .offset(y: controlsIn ? 0 : 10)
             }
-
-            Spacer()
+            .frame(maxWidth: .infinity)
+            .frame(minHeight: scrollGeo.size.height, alignment: .center) // card floats mid-screen
+            } // GeometryReader: centers the scroll content vertically
 
             // Listen (Pro) + Next
             HStack(spacing: 14) {

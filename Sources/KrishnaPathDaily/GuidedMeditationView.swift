@@ -318,10 +318,14 @@ private struct GuidedPlayerView: View {
     private func speak(line: String) {
         let u = AVSpeechUtterance(string: line)
         u.voice = GuidedVoice.best(isHi: isHi)
-        u.rate = 0.40
+        // Human pacing: slow, breathing room after every line, and a soft
+        // volume fade-in like a real voice arriving in the room.
+        u.rate = 0.37
         u.pitchMultiplier = 0.82   // deep, calm, human
-        u.preUtteranceDelay = 0.2
-        u.postUtteranceDelay = 0.4
+        u.volume = 0.85
+        u.preUtteranceDelay = 0.3
+        // Long enough to take one real breath between guidance lines.
+        u.postUtteranceDelay = line.hasSuffix("?") ? 1.6 : 1.1
         synth.speak(u)
     }
 

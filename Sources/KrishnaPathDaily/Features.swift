@@ -24,13 +24,10 @@ struct DailyVerseView: View {
     @ObservedObject private var store = AppStore.shared
     @ObservedObject private var lang = LanguageManager.shared
     var startVerse: GitaVerse? = nil // open on a specific verse (from Search)
-    // Share card state
-    @State private var showingShareCard = false
-    @State private var shareCardText = ""
-    @State private var shareCardRef = ""
-    @State private var shareCardHindi = ""
-    @State private var shareCardSanskrit = ""
-    @State private var showingWallpaper = false
+    // Share / wallpaper state — the verse itself travels with the presentation
+    // (item-based sheets can never capture stale or empty text).
+    @State private var shareVerse: GitaVerse?
+    @State private var wallpaperVerse: GitaVerse?
     // Current verse — starts at today's (or the search-selected verse), swipe cycles
     @State private var verse: GitaVerse
     @State private var swipeDirection: Edge = .trailing
@@ -88,6 +85,16 @@ struct DailyVerseView: View {
             .contentShape(Rectangle())
             .gesture(swipeGesture)
             .animation(.easeInOut(duration: 0.25), value: verse)
+        }
+        // Sheets live on the stable container — NOT on the .id()-stamped card —
+        // so a presented sheet always captures the CURRENT share-card state.
+        // (Hanging them off the card made the wallpaper sheet present with
+        // empty text after its identity changed.)
+        .sheet(item: $shareVerse) { v in
+            VerseShareSheet(sanskrit: v.sanskrit, hindi: v.hindi, english: v.english, ref: v.ref)
+        }
+        .sheet(item: $wallpaperVerse) { v in
+            WallpaperMakerSheet(sanskrit: v.sanskrit, english: v.english, ref: v.ref)
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .navigationBar)
@@ -216,11 +223,7 @@ struct DailyVerseView: View {
                 .accessibilityLabel(store.isSaved(verse.ref) ? "Saved" : "Save verse")
 
                 Button {
-                    shareCardSanskrit = verse.sanskrit
-                    shareCardHindi = verse.hindi
-                    shareCardText = verse.english
-                    shareCardRef = verse.ref
-                    showingWallpaper = true
+                    wallpaperVerse = verse
                 } label: {
                     HStack(spacing: 5) {
                         Image(systemName: "photo.on.rectangle.angled")
@@ -234,11 +237,7 @@ struct DailyVerseView: View {
                 .accessibilityLabel("Make wallpaper from verse")
 
                 Button {
-                    shareCardSanskrit = verse.sanskrit
-                    shareCardHindi = verse.hindi
-                    shareCardText = verse.english
-                    shareCardRef = verse.ref
-                    showingShareCard = true
+                    shareVerse = verse
                 } label: {
                     HStack(spacing: 5) {
                         Image("IconShare").resizable().scaledToFit().frame(width: 15, height: 15).foregroundColor(.adaptiveText)
@@ -258,17 +257,6 @@ struct DailyVerseView: View {
             .stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1))
         .shadow(color: .black.opacity(0.18), radius: 18, y: 8)
         .id(verse.ref) // lets the swipe animation treat each verse as a fresh view
-        .sheet(isPresented: $showingShareCard) {
-            VerseShareSheet(
-                sanskrit: shareCardSanskrit,
-                hindi: shareCardHindi,
-                english: shareCardText,
-                ref: shareCardRef
-            )
-        }
-        .sheet(isPresented: $showingWallpaper) {
-            WallpaperMakerSheet(sanskrit: shareCardSanskrit, english: shareCardText, ref: shareCardRef)
-        }
     }
 }
 
@@ -488,7 +476,13 @@ struct MeditationView: View {
             }
         }
         .onAppear { configureTimer() }
-        .onDisappear { timer?.invalidate(); if audio.current != nil && running { audio.pause() } }
+        .onDisappear {
+            timer?.invalidate()
+            if audio.current != nil && running { audio.pause() }
+            // Leaving the meditation screen pauses the Lock Screen activity too —
+            // it must never show a stale "running" session.
+            if running && !paused { liveActivity.endSession() }
+        }
     }
 
     private var sessionSubtitle: String {
@@ -633,6 +627,7 @@ struct MeditationView: View {
 // MARK: - Journal
 struct JournalView: View {
     @ObservedObject private var store = AppStore.shared
+    @ObservedObject private var lang = LanguageManager.shared
     @State private var text = ""
     @State private var gratitude = ""
     @State private var mood: String?
@@ -648,9 +643,14 @@ struct JournalView: View {
                             .font(.system(size: 13))
                             .foregroundColor(.adaptiveSecondary)
 
-                        Text("What's on your mind today?")
+                        Text(lang.current == .hindi ? "आज मन में क्या है?" : "What's on your mind today?")
                             .font(.custom("Georgia", size: 18))
                             .foregroundColor(.adaptiveText)
+                        Text(lang.current == .hindi
+                             ? "कुछ भी लिखें — छोटा या बड़ा। यह केवल आपका है।"
+                             : "Write anything — long or one line. This is only yours.")
+                            .font(.system(size: 12))
+                            .foregroundColor(.adaptiveSecondary)
 
                         if store.journal.isEmpty {
                             VStack(spacing: 10) {
@@ -690,6 +690,16 @@ struct JournalView: View {
                             .scrollContentBackground(.hidden)
                             .background(RoundedRectangle(cornerRadius: 16).fill(Color.adaptiveCard))
                             .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.adaptiveGold.opacity(0.25), lineWidth: 1))
+                            .toolbar {
+                                ToolbarItemGroup(placement: .keyboard) {
+                                    Spacer()
+                                    Button(lang.current == .hindi ? "हो गया" : "Done") {
+                                        textEditorFocused = false
+                                    }
+                                    .font(.system(size: 15, weight: .semibold))
+                                    .foregroundColor(.adaptiveGold)
+                                }
+                            }
 
                         Text("Today I feel").font(.system(size: 14, weight: .semibold)).foregroundColor(.adaptiveText)
                         ScrollView(.horizontal, showsIndicators: false) {
@@ -723,6 +733,9 @@ struct JournalView: View {
                         text = ""; gratitude = ""; mood = nil
                         UINotificationFeedbackGenerator().notificationOccurred(.success)
                         textEditorFocused = false
+                        ToastCenter.shared.show(
+                            lang.current == .hindi ? "शांति से सेव हो गया 🪷" : "Saved quietly 🪷",
+                            seconds: 2.5)
                     } label: {
                         HStack {
                             Text("Save Entry")
@@ -1051,6 +1064,18 @@ struct SettingsScreen: View {
                             Text(store.profile.name)
                                 .font(.custom("Georgia", size: 19).bold())
                                 .foregroundColor(.adaptiveText)
+                                #if DEBUG
+                                // Developer: long-press your name to toggle Pro for
+                                // local testing (no StoreKit needed). Debug builds only.
+                                .onLongPressGesture(minimumDuration: 1.2) {
+                                    PaywallStore.shared.debugTogglePro()
+                                    ToastCenter.shared.show(
+                                        PaywallStore.shared.isPro
+                                            ? "Pro unlocked (dev) 🛠"
+                                            : "Pro locked (dev)",
+                                        seconds: 2)
+                                }
+                                #endif
                             Text("🔥 \(store.profile.streakDays)-day streak · \(store.profile.reflections) reflections")
                                 .font(.system(size: 12))
                                 .foregroundColor(.adaptiveSecondary)
@@ -1226,14 +1251,20 @@ struct SettingsScreen: View {
                         Toggle(isOn: Binding(
                             get: { store.profile.journalLockEnabled },
                             set: { on in
-                                store.profile.journalLockEnabled = on
-                                store.persist()
                                 if on {
+                                    store.profile.journalLockEnabled = on
+                                    store.persist()
                                     // Confirm the lock works the moment it's enabled.
                                     JournalLockManager.shared.isUnlocked = false
                                     JournalLockManager.shared.authenticate()
                                 } else {
-                                    JournalLockManager.shared.isUnlocked = true
+                                    // Turning protection OFF must verify identity too —
+                                    // otherwise anyone holding the unlocked phone could
+                                    // silently strip it. Toggle only flips after success.
+                                    JournalLockManager.shared.verifyBeforeDisabling {
+                                        store.profile.journalLockEnabled = false
+                                        store.persist()
+                                    }
                                 }
                             })) {
                             settingsRow(icon: "faceid",
@@ -1484,6 +1515,8 @@ struct MoreView: View {
         List {
             Section {
                 NavigationLink { MoodCoverHost() } label: { Label("Mood Check", systemImage: "heart.text.square.fill") }
+                NavigationLink { DailyVerseCover() } label: { Label("Daily Verse", systemImage: "book.fill") }
+                    .accessibilityIdentifier("more_daily_verse")
                 NavigationLink { AmbientSoundsView() } label: { Label("Ambient Sounds", systemImage: "speaker.wave.2.fill") }
                 NavigationLink { KrishnaGuideView() } label: { Label("Krishna Guide", systemImage: "sparkles") }
                 NavigationLink { NotificationsView() } label: { Label("Notifications", systemImage: "bell.fill") }
