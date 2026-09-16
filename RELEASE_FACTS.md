@@ -24,7 +24,9 @@ Audited: 2026-09-16, against commit ce98aa6 + this wave.
 | iOS target | 16.1 · watchOS 9 · iPhone + iPad | project.yml |
 | Category | Health & Fitness | project.yml |
 | Age rating | Complete Apple's current questionnaire at submission; content = wellness/spiritual guidance, no UGC, no medical claims | — |
-| Tests | 45 unit tests + 23 UI flows | Tests/, flows/ |
+| Tests | 51 unit tests (incl. journal-migration suite) + 23 UI flows | Tests/, flows/ |
+| Journal lock | Face ID/passcode opt-in; honestly reports when no device passcode exists | JournalLock.swift |
+| Rights | CONTENT_RIGHTS_AUDIT.md — per-asset inventory; 3 items flagged NEEDS HUMAN | CONTENT_RIGHTS_AUDIT.md |
 
 ## Verdicts on old contradictions
 - "8 moods" -> WRONG, 12 shipped.

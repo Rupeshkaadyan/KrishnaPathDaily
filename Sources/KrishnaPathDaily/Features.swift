@@ -1238,7 +1238,7 @@ struct SettingsScreen: View {
                             })) {
                             settingsRow(icon: "faceid",
                                         title: lang.current == .hindi ? "डायरी लॉक (Face ID)" : "Journal Lock (Face ID)",
-                                        value: lang.current == .hindi ? "प्राइवेसी" : "Privacy")
+                                        value: lang.current == .hindi ? "सुरक्षा" : "Security")
                         }
                         .tint(Color.adaptiveGold)
                         Divider().background(Color.adaptiveHairline)
@@ -1251,6 +1251,7 @@ struct SettingsScreen: View {
                                         title: lang.current == .hindi ? "सहायता और सामान्य प्रश्न" : "Help & FAQ",
                                         value: lang.current == .hindi ? "8 उत्तर" : "8 answers")
                         }
+                        .accessibilityIdentifier("open_help_faq")
                     }
 
                     // App icon — Day / Night variants
@@ -1351,6 +1352,10 @@ struct SettingsScreen: View {
                 .font(.system(size: 12))
                 .foregroundColor(.adaptiveSecondary)
         }
+        // Full-width, 44pt-minimum touch target (Apple HIG). Without this the
+        // row is ~17pt tall and taps in its padding miss the NavigationLink.
+        .frame(maxWidth: .infinity, minHeight: 32)
+        .contentShape(Rectangle())
     }
 }
 
@@ -1474,6 +1479,7 @@ struct VerseSearchView: View {
 
 // MARK: - More (menu from home button)
 struct MoreView: View {
+    @ObservedObject private var lang = LanguageManager.shared
     var body: some View {
         List {
             Section {
@@ -1490,6 +1496,7 @@ struct MoreView: View {
             Section {
                 NavigationLink { VerseSearchView() } label: { Label("Search Verses", systemImage: "magnifyingglass") }
                 NavigationLink { SettingsScreen() } label: { Label("Settings", systemImage: "gearshape.fill") }
+                NavigationLink { HelpFAQView() } label: { Label(lang.current == .hindi ? "सहायता और सामान्य प्रश्न" : "Help & FAQ", systemImage: "question.circle.fill") }
             }
         }
         .navigationTitle("More")

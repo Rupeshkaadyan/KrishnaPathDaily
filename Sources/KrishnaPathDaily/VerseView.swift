@@ -154,6 +154,40 @@ struct VerseView: View {
             .scaleEffect(cardIn ? 1 : 0.93)
             .blur(radius: cardIn ? 0 : 8)
 
+            // "Why this matters" + "One small step" — the bridge from
+            // scripture to life. Presented as reflection, never as the
+            // literal words of Krishna.
+            if !verse.why.isEmpty {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("WHY THIS MATTERS TODAY")
+                        .font(.system(size: 10, weight: .semibold))
+                        .tracking(1.6)
+                        .foregroundColor(.adaptiveGold)
+                    Text(lang2.current == .hindi ? verse.whyHi : verse.why)
+                        .font(.system(size: 13.5 * store.profile.effectiveTextScale))
+                        .lineSpacing(4)
+                        .multilineTextAlignment(.leading)
+                        .foregroundColor(.adaptiveText.opacity(0.9))
+                    if !verse.action.isEmpty {
+                        Text("ONE SMALL STEP")
+                            .font(.system(size: 10, weight: .semibold))
+                            .tracking(1.6)
+                            .foregroundColor(.adaptiveGold)
+                            .padding(.top, 2)
+                        Text(lang2.current == .hindi ? verse.actionHi : verse.action)
+                            .font(.system(size: 13.5 * store.profile.effectiveTextScale, weight: .medium))
+                            .lineSpacing(4)
+                            .multilineTextAlignment(.leading)
+                            .foregroundColor(.adaptiveText)
+                    }
+                }
+                .padding(.horizontal, 30)
+                .padding(.top, 14)
+                .frame(maxWidth: 380, alignment: .leading)
+                .opacity(controlsIn ? 1 : 0)
+                .offset(y: controlsIn ? 0 : 10)
+            }
+
             Spacer()
 
             // Listen (Pro) + Next
@@ -219,13 +253,13 @@ struct VerseView: View {
                         RadialGradient(colors: [Color.adaptiveGold.opacity(glowIn ? 0.30 : 0.0), .clear],
                                        center: .center, startRadius: 30, endRadius: 340)
                             .blendMode(.plusLighter)
-                            .animation(NSClassFromString("XCTestCase") != nil ? nil : .easeInOut(duration: 2.4).repeatForever(autoreverses: true), value: glowIn)
+                            .animation(NSClassFromString("XCTestCase") != nil || UIAccessibility.isReduceMotionEnabled ? nil : .easeInOut(duration: 2.4).repeatForever(autoreverses: true), value: glowIn)
                     )
             }
             .ignoresSafeArea()
         )
         .onAppear {
-            parallax.start()
+            if !UIAccessibility.isReduceMotionEnabled { parallax.start() }
             SoundEffects.guidance()
             withAnimation(.easeIn(duration: 0.9)) { glowIn = true }
             withAnimation(.spring(response: 0.8, dampingFraction: 0.85).delay(0.55)) { cardIn = true }
@@ -240,6 +274,7 @@ struct VerseView: View {
     }
 
     private func nextVerse() {
+        if narration.isSpeaking { narration.stop() }
         completeReveal()
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
         withAnimation(.spring(response: 0.45, dampingFraction: 0.9)) {
@@ -248,6 +283,7 @@ struct VerseView: View {
     }
 
     private func prevVerse() {
+        if narration.isSpeaking { narration.stop() }
         completeReveal()
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
         withAnimation(.spring(response: 0.45, dampingFraction: 0.9)) {

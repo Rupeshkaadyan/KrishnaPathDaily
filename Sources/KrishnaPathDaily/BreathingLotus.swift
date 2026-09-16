@@ -39,6 +39,7 @@ struct BreathLotus: View {
 
     @State private var openness: CGFloat = 0.15
     @State private var currentCycle: Task<Void, Never>?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     static let petalGold = Color(red: 0.88, green: 0.72, blue: 0.43)
 
@@ -114,7 +115,7 @@ struct BreathLotus: View {
             let cycle = Task { @MainActor in
                 // inhale
                 phase = .inhale
-                withAnimation(.easeInOut(duration: 4)) { openness = 1.0 }
+                if reduceMotion { openness = 1.0 } else { withAnimation(.easeInOut(duration: 4)) { openness = 1.0 } }
                 try? await Task.sleep(nanoseconds: 4_000_000_000)
                 guard !Task.isCancelled else { return }
                 // hold
@@ -123,7 +124,7 @@ struct BreathLotus: View {
                 guard !Task.isCancelled else { return }
                 // exhale
                 phase = .exhale
-                withAnimation(.easeInOut(duration: 6)) { openness = 0.12 }
+                if reduceMotion { openness = 0.12 } else { withAnimation(.easeInOut(duration: 6)) { openness = 0.12 } }
                 try? await Task.sleep(nanoseconds: 6_000_000_000)
             }
             currentCycle = cycle

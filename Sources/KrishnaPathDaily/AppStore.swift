@@ -501,24 +501,45 @@ final class AppStore: ObservableObject {
         return dir.appendingPathComponent("journal.json")
     }
 
-    private static func saveJournal(_ entries: [JournalEntry]) {
-        guard let data = try? JSONEncoder().encode(entries) else { return }
-        try? data.write(to: journalURL, options: [.atomic, .completeFileProtection])
+    /// Writes the journal to the protected file. Returns true ONLY when the
+    /// bytes are confirmed on disk — no other copy may be deleted until this
+    /// returns true (the migration safety rule).
+    @discardableResult
+    private static func saveJournal(_ entries: [JournalEntry]) -> Bool {
+        guard let data = try? JSONEncoder().encode(entries) else { return false }
+        do {
+            try data.write(to: journalURL, options: [.atomic, .completeFileProtection])
+        } catch {
+            NSLog("[KPD] journal write failed: %@", error.localizedDescription as NSString)
+            return false
+        }
+        // Read-back verification: the file must decode to what we meant to save.
+        guard let back = try? Data(contentsOf: journalURL),
+              let verified = try? JSONDecoder().decode([JournalEntry].self, from: back),
+              verified.count == entries.count else {
+            NSLog("[KPD] journal write verification failed")
+            return false
+        }
+        return true
     }
 
     private static func loadJournal() -> [JournalEntry] {
-        // Primary: protected file. Fallback: pre-3.0 UserDefaults copy (one-time migration).
+        // Primary: the Complete-File-Protection file.
         if let data = try? Data(contentsOf: journalURL),
            let j = try? JSONDecoder().decode([JournalEntry].self, from: data) {
             return j
         }
-        if let data = UserDefaults.standard.data(forKey: "kpd.journal"),
-           let j = try? JSONDecoder().decode([JournalEntry].self, from: data) {
-            saveJournal(j)   // migrate to the protected file, then remove the old copy
-            UserDefaults.standard.removeObject(forKey: "kpd.journal")
-            return j
+        // One-time migration from the pre-3.0 UserDefaults copy, in the SAFE order:
+        // decode legacy -> write protected file -> verify -> ONLY THEN remove legacy.
+        // If any step fails, the legacy copy is kept and we retry on the next launch.
+        guard let data = UserDefaults.standard.data(forKey: "kpd.journal"),
+              let j = try? JSONDecoder().decode([JournalEntry].self, from: data) else {
+            return [] // no legacy data, or unreadable legacy data (left untouched, never deleted)
         }
-        return []
+        if saveJournal(j) {
+            UserDefaults.standard.removeObject(forKey: "kpd.journal")
+        }
+        return j
     }
 }
 

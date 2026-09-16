@@ -17,7 +17,7 @@ tap ~"Profile"
 swipe up
 assert_exists ~"Preferences" timeout:8000
 swipe up
-tap ~"Privacy"
+tap ~"On-device only"
 assert_exists ~"Your journey stays yours" timeout:8000
 assert_exists ~"What we collect" timeout:5000
 assert_exists ~"Nothing. No account, no analytics" timeout:5000

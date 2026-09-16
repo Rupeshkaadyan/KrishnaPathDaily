@@ -126,18 +126,69 @@ final class StreakAndProfileTests: XCTestCase {
 
 @MainActor
 final class JournalStorageTests: XCTestCase {
-    func testJournalPersistsToProtectedFileAndMigrates() throws {
-        UserDefaults.standard.removeObject(forKey: "kpd.profile")
-        let store = AppStore()
-        store.journal = [JournalEntry(text: "protected entry")]
-        store.persist()
+    private var journalURL: URL {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("journal.json")
+    }
 
-        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let url = dir.appendingPathComponent("journal.json")
-        let data = try Data(contentsOf: url)
+    override func setUp() {
+        UserDefaults.standard.removeObject(forKey: "kpd.profile")
+        UserDefaults.standard.removeObject(forKey: "kpd.journal")
+        try? FileManager.default.removeItem(at: journalURL)
+    }
+
+    private func installLegacy(_ entries: [JournalEntry]) {
+        UserDefaults.standard.set(try! JSONEncoder().encode(entries), forKey: "kpd.journal")
+    }
+
+    // MIGRATION SUCCESS: legacy -> protected file -> legacy removed
+    func testJournalPersistsToProtectedFileAndMigrates() throws {
+        installLegacy([JournalEntry(text: "protected entry")])
+        let store = AppStore()
+        XCTAssertEqual(store.journal.first?.text, "protected entry", "legacy entries must load")
+        XCTAssertEqual(store.journal.count, 1)
+        let data = try Data(contentsOf: journalURL)
         let back = try JSONDecoder().decode([JournalEntry].self, from: data)
         XCTAssertEqual(back.first?.text, "protected entry")
-        XCTAssertNil(UserDefaults.standard.data(forKey: "kpd.journal"), "legacy copy must be migrated away")
+        XCTAssertNil(UserDefaults.standard.data(forKey: "kpd.journal"), "legacy copy must be removed ONLY after verified write")
+    }
+
+    // CORRUPTED LEGACY DATA: never crash, never delete, app still runs
+    func testCorruptedLegacyJournalIsNotDeleted() {
+        UserDefaults.standard.set(Data("not json at all".utf8), forKey: "kpd.journal")
+        let store = AppStore()
+        XCTAssertTrue(store.journal.isEmpty)
+        XCTAssertNotNil(UserDefaults.standard.data(forKey: "kpd.journal"),
+                        "unreadable legacy data must be left untouched (may be recoverable later)")
+    }
+
+    // EMPTY LEGACY DATA: empty array migrates cleanly
+    func testEmptyLegacyJournalMigrates() {
+        installLegacy([])
+        let store = AppStore()
+        XCTAssertTrue(store.journal.isEmpty)
+        XCTAssertNil(UserDefaults.standard.data(forKey: "kpd.journal"))
+    }
+
+    // REPEATED MIGRATION: second launch with no legacy data reads the file
+    func testSecondLaunchReadsProtectedFileNotLegacy() throws {
+        installLegacy([JournalEntry(text: "first launch")])
+        _ = AppStore()
+        XCTAssertNil(UserDefaults.standard.data(forKey: "kpd.journal"))
+        // Simulate relaunch
+        let second = AppStore()
+        XCTAssertEqual(second.journal.first?.text, "first launch", "protected file must be the source of truth on relaunch")
+    }
+
+    // PERSIST + RELOAD round trip through the protected file
+    func testJournalWriteSurvivesStoreRecreation() throws {
+        UserDefaults.standard.removeObject(forKey: "kpd.journal")
+        let store = AppStore()
+        store.journal = [JournalEntry(text: "survives relaunch")]
+        store.persist()
+        let second = AppStore()
+        XCTAssertEqual(second.journal.first?.text, "survives relaunch")
+        XCTAssertEqual(second.journal.count, 1)
     }
 }
 

@@ -7,9 +7,8 @@ tap ~"Next page"
 tap ~"Begin with Krishna"
 tap ~"Not now"
 assert_exists ~"Today's Guidance" timeout:10000
-tap ~"Profile"
-swipe up
-assert_exists ~"Help & FAQ" timeout:8000
+tap ~"More menu"
+assert_exists ~"Help & FAQ" timeout:6000
 tap ~"Help & FAQ"
 assert_exists ~"How does the mood check work?" timeout:8000
 assert_exists ~"What is a Sankalpa?" timeout:4000

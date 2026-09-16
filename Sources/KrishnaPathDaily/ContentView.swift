@@ -369,7 +369,7 @@ struct MainShellView: View {
                 deepLink.pendingRoute = nil
             }
             .tint(Color.theme(Color(red: 0.55, green: 0.40, blue: 0.14), Color(red: 224/255, green: 184/255, blue: 110/255)))
-            .onChange(of: tab) { newValue in UserDefaults.standard.set(newValue, forKey: "kpd.lastTab") }
+
             .fullScreenCover(isPresented: $showMood) {
                 MoodCoverView()
             }
@@ -407,8 +407,11 @@ struct MainShellView: View {
                 ProfileView(tab: $tab).tag(3).tabItem { Label(loc(.profile), systemImage: "person.crop.circle.fill") }
             }
             .onAppear { journalLock.evaluateInitialLock() }
+            // SINGLE tab-change handler: persistence + one-shot journal lock prompt.
             .onChange(of: tab) { newTab in
-                // Arriving at a locked Journal triggers one authentication prompt.
+                UserDefaults.standard.set(newTab, forKey: "kpd.lastTab")
+                // Arriving at a locked Journal triggers at most one authentication
+                // prompt (re-entrancy-guarded inside JournalLockManager).
                 if newTab == 2 && !journalLock.isUnlocked {
                     journalLock.authenticate()
                 }
@@ -467,7 +470,16 @@ struct MainShellView: View {
         switch tab {
         case 0: HomeView(showMood: $showMood, tab: $tab)
         case 1: MeditationView()
-        case 2: JournalView()
+        case 2:
+            // Same privacy lock on iPad — one behavior on every device.
+            ZStack {
+                JournalView()
+                if !journalLock.isUnlocked { JournalLockView() }
+            }
+            .onAppear { journalLock.evaluateInitialLock() }
+            .onChange(of: tab) { newTab in
+                if newTab == 2 && !journalLock.isUnlocked { journalLock.authenticate() }
+            }
         default: ProfileView(tab: $tab)
         }
     }
@@ -604,7 +616,8 @@ struct HomeView: View {
                     .scaledToFill()
                     .compositingGroup()
                     .scaleEffect(breatheIn ? 1.06 : 1.0)
-                    .animation(!isUITesting ? .easeInOut(duration: 7.0).repeatForever(autoreverses: true) : nil, value: breatheIn)
+                    .animation(!isUITesting && !UIAccessibility.isReduceMotionEnabled
+                           ? .easeInOut(duration: 7.0).repeatForever(autoreverses: true) : nil, value: breatheIn)
                     .ignoresSafeArea()
                 // Time-of-day tint: warm mornings, clear midday, amber evening, deep night
                 LinearGradient(colors: [timeOfDayTint.opacity(0.85), timeOfDayTint.opacity(0.4)],
@@ -616,7 +629,7 @@ struct HomeView: View {
                     .ignoresSafeArea()
 
                 .onAppear {
-                    if !isUITesting { breatheIn = true }
+                    if !isUITesting && !UIAccessibility.isReduceMotionEnabled { breatheIn = true }
                     if let last = UserDefaults.standard.string(forKey: "kpd.profile"),
                        let data = last.data(using: .utf8),
                        let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],

@@ -278,6 +278,7 @@ struct MoodPickerView: View {
         return Image(uiImage: UIImage(named: name) ?? UIImage())
             .resizable()
             .scaledToFit()
+            .accessibilityHidden(true) // decorative — the label carries the meaning
     }
 
     private var questionSection: some View {
@@ -339,6 +340,10 @@ struct MoodPickerView: View {
                     .shadow(color: Color.black.opacity(scheme == .dark ? 0.22 : 0.04), radius: 5, x: 0, y: 3)
                 }
                 .buttonStyle(SmoothPressStyle())
+                .accessibilityLabel("\(mood.titleEn) mood. Double tap to receive guidance.")
+                .accessibilityHint(LanguageManager.shared.current == .hindi
+                                   ? "दूसरा श्लोक देखने के लिए बाएँ स्वाइप करें"
+                                   : "Swipe left or right for another verse")
             }
         }
         .padding(.horizontal, 20)

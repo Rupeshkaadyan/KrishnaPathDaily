@@ -53,6 +53,7 @@ final class AudioEngine: NSObject, ObservableObject {
         volume = UserDefaults.standard.object(forKey: "audio.volume") as? Double ?? 0.7
         super.init()
         configureAudioSession()
+        installSessionObservers()
     }
 
     /// Playable in silent mode + mixes with others (it's ambient, not media).
@@ -62,6 +63,55 @@ final class AudioEngine: NSObject, ObservableObject {
         try? session.setCategory(.playback, mode: .default, options: [])
         try? session.setActive(true)
         #endif
+    }
+
+    // MARK: - Session observers: keep UI state honest through real-world events
+    // (phone call, Siri, Bluetooth unplug, media-server reset). AVAudioPlayer can
+    // be paused underneath us — these observers re-sync the published state.
+    private var sessionObservers: [NSObjectProtocol] = []
+
+    private func installSessionObservers() {
+        let center = NotificationCenter.default
+        let session = AVAudioSession.sharedInstance()
+        sessionObservers.append(center.addObserver(
+            forName: AVAudioSession.interruptionNotification, object: session, queue: nil) { [weak self] note in
+            let typeRaw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt ?? 0
+            let optionRaw = note.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
+            let shouldResume = AVAudioSession.InterruptionOptions(rawValue: optionRaw).contains(.shouldResume)
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                switch AVAudioSession.InterruptionType(rawValue: typeRaw) ?? .began {
+                case .began:
+                    self.isPlaying = false          // call/Siri started — reflect reality
+                case .ended:
+                    if shouldResume, self.current != nil {
+                        self.resume()
+                    }
+                @unknown default: break
+                }
+            }
+        })
+        sessionObservers.append(center.addObserver(
+            forName: AVAudioSession.routeChangeNotification, object: session, queue: nil) { [weak self] note in
+            let raw = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt ?? 0
+            let isUnplug = AVAudioSession.RouteChangeReason(rawValue: raw) == .oldDeviceUnavailable
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                // Headphones pulled out — pause and stay quiet until the user plays again.
+                if isUnplug, self.current != nil {
+                    self.pause()
+                }
+            }
+        })
+        sessionObservers.append(center.addObserver(
+            forName: AVAudioSession.mediaServicesWereResetNotification, object: session, queue: nil) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                self.stopInternal()
+                self.isPlaying = false
+                if let s = self.current { self.play(s) } // rebuild the player after a reset
+            }
+        })
     }
 
     func toggle(_ sound: AmbientSound) {
