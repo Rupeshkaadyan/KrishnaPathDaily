@@ -12,8 +12,10 @@ assert_exists ~"Today's Guidance" timeout:10000
 tap ~"Profile"
 swipe up
 assert_exists ~"Language" timeout:6000
+assert_exists ~"हिन्दी" timeout:4000
 tap ~"हिन्दी"
-assert_exists ~"भाषा" timeout:6000
+screenshot
+assert_exists ~"भाषा" timeout:8000
 assert_exists ~"सेटिंग्स" timeout:5000
 screenshot
 

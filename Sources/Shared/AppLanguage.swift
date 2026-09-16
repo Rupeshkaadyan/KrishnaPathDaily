@@ -84,7 +84,8 @@ enum L10n: String, CaseIterable {
 /// Main thread uses the live manager; elsewhere reads the persisted choice
 /// (the widget and model layers call this without a MainActor context).
 func loc(_ key: L10n) -> String {
-    if Thread.isMainThread, let lang = try? MainActor.assumeIsolated({ LanguageManager.shared.current }) {
+    if Thread.isMainThread {
+        let lang = MainActor.assumeIsolated { LanguageManager.shared.current }
         return key.text(lang)
     }
     let raw = UserDefaults.standard.string(forKey: "app.language")

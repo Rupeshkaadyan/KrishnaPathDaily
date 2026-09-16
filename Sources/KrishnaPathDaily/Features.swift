@@ -556,10 +556,14 @@ struct MeditationView: View {
 
     private func configureTimer() {
         timer?.invalidate()
+        // Timer fires on the main runloop (scheduled from MainActor context),
+        // so assumeIsolated is honest here — no data race, just a syntax-level hop.
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
-            guard running, !paused else { return }
-            remaining -= 1
-            if remaining <= 0 { complete() }
+            MainActor.assumeIsolated {
+                guard running, !paused else { return }
+                remaining -= 1
+                if remaining <= 0 { complete() }
+            }
         }
     }
 
@@ -1261,7 +1265,7 @@ struct SettingsScreen: View {
                                     // Turning protection OFF must verify identity too —
                                     // otherwise anyone holding the unlocked phone could
                                     // silently strip it. Toggle only flips after success.
-                                    JournalLockManager.shared.verifyBeforeDisabling {
+                                    JournalLockManager.shared.verifyBeforeDisabling { @MainActor in
                                         store.profile.journalLockEnabled = false
                                         store.persist()
                                     }
@@ -1511,28 +1515,78 @@ struct VerseSearchView: View {
 // MARK: - More (menu from home button)
 struct MoreView: View {
     @ObservedObject private var lang = LanguageManager.shared
+    private var hi: Bool { lang.current == .hindi }
+
     var body: some View {
-        List {
-            Section {
-                NavigationLink { MoodCoverHost() } label: { Label("Mood Check", systemImage: "heart.text.square.fill") }
-                NavigationLink { DailyVerseCover() } label: { Label("Daily Verse", systemImage: "book.fill") }
-                    .accessibilityIdentifier("more_daily_verse")
-                NavigationLink { AmbientSoundsView() } label: { Label("Ambient Sounds", systemImage: "speaker.wave.2.fill") }
-                NavigationLink { KrishnaGuideView() } label: { Label("Krishna Guide", systemImage: "sparkles") }
-                NavigationLink { NotificationsView() } label: { Label("Notifications", systemImage: "bell.fill") }
-                NavigationLink { ProgressView2() } label: { Label("My Progress", systemImage: "chart.bar.fill") }
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                moreSection(hi ? "साधना" : "PRACTICE", rows: [
+                    AnyView(moreRow("Mood Check", icon: "heart.text.square.fill") { MoodCoverHost() }),
+                    AnyView(moreRow("Daily Verse", icon: "book.fill", id: "more_daily_verse") { DailyVerseCover() }),
+                    AnyView(moreRow(hi ? "प्रकृति की ध्वनियाँ" : "Ambient Sounds", icon: "speaker.wave.2.fill") { AmbientSoundsView() }),
+                    AnyView(moreRow(hi ? "कृष्ण मार्गदर्शक" : "Krishna Guide", icon: "sparkles") { KrishnaGuideView() }),
+                    AnyView(moreRow(hi ? "सूचनाएँ" : "Notifications", icon: "bell.fill") { NotificationsView() }),
+                    AnyView(moreRow(hi ? "मेरी प्रगति" : "My Progress", icon: "chart.bar.fill") { ProgressView2() }),
+                ])
+                moreSection(hi ? "सीखें" : "GROW", rows: [
+                    AnyView(moreRow(hi ? "सीखें और बढ़ें" : "Learn & Grow", icon: "graduationcap.fill") { LearnView() }),
+                    AnyView(moreRow(hi ? "सत्संग समुदाय" : "Satsang Community", icon: "person.2.fill") { CommunityView() }),
+                ])
+                moreSection(hi ? "आपके लिए" : "FOR YOU", rows: [
+                    AnyView(moreRow(hi ? "श्लोक खोजें" : "Search Verses", icon: "magnifyingglass") { VerseSearchView() }),
+                    AnyView(moreRow(hi ? "सेटिंग्स" : "Settings", icon: "gearshape.fill") { SettingsScreen() }),
+                    AnyView(moreRow(hi ? "सहायता और सामान्य प्रश्न" : "Help & FAQ", icon: "question.circle.fill") { HelpFAQView() }),
+                ])
             }
-            Section {
-                NavigationLink { LearnView() } label: { Label("Learn & Grow", systemImage: "graduationcap.fill") }
-                NavigationLink { CommunityView() } label: { Label("Satsang Community", systemImage: "person.2.fill") }
-            }
-            Section {
-                NavigationLink { VerseSearchView() } label: { Label("Search Verses", systemImage: "magnifyingglass") }
-                NavigationLink { SettingsScreen() } label: { Label("Settings", systemImage: "gearshape.fill") }
-                NavigationLink { HelpFAQView() } label: { Label(lang.current == .hindi ? "सहायता और सामान्य प्रश्न" : "Help & FAQ", systemImage: "question.circle.fill") }
+            .padding(.horizontal, 18)
+            .padding(.top, 8)
+            .padding(.bottom, 30)
+        }
+        .background(Color.adaptiveBackground.ignoresSafeArea())
+        .navigationTitle(hi ? "और" : "More")
+    }
+
+    // MARK: card menu pieces
+
+    private func moreSection(_ title: String, rows: [AnyView]) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title)
+                .font(.system(size: 10, weight: .semibold))
+                .tracking(1.6)
+                .foregroundColor(.adaptiveSecondary)
+            VStack(spacing: 8) {
+                ForEach(rows.indices, id: \.self) { i in rows[i] }
             }
         }
-        .navigationTitle("More")
+    }
+
+    private func moreRow<Content: View>(_ title: String, icon: String, id: String? = nil,
+                                        @ViewBuilder destination: @escaping () -> Content) -> some View {
+        NavigationLink { destination() } label: {
+            HStack(spacing: 13) {
+                Image(systemName: icon)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundColor(.adaptiveGold)
+                    .frame(width: 38, height: 38)
+                    .background(Circle().fill(Color.adaptiveGold.opacity(0.13)))
+                Text(title)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundColor(.adaptiveText)
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundColor(.adaptiveGold.opacity(0.55))
+            }
+            .padding(.horizontal, 13)
+            .padding(.vertical, 9)
+            .background(RoundedRectangle(cornerRadius: 17, style: .continuous)
+                .fill(Color.adaptiveCard.opacity(0.96)))
+            .overlay(RoundedRectangle(cornerRadius: 17, style: .continuous)
+                .stroke(Color.adaptiveHairline, lineWidth: 1))
+        }
+        .buttonStyle(SmoothPressStyle())
+        .accessibilityIdentifier(id ?? title)
+        .accessibilityLabel(title)
     }
 }
 

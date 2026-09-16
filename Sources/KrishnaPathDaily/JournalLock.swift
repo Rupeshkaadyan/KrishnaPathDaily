@@ -58,7 +58,7 @@ final class JournalLockManager: ObservableObject {
     /// Turning the lock OFF must also verify identity — otherwise anyone
     /// holding an unlocked phone could strip the protection silently.
     /// Returns true when the toggle change is confirmed.
-    func verifyBeforeDisabling(onConfirmed: @escaping @Sendable () -> Void) {
+    func verifyBeforeDisabling(onConfirmed: @escaping @MainActor () -> Void) {
         let context = LAContext()
         var error: NSError?
         guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) else {
@@ -125,7 +125,7 @@ struct JournalLockView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 8)
             Button {
-                JournalLockManager.shared.verifyBeforeDisabling {
+                JournalLockManager.shared.verifyBeforeDisabling { @MainActor in
                     JournalLockManager.shared.disableLockFromSettings()
                 }
             } label: {

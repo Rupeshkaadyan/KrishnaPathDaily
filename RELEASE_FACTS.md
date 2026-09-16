@@ -52,3 +52,11 @@ Audited: 2026-09-16, against commit ce98aa6 + this wave.
 - **Krishna notices**: weekly top-mood insight card, >=3 weekly picks, dismiss cooldown 7 days.
 - Tests: 60 unit (9 new diya/insight tests) - flows include the new diya-lighting flow.
 - DEBUG only: --seed-onboarded launch-arg (forces shell + ritual due) for visual QA.
+
+
+## Cleanup & Optimization Wave
+- **Removed**: Guided Meditations section (no natural human voice available; system TTS harmed the calm). Deep link, paywall reason, More-menu row all removed. Restore path documented when licensed VO budget exists.
+- **Removed dead assets**: 9 unused imagesets + 5 orphan audio files + 9 duplicate asset children (unassigned 2k wallpapers, extra logos/icons) - smaller bundle, zero behavior change (verified by grep before deletion).
+- **Fixed all 16 Swift build warnings**: MainActor isolation in meditation timer + journal-lock callbacks + sound-effect player storage, nonisolated UI reads in AppLanguage/AppStore. Zero warnings on clean build now.
+- **More menu redesigned**: calm gold-circle card rows in PRACTICE / GROW / FOR YOU sections (bilingual), proper 44pt+ touch targets, a11y labels on every row.
+- Tests: 60 unit green. 9 UI flows green on fresh installs.

@@ -14,7 +14,6 @@ final class DeepLink: ObservableObject {
         case mala           // japa mala counter
         case library        // full Gita library
         case gratitude      // gratitude jar
-        case guided         // narrated guided meditation
 
         static func parse(_ url: URL) -> Route? {
             guard url.scheme == "kpd" else { return nil }
@@ -25,7 +24,6 @@ final class DeepLink: ObservableObject {
             case "mala": return .mala
             case "library", "gita": return .library
             case "gratitude": return .gratitude
-            case "guided": return .guided
             case "mood":
                 let comps = URLComponents(url: url, resolvingAgainstBaseURL: false)
                 let name = comps?.queryItems?.first(where: { $0.name == "name" })?.value ?? ""

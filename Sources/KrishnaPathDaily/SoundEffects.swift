@@ -24,7 +24,8 @@ enum SoundEffect: String, CaseIterable {
 @MainActor
 final class SoundEffects {
     static let shared = SoundEffects()
-    private var players: [String: AVAudioPlayer] = [:]
+    // players is confined to the serial `queue` below (all access happens on it).
+    private nonisolated(unsafe) var players: [String: AVAudioPlayer] = [:]
     private let queue = DispatchQueue(label: "kpd.sfx")
 
     private init() {

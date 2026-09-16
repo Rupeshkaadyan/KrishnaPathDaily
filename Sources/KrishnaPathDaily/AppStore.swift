@@ -108,7 +108,9 @@ struct UserProfile: Codable, Equatable {
     /// (xLarge body ≈ 1.15, accessibility sizes go higher). Custom picks pass through.
     var effectiveTextScale: Double {
         guard textScale > 0 else {
-            switch UIApplication.shared.preferredContentSizeCategory {
+            guard Thread.isMainThread else { return 1.0 }
+            let category = MainActor.assumeIsolated { UIApplication.shared.preferredContentSizeCategory }
+            switch category {
             case .extraSmall, .small, .medium, .large: return 1.0
             case .extraLarge: return 1.1
             case .extraExtraLarge: return 1.2
