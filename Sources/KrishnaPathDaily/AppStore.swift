@@ -10,6 +10,7 @@ struct UserProfile: Codable, Equatable {
         case malaBeadsToday, malaLastCountDay, malaRoundsLifetime, malaRoundsByDay, gratitudeEntries
         case soundEffectsEnabled, visitedChapters, journalLockEnabled
         case coachMoodTipSeen
+        case diyaLitDay, diyaLitDaysTotal, diyaRitualDoneDay
     }
 
     init(name: String = "Seeker", streakDays: Int = 0, reflections: Int = 0, meditations: Int = 0,
@@ -21,7 +22,8 @@ struct UserProfile: Codable, Equatable {
          malaRoundsByDay: [String: Int] = [:], gratitudeEntries: [GratitudeEntry] = [],
          soundEffectsEnabled: Bool = true, visitedChapters: [Int] = [],
          journalLockEnabled: Bool = false,
-         coachMoodTipSeen: Bool = false) {
+         coachMoodTipSeen: Bool = false,
+         diyaLitDay: String = "", diyaLitDaysTotal: Int = 0, diyaRitualDoneDay: String = "") {
         self.name = name; self.streakDays = streakDays; self.reflections = reflections
         self.meditations = meditations; self.onboarded = onboarded; self.lastOpenDay = lastOpenDay
         self.freezesAvailable = freezesAvailable; self.lastFreezeGrantDay = lastFreezeGrantDay
@@ -39,6 +41,9 @@ struct UserProfile: Codable, Equatable {
         self.journalLockEnabled = journalLockEnabled
         self.visitedChapters = visitedChapters
         self.coachMoodTipSeen = coachMoodTipSeen
+        self.diyaLitDay = diyaLitDay
+        self.diyaLitDaysTotal = diyaLitDaysTotal
+        self.diyaRitualDoneDay = diyaRitualDoneDay
     }
 
     init(from decoder: Decoder) throws {
@@ -67,6 +72,9 @@ struct UserProfile: Codable, Equatable {
         journalLockEnabled = try c.decodeIfPresent(Bool.self, forKey: .journalLockEnabled) ?? false
         visitedChapters = try c.decodeIfPresent([Int].self, forKey: .visitedChapters) ?? []
         coachMoodTipSeen = try c.decodeIfPresent(Bool.self, forKey: .coachMoodTipSeen) ?? false
+        diyaLitDay = try c.decodeIfPresent(String.self, forKey: .diyaLitDay) ?? ""
+        diyaLitDaysTotal = try c.decodeIfPresent(Int.self, forKey: .diyaLitDaysTotal) ?? 0
+        diyaRitualDoneDay = try c.decodeIfPresent(String.self, forKey: .diyaRitualDoneDay) ?? ""
     }
     var name: String
     var streakDays: Int = 0
@@ -92,6 +100,9 @@ struct UserProfile: Codable, Equatable {
     var visitedChapters: [Int] = [] // Gita journey map: chapters browsed
     var journalLockEnabled: Bool = false // Face ID lock over the Journal tab (Settings → Privacy)
     var coachMoodTipSeen: Bool = false // first-run hint bar on Home shown/tapped once
+    var diyaLitDay: String = "" // yyyy-mm-dd — last day the morning diya was lit
+    var diyaLitDaysTotal: Int = 0 // "Lit for N days" — resets softly after a gap, never shames
+    var diyaRitualDoneDay: String = "" // yyyy-mm-dd — today's ritual already shown
 
     /// Effective text scale. 0.0 = Auto: follow the user's system Dynamic Type
     /// (xLarge body ≈ 1.15, accessibility sizes go higher). Custom picks pass through.
@@ -546,4 +557,45 @@ final class AppStore: ObservableObject {
 // MARK: - Daily rotation lives in Sources/Shared/GitaVerses.swift (shared with the widget)
 enum DailyVerse {
     static func todays() -> GitaVerse { verseOfTheDay() }
+}
+
+// MARK: - Morning Diya Ritual
+// One soft moment at the first open of each day: bell, breath, light the diya.
+// "Lit for N days" continues while lit daily; a gap simply begins a new flame.
+// Never guilt, never resets to zero-shame — the diya is "always here when you return."
+
+extension AppStore {
+
+    func dayKey(_ date: Date = Date()) -> String {
+        let f = DateFormatter()
+        f.dateFormat = "yyyy-MM-dd"
+        f.locale = Locale(identifier: "en_US_POSIX")
+        return f.string(from: date)
+    }
+
+    /// True when today's morning ritual hasn't been completed yet.
+    func needsDiyaRitual(now: Date = Date()) -> Bool {
+        profile.diyaRitualDoneDay != dayKey(now)
+    }
+
+    /// Mark today's ritual finished. `lit` = the user lit the diya (vs. skipped).
+    func completeDiyaRitual(lit: Bool, now: Date = Date()) {
+        let today = dayKey(now)
+        guard profile.diyaRitualDoneDay != today else { return }
+        profile.diyaRitualDoneDay = today
+        if lit {
+            let yesterday = dayKey(Calendar.current.date(byAdding: .day, value: -1, to: now) ?? now)
+            if profile.diyaLitDay == yesterday {
+                profile.diyaLitDaysTotal += 1
+            } else if profile.diyaLitDay != today {
+                // A new flame — no judgment about the gap.
+                profile.diyaLitDaysTotal = 1
+            }
+            profile.diyaLitDay = today
+        }
+        persist()
+    }
+
+    /// Continue-with-yesterday logic lives in `completeDiyaRitual`; this is read-only.
+    var diyaDaysLabel: Int { profile.diyaLitDaysTotal }
 }

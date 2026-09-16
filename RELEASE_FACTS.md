@@ -35,3 +35,20 @@ Audited: 2026-09-16, against commit ce98aa6 + this wave.
 - "Journal is v2" -> WRONG, shipped since v1.
 - "Narration is v2" -> WRONG, shipped (Pro-gated).
 - "Lifestyle category" -> WRONG, Health & Fitness.
+
+## Soul Wave (this release)
+- **Morning Diya Ritual**: once per day (04:00–21:00), skippable, no voice — bell → breath → light the diya → blessing. Replaces the welcome-back card (merged into the blessing).
+- **"Lit for N days"**: continues when lit daily; a gap honestly starts a new flame (never resets to shame). Shown at N≥2 (chip on Home + blessing line).
+- **Arjuna reframe**: mood ask is now "What weighs on your heart today?" (EN) / "आज आपके मन पर क्या है?" (HI); verse header "What He said to that feeling"; footer "Arjuna asked in doubt. Krishna answered in love."
+- **Krishna notices**: weekly top-mood insight card, ≥3 weekly picks, dismiss cooldown 7 days.
+- Tests: 60 unit (9 new diya/insight tests) · flows incl. new `diya-lighting.mob`.
+- DEBUG only: `--seed-onboarded` launch-arg (forces shell + ritual due) for visual QA.
+
+
+## Soul Wave (this release)
+- **Morning Diya Ritual**: once per day (04:00-21:00), skippable, no voice - bell, breath, light the diya, blessing. Replaces the welcome-back card (merged into the blessing).
+- **"Lit for N days"**: continues when lit daily; a gap honestly starts a new flame (never resets to shame). Shown at N>=2 (chip on Home + blessing line).
+- **Arjuna reframe**: mood ask is now "What weighs on your heart today?" (EN) / Hindi equivalent; verse header "What He said to that feeling"; footer "Arjuna asked in doubt. Krishna answered in love."
+- **Krishna notices**: weekly top-mood insight card, >=3 weekly picks, dismiss cooldown 7 days.
+- Tests: 60 unit (9 new diya/insight tests) - flows include the new diya-lighting flow.
+- DEBUG only: --seed-onboarded launch-arg (forces shell + ritual due) for visual QA.

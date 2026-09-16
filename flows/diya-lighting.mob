@@ -1,0 +1,17 @@
+# Ritual auto-completes under UI tests (deterministic) — the flow proves the
+# handoff: fresh launch lands on the reframed (Arjuna) Home without hanging.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Complete onboarding (fresh install always shows it)
+assert_exists ~"Skip" timeout:25000
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Next page"
+
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+tap ~"Not now"
+
+# Ritual stepped aside; Arjuna Home is live
+assert_exists ~"What weighs on your heart" timeout:8000
+screenshot

@@ -283,10 +283,10 @@ struct MoodPickerView: View {
 
     private var questionSection: some View {
         VStack(spacing: 6) {
-            Text("How are you feeling today?")
+            Text("What weighs on your heart today?")
                 .font(.custom("Georgia", size: 24))
                 .foregroundColor(.adaptiveText)
-            Text("Choose a mood, and let Krishna guide you.")
+            Text("You are not the first to feel this — Arjuna felt it too.")
                 .font(.system(size: 13))
                 .foregroundColor(.adaptiveSecondary)
         }

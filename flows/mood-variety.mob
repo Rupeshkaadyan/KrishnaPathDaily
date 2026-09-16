@@ -12,11 +12,11 @@ assert_exists ~"Today's Guidance" timeout:8000
 # Home → Mood Check via More menu (stable row; grid tile shifts during layout settle)
 tap ~"More menu"
 tap ~"Mood Check"
-assert_exists ~"How are you feeling today?" timeout:8000
+assert_exists ~"What weighs on your heart" timeout:8000
 tap ~"Peaceful"
 assert_exists ~"BHAGAVAD GITA" timeout:8000
 tap ~"Back to moods"
-assert_exists ~"How are you feeling today?" timeout:5000
+assert_exists ~"What weighs on your heart" timeout:5000
 tap ~"Close moods"
 assert_exists ~"Search Verses" timeout:5000
 tap ~"Back"

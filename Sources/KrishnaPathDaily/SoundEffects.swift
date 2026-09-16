@@ -15,6 +15,8 @@ enum SoundEffect: String, CaseIterable {
     case wisdomUnlocked = "wisdom_unlocked"
     case streakMilestone = "streak_milestone"
     case notificationSoft = "notification_soft"
+    case templeBell = "temple_bell"
+    case breathCalm = "breath_calm"
 
     var file: String { rawValue }
 }
@@ -74,4 +76,6 @@ extension SoundEffects {
     static func malaRound() { shared.play(.wisdomUnlocked) }
     /// Streak milestone reached (7/21/30…).
     static func streak() { shared.play(.streakMilestone) }
+    static func templeBell() { shared.play(.templeBell) }
+    static func breathCalm() { shared.play(.breathCalm) }
 }

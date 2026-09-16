@@ -16,11 +16,11 @@ assert_exists ~"Today's Guidance" timeout:10000
 tap ~"More menu"
 assert_exists ~"Mood Check" timeout:6000
 tap ~"Mood Check"
-assert_exists ~"How are you feeling today?" timeout:8000
+assert_exists ~"What weighs on your heart" timeout:8000
 tap ~"Sad"
 assert_exists ~"BHAGAVAD GITA" timeout:8000
 tap ~"Back to moods"
-assert_exists ~"Choose a mood" timeout:6000
+assert_exists ~"Arjuna felt it too" timeout:6000
 tap ~"Close"
 
 assert_exists ~"Back" timeout:4000

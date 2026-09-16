@@ -21,6 +21,15 @@ struct ContentView: View {
         }
         .animation(.easeOut(duration: 0.5), value: splashDone)
         .task {
+            #if DEBUG
+            // Visual QA: `--seed-onboarded` jumps straight to the shell with the ritual due.
+            if ProcessInfo.processInfo.arguments.contains("--seed-onboarded") {
+                store.profile.onboarded = true
+                store.profile.diyaRitualDoneDay = ""
+                UserDefaults.standard.set(true, forKey: "kpd.debugForceRitual")
+                store.persist()
+            }
+            #endif
             // Hold the branded splash just long enough to register, then hand over.
             try? await Task.sleep(nanoseconds: 1_400_000_000)
             splashDone = true
@@ -349,6 +358,7 @@ struct MainShellView: View {
     @ObservedObject private var journalLock = JournalLockManager.shared
     @State private var showMood = false
     @State private var milestone: Int?
+    @State private var showDiyaRitual = false
     @ObservedObject private var lang = LanguageManager.shared
     @ObservedObject private var paywall = PaywallStore.shared
     @ObservedObject private var store = AppStore.shared
@@ -379,7 +389,22 @@ struct MainShellView: View {
             // feel completely dead. Root attachment presents above everything.
             PaywallSheetHost()
             // Streak milestone celebration (7/21/30/50/100 days)
-            .onAppear { checkMilestone() }
+            .onAppear {
+                checkMilestone()
+                // The morning ritual replaces the cold open on the first launch of each day.
+                // Skipped after 10pm — the ritual is a morning gesture, not a bedtime gate.
+                if !isUITestRunner {
+                    let hour = Calendar.current.component(.hour, from: Date())
+                    let debugForce = ProcessInfo.processInfo.arguments.contains("--seed-onboarded")
+                        || UserDefaults.standard.bool(forKey: "kpd.debugForceRitual")
+                    let isMorningRitualHour = debugForce || (4..<21).contains(hour)
+                    if isMorningRitualHour && AppStore.shared.needsDiyaRitual() {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
+                            withAnimation(.easeInOut(duration: 0.4)) { showDiyaRitual = true }
+                        }
+                    }
+                }
+            }
             .overlay {
                 if let m = milestone {
                     MilestoneView(days: m) { withAnimation { milestone = nil } }
@@ -388,6 +413,9 @@ struct MainShellView: View {
                 }
             }
             .overlay { ToastOverlay().zIndex(11) }
+            .fullScreenCover(isPresented: $showDiyaRitual) {
+                DiyaRitualView { withAnimation(.easeInOut(duration: 0.4)) { showDiyaRitual = false } }
+            }
     }
 
     @ViewBuilder
@@ -483,6 +511,8 @@ struct MainShellView: View {
         default: ProfileView(tab: $tab)
         }
     }
+
+    private var isUITestRunner: Bool { NSClassFromString("XCTestCase") != nil }
 
     private func checkMilestone() {
         if let m = store.newMilestone() {
@@ -618,6 +648,8 @@ struct HomeView: View {
     @State private var breatheIn = false   // slow Ken Burns + glow rhythm
     /// Gentle return after 3+ days away — no guilt, no streak talk.
     @State private var welcomeBack = false
+    /// Weekly insight — "Krishna notices" — shown at most once a week.
+    @State private var weeklyInsight: AppStore.WeeklyReport?
     /// Infinite ambient animations keep XCUITest from reaching quiescence,
     /// so they run only for real users — tests get a still, deterministic UI.
     private var isUITesting: Bool { NSClassFromString("XCTestCase") != nil }
@@ -641,16 +673,7 @@ struct HomeView: View {
 
                 .onAppear {
                     if !isUITesting && !UIAccessibility.isReduceMotionEnabled { breatheIn = true }
-                    if let last = UserDefaults.standard.string(forKey: "kpd.profile"),
-                       let data = last.data(using: .utf8),
-                       let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-                       let lastDay = obj["lastOpenDay"] as? String, !lastDay.isEmpty {
-                        let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"
-                        if let then = f.date(from: lastDay),
-                           let gap = Calendar.current.dateComponents([.day], from: then, to: Date()).day, gap >= 3 {
-                            welcomeBack = true
-                        }
-                    }
+                    weeklyInsight = weeklyInsightIfDue()
                 }
 
                 ScrollView {
@@ -665,6 +688,19 @@ struct HomeView: View {
                                     .foregroundColor(.white)
                             }
                             Spacer()
+                            // Diya flame-days — quiet devotion, no fire emoji, no shame
+                            if store.diyaDaysLabel >= 2 {
+                                HStack(spacing: 5) {
+                                    Text("🪔").font(.system(size: 12))
+                                    Text("\(store.diyaDaysLabel)")
+                                        .font(.system(size: 13, weight: .semibold))
+                                        .foregroundColor(Color(red: 0.984, green: 0.902, blue: 0.741))
+                                }
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 7)
+                                .background(Capsule().fill(.ultraThinMaterial))
+                                .accessibilityLabel("\(store.diyaDaysLabel) days of lighting the diya")
+                            }
                             NavigationLink { MoreView() } label: {
                                 Image(systemName: "line.3.horizontal")
                                     .font(.system(size: 16, weight: .semibold))
@@ -710,27 +746,6 @@ struct HomeView: View {
                             .transition(.opacity)
                         }
 
-                        // WELCOME BACK — after 3+ days away. No guilt, just a door back in.
-                        if welcomeBack {
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text(lang.current == .hindi ? "वापस आने के लिए 🪷" : "Welcome back 🪷")
-                                    .font(.custom("Georgia", size: 18).bold())
-                                    .foregroundColor(.white)
-                                Text(lang.current == .hindi
-                                     ? "कोई शर्म नहीं। आज बस एक शांत पल।"
-                                     : "No guilt. Take one quiet moment today.")
-                                    .font(.system(size: 13))
-                                    .foregroundColor(.white.opacity(0.85))
-                            }
-                            .padding(16)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(RoundedRectangle(cornerRadius: 20, style: .continuous)
-                                .fill(Color.adaptiveGold.opacity(0.22)))
-                            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
-                                .stroke(Color.adaptiveGold.opacity(0.4), lineWidth: 1))
-                            .transition(.opacity.combined(with: .move(edge: .top)))
-                        }
-
                         // THE CORE LOOP — how are you feeling? Everything else is secondary.
                         Button { showMood = true } label: {
                             HStack(spacing: 14) {
@@ -738,10 +753,10 @@ struct HomeView: View {
                                     .font(.system(size: 26))
                                     .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.08))
                                 VStack(alignment: .leading, spacing: 3) {
-                                    Text(lang.current == .hindi ? "आज आप कैसा महसूस कर रहे हैं?" : "How are you feeling today?")
+                                    Text(lang.current == .hindi ? "आज आपके मन पर क्या है?" : "What weighs on your heart today?")
                                         .font(.custom("Georgia", size: 17).bold())
                                         .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.08))
-                                    Text(lang.current == .hindi ? "एक भावना चुनें — कृष्ण उत्तर देंगे" : "Choose a feeling — Krishna answers with a verse")
+                                    Text(lang.current == .hindi ? "अर्जुन भी यहीं खड़ा था — उत्तर सुनिए" : "Arjuna stood here too — hear the answer")
                                         .font(.system(size: 12.5))
                                         .foregroundColor(Color(red: 0.32, green: 0.24, blue: 0.11))
                                 }
@@ -760,12 +775,20 @@ struct HomeView: View {
                             .shadow(color: .black.opacity(scheme == .dark ? 0.30 : 0.14), radius: 12, y: 5)
                         }
                         .buttonStyle(SmoothPressStyle())
-                        .accessibilityLabel("How are you feeling today? Open the mood picker")
+                        .accessibilityLabel("What weighs on your heart today? Open the mood picker")
 
                         quoteCard
 
                         // Daily Sankalpa — fresh intention every morning
                         sankalpaCard
+
+                        // KRISHNA NOTICES — weekly mood insight, warm and rare.
+                        if let wi = weeklyInsight, let top = wi.topMood {
+                            WeeklyInsightCard(report: wi, topMood: top) {
+                                withAnimation(.easeOut(duration: 0.3)) { weeklyInsight = nil }
+                            }
+                            .transition(.opacity.combined(with: .move(edge: .top)))
+                        }
 
                         // Festival mode — special verse card on holy days
                         if let f = FestivalEngine.today() {
@@ -1055,4 +1078,75 @@ struct HomeView: View {
             }
         }
     }
+}
+
+// MARK: - Krishna Notices (weekly mood insight — warm, rare, zero gamification)
+struct WeeklyInsightCard: View {
+    let report: AppStore.WeeklyReport
+    let topMood: String
+    var onDismiss: () -> Void
+    @ObservedObject private var lang = LanguageManager.shared
+
+    private var hi: Bool { lang.current == .hindi }
+    private var moodHi: String {
+        MoodItem.all.first(where: { $0.titleEn == topMood })?.titleHi ?? topMood
+    }
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "sparkle")
+                .font(.system(size: 15))
+                .foregroundColor(.adaptiveGold)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(hi ? "कृष्ण देखते हैं" : "Krishna notices")
+                    .font(.custom("Georgia", size: 15).bold())
+                    .foregroundColor(.adaptiveText)
+                Text(hi ? "इस हफ़्ते आप सबसे ज़्यादा \(moodHi) की ओर आए।"
+                        : "This week you reached for \(topMood.lowercased()) most.")
+                    .font(.system(size: 12.5))
+                    .foregroundColor(.adaptiveSecondary)
+            }
+            Spacer()
+            Button {
+                UserDefaults.standard.set(AppStore.shared.dayKey(), forKey: "kpd.insightDismissedDay")
+                onDismiss()
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundColor(.adaptiveSecondary)
+                    .frame(width: 28, height: 28)
+                    .background(Circle().fill(Color.adaptiveSecondary.opacity(0.12)))
+            }
+            .accessibilityLabel(hi ? "साप्ताहिक विचार बंद करें" : "Dismiss weekly insight")
+        }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous)
+            .fill(Color.adaptiveCard.opacity(0.96)))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+            .stroke(Color.adaptiveGold.opacity(0.3), lineWidth: 1))
+        .shadow(color: .black.opacity(0.12), radius: 8, y: 3)
+    }
+}
+
+extension HomeView {
+    /// Due when there's enough history (3+ picks) and not dismissed in the last 7 days.
+    func weeklyInsightIfDue() -> AppStore.WeeklyReport? {
+        let report = AppStore.shared.weeklyReport()
+        guard report.totalPicks >= 3, report.topMood != nil else { return nil }
+        if let dismissed = UserDefaults.standard.string(forKey: "kpd.insightDismissedDay") {
+            if let then = DateFormatter.yyyyMMdd.date(from: dismissed),
+               let days = Calendar.current.dateComponents([.day], from: then, to: Date()).day,
+               days < 7 { return nil }
+        }
+        return report
+    }
+}
+
+extension DateFormatter {
+    static let yyyyMMdd: DateFormatter = {
+        let f = DateFormatter()
+        f.dateFormat = "yyyy-MM-dd"
+        f.locale = Locale(identifier: "en_US_POSIX")
+        return f
+    }()
 }

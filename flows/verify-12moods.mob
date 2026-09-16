@@ -18,7 +18,7 @@ screenshot /tmp/kpd-home-scrolled.png
 
 # Open the mood picker from Home
 tap ~"Mood Check"
-assert_exists ~"How are you feeling today?" timeout:8000
+assert_exists ~"What weighs on your heart" timeout:8000
 
 screenshot /tmp/kpd-picker-12moods.png
 

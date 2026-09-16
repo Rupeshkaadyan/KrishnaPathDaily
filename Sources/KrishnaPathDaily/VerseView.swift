@@ -76,12 +76,12 @@ struct VerseView: View {
                 Spacer()
 
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text(mood.titleEn)
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundColor(.adaptiveText)
-                    Text(mood.titleHi)
-                        .font(.system(size: 10))
+                    Text(lang2.current == .hindi ? "उस भाव के लिए उन्होंने क्या कहा" : "What He said to that feeling")
+                        .font(.system(size: 10.5, weight: .medium))
                         .foregroundColor(.adaptiveSecondary)
+                    Text("\(mood.titleEn) · \(mood.titleHi)")
+                        .font(.system(size: 11.5, weight: .semibold))
+                        .foregroundColor(.adaptiveGold)
                 }
             }
             .padding(.horizontal, 20)
@@ -180,6 +180,15 @@ struct VerseView: View {
             .padding(.top, 14)
             .padding(.bottom, 20)
             .offset(x: parallax.offset.width * 0.4, y: parallax.offset.height * 0.4)
+
+            Text(lang2.current == .hindi
+                 ? "अर्जुन ने संदेह में पूछा। कृष्ण ने प्रेम से उत्तर दिया।"
+                 : "Arjuna asked in doubt. Krishna answered in love.")
+                .font(.custom("Georgia", size: 12.5).italic())
+                .foregroundColor(.adaptiveSecondary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 30)
+                .padding(.top, 2)
             .id(verseIndex)
             .transition(.opacity.combined(with: .offset(y: 10)))
             .gesture(

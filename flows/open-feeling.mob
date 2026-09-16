@@ -19,7 +19,7 @@ tap ~"More menu"
 tap ~"Mood Check"
 
 # Mood picker appears
-assert_exists ~"How are you feeling today?" timeout:8000
+assert_exists ~"What weighs on your heart" timeout:8000
 
 # Open the Sad feeling
 tap ~"Sad"
@@ -33,7 +33,7 @@ assert_exists ~"BHAGAVAD GITA" timeout:8000
 
 # Close back to picker
 tap ~"Back to moods"
-assert_exists ~"How are you feeling today?" timeout:5000
+assert_exists ~"What weighs on your heart" timeout:5000
 
 # Closing the cover returns to the More menu (the entry point) — then back Home
 tap ~"Close moods"
