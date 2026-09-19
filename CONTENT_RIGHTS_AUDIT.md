@@ -14,11 +14,43 @@ Rule: scripture itself is public domain; modern renderings, art, and audio need 
 | Krishna Guide topics | Original writing | Original |
 | Learn & Grow lessons | Original writing | Original |
 
-## 2. Audio (Resources/Audio/ — 39 files)
+## 2. Audio (Resources/Audio/ — 57 files)
 | Asset | Source | Status |
 |---|---|---|
-| Ambient loops (flute, bells, rain, river, ocean, forest, tanpura, birds, etc.) | Generated for this app via ChatGPT/audio tools (sound pack ZIPs provided by owner) | NEEDS HUMAN CONFIRMATION — confirm the tool's terms permit commercial app use and redistribution inside a paid app; keep the generation receipts |
-| No YouTube rips, no streaming audio, no third-party samples detected in repo | — | Audited: only bundled mp3/m4a from owner's packs |
+| All 57 assets — 19 ambiences, 12 mood beds, 26 effects | **Generated from scratch by `Tools/Audio/generate_audio.py`**, which synthesises every sample from mathematical primitives in ffmpeg (oscillators, filtered noise, envelope expressions) | **No third-party rights at all.** No samples, no loops, no library, no generation tool with terms to review. The output is copyright of the app owner, produced by a script committed to this repository |
+
+### Why this section changed
+
+The previous pack was assembled via external audio tools, which is why it carried a
+`NEEDS HUMAN CONFIRMATION` flag asking the owner to check that the tooling permitted
+commercial redistribution. That question no longer exists: the audio is now
+generated deterministically by a script in this repo, so the provenance is the
+repository itself.
+
+Regenerate and verify at any time:
+
+```bash
+python3 Tools/Audio/generate_audio.py     # re-render the whole library
+Tools/check_audio.sh                      # assert levels + that every referenced asset exists
+```
+
+Requirements: `ffmpeg` + `ffprobe`. Nothing is downloaded.
+
+### Quality standard (enforced by the script, not by review)
+
+| Category | Target | Format |
+|---|---|---|
+| Ambience | −20 LUFS, seamless 76 s loop | stereo 48 kHz AAC 128 kbps |
+| Mood beds | −26 LUFS, seamless 64 s loop | stereo 48 kHz AAC 112 kbps |
+| Effects | −3.0 dBTP one-shot | stereo 48 kHz AAC 128 kbps |
+
+Loops are made seamless by equal-power crossfading the material *after* the loop
+point over the material at the start, and `--check` asserts the rendered duration
+matches the authored loop length exactly, which is what proves the seam is right.
+
+For reference, the pack this replaced was mono throughout, spanned −8.4 to −48.5
+LUFS (a 40 dB spread, so some sounds were inaudible and others blared), and fell to
+7.5 kbps at its worst.
 
 ## 3. Images (Resources/Assets.xcassets)
 | Asset | Source | Status |

@@ -6,7 +6,6 @@ struct AmbientSoundsView: View {
     @ObservedObject private var lang = LanguageManager.shared
     @ObservedObject private var paywall = PaywallStore.shared
     @State private var category = "All"
-    @State private var showPlayer = false
 
     private let categories = ["All", "Temple", "Nature", "Meditation", "Night"]
 
@@ -30,7 +29,7 @@ struct AmbientSoundsView: View {
                     HStack(spacing: 8) {
                         ForEach(categories, id: \.self) { c in
                             Button {
-                                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                Haptics.tap()
                                 withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { category = c }
                             } label: {
                                 Text(c)
@@ -56,7 +55,7 @@ struct AmbientSoundsView: View {
                                   isPlaying: audio.current?.id == s.id && audio.isPlaying,
                                   isLocked: s.isPro && !paywall.isPro,
                                   lang: lang.current) {
-                            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                            Haptics.medium()
                             withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
                                 audio.toggle(s)
                             }
@@ -75,19 +74,9 @@ struct AmbientSoundsView: View {
         .background(Color.adaptiveBackground.ignoresSafeArea())
         .navigationTitle("Ambient Sounds")
         .navigationBarTitleDisplayMode(.inline)
-        .overlay(alignment: .bottom) {
-            // Tap the now-playing pill to open the volume sheet
-            NowPlayingBar()
-                .onTapGesture { showPlayer = true }
-                .padding(.bottom, 8)
-        }
-        .sheet(isPresented: $showPlayer) {
-            if audio.current != nil {
-                SoundPlayerSheet()
-                    .presentationDetents([.height(300)])
-                    .presentationDragIndicator(.visible)
-            }
-        }
+        // The now-playing pill is hosted app-wide in the shell (MainShellView),
+        // so it is always reachable — including after a sound starts from the
+        // night ritual and you land back on Home.
     }
 }
 
@@ -154,7 +143,8 @@ private struct SoundCard: View {
 }
 
 // MARK: - Volume / now-playing sheet
-private struct SoundPlayerSheet: View {
+// Internal (not private): the shell hosts it so the pill works app-wide.
+struct SoundPlayerSheet: View {
     @ObservedObject private var audio = AudioEngine.shared
     @ObservedObject private var lang = LanguageManager.shared
     @Environment(\.dismiss) private var dismiss

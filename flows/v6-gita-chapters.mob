@@ -8,7 +8,7 @@ tap ~"Begin with Krishna"
 tap ~"Not now"
 assert_exists ~"Today's Guidance" timeout:10000
 
-swipe up
+tap ~"More menu"
 tap ~"Gita Library"
 assert_exists ~"Eighteen Chapters" timeout:8000
 tap ~"Transcendental Knowledge"

@@ -66,7 +66,7 @@ struct GitaLibraryView: View {
         .padding(12)
         .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.adaptiveCard))
         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
-        .onChange(of: query) { q in
+        .onChange(of: query) { _, q in
             withAnimation(.easeInOut(duration: 0.2)) { isSearching = q.trimmingCharacters(in: .whitespaces).count >= 2 }
         }
     }
@@ -285,7 +285,7 @@ struct LibraryVerseDetail: View {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
                     store.toggleSaved(verse.ref, text: verse.english)
-                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    Haptics.tap()
                 } label: {
                     Image(systemName: store.isSaved(verse.ref) ? "bookmark.fill" : "bookmark")
                         .foregroundColor(.adaptiveGold)
@@ -333,10 +333,10 @@ struct LibraryVerseDetail: View {
         if !memorizing {
             memorizing = true
             hiddenWords = 0
-            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            Haptics.tap()
         } else if hiddenWords < sanskritWords.count {
             hiddenWords += 1
-            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            Haptics.tap()
         } else {
             // Done — reset for another pass
             withAnimation { memorizing = false; hiddenWords = 0 }
@@ -362,7 +362,7 @@ struct LibraryVerseDetail: View {
 
     private func actionButton(icon: String, label: String, action: @escaping () -> Void) -> some View {
         Button {
-            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            Haptics.tap()
             action()
         } label: {
             VStack(spacing: 6) {

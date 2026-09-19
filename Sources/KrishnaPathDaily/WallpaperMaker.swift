@@ -220,7 +220,7 @@ struct WallpaperMakerSheet: View {
             let result = await Self.performSave(image: image)
             if result {
                 state = .saved
-                UINotificationFeedbackGenerator().notificationOccurred(.success)
+                Haptics.success()
             } else {
                 state = .preview
                 ToastCenter.shared.show(

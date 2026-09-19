@@ -54,6 +54,49 @@ struct MoodItem: Identifiable, Equatable {
     ]
 }
 
+// MARK: - Mood glyph art
+/// The mood glyphs are tiny (200×200) but `UIImage(named:)` inside `body` still
+/// runs an asset lookup on EVERY render — and on the picker's first frame that
+/// work lands squarely inside the presentation. One cached map, warmed from Home
+/// during an idle moment (`MoodArt.warm()`), keeps the first frame layout-only.
+@MainActor
+enum MoodArt {
+    static let names: [String: String] = [
+        "Sad": "sad", "Angry": "angry", "Worried": "worried",
+        "Tired": "tired", "Lost": "lost", "Peaceful": "peaceful",
+        "Grateful": "grateful", "Focus": "focus",
+        "Lonely": "lost", "Hopeful": "grateful", "Overwhelmed": "worried", "Excited": "grateful"
+    ]
+
+    private static var cache: [String: UIImage] = [:]
+    private static var warmed = false
+
+    static func image(for mood: String) -> UIImage {
+        if let hit = cache[mood] { return hit }
+        let img = UIImage(named: names[mood] ?? "peaceful") ?? UIImage()
+        cache[mood] = img
+        return img
+    }
+
+    /// Load (and force-decode) every glyph off the main thread so the picker's
+    /// first frame never pays for it. Safe to call repeatedly.
+    static func warm() {
+        guard !warmed else { return }
+        warmed = true
+        let map = names
+        DispatchQueue.global(qos: .utility).async {
+            var loaded: [String: UIImage] = [:]
+            for (mood, name) in map {
+                guard var img = UIImage(named: name) else { continue }
+                // `preparingForDisplay()` forces the decode now, not on draw.
+                if let decoded = img.preparingForDisplay() { img = decoded }
+                loaded[mood] = img
+            }
+            DispatchQueue.main.async { cache.merge(loaded) { _, new in new } }
+        }
+    }
+}
+
 // MARK: - Sacred Geometry (Metatron's Cube — drawn in code)
 struct SacredGeometryBackground: View {
     var body: some View {
@@ -130,8 +173,11 @@ struct BottomHeroSection: View {
 struct MoodPickerView: View {
     var onClose: () -> Void = {}
     @State private var selectedMood: MoodItem?
+    /// The verse screen can hand the moment to the jar — same door, other side.
+    @State private var showJarFromVerse = false
     @Environment(\.colorScheme) private var scheme
     @ObservedObject private var theme = ThemeManager.shared
+    @ObservedObject private var paywall = PaywallStore.shared
 
     let moods: [MoodItem] = MoodItem.all
     @Environment(\.horizontalSizeClass) private var hSize
@@ -159,6 +205,8 @@ struct MoodPickerView: View {
             if let mood = selectedMood {
                 VerseView(mood: mood, onBack: {
                     withAnimation(.spring(response: 0.5, dampingFraction: 0.92)) { selectedMood = nil }
+                }, onOpenJar: {
+                    showJarFromVerse = true
                 })
                 .zIndex(2)
                 .transition(.opacity.combined(with: .scale(scale: 1.02)))
@@ -168,35 +216,59 @@ struct MoodPickerView: View {
                     .transition(.opacity)
             }
         }
-        .animation(.spring(response: 0.5, dampingFraction: 0.92), value: selectedMood)
+        // No screen-wide implicit animation here: it used to spring-animate the
+        // cover's entire first layout (and every unrelated change, like the theme
+        // toggle). The swap is driven explicitly by `withAnimation` at each call
+        // site, so the transitions still play — and nothing else animates by accident.
         // Mood sound bed — soft ambience under the verse art, restores user's music on exit
-        .onChange(of: selectedMood) { mood in
+        .onChange(of: selectedMood) { _, mood in
             if let mood {
                 AudioEngine.shared.startMoodBed(forMood: mood.titleEn)
             } else {
                 AudioEngine.shared.stopMoodBed()
             }
         }
-        .onAppear(perform: handleDebugLaunch)
-        .overlay(alignment: .topTrailing) { themeToggle }
-        .overlay(alignment: .topLeading) { closeButton }
+        .onAppear {
+            PerfProbe.since("mood.present", "mood picker onAppear")
+            handleDebugLaunch()
+        }
+        .onAppear { MoodArt.warm() }
+        // The picker's own chrome only belongs to the picker. While a feeling is
+        // open the verse screen owns the top bar (it has its own back chevron),
+        // so showing these too stacked two back buttons on top of each other.
+        .overlay(alignment: .topTrailing) { if selectedMood == nil { themeToggle } }
+        .overlay(alignment: .topLeading) { if selectedMood == nil { closeButton } }
+        // The speaker button's paywall rides INSIDE this cover as a layer. A sheet
+        // here is dropped by UIKit (dead button) and, on dismiss, took the whole
+        // mood flow down with it — this keeps you exactly where you were.
+        .overlay { PaywallOverlay() }
+        .fullScreenCover(isPresented: $showJarFromVerse) {
+            WisdomJarView()
+        }
     }
 
-    /// X button — leaves the mood screen (back to Home).
+
+    /// Back button — a real "back", not just an exit: chevron + word, so it
+    /// reads as navigation rather than dismissal.
     private var closeButton: some View {
         Button {
-            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            Haptics.tap()
             onClose()
         } label: {
-            Image(systemName: "xmark")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundColor(.adaptiveText)
-                .frame(width: 34, height: 34)
-                .background(Circle().fill(Color.adaptiveCard.opacity(0.8)))
-                .overlay(Circle().stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1))
+            HStack(spacing: 5) {
+                Image(systemName: "chevron.left")
+                    .font(.system(size: 13, weight: .bold))
+                Text(LanguageManager.shared.current == .hindi ? "वापस" : "Back")
+                    .font(.system(size: 12.5, weight: .semibold))
+            }
+            .foregroundColor(.adaptiveText)
+            .padding(.horizontal, 12)
+            .frame(height: 34)
+            .background(Capsule().fill(Color.adaptiveCard.opacity(0.85)))
+            .overlay(Capsule().stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1))
         }
         .buttonStyle(SmoothPressStyle())
-        .accessibilityLabel("Close moods")
+        .accessibilityLabel("Back to home")
         .padding(.leading, 16)
         .padding(.top, 54)
     }
@@ -205,7 +277,7 @@ struct MoodPickerView: View {
     /// so the app can always return to following the system.
     private var themeToggle: some View {
         Button {
-            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            Haptics.tap()
             withAnimation(.spring(response: 0.5, dampingFraction: 0.9)) {
                 theme.cycleMode(currentLookIsDark: scheme == .dark)
             }
@@ -266,16 +338,9 @@ struct MoodPickerView: View {
         .padding(.top, 10)
     }
 
-    /// Returns the mood-specific illustration image.
+    /// Returns the mood-specific illustration image (cached — see `MoodArt`).
     private func moodIllustration(_ mood: MoodItem) -> some View {
-        let map: [String: String] = [
-            "Sad": "sad", "Angry": "angry", "Worried": "worried",
-            "Tired": "tired", "Lost": "lost", "Peaceful": "peaceful",
-            "Grateful": "grateful", "Focus": "focus",
-            "Lonely": "lost", "Hopeful": "grateful", "Overwhelmed": "worried", "Excited": "grateful"
-        ]
-        let name = map[mood.titleEn] ?? "peaceful"
-        return Image(uiImage: UIImage(named: name) ?? UIImage())
+        Image(uiImage: MoodArt.image(for: mood.titleEn))
             .resizable()
             .scaledToFit()
             .accessibilityHidden(true) // decorative — the label carries the meaning
@@ -299,45 +364,75 @@ struct MoodPickerView: View {
         LazyVGrid(columns: columns, spacing: 12) {
             ForEach(moods) { mood in
                 Button {
-                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    Haptics.tap()
                     SoundEffects.moodSelected()
                     AppStore.shared.logMoodPick(mood.titleEn)
                     withAnimation(.spring(response: 0.5, dampingFraction: 0.92)) { selectedMood = mood }
                 } label: {
-                    VStack(spacing: 8) {
+                    VStack(spacing: 9) {
                         ZStack {
+                            // Soft halo so the glyph sits in light, not on a flat disc.
+                            // A radial gradient, not `.blur`: twelve blurred circles were
+                            // twelve offscreen passes rasterised on the picker's first
+                            // frame — this looks identical and costs nothing.
                             Circle()
-                                .fill(Color.cardCream.opacity(scheme == .dark ? 0.14 : 0.85))
-                                .frame(width: 44, height: 44)
+                                .fill(RadialGradient(colors: [Color.adaptiveGold.opacity(scheme == .dark ? 0.22 : 0.18),
+                                                              Color.adaptiveGold.opacity(0)],
+                                                     center: .center, startRadius: 1, endRadius: 27))
+                                .frame(width: 54, height: 54)
+                            Circle()
+                                .fill(LinearGradient(colors: [Color.cardCream.opacity(scheme == .dark ? 0.18 : 0.95),
+                                                              Color.cardCream.opacity(scheme == .dark ? 0.10 : 0.70)],
+                                                     startPoint: .top, endPoint: .bottom))
+                                .frame(width: 48, height: 48)
+                                .overlay(Circle().stroke(Color.adaptiveGold.opacity(0.30), lineWidth: 0.8))
+                                .shadow(color: Color.black.opacity(scheme == .dark ? 0.3 : 0.07), radius: 4, y: 2)
                             moodIllustration(mood)
-                                .frame(width: 28, height: 28)
+                                .frame(width: 31, height: 31)
                                 .foregroundColor(Color.theme(.warmCharcoal, .adaptiveGold))
                         }
 
                         VStack(spacing: 3) {
                             Text(mood.titleEn)
-                                .font(.system(size: 12, weight: .semibold))
+                                .font(.system(size: 12.5, weight: .semibold))
                                 .foregroundColor(.adaptiveText)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
                             Text(mood.titleHi)
-                                .font(.system(size: 10))
+                                .font(.system(size: 10.5))
                                 .foregroundColor(.adaptiveSecondary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
                         }
 
                         Rectangle()
-                            .fill(Color.adaptiveGold.opacity(scheme == .dark ? 0.35 : 0.45))
-                            .frame(width: 22, height: 1)
+                            .fill(LinearGradient(colors: [Color.adaptiveGold.opacity(0),
+                                                          Color.adaptiveGold.opacity(scheme == .dark ? 0.55 : 0.65),
+                                                          Color.adaptiveGold.opacity(0)],
+                                                 startPoint: .leading, endPoint: .trailing))
+                            .frame(width: 30, height: 1)
                     }
                     .frame(maxWidth: .infinity)
-                    .frame(height: 104)
+                    .frame(height: 118)
                     .background(
-                        RoundedRectangle(cornerRadius: 18, style: .continuous)
-                            .fill(mood.tint)
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                                .fill(mood.tint)
+                            // A wash of gold rising from the base — warmth without noise
+                            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                                .fill(LinearGradient(colors: [.clear,
+                                                              Color.adaptiveGold.opacity(scheme == .dark ? 0.10 : 0.07)],
+                                                     startPoint: .center, endPoint: .bottom))
+                        }
                     )
                     .overlay(
-                        RoundedRectangle(cornerRadius: 18, style: .continuous)
-                            .stroke(Color.adaptiveGold.opacity(scheme == .dark ? 0.18 : 0.25), lineWidth: 0.7)
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .stroke(LinearGradient(colors: [Color.adaptiveGold.opacity(scheme == .dark ? 0.34 : 0.42),
+                                                            Color.adaptiveGold.opacity(0.12)],
+                                                   startPoint: .topLeading, endPoint: .bottomTrailing),
+                                    lineWidth: 0.9)
                     )
-                    .shadow(color: Color.black.opacity(scheme == .dark ? 0.22 : 0.04), radius: 5, x: 0, y: 3)
+                    .shadow(color: Color.black.opacity(scheme == .dark ? 0.26 : 0.06), radius: 7, x: 0, y: 4)
                 }
                 .buttonStyle(SmoothPressStyle())
                 .accessibilityLabel("\(mood.titleEn) mood. Double tap to receive guidance.")
@@ -375,7 +470,7 @@ struct SmoothPressStyle: ButtonStyle {
             .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
             .opacity(configuration.isPressed ? 0.9 : 1.0)
             .animation(.spring(response: 0.3, dampingFraction: 0.7), value: configuration.isPressed)
-            .onChange(of: configuration.isPressed) { pressed in
+            .onChange(of: configuration.isPressed) { _, pressed in
                 if pressed { SoundEffects.tap() }
             }
     }

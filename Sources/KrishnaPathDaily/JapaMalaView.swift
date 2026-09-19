@@ -147,17 +147,20 @@ struct JapaMalaView: View {
         let completed = store.countMalaBead()
         if completed {
             // Round done — celebrate
-            UINotificationFeedbackGenerator().notificationOccurred(.success)
+            Haptics.success()
             SoundEffects.malaRound()
             AudioEngine.playCompletionChime()
+            // A full mala is a real mindful session, even without a timer.
+            HealthKitManager.shared.logMoment(seconds: 108)
             withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { burst = true }
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) {
                 withAnimation(.easeOut(duration: 0.4)) { burst = false }
             }
         } else {
-            // Gentle per-bead haptic — softer as the round progresses
-            let style: UIImpactFeedbackGenerator.FeedbackStyle = mala.beadsToday % 27 == 0 ? .medium : .light
-            UIImpactFeedbackGenerator(style: style).impactOccurred()
+            // Per-bead feedback. A bead should feel mechanical — the same click
+            // every time — with a firmer one on each 27th to mark the quarter
+            // point of the round, which is how a real mala is counted.
+            if mala.beadsToday % 27 == 0 { Haptics.medium() } else { Haptics.bead() }
         }
     }
 }

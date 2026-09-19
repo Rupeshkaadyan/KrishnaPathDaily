@@ -6,9 +6,9 @@ tap ~"Next page"
 tap ~"Begin with Krishna"
 tap ~"Not now"
 assert_exists ~"Today's Guidance" timeout:10000
-# Gratitude Jar: write a line, verify saved
-swipe up
-tap ~"Gratitude"
+# Gratitude Jar: write a line, verify saved (entered from the More directory)
+tap ~"More menu"
+tap ~"Gratitude Jar"
 assert_exists ~"grateful for" timeout:8000
 tap ~"Write gratitude"
 type "Quiet morning chai with the window open"

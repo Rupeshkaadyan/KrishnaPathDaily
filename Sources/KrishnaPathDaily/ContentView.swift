@@ -143,7 +143,7 @@ struct OnboardingFlowView: View {
                             .shadow(color: .black.opacity(0.5), radius: 3, y: 1)
                         Spacer()
                         Button {
-                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                            Haptics.tap()
                             withAnimation(.spring(response: 0.5, dampingFraction: 0.9)) { page += 1 }
                         } label: {
                             Image(systemName: "arrow.right")
@@ -240,7 +240,7 @@ struct OnboardingFlowView: View {
                     .textInputAutocapitalization(.words)
 
                 Button {
-                    UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                    Haptics.medium()
                     finishOnboarding()
                 } label: {
                     Text("Begin with Krishna")
@@ -358,7 +358,7 @@ struct MainShellView: View {
     @ObservedObject private var journalLock = JournalLockManager.shared
     @State private var showMood = false
     @State private var milestone: Int?
-    @State private var showDiyaRitual = false
+    @State private var showSoundPlayer = false
     @ObservedObject private var lang = LanguageManager.shared
     @ObservedObject private var paywall = PaywallStore.shared
     @ObservedObject private var store = AppStore.shared
@@ -366,7 +366,7 @@ struct MainShellView: View {
 
     var body: some View {
         shell
-            .onChange(of: deepLink.pendingRoute) { route in
+            .onChange(of: deepLink.pendingRoute) { _, route in
                 guard let route else { return }
                 switch route {
                 case .meditate: tab = 1
@@ -383,27 +383,17 @@ struct MainShellView: View {
             .fullScreenCover(isPresented: $showMood) {
                 MoodCoverView()
             }
-            // Paywall is attached at the ROOT level, not to the shell — a sheet
-            // attached under a presented fullScreenCover is silently suppressed by
-            // UIKit, which made the verse speaker button (inside MoodCoverView)
-            // feel completely dead. Root attachment presents above everything.
-            PaywallSheetHost()
+            // The paywall is a layer inside the shell, not a sheet — a nested sheet
+            // could be suppressed (dead speaker button) or tear down the screen that
+            // asked for it. See PaywallOverlay.
+            .overlay { PaywallOverlay() }
             // Streak milestone celebration (7/21/30/50/100 days)
             .onAppear {
                 checkMilestone()
-                // The morning ritual replaces the cold open on the first launch of each day.
-                // Skipped after 10pm — the ritual is a morning gesture, not a bedtime gate.
-                if !isUITestRunner {
-                    let hour = Calendar.current.component(.hour, from: Date())
-                    let debugForce = ProcessInfo.processInfo.arguments.contains("--seed-onboarded")
-                        || UserDefaults.standard.bool(forKey: "kpd.debugForceRitual")
-                    let isMorningRitualHour = debugForce || (4..<21).contains(hour)
-                    if isMorningRitualHour && AppStore.shared.needsDiyaRitual() {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
-                            withAnimation(.easeInOut(duration: 0.4)) { showDiyaRitual = true }
-                        }
-                    }
-                }
+                PerfProbe.since("launch.start", "shell first frame")
+                // The diya ritual no longer interrupts the cold open. A user's first
+                // opening should be the app itself, not a ceremony — the ritual now
+                // lives at More → Light Your Diya, where it is opened on purpose.
             }
             .overlay {
                 if let m = milestone {
@@ -413,8 +403,18 @@ struct MainShellView: View {
                 }
             }
             .overlay { ToastOverlay().zIndex(11) }
-            .fullScreenCover(isPresented: $showDiyaRitual) {
-                DiyaRitualView { withAnimation(.easeInOut(duration: 0.4)) { showDiyaRitual = false } }
+            // Ambient sound started anywhere (sounds list, meditation, "Shubh Ratri"
+            // night ritual) stays controllable everywhere — pause or stop without
+            // going back to the Sounds screen.
+            .overlay(alignment: .bottom) {
+                NowPlayingBar(onTap: { showSoundPlayer = true })
+                    .padding(.bottom, hSize == .regular ? 14 : 62)
+                    .zIndex(9)
+            }
+            .sheet(isPresented: $showSoundPlayer) {
+                SoundPlayerSheet()
+                    .presentationDetents([.height(320)])
+                    .presentationDragIndicator(.visible)
             }
     }
 
@@ -423,20 +423,26 @@ struct MainShellView: View {
         if hSize == .regular {
             iPadSidebar
         } else {
+            // iOS 18 `Tab` API: each destination is described once, which is what
+            // lets the system place it in the bar, the sidebar, and the new tab
+            // customisation sheet without three copies of the same label.
             TabView(selection: $tab) {
-                HomeView(showMood: $showMood, tab: $tab).tag(0).tabItem { Label(loc(.home), systemImage: "house.fill") }
-                MeditationView().tag(1).tabItem { Label(loc(.meditate), systemImage: "wind") }
-                ZStack {
-                    JournalView()
-                    if !journalLock.isUnlocked { JournalLockView() }
+                Tab(loc(.home), systemImage: "house.fill", value: 0) {
+                    HomeView(showMood: $showMood, tab: $tab)
                 }
-                .tag(2)
-                .tabItem { Label(loc(.journal), systemImage: "book.closed.fill") }
-                ProfileView(tab: $tab).tag(3).tabItem { Label(loc(.profile), systemImage: "person.crop.circle.fill") }
+                Tab(loc(.meditate), systemImage: "wind", value: 1) {
+                    MeditationView()
+                }
+                Tab(loc(.journal), systemImage: "book.closed.fill", value: 2) {
+                    journalTab
+                }
+                Tab(loc(.profile), systemImage: "person.crop.circle.fill", value: 3) {
+                    ProfileView(tab: $tab)
+                }
             }
             .onAppear { journalLock.evaluateInitialLock() }
             // SINGLE tab-change handler: persistence + one-shot journal lock prompt.
-            .onChange(of: tab) { newTab in
+            .onChange(of: tab) { _, newTab in
                 UserDefaults.standard.set(newTab, forKey: "kpd.lastTab")
                 // Arriving at a locked Journal triggers at most one authentication
                 // prompt (re-entrancy-guarded inside JournalLockManager).
@@ -447,28 +453,39 @@ struct MainShellView: View {
         }
     }
 
+    /// The Journal carries the privacy lock, so it is defined once and reused by
+    /// the phone tab bar and the iPad detail pane rather than duplicated.
+    private var journalTab: some View {
+        ZStack {
+            JournalView()
+            if !journalLock.isUnlocked { JournalLockView() }
+        }
+        .onAppear { journalLock.evaluateInitialLock() }
+    }
+
     // iPad: real split view — sidebar navigation, detail content. iPhone keeps TabView.
     private var iPadSidebar: some View {
         NavigationSplitView {
             List {
-                Section("Practice") {
+                Section(loc(.practice)) {
                     sidebarButton(loc(.home), icon: "house.fill", index: 0)
                     sidebarButton(loc(.meditate), icon: "wind", index: 1)
                     sidebarButton(loc(.journal), icon: "book.closed.fill", index: 2)
                     sidebarButton(loc(.profile), icon: "person.crop.circle.fill", index: 3)
                 }
-                Section("Explore") {
+                Section(loc(.explore)) {
                     NavigationLink { MoodCoverHost() } label: { Label(loc(.moodCheck), systemImage: "heart.text.square.fill") }
                     NavigationLink { DailyVerseView() } label: { Label(loc(.dailyVerse), systemImage: "book.fill") }
                     NavigationLink { AmbientSoundsView() } label: { Label(loc(.sounds), systemImage: "speaker.wave.2.fill") }
                     NavigationLink { KrishnaGuideView() } label: { Label(loc(.krishnaGuide), systemImage: "sparkles") }
                     NavigationLink { LearnView() } label: { Label(loc(.learnGrow), systemImage: "graduationcap.fill") }
-                    NavigationLink { CommunityView() } label: { Label(loc(.community), systemImage: "person.2.fill") }
-                    NavigationLink { JapaMalaView() } label: { Label("Japa Mala · Prayer Counter", systemImage: "circle.grid.cross") }
-                    NavigationLink { GitaLibraryView() } label: { Label("Gita Library", systemImage: "books.vertical.fill") }
-                    NavigationLink { GratitudeJarView() } label: { Label("Gratitude", systemImage: "hands.and.sparkles.fill") }
+                    NavigationLink { ReflectionsView() } label: { Label(loc(.reflections), systemImage: "quote.bubble.fill") }
+                    NavigationLink { JapaMalaView() } label: { Label(loc(.japaMala), systemImage: "circle.grid.cross") }
+                    NavigationLink { GitaLibraryView() } label: { Label(loc(.gitaLibrary), systemImage: "books.vertical.fill") }
+                    NavigationLink { GratitudeJarView() } label: { Label(loc(.gratitude), systemImage: "hands.and.sparkles.fill") }
+                    NavigationLink { WisdomJarView() } label: { Label(loc(.wisdomJar), systemImage: "archivebox.fill") }
                 }
-                Section("You") {
+                Section(loc(.yourSpace)) {
                     NavigationLink { ProgressView2() } label: { Label(loc(.myProgress), systemImage: "chart.line.uptrend.xyaxis") }
                     NavigationLink { BookmarksView() } label: { Label(loc(.savedVerses), systemImage: "bookmark.fill") }
                     NavigationLink { NotificationsView() } label: { Label(loc(.notifications), systemImage: "bell.fill") }
@@ -499,26 +516,25 @@ struct MainShellView: View {
         case 1: MeditationView()
         case 2:
             // Same privacy lock on iPad — one behavior on every device.
-            ZStack {
-                JournalView()
-                if !journalLock.isUnlocked { JournalLockView() }
-            }
-            .onAppear { journalLock.evaluateInitialLock() }
-            .onChange(of: tab) { newTab in
-                if newTab == 2 && !journalLock.isUnlocked { journalLock.authenticate() }
-            }
+            journalTab
+                .onChange(of: tab) { _, newTab in
+                    if newTab == 2 && !journalLock.isUnlocked { journalLock.authenticate() }
+                }
         default: ProfileView(tab: $tab)
         }
     }
 
-    private var isUITestRunner: Bool { NSClassFromString("XCTestCase") != nil }
+
+
 
     private func checkMilestone() {
         if let m = store.newMilestone() {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
                 withAnimation(.easeInOut(duration: 0.35)) { milestone = m }
                 SoundEffects.streak()
-                UINotificationFeedbackGenerator().notificationOccurred(.success)
+                // A milestone is an arrival, not an acknowledgement — give it the
+                // one haptic pattern that builds. It is used nowhere else.
+                Haptics.celebrate()
             }
         }
     }
@@ -612,19 +628,6 @@ struct MoodCoverHost: View {
     }
 }
 
-/// Root-level paywall presentation so it can appear over ANY fullScreenCover
-/// (mood picker, verse, sleep ritual) — a sheet on a covered view never shows.
-struct PaywallSheetHost: View {
-    @ObservedObject private var paywall = PaywallStore.shared
-    var body: some View {
-        Color.clear
-            .frame(width: 0, height: 0)
-            .sheet(isPresented: $paywall.showPaywall) {
-                NavigationStack { PaywallView() }
-                    .presentationDetents([.large])
-            }
-    }
-}
 
 // MARK: - Home (showcase: wallpaper, greeting, quote card, guidance, 6-tile grid)
 struct HomeView: View {
@@ -636,12 +639,13 @@ struct HomeView: View {
     @Environment(\.colorScheme) private var scheme
     @State private var showVerse = false
     @State private var showLearn = false
-    @State private var showCommunity = false
+    @State private var showReflections = false
     @State private var showSounds = false
     @State private var showGuide = false
     @State private var showMala = false
     @State private var showLibrary = false
     @State private var showGratitude = false
+    @State private var showJar = false
     @State private var showSleep = false
     @State private var breatheIn = false   // slow Ken Burns + glow rhythm
     /// Gentle return after 3+ days away — no guilt, no streak talk.
@@ -672,6 +676,9 @@ struct HomeView: View {
                 .onAppear {
                     if !isUITesting && !UIAccessibility.isReduceMotionEnabled { breatheIn = true }
                     weeklyInsight = weeklyInsightIfDue()
+                    // Load the mood glyphs during Home's idle moment so the picker's
+                    // first frame is layout only — this is what "instant" costs.
+                    MoodArt.warm()
                 }
 
                 ScrollView {
@@ -745,7 +752,10 @@ struct HomeView: View {
                         }
 
                         // THE CORE LOOP — how are you feeling? Everything else is secondary.
-                        Button { showMood = true } label: {
+                        Button {
+                            PerfProbe.mark("mood.present")
+                            showMood = true
+                        } label: {
                             HStack(spacing: 14) {
                                 Image(systemName: "heart.text.square.fill")
                                     .font(.system(size: 26))
@@ -774,6 +784,10 @@ struct HomeView: View {
                         }
                         .buttonStyle(SmoothPressStyle())
                         .accessibilityLabel("What weighs on your heart today? Open the mood picker")
+
+                        // THE SECOND DOOR — the Wisdom Jar. Mood = you tell the app;
+                        // the jar = you stop choosing and let a message find you.
+                        jarDoor
 
                         quoteCard
 
@@ -859,14 +873,36 @@ struct HomeView: View {
                         }
                         .buttonStyle(SmoothPressStyle())
 
-                        sixTileGrid
+                        practiceRow
+
+                        // The full directory, one tap away. Twelve tiles used to
+                        // duplicate this menu on Home and bury the two real doors.
+                        NavigationLink { MoreView() } label: {
+                            HStack(spacing: 8) {
+                                Image(systemName: "square.grid.2x2.fill")
+                                    .font(.system(size: 13, weight: .semibold))
+                                Text(lang.current == .hindi ? "सभी सुविधाएँ देखें" : "Explore all features")
+                                    .font(.system(size: 13, weight: .semibold))
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 11, weight: .semibold))
+                            }
+                            .foregroundColor(.adaptiveGold)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 12)
+                            .background(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .fill(Color.white.opacity(scheme == .dark ? 0.06 : 0.14)))
+                            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .stroke(Color.adaptiveGold.opacity(0.25), lineWidth: 1))
+                        }
+                        .buttonStyle(SmoothPressStyle())
                     }
                     .padding(20)
                 }
             }
             .navigationBarHidden(true)
             .navigationDestination(isPresented: $showLearn) { LearnView() }
-            .navigationDestination(isPresented: $showCommunity) { CommunityView() }
+            .navigationDestination(isPresented: $showReflections) { ReflectionsView() }
             .navigationDestination(isPresented: $showSounds) { AmbientSoundsView() }
             .navigationDestination(isPresented: $showGuide) { KrishnaGuideView() }
             .navigationDestination(isPresented: $showMala) { JapaMalaView() }
@@ -875,6 +911,7 @@ struct HomeView: View {
         }
         .fullScreenCover(isPresented: $showVerse) { DailyVerseCover() }
         .fullScreenCover(isPresented: $showSleep) { SleepRitualView() }
+        .fullScreenCover(isPresented: $showJar) { WisdomJarView() }
         .onReceive(deepLink.$pendingHomeNav) { route in
             guard let route else { return }
             withAnimation(.easeInOut(duration: 0.25)) {
@@ -964,7 +1001,7 @@ struct HomeView: View {
         let done = store.karmaDoneToday
         return Button {
             guard !done else { return }
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            Haptics.medium()
             withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) { store.completeKarma() }
         } label: {
             HStack(alignment: .top, spacing: 12) {
@@ -1010,62 +1047,94 @@ struct HomeView: View {
         .accessibilityHint(done ? "Already completed" : "Double-tap to mark as done")
     }
 
-    private var sixTileGrid: some View {
+    /// The Wisdom Jar door: gold-framed jar art + the invitation, built natively
+    /// so it scales on every iPhone rather than being a flat screenshot.
+    private var jarDoor: some View {
+        let isHi = lang.current == .hindi
+        return Button {
+            Haptics.tap()
+            showJar = true
+        } label: {
+            HStack(spacing: 14) {
+                Image(scheme == .dark ? "WisdomJarNight" : "WisdomJarWarm")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 74, height: 74)
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .stroke(Color(red: 0.94, green: 0.80, blue: 0.48).opacity(0.75), lineWidth: 1))
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(isHi ? "विस्डम जार" : "Wisdom Jar")
+                        .font(.custom("Georgia", size: 22).bold())
+                        .foregroundColor(Color(red: 0.98, green: 0.88, blue: 0.62))
+                    Text(isHi ? "आँखें बंद करो। 1 या 2 कार्ड चुनो।" : "Close your eyes. Pick 1 or 2.")
+                        .font(.system(size: 12.5))
+                        .foregroundColor(.white.opacity(0.88))
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.85)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundColor(Color(red: 0.98, green: 0.88, blue: 0.62))
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(LinearGradient(colors: [Color(red: 8/255, green: 22/255, blue: 42/255),
+                                              Color(red: 14/255, green: 16/255, blue: 30/255)],
+                                     startPoint: .topLeading, endPoint: .bottomTrailing)))
+            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .stroke(LinearGradient(colors: [Color(red: 0.99, green: 0.87, blue: 0.58),
+                                                Color(red: 0.83, green: 0.62, blue: 0.26)],
+                                       startPoint: .topLeading, endPoint: .bottomTrailing),
+                        lineWidth: 1.4))
+            .shadow(color: Color(red: 0.95, green: 0.75, blue: 0.35).opacity(scheme == .dark ? 0.22 : 0.14),
+                    radius: 14, y: 4)
+        }
+        .buttonStyle(SmoothPressStyle())
+        .accessibilityLabel(isHi ? "विस्डम जार। आँखें बंद करो, एक या दो कार्ड चुनो।"
+                                : "Wisdom Jar. Close your eyes. Pick one or two cards.")
+    }
+
+    /// Four practice doors, not twelve. Everything else already lives in the More
+    /// directory — the old grid duplicated that entire menu on Home and pushed the
+    /// two things that matter (mood, jar) underneath it.
+    private var practiceRow: some View {
         let tiles: [(String, String, Int)] = [
-            ("book.fill", loc(.dailyVerse), -2),
             ("wind", "Meditation", 1),
-            ("heart.text.square.fill", loc(.moodCheck), -1),
             ("book.closed.fill", loc(.journal), 2),
+            ("circle.grid.cross", lang.current == .hindi ? "जप माला" : "Japa Mala", 14),
             ("speaker.wave.2.fill", loc(.sounds), 12),
-            ("sparkles", loc(.krishnaGuide), 13),
-            ("graduationcap.fill", "Learn", 10),
-            ("person.2.fill", "Community", 11),
-            ("circle.grid.cross", LanguageManager.shared.current == .hindi ? "जप माला" : "Japa Mala · Prayer Counter", 14),
-            ("books.vertical.fill", "Gita Library", 15),
-            ("hands.and.sparkles.fill", "Gratitude", 16),
         ]
-        let cols = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
-        return LazyVGrid(columns: cols, spacing: 12) {
+        let cols = Array(repeating: GridItem(.flexible(), spacing: 10), count: 4)
+        return LazyVGrid(columns: cols, spacing: 10) {
             ForEach(tiles, id: \.1) { tile in
                 Button {
-                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    Haptics.tap()
                     switch tile.2 {
-                    case -2: showVerse = true
-                    case -1: showMood = true
                     case 1, 2: tab = tile.2
-                    case 10: showLearn = true
-                    case 11: showCommunity = true
                     case 12: showSounds = true
-                    case 13: showGuide = true
                     case 14: showMala = true
-                    case 15: showLibrary = true
-                    case 16: showGratitude = true
                     default: break
                     }
                 } label: {
-                    VStack(spacing: 10) {
-                        ZStack {
-                            Circle()
-                                .fill(Color.adaptiveGold.opacity(0.16))
-                                .frame(width: 62, height: 62)
-                            Image(systemName: tile.0)
-                                .font(.system(size: 30, weight: .medium))
-                                .foregroundColor(Color.adaptiveGold)
-                        }
+                    VStack(spacing: 8) {
+                        Image(systemName: tile.0)
+                            .font(.system(size: 20, weight: .medium))
+                            .foregroundColor(.adaptiveGold)
                         Text(tile.1)
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.system(size: 11, weight: .semibold))
                             .foregroundColor(.white)
                             .lineLimit(1)
-                            .minimumScaleFactor(0.75)
+                            .minimumScaleFactor(0.7)
                     }
                     .frame(maxWidth: .infinity)
-                    .frame(height: 128)
-                    .background(RoundedRectangle(cornerRadius: 20, style: .continuous)
-                        .fill(scheme == .dark
-                              ? AnyShapeStyle(.ultraThinMaterial)
-                              : AnyShapeStyle(Color(red: 12/255, green: 20/255, blue: 34/255).opacity(0.60))))
-                    .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
-                        .stroke(Color.adaptiveGold.opacity(0.28), lineWidth: 1))
+                    .frame(height: 86)
+                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(Color(red: 12/255, green: 20/255, blue: 34/255).opacity(scheme == .dark ? 0.62 : 0.52)))
+                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .stroke(Color.adaptiveGold.opacity(0.24), lineWidth: 1))
                 }
                 .buttonStyle(SmoothPressStyle())
                 .accessibilityLabel(tile.1)

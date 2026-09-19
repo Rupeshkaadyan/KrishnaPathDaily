@@ -90,7 +90,7 @@ struct BreathLotus: View {
                 .animation(.easeInOut(duration: 0.6), value: phase)
         }
         .task(id: isRunning) { await runBreathCycle() }
-        .onChange(of: isRunning) { running in
+        .onChange(of: isRunning) { _, running in
             guard !running else { return }
             currentCycle?.cancel() // stop mid-phase immediately
             withAnimation(.easeInOut(duration: 1.2)) { openness = 0.15 }

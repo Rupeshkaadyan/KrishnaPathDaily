@@ -1,80 +1,153 @@
 # Krishna Path Daily — Roadmap
 
-**Status legend:** ☐ todo · 🔄 in progress · ✅ done
+**Status legend:** ☐ todo · 🔄 partial · ✅ done · ✖ dropped
+
+Facts live in `RELEASE_FACTS.md`, which is derived from the shipped code. Anything
+here that contradicts it is a bug in this file.
 
 ---
 
-## v1 — Core product (current)
-
-**Goal: complete daily loop + first revenue. Ship in stages.**
+## v1 — Core product ✅ shipped
 
 | # | Item | Status | Notes |
 |---|------|--------|-------|
-| 1 | Expand verses to **8+ real Gita verses per mood** (80+ total, zero repeats) | ✅ | Authentic shlokas only — Sanskrit + Hindi bhavarth + English + real chapter/verse refs |
-| 2 | **Free daily-verse widget** (WidgetKit, small + medium + large) | ✅ | Basic widget free for everyone; premium themes/sizes paid (DECIDED) |
-| 3 | **Onboarding** — notification permission moment + daily reminder toggle | ✅ | Ties to Settings reminder toggle |
-| 4 | **Paywall + StoreKit 2** | ✅ | Free forever: verses. Paid: ambient soundscapes, saved-reflection history. $4.99/mo · $29.99/yr · lifetime (~$49.99 / ₹2,499). INR pricing: ₹99/mo · ₹499/yr |
-| 5 | **Ambient audio** — calm loops (AVFoundation) | ✅ | ambient loops + verse narration (deep voice) shipped in v3 |
-| 6 | Accessibility pass (Dynamic Type, VoiceOver) | ✅ | Before TestFlight |
+| 1 | 80+ real Gita verses across 12 mood pools, zero repeats | ✅ | Sanskrit + Hindi + English, real chapter/verse refs |
+| 2 | Free daily-verse widget (WidgetKit) | ✅ | Small / medium / large + Lock Screen accessory styles |
+| 3 | Onboarding with a notification-permission moment | ✅ | Ties to the Settings reminder toggle |
+| 4 | Paywall + StoreKit 2 | ✅ | Free forever: scripture, moods, journal, library. Paid: ambience, narration, history |
+| 5 | Ambient audio + verse narration | ✅ | Re-authored in v4 — see the audio section below |
+| 6 | Accessibility pass (Dynamic Type, VoiceOver, Reduce Motion) | ✅ | Ongoing; revisited each wave |
 
-**Dropped from v1 (decided):**
-- Krishna AI chat — API cost per query, no backend in v1. Revisit after launch (v2).
-- Journal — SHIPPED (v1): entries, mood tags, undo-delete, export.
-- iCloud sync — after launch.
-
-**Ship order:** verses → widget → onboarding/reminder → paywall → audio → accessibility. Stage by stage, not all at once.
+**Dropped from v1 (decided):** Krishna AI chat as a hosted feature — per-query API
+cost with no backend in v1. Partially addressed on-device in v4 (see below).
 
 ---
 
-## v2 — Depth + retention (after launch)
+## v2 — Depth + retention
 
-| # | Item | Notes |
-|---|------|-------|
-| 1 | Journal — save reflections + mood history | SwiftData |
-| 2 | Full 700 verses, all mood-tagged | 64 → 700 |
-| 3 | Chanting / narration audio | Hardest AVFoundation piece: 2 independent layers, separate volumes |
-| 4 | Hindi UI localization | Full app in Hindi |
-| 5 | Paid widget themes | Unlock premium designs |
-| 6 | Krishna AI chat | Paid, usage-limited, backend required |
-| 7 | iCloud sync (optional, opt-in) | CloudKit — journal only |
+| # | Item | Status | Notes |
+|---|------|--------|-------|
+| 1 | Journal — reflections + mood history | ✅ | Shipped, with a coalesced writer and complete file protection |
+| 2 | Full Gita library | ✅ | 701 verses, 18 chapters |
+| 3 | Narration audio | ✅ | `NarrationEngine`, Pro-gated, prefers installed premium voices |
+| 4 | Hindi UI localisation | 🔄 | ~70 keys translated (navigation, verse screens, sounds, settings, rituals). Body copy in secondary screens is still English-only |
+| 5 | Paid widget themes | ☐ | Themes exist in code; not yet gated as a Pro unlock |
+| 6 | Krishna AI chat | ✖ | Deliberately not a hosted chat. The Guide is verse-grounded and on-device |
+| 7 | iCloud sync (opt-in) | ☐ | CloudKit, journal only. Needs an app group + CloudKit container |
 
 ---
 
 ## v3 — Reach + growth
 
-| # | Item | Notes |
-|---|------|-------|
-| 1 | Android version | Kotlin/Compose, same design |
-| 2 | Apple Watch app + complication | Verse on the wrist |
-| 3 | iPad layout + macOS (Catalyst) | |
-| 4 | Streaks + mood insights | "You felt anxious 12 days this month" patterns |
-| 5 | Share cards | Beautiful verse images for WhatsApp/Instagram — every share = free marketing |
-| 6 | Meditation timer with ambient sound | |
+| # | Item | Status | Notes |
+|---|------|--------|-------|
+| 1 | Android version | ☐ | Kotlin/Compose, same design language |
+| 2 | Apple Watch app + complication | ✅ | watchOS target ships |
+| 3 | iPad layout | ✅ | `NavigationSplitView` sidebar; phone keeps the tab bar |
+| 4 | Streaks + mood insights | ✅ | Milestones, weekly report, monthly insight, Sankalpa |
+| 5 | Share cards | ✅ | `VerseShareCard` + wallpaper maker |
+| 6 | Meditation timer with ambient sound | ✅ | Krishna Breathing, 3–30 min, Live Activity on the Lock Screen |
 
 ---
 
-## Launch checklist (before App Store)
+## v4 — Sound & Polish (this wave)
 
-- ☐ Translation wording is our own / public domain — NOT Prabhupada "As It Is" or other copyrighted commentary
-- ☐ No verse repeats across the 8 moods
-- ☐ Free-vs-paid split locked (verses + widget basic free; sound/audio/history paid)
-- ☐ WidgetKit verse-of-day widget (small + medium)
-- ☐ Paywall + StoreKit 2 subscription flow
-- ☐ Notification-permission moment in onboarding
-- ☐ Dynamic Type + VoiceOver labels
-- ☐ Privacy policy (fully on-device, no networking in v1)
-- ☐ Apple Developer account ($99/yr)
-- ☐ Re-verify App Store name "Krishna Path Daily" is free
-- ☐ 5–10 TestFlight testers lined up
-- ☐ Position: "Calm/Headspace for the Gita" — NOT another Gita reading app
-- ☐ Never paywall scripture — the category punishes it; paywall the wellness layer
+The trigger was a straightforward complaint: the sound felt cheap. Investigating it
+turned up three features that had been **silently dead since they shipped**, plus a
+library that measured badly.
+
+### Correctness first
+
+| # | Item | Status | Notes |
+|---|------|--------|-------|
+| 1 | Fix the `Audio/` folder-reference lookup in `SoundEffects` | ✅ | 11 call sites — every tap, mood select, save and milestone — had never made a sound. `guard … else { return }` swallowed it |
+| 2 | Fix the same bug in `startMoodBed` | ✅ | All 12 mood beds were mute |
+| 3 | Fix the mood-bed mapping | ✅ | Only 8 of 12 moods were mapped; Lonely, Hopeful, Overwhelmed and Excited silently played the Peaceful bed |
+| 4 | Observers for `kpd.resumeAmbient` | ✅ | Narration posted it, nothing listened, so ambient never resumed |
+| 5 | Replace the completion "chime" | ✅ | It played a 30-second ambience *loop* as a one-shot and was deallocated mid-phrase |
+| 6 | Regression tests | ✅ | `AudioAssetTests` asserts every declared asset resolves — this failure now breaks the build |
+
+### The library, re-authored
+
+| # | Item | Status | Notes |
+|---|------|--------|-------|
+| 7 | Reproducible generator | ✅ | `Tools/Audio/generate_audio.py` authors all 57 assets from mathematical primitives — licence-clean by construction |
+| 8 | Real mastering | ✅ | Stereo 48 kHz everywhere; −20/−26 LUFS for loops, −3 dBTP for effects, −1.5 dBTP ceiling |
+| 9 | Genuinely seamless loops | ✅ | Equal-power crossfade of the post-loop material over the head; duration asserted exactly |
+| 10 | More sounds | ✅ | 19 ambiences, 12 beds, 26 effects (was 8 mono mp3s + 14 beds-worth of mixed files) |
+| 11 | CI gate | ✅ | `Tools/check_audio.sh` — levels, asset presence, and the bundle contract |
+
+**Before:** mono throughout, 7.5–45 kbps, loudness spanning −8.4 to −48.5 LUFS.
+**After:** stereo 48 kHz, 112–128 kbps, a 7.5 dB spread with every effect peak-matched.
+
+### Polish
+
+| # | Item | Status | Notes |
+|---|------|--------|-------|
+| 12 | Crossfades everywhere | ✅ | Switching sounds no longer clicks; pause and stop fade |
+| 13 | Sleep timer | ✅ | 8-second fade-out, so falling asleep to it is possible |
+| 14 | Lock Screen / Control Center audio | ✅ | Now Playing info + remote play/pause/stop |
+| 15 | Core Haptics vocabulary | ✅ | 9 named feels replacing ~70 flat `.light` taps; graceful fallback |
+| 16 | Effects volume + haptics toggles | ✅ | Two new Settings controls |
+| 17 | iOS 18 deployment target | ✅ | Was 16.1 while building against the iOS 27 SDK |
+| 18 | Modern `Tab` API | ✅ | Replaces `.tabItem`; one description per destination |
+| 19 | Localised iPad sidebar | ✅ | Section headers and three rows were hardcoded English |
+| 20 | Widget Tinted / Clear modes | ✅ | iOS 18 rendering modes were unhandled — widgets looked broken in them |
+| 21 | Control Center controls | ✅ | Breathe and Today's Verse, iOS 18 |
+| 22 | Apple Health (save-only) | ✅ | Completing a practice writes Mindful Minutes; nothing is read back |
+| 23 | Zero build warnings | ✅ | Including 13 `onChange` deprecations |
+
+### Honesty
+
+| # | Item | Status | Notes |
+|---|------|--------|-------|
+| 24 | Replace "Satsang Community" | ✅ | It was three posts attributed to invented people with no backend — fabricated social proof and a review risk. Now `ReflectionsView`, built only from the user's own journal, gratitude and saved verses |
+| 25 | Remove `NSSpeechRecognitionUsageDescription: Not used.` | ✅ | A review smell for a permission the app never uses |
+| 26 | Correct overstated docs | ✅ | "Guided meditations shipped" and "Hindi full UI" were both untrue |
 
 ---
 
-## Design decisions locked (do not change without Rupesh)
+## Next
 
-- Palette: cream `#F7F4EE` · charcoal `#2C2825` · taupe `#8C827A` · gold `#C5A059`
-- Light mode forced, Georgia serif headings, SF Pro body
-- Mood grid 4×2, SF Symbol icons, Hindi + English labels
-- Verse screen: parchment background, glowing cream card, lotus divider
-- NO ads — ever. Ads break the calm.
+| # | Item | Why it matters |
+|---|------|----------------|
+| 1 | Finish Hindi | The single biggest untapped win for this app's actual market. Needs a `Localizable.xcstrings` migration and translation of all body copy |
+| 2 | Artwork for the new sounds | Singing Bowls, Veena and Himalayan Wind currently borrow existing artwork |
+| 3 | Swift Charts | Progress and insights still use hand-rolled bars |
+| 4 | TipKit | Replace the bespoke `coachMoodTipSeen` flag with real, discoverable tips |
+| 5 | On-device semantic verse search | `NaturalLanguage` over the 701-verse library so "how I feel" finds fitting verses — no backend, no API cost |
+| 6 | App group + iCloud sync | Also unlocks a shared channel between app and widget |
+| 7 | App Store submission | Needs the HealthKit capability enabled on the App ID to match the entitlement |
+
+---
+
+## Design decisions
+
+**Palette** (adaptive — these are the light-mode values; dark mode is a separate
+warm-navy set in `Theme.swift`):
+
+| Token | Light | Dark |
+|---|---|---|
+| Background | `#F2ECDD` deep cream | `#101218` |
+| Card | `#FAF4E6` warm parchment | `#1E2028` |
+| Text | warm charcoal | `#EBE5D7` |
+| Secondary | `#6B6154` | `#A8A094` |
+| Gold | `#9E7329` (AA on cream) | `#E0B86E` |
+| Hairline | warm tint @ 55% | white @ 10% |
+
+**Theme:** Auto (follow the system) / Day / Night, chosen by the user. Earlier
+revisions forced light mode; that decision is superseded.
+
+**Type:** Georgia serif for headings and verse; SF Pro for body.
+
+**Audio:** every asset is authored by `Tools/Audio/generate_audio.py` to one
+standard. Never hand-place an audio file in `Resources/Audio` — add it to the
+catalogue in the script so it gets mastered and covered by the gate.
+
+**Navigation:** the More menu is the single directory. Anything not on a tab must
+be reachable from there.
+
+**Non-negotiables:**
+- Never paywall scripture. The wellness layer is the product.
+- No ads, ever. They break the calm.
+- No networking in the core app. Privacy claims must stay literally true.

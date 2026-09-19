@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  Apple Health, save-only.
+
+	  The app writes completed meditation, breathing, japa and morning-diya
+	  sessions as Mindful Sessions so the practice appears alongside the rest of
+	  the user's wellbeing. It never reads anything back out of Health — the
+	  weekly total shown in the app is computed from the app's own records — which
+	  keeps the "all of this stays on your device" promise literally true.
+
+	  This entitlement requires the HealthKit capability to be enabled on the App
+	  ID and present in the provisioning profile. If codesigning starts failing,
+	  this file is the cause.
+	-->
+	<key>com.apple.developer.healthkit</key>
+	<true/>
+</dict>
+</plist>

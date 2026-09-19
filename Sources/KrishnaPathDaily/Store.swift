@@ -139,12 +139,59 @@ final class PaywallStore: ObservableObject {
     }
 }
 
+// MARK: - Paywall overlay (presentation-safe)
+// The paywall is shown as a layer INSIDE whatever screen asked for it, never as
+// a nested sheet: a sheet presented from within a fullScreenCover gets dropped by
+// UIKit (dead speaker button) and, once dismissed, can tear down the cover with
+// it (losing the verse you were reading). A layer has none of those failure modes.
+struct PaywallOverlay: View {
+    @ObservedObject private var paywall = PaywallStore.shared
+
+    var body: some View {
+        if paywall.showPaywall {
+            ZStack(alignment: .bottom) {
+                Color.black.opacity(0.5)
+                    .ignoresSafeArea()
+                    .onTapGesture {
+                        withAnimation(.easeOut(duration: 0.25)) { paywall.showPaywall = false }
+                    }
+                    // Deliberately not "Close …": the sheet's own Close button is
+                    // labelled "Close", and two matching labels made automated
+                    // taps ambiguous.
+                    .accessibilityLabel("Dismiss upgrade sheet")
+                    .accessibilityAddTraits(.isButton)
+
+                NavigationStack {
+                    PaywallView(onClose: {
+                        withAnimation(.easeOut(duration: 0.25)) { paywall.showPaywall = false }
+                    })
+                }
+                    .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous)
+                        .stroke(Color.adaptiveGold.opacity(0.3), lineWidth: 1))
+                    .padding(.top, 46)
+                    .padding(.bottom, 10)
+                    .ignoresSafeArea(edges: .bottom)
+            }
+            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .zIndex(40)
+        }
+    }
+}
+
 // MARK: - Paywall screen (calm, gold, honest — scripture stays free)
 struct PaywallView: View {
+    /// Supplied when the paywall is shown as a layer instead of a presentation:
+    /// `dismiss()` there would tear down the screen underneath it.
+    var onClose: (() -> Void)? = nil
     @ObservedObject private var store = PaywallStore.shared
     @Environment(\.dismiss) private var dismiss
     @State private var purchasing = false
     @State private var message: String?
+
+    private func close() {
+        if let onClose { onClose() } else { dismiss() }
+    }
 
     var body: some View {
         ScrollView {
@@ -192,7 +239,7 @@ struct PaywallView: View {
                         Text(loc(.proOwned))
                             .font(.system(size: 16, weight: .semibold))
                             .foregroundColor(.adaptiveGold)
-                        Button { dismiss() } label: {
+                        Button { close() } label: {
                             Text(loc(.close))
                                 .font(.system(size: 15, weight: .semibold))
                                 .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
@@ -252,7 +299,7 @@ struct PaywallView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
-                Button { dismiss() } label: {
+                Button { close() } label: {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 20))
                         .foregroundColor(.adaptiveSecondary)
@@ -288,7 +335,7 @@ struct PaywallView: View {
                 try? await store.purchase(product)
                 purchasing = false
                 if store.isPro {
-                    UINotificationFeedbackGenerator().notificationOccurred(.success)
+                    Haptics.success()
                     message = loc(.proOwned)
                 }
             }

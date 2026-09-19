@@ -2,7 +2,7 @@ name: KrishnaPathDaily
 options:
   bundleIdPrefix: com.krishnapathensemble
   deploymentTarget:
-    iOS: "16.1"
+    iOS: "18.0"
     watchOS: "9.0"
   xcodeVersion: "15.0"
 
@@ -46,10 +46,14 @@ targets:
           - UIApplicationShortcutItemType: com.krishnapathensemble.krishnapathdaily.breathe
             UIApplicationShortcutItemTitle: Breathe
             UIApplicationShortcutItemIconSymbolName: wind
-        NSSpeechRecognitionUsageDescription: Not used.
         NSMotionUsageDescription: Motion is used for a gentle parallax effect on wallpapers.
         NSPhotoLibraryAddUsageDescription: Krishna Path Daily saves your verse wallpapers to Photos (add-only).
         NSFaceIDUsageDescription: Face ID protects your private journal.
+        # Apple Health, save-only: completed practices are written as Mindful
+        # Minutes. Nothing is ever read back out of Health. These strings are
+        # inert unless HEALTHKIT_ENABLED is on — see HEALTHKIT.md.
+        NSHealthShareUsageDescription: Krishna Path Daily saves your completed meditation, breathing, japa and morning-diya sessions to Apple Health as Mindful Minutes. It never reads anything back.
+        NSHealthUpdateUsageDescription: Krishna Path Daily saves your completed meditation, breathing, japa and morning-diya sessions to Apple Health as Mindful Minutes, so your practice counts toward your daily mindfulness.
         UILaunchScreen:
           UIColorName: CreamWarm
           UIImageName: LaunchLogo
@@ -61,6 +65,20 @@ targets:
               CFBundleIconFiles: [AppIconNight]
           CFBundlePrimaryIcon:
             CFBundleIconName: AppIcon
+    # ---------------------------------------------------------------------
+    # Apple Health is OPT-IN. Do not turn these on until the HealthKit
+    # capability exists on the App ID and in the provisioning profile, or
+    # every build — simulator included — fails to sign.
+    #
+    # To enable, after doing the portal steps in HEALTHKIT.md, uncomment
+    # both lines below and re-run `xcodegen generate`:
+    #
+    #   CODE_SIGN_ENTITLEMENTS: Support/KrishnaPathDaily.entitlements
+    #   SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) HEALTHKIT_ENABLED
+    #
+    # With them off, HealthKitManager is a no-op stub and the app builds and
+    # signs anywhere, for any team, with no capability configured at all.
+    # ---------------------------------------------------------------------
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.krishnapathensemble.krishnapathendaily

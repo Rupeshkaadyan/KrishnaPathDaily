@@ -221,7 +221,14 @@ struct SleepRitualView: View {
     @ObservedObject private var lang = LanguageManager.shared
     @ObservedObject private var theme = ThemeManager.shared
     @ObservedObject private var audio = AudioEngine.shared
+    /// True once the rain has been started from this ritual. The controls then
+    /// live HERE, so pausing never means hunting for another screen.
+    @State private var rainStarted = false
     private var isHi: Bool { lang.current == .hindi }
+
+    private var rainSound: AmbientSound? { AmbientSound.all.first { $0.id == "rain" } }
+    private var rainIsLoaded: Bool { audio.current?.id == "rain" }
+    private var rainIsPlaying: Bool { rainIsLoaded && audio.isPlaying }
 
     private var nightVerse: GitaLibraryVerse {
         GitaLibrary.verse(chapter: 6, verse: 35) ?? gitaLibrary[0]
@@ -263,26 +270,88 @@ struct SleepRitualView: View {
                     .font(.system(size: 11, weight: .medium))
                     .foregroundColor(VerseShareCard.paleGold)
 
-                Spacer()
+                Spacer();                if rainStarted {
+                    // Live controls: the night calm is pausable right here.
+                    VStack(spacing: 10) {
+                        HStack(spacing: 14) {
+                            Button {
+                                Haptics.tap()
+                                if rainIsPlaying {
+                                    audio.pause()
+                                } else if rainIsLoaded {
+                                    audio.resume()
+                                } else if let rain = rainSound {
+                                    audio.play(rain)
+                                }
+                            } label: {
+                                Image(systemName: rainIsPlaying ? "pause.fill" : "play.fill")
+                                    .font(.system(size: 18, weight: .bold))
+                                    .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                                    .frame(width: 54, height: 54)
+                                    .background(Circle().fill(VerseShareCard.gold))
+                                    .shadow(color: VerseShareCard.gold.opacity(0.4), radius: 10, y: 4)
+                            }
+                            .buttonStyle(SmoothPressStyle())
+                            .accessibilityLabel(rainIsPlaying
+                                ? (isHi ? "वर्षा की ध्वनि रोकें" : "Pause the rain")
+                                : (isHi ? "वर्षा की ध्वनि चालू करें" : "Play the rain"))
 
-                Button {
-                    // Night theme + rain + gentle end
-                    theme.mode = .dark
-                    if let rain = AmbientSound.all.first(where: { $0.id == "rain" }) {
-                        audio.play(rain)
-                    }
-                    UINotificationFeedbackGenerator().notificationOccurred(.success)
-                    dismiss()
-                } label: {
-                    Text(isHi ? "वर्षा + रात्रि थीम चालू करें" : "Play rain + night theme")
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 50)
-                        .background(Capsule().fill(VerseShareCard.gold))
+                            Button {
+                                Haptics.tap()
+                                audio.stop()
+                                rainStarted = false
+                            } label: {
+                                Image(systemName: "xmark")
+                                    .font(.system(size: 16, weight: .semibold))
+                                    .foregroundColor(.white)
+                                    .frame(width: 46, height: 46)
+                                    .background(Circle().fill(Color.white.opacity(0.16)))
+                            }
+                            .buttonStyle(SmoothPressStyle())
+                            .accessibilityLabel(isHi ? "ध्वनि बंद करें" : "Stop the sound")
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(isHi ? "वर्षा" : "Rain")
+                                    .font(.system(size: 14, weight: .semibold))
+                                    .foregroundColor(.white)
+                                Text(rainIsPlaying
+                                     ? (isHi ? "चल रही है · रोक सकते हैं" : "Playing · pause anytime")
+                                     : (isHi ? "रुकी हुई है" : "Paused"))
+                                    .font(.system(size: 11))
+                                    .foregroundColor(.white.opacity(0.75))
+                            }
+                            Spacer(minLength: 0)
+                        }
                         .padding(.horizontal, 30)
+
+                        Text(isHi
+                             ? "यह बंद करने पर भी चलती रहेगी — किसी भी स्क्रीन पर नीचे दिखने वाले पिल से रोक सकते हैं।"
+                             : "It keeps playing if you close this — pause it from the pill at the bottom of any screen.")
+                            .font(.system(size: 10.5))
+                            .foregroundColor(.white.opacity(0.6))
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 34)
+                    }
+                } else {
+                    Button {
+                        // Night theme + rain, then hand the controls over to the user.
+                        theme.mode = .dark
+                        if let rain = rainSound { audio.play(rain) }
+                        Haptics.success()
+                        withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) {
+                            rainStarted = true
+                        }
+                    } label: {
+                        Text(isHi ? "वर्षा + रात्रि थीम चालू करें" : "Play rain + night theme")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 50)
+                            .background(Capsule().fill(VerseShareCard.gold))
+                            .padding(.horizontal, 30)
+                    }
+                    .buttonStyle(SmoothPressStyle())
                 }
-                .buttonStyle(SmoothPressStyle())
 
                 Button { dismiss() } label: {
                     Text(isHi ? "बंद करें" : "Not now")
@@ -292,5 +361,8 @@ struct SleepRitualView: View {
                 }
             }
         }
+        // Re-opening the ritual while the night rain is already running shows the
+        // controls immediately instead of offering to start it a second time.
+        .onAppear { if rainIsLoaded { rainStarted = true } }
     }
 }

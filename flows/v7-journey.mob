@@ -12,13 +12,14 @@ tap ~"Not now"
 
 assert_exists ~"Today's Guidance" timeout:8000
 
-swipe up
+tap ~"More menu"
 tap ~"Gita Library"
 assert_exists ~"Eighteen Chapters" timeout:8000
 tap ~"Arjuna's Dilemma"
 assert_exists ~"Ch. 1" timeout:8000
-tap ~"Gita Library"
+tap ~"Back"
 assert_exists ~"Eighteen Chapters" timeout:6000
+tap ~"Back"
 tap ~"Back"
 assert_exists ~"Today's Guidance" timeout:6000
 tap ~"Profile"

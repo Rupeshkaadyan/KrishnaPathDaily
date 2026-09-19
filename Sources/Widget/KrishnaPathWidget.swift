@@ -49,6 +49,16 @@ struct WidgetTheme {
                           gold: Color(red: 0.62, green: 0.45, blue: 0.16),
                           isDark: false)
     }
+
+    /// iOS 18 lets people set the Home Screen to Tinted or Clear, where the system
+    /// applies its own tint on top of the widget. Painting the parchment gradient
+    /// underneath that produces mud, so in those modes the widget drops to
+    /// hierarchical system colours and hands the background back to the system.
+    static func monochrome(_ scheme: ColorScheme) -> WidgetTheme {
+        WidgetTheme(bgTop: .clear, bgBottom: .clear,
+                    text: .primary, secondary: .secondary, gold: .primary,
+                    isDark: scheme == .dark)
+    }
 }
 
 // Tiny drawn lotus (self-contained — no asset dependency)
@@ -75,14 +85,21 @@ struct MiniLotus: Shape {
 struct VerseEntryView: View {
     @Environment(\.widgetFamily) private var family
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.widgetRenderingMode) private var renderingMode
     let entry: VerseEntry
 
     private var v: GitaVerse { entry.verse }
-    private var t: WidgetTheme { WidgetTheme.theme(scheme) }
+
+    /// Full colour is the default Home Screen look. Tinted and Clear modes are
+    /// the system's, and the widget follows them instead of fighting them.
+    private var isFullColor: Bool { renderingMode == .fullColor }
+    private var t: WidgetTheme {
+        isFullColor ? WidgetTheme.theme(scheme) : WidgetTheme.monochrome(scheme)
+    }
 
     var body: some View {
         content
-            .widgetBackground(t)
+            .widgetBackground(t, fullColor: isFullColor)
             .widgetURL(URL(string: "kpd://verse"))
     }
 
@@ -238,14 +255,18 @@ struct VerseEntryView: View {
 }
 
 extension View {
-    // iOS 17 containerBackground; iOS 16 plain gradient. Themes mirror the app.
+    /// The widget's own background, which mirrors the app's parchment/night palette.
+    /// In Tinted and Clear modes the system supplies the background, so we hand it
+    /// over rather than layering a gradient under a tint.
     @ViewBuilder
-    func widgetBackground(_ t: WidgetTheme) -> some View {
-        let grad = LinearGradient(colors: [t.bgTop, t.bgBottom], startPoint: .top, endPoint: .bottom)
-        if #available(iOSApplicationExtension 17.0, *) {
-            containerBackground(for: .widget) { grad }
+    func widgetBackground(_ t: WidgetTheme, fullColor: Bool = true) -> some View {
+        if fullColor {
+            containerBackground(for: .widget) {
+                LinearGradient(colors: [t.bgTop, t.bgBottom],
+                               startPoint: .top, endPoint: .bottom)
+            }
         } else {
-            background(grad)
+            containerBackground(for: .widget) { Color.clear }
         }
     }
 }
@@ -269,5 +290,11 @@ struct KrishnaPathWidgets: WidgetBundle {
         #if canImport(ActivityKit)
         MeditationLiveActivity()
         #endif
+        // Control Center (iOS 18): reaching a breath or today's verse without
+        // unlocking the phone or hunting for the app icon.
+        if #available(iOS 18.0, *) {
+            KrishnaBreathingControl()
+            DailyVerseControl()
+        }
     }
 }

@@ -177,8 +177,11 @@ struct DiyaRitualView: View {
     private func lightDiya() {
         guard !lit else { return }
         lit = true
-        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+        // Lighting a lamp gets the bell feel, matching the bell it plays.
+        Haptics.bell()
         SoundEffects.templeBell()
+        // The morning ritual is a mindful moment too — short, but real.
+        HealthKitManager.shared.logMoment(seconds: 60)
         store.completeDiyaRitual(lit: true)
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) { advance() }
     }
@@ -275,7 +278,7 @@ struct DiyaFlame: View {
                 .accessibilityHidden(true)
         }
         .onAppear { startFlickerIfNeeded() }
-        .onChange(of: lit) { _ in startFlickerIfNeeded() }
+        .onChange(of: lit) { startFlickerIfNeeded() }
     }
 
     private func startFlickerIfNeeded() {

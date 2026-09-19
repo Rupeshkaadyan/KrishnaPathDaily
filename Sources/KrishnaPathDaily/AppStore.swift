@@ -8,7 +8,7 @@ struct UserProfile: Codable, Equatable {
         case freezesAvailable, lastFreezeGrantDay, lastMilestone, moodPicks
         case collections, lastKarmaDoneDay, textScale, moodLogByDay, meditationsByDay
         case malaBeadsToday, malaLastCountDay, malaRoundsLifetime, malaRoundsByDay, gratitudeEntries
-        case soundEffectsEnabled, visitedChapters, journalLockEnabled
+        case soundEffectsEnabled, soundEffectVolume, hapticsEnabled, visitedChapters, journalLockEnabled
         case coachMoodTipSeen
         case diyaLitDay, diyaLitDaysTotal, diyaRitualDoneDay
     }
@@ -20,7 +20,9 @@ struct UserProfile: Codable, Equatable {
          moodLogByDay: [String: [String]] = [:], meditationsByDay: [String: Int] = [:],
          malaBeadsToday: Int = 0, malaLastCountDay: String = "", malaRoundsLifetime: Int = 0,
          malaRoundsByDay: [String: Int] = [:], gratitudeEntries: [GratitudeEntry] = [],
-         soundEffectsEnabled: Bool = true, visitedChapters: [Int] = [],
+         soundEffectsEnabled: Bool = true, soundEffectVolume: Double = 0.85,
+         hapticsEnabled: Bool = true,
+         visitedChapters: [Int] = [],
          journalLockEnabled: Bool = false,
          coachMoodTipSeen: Bool = false,
          diyaLitDay: String = "", diyaLitDaysTotal: Int = 0, diyaRitualDoneDay: String = "") {
@@ -38,6 +40,8 @@ struct UserProfile: Codable, Equatable {
         self.malaRoundsByDay = malaRoundsByDay
         self.gratitudeEntries = gratitudeEntries
         self.soundEffectsEnabled = soundEffectsEnabled
+        self.soundEffectVolume = soundEffectVolume
+        self.hapticsEnabled = hapticsEnabled
         self.journalLockEnabled = journalLockEnabled
         self.visitedChapters = visitedChapters
         self.coachMoodTipSeen = coachMoodTipSeen
@@ -69,6 +73,8 @@ struct UserProfile: Codable, Equatable {
         malaRoundsByDay = try c.decodeIfPresent([String: Int].self, forKey: .malaRoundsByDay) ?? [:]
         gratitudeEntries = try c.decodeIfPresent([GratitudeEntry].self, forKey: .gratitudeEntries) ?? []
         soundEffectsEnabled = try c.decodeIfPresent(Bool.self, forKey: .soundEffectsEnabled) ?? true
+        soundEffectVolume = try c.decodeIfPresent(Double.self, forKey: .soundEffectVolume) ?? 0.85
+        hapticsEnabled = try c.decodeIfPresent(Bool.self, forKey: .hapticsEnabled) ?? true
         journalLockEnabled = try c.decodeIfPresent(Bool.self, forKey: .journalLockEnabled) ?? false
         visitedChapters = try c.decodeIfPresent([Int].self, forKey: .visitedChapters) ?? []
         coachMoodTipSeen = try c.decodeIfPresent(Bool.self, forKey: .coachMoodTipSeen) ?? false
@@ -97,6 +103,8 @@ struct UserProfile: Codable, Equatable {
     var malaRoundsByDay: [String: Int] = [:] // yyyy-mm-dd -> rounds (mala streak)
     var gratitudeEntries: [GratitudeEntry] = [] // one line a day, the jar
     var soundEffectsEnabled: Bool = true // UI sound effects toggle (Settings)
+    var soundEffectVolume: Double = 0.85 // UI effects level 0…1 (Settings slider)
+    var hapticsEnabled: Bool = true // touch feedback toggle (Settings)
     var visitedChapters: [Int] = [] // Gita journey map: chapters browsed
     var journalLockEnabled: Bool = false // Face ID lock over the Journal tab (Settings → Privacy)
     var coachMoodTipSeen: Bool = false // first-run hint bar on Home shown/tapped once
@@ -175,8 +183,40 @@ final class AppStore: ObservableObject {
     static let shared = AppStore()
 
     @Published var profile: UserProfile { didSet { persist() } }
-    @Published var journal: [JournalEntry] { didSet { persist() } }
+    @Published var journal: [JournalEntry] { didSet { journalChanged() } }
     @Published var savedVerses: [SavedVerse] { didSet { persist() } }
+
+    // MARK: Journal write coalescing
+    /// The journal is by far the most expensive thing to write: atomic write with
+    /// Complete File Protection, then a read-back decode to verify it. Because
+    /// `persist()` is called from `profile` and `savedVerses` too, a mood pick used
+    /// to rewrite (and re-read) the private journal as a side effect — and typing a
+    /// sentence rewrote it on every keystroke. Writes now coalesce for half a second
+    /// and flush on anything that must not be lost (new entry, backgrounding).
+    private var journalDirty = false
+    private var journalSaveWork: DispatchWorkItem?
+
+    private func journalChanged() {
+        journalDirty = true
+        journalSaveWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            Task { @MainActor in self?.flushJournal() }
+        }
+        journalSaveWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: work)
+    }
+
+    /// Write the journal right now if it changed. Safe to call often; cheap when
+    /// nothing is pending. Called on new entries and when the app leaves the
+    /// foreground, so nothing the user typed is ever left in memory only.
+    func flushJournal() {
+        guard journalDirty else { return }
+        journalSaveWork?.cancel()
+        journalSaveWork = nil
+        journalDirty = false
+        // On failure keep the flag so the next persist retries — never lose data.
+        if !Self.saveJournal(journal) { journalDirty = true }
+    }
 
     /// Internal (not private) so unit tests can construct isolated stores.
     init() {
@@ -267,6 +307,8 @@ final class AppStore: ObservableObject {
 
     func addJournal(_ entry: JournalEntry) {
         journal.insert(entry, at: 0)
+        // A new entry is a deliberate act — land it on disk immediately.
+        flushJournal()
         profile.reflections = journal.count
     }
 
@@ -497,10 +539,27 @@ final class AppStore: ObservableObject {
         savedVerses.contains { $0.id == ref }
     }
 
+    // MARK: Wisdom Jar — "Did this land?"
+    /// One quiet tap after a card. Stored locally, never shown back as a score,
+    /// never a streak. It exists only so the app stops pretending every card
+    /// lands equally.
+    static let jarFeedbackKey = "kpd.jar.feedback" // internal so tests can reset it
+
+    func logJarCard(_ cardID: String, landed: Bool) {
+        var dict = UserDefaults.standard.dictionary(forKey: Self.jarFeedbackKey) as? [String: Int] ?? [:]
+        dict[cardID, default: 0] += landed ? 1 : -1
+        UserDefaults.standard.set(dict, forKey: Self.jarFeedbackKey)
+    }
+
+    /// Positive means it has helped more often than not; nil means never rated.
+    func jarCardScore(_ cardID: String) -> Int? {
+        (UserDefaults.standard.dictionary(forKey: Self.jarFeedbackKey) as? [String: Int])?[cardID]
+    }
+
     func persist() {
         let d = UserDefaults.standard
         if let data = try? JSONEncoder().encode(profile) { d.set(data, forKey: "kpd.profile") }
-        Self.saveJournal(journal)
+        flushJournal()
         if let data = try? JSONEncoder().encode(savedVerses) { d.set(data, forKey: "kpd.saved") }
     }
 

@@ -159,12 +159,12 @@ struct KrishnaGuideView: View {
                         }
                         .padding(.vertical, 14)
                     }
-                    .onChange(of: messages.count) { _ in
+                    .onChange(of: messages.count) {
                         withAnimation(.easeOut(duration: 0.25)) {
                             proxy.scrollTo(messages.last?.id, anchor: .bottom)
                         }
                     }
-                    .onChange(of: isTyping) { t in
+                    .onChange(of: isTyping) { _, t in
                         if t { proxy.scrollTo(messages.last?.id, anchor: .bottom) }
                     }
                 }
@@ -390,7 +390,7 @@ struct KrishnaGuideView: View {
         guard !text.isEmpty, !isTyping else { return }
         input = ""
         inputFocused = false
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        Haptics.tap()
 
         messages.append(GuideMessage(isUser: true, text: text, verse: nil))
         isTyping = true
@@ -403,7 +403,7 @@ struct KrishnaGuideView: View {
                 isTyping = false
                 messages.append(reply)
             }
-            UINotificationFeedbackGenerator().notificationOccurred(.success)
+            Haptics.success()
         }
     }
 }

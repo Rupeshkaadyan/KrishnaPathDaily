@@ -1,0 +1,38 @@
+# The verse speaker button must always answer: with Pro it narrates, without
+# Pro it opens the paywall (a dead button was a reported bug).
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+assert_exists ~"Skip" timeout:25000
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Next page"
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"A quiet moment" {
+  tap ~"Not now"
+}
+assert_exists ~"Today's Guidance" timeout:10000
+
+tap ~"More menu"
+tap ~"Mood Check"
+assert_exists ~"What weighs on your heart" timeout:8000
+tap ~"Sad"
+assert_exists ~"BHAGAVAD GITA" timeout:8000
+
+# Speaker button → either narration starts (Pro) or the paywall explains it
+tap ~"Listen to this verse"
+assert_exists ~"Listen to the Gita" timeout:8000
+screenshot
+tap ~"Close"
+
+# Back chevron on the picker returns Home
+tap ~"Back to moods"
+assert_exists ~"What weighs on your heart" timeout:5000
+tap ~"Back to home"
+assert_exists ~"Mood Check" timeout:8000

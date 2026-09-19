@@ -17,7 +17,7 @@ tap ~"Peaceful"
 assert_exists ~"BHAGAVAD GITA" timeout:8000
 tap ~"Back to moods"
 assert_exists ~"What weighs on your heart" timeout:5000
-tap ~"Close moods"
+tap ~"Back to home"
 assert_exists ~"Search Verses" timeout:5000
 tap ~"Back"
 assert_exists ~"Today's Guidance" timeout:5000

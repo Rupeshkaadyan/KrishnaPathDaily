@@ -156,7 +156,7 @@ struct NotificationsView: View {
                             Toggle("", isOn: Binding(
                                 get: { manager.enabled[r.id] ?? false },
                                 set: { on in
-                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                    Haptics.tap()
                                     manager.setEnabled(r.id, on)
                                 }))
                                 .labelsHidden()

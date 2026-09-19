@@ -8,10 +8,22 @@ tap ~"Next page"
 
 assert_exists ~"Begin with Krishna" timeout:8000
 tap ~"Begin with Krishna"
-tap ~"Not now"
+
+# Two optional asks can follow: the notification request, then the morning diya
+# ritual (which replaces the cold open on the first launch of the day).
+# Either, both, or neither may appear, so each is handled conditionally.
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"A quiet moment" {
+  tap ~"Not now"
+}
 
 # Home should appear
-assert_exists ~"Today's Guidance" timeout:8000
+assert_exists ~"Today's Guidance" timeout:10000
 
 # Open Mood Check via the More menu (stable list row; the tiny grid tile
 # occasionally lands the runner's tap on an adjacent tile during layout settle)
@@ -36,7 +48,7 @@ tap ~"Back to moods"
 assert_exists ~"What weighs on your heart" timeout:5000
 
 # Closing the cover returns to the More menu (the entry point) — then back Home
-tap ~"Close moods"
+tap ~"Back to home"
 assert_exists ~"Search Verses" timeout:5000
 tap ~"Back"
 assert_exists ~"Today's Guidance" timeout:5000

@@ -1,5 +1,7 @@
-# Ritual auto-completes under UI tests (deterministic) — the flow proves the
-# handoff: fresh launch lands on the reframed (Arjuna) Home without hanging.
+# The diya ritual no longer interrupts launch. A first-time user must land on the
+# app itself, not a ceremony — the ritual now lives at More → Light Your Diya.
+# Under UI automation the ritual completes instantly (by design), so this flow
+# proves the deliberate path AND the handoff back to the directory.
 app "com.krishnapathensemble.krishnapathendaily" fresh
 
 # Complete onboarding (fresh install always shows it)
@@ -10,8 +12,20 @@ tap ~"Next page"
 
 assert_exists ~"Begin with Krishna" timeout:8000
 tap ~"Begin with Krishna"
-tap ~"Not now"
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
 
-# Ritual stepped aside; Arjuna Home is live
-assert_exists ~"What weighs on your heart" timeout:8000
+# Home — and NOT the ritual. Home is now a two-door room: mood, then the jar.
+assert_exists ~"What weighs on your heart" timeout:10000
+assert_exists ~"Wisdom Jar" timeout:5000
+screenshot
+
+# Open the ritual on purpose, from the directory
+tap ~"More menu"
+assert_exists ~"Light Your Diya" timeout:8000
+tap ~"Light Your Diya"
+
+# It runs its own course and hands back to the menu — never trapping the user
+assert_exists ~"Mood Check" timeout:10000
 screenshot

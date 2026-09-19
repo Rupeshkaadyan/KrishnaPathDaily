@@ -11,8 +11,8 @@ assert_exists ~"Tap any feeling below" timeout:10000
 # Tapping the tip opens the mood picker AND marks the tip as seen
 tap ~"Tap any feeling below"
 assert_exists ~"What weighs on your heart" timeout:8000
-assert_exists ~"Close moods" timeout:6000
-tap ~"Close moods"
+assert_exists ~"Back to home" timeout:6000
+tap ~"Back to home"
 # Tip must be gone forever now
 assert_not_exists ~"Tap any feeling below" timeout:6000
 screenshot

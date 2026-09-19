@@ -60,12 +60,14 @@
 	<string>public.app-category.health-fitness</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Face ID protects your private journal.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Krishna Path Daily saves your completed meditation, breathing, japa and morning-diya sessions to Apple Health as Mindful Minutes. It never reads anything back.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Krishna Path Daily saves your completed meditation, breathing, japa and morning-diya sessions to Apple Health as Mindful Minutes, so your practice counts toward your daily mindfulness.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Motion is used for a gentle parallax effect on wallpapers.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Krishna Path Daily saves your verse wallpapers to Photos (add-only).</string>
-	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Not used.</string>
 	<key>UIApplicationShortcutItems</key>
 	<array>
 		<dict>

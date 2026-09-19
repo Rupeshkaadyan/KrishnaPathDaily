@@ -1,0 +1,60 @@
+# Wisdom Jar: reach in through its own door on Home, draw cards, land on a message
+# you can keep. Covers the two-card hand, the named sections (reflection / scripture
+# / small step), the "Did this land?" tap and the save/share affordances.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Complete onboarding (fresh install always shows it)
+assert_exists ~"Skip" timeout:25000
+tap ~"Next page"
+tap ~"Next page"
+tap ~"Next page"
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+assert_exists ~"Today's Guidance" timeout:10000
+
+# The jar now has a door of its own, right under the mood door — no longer the
+# twelfth tile in a grid nobody scrolled to.
+tap ~"Wisdom Jar. Close your eyes. Pick one or two cards."
+assert_exists ~"Sometimes the right message finds you" timeout:8000
+screenshot
+
+# The jar leans in the hand (drag is allowed, not required) and the hand opens
+tap ~"I'm ready"
+assert_exists ~"Close your eyes" timeout:8000
+assert_exists ~"One card" timeout:5000
+tap ~"Two cards"
+
+# First card
+tap ~"Pick a card from the jar"
+assert_exists ~"Close your eyes" timeout:15000
+
+# Second card — never the same card twice
+tap ~"Pick a card from the jar"
+assert_exists ~"Pick another card" timeout:15000
+screenshot
+
+# The message screen names its parts, so commentary is never mistaken for scripture
+assert_exists ~"A QUIET REFLECTION" timeout:6000
+assert_exists ~"SCRIPTURE" timeout:6000
+assert_exists ~"TODAY'S SMALL STEP" timeout:6000
+assert_exists ~"Two messages, one day" timeout:6000
+assert_exists ~"Save this verse" timeout:5000
+assert_exists ~"Share this verse" timeout:5000
+screenshot
+
+# One quiet tap — stored locally, never shown back as a score
+tap ~"Yes, this landed"
+assert_exists ~"Thank you" timeout:5000
+
+# Another reach actually gives another card (the hand empties)
+tap ~"Pick another card"
+assert_exists ~"Close your eyes" timeout:8000
+
+# Close from the jar's own header — back to the two-door Home
+assert_exists ~"Close Wisdom Jar" timeout:5000
+tap ~"Close Wisdom Jar"
+assert_exists ~"What weighs on your heart" timeout:8000
+screenshot

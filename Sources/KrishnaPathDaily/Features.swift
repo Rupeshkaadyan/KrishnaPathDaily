@@ -105,7 +105,7 @@ struct DailyVerseView: View {
             .onEnded { v in
                 let horizontal = abs(v.translation.width)
                 if horizontal > abs(v.translation.height) && horizontal > 40 {
-                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    Haptics.tap()
                     swipeDirection = v.translation.width < 0 ? .trailing : .leading
                     verse = GitaVerses.verse(after: verse, offset: v.translation.width < 0 ? 1 : -1)
                 }
@@ -159,7 +159,7 @@ struct DailyVerseView: View {
             // "Why this matters" — expandable commentary + practical action
             Button {
                 withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { showWhy.toggle() }
-                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                Haptics.tap()
             } label: {
                 HStack(spacing: 6) {
                     Text(isHi ? "इसका महत्त्व" : "Why this matters")
@@ -276,6 +276,9 @@ struct DailyVerseCover: View {
 
 // Daily reflection prompt shown in the Journal
 private struct JournalReflectionPrompt: View {
+    var isHi: Bool = false
+    var onUse: (String) -> Void = { _ in }
+
     private static let prompts = [
         "What drained you today — and what refilled you?",
         "If today had a title, what would it be?",
@@ -290,21 +293,38 @@ private struct JournalReflectionPrompt: View {
     var body: some View {
         let day = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 0
         let prompt = Self.prompts[day % Self.prompts.count]
-        return HStack(alignment: .top, spacing: 8) {
-            Image(systemName: "questionmark.bubble.fill")
-                .font(.system(size: 13))
+        return Button {
+            onUse(prompt)
+        } label: {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(alignment: .top, spacing: 8) {
+                    Image(systemName: "questionmark.bubble.fill")
+                        .font(.system(size: 13))
+                        .foregroundColor(.adaptiveGold)
+                        .padding(.top, 2)
+                    Text(prompt)
+                        .font(.custom("Georgia", size: 13).italic())
+                        .foregroundColor(.adaptiveSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .multilineTextAlignment(.leading)
+                    Spacer(minLength: 0)
+                }
+                HStack(spacing: 5) {
+                    Image(systemName: "arrow.down.left")
+                        .font(.system(size: 10, weight: .semibold))
+                    Text(isHi ? "इस प्रश्न पर लिखें" : "Write about this")
+                        .font(.system(size: 11, weight: .semibold))
+                }
                 .foregroundColor(.adaptiveGold)
-                .padding(.top, 2)
-            Text(prompt)
-                .font(.custom("Georgia", size: 13).italic())
-                .foregroundColor(.adaptiveSecondary)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.adaptiveGold.opacity(0.07)))
+            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Color.adaptiveGold.opacity(0.18), lineWidth: 1))
         }
-        .padding(12)
-        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.adaptiveGold.opacity(0.07)))
-        .accessibilityElement(children: .combine)
+        .buttonStyle(SmoothPressStyle())
         .accessibilityLabel("Reflection prompt: \(prompt)")
+        .accessibilityHint("Double-tap to start writing about this")
     }
 }
 
@@ -359,7 +379,7 @@ struct MeditationView: View {
                         .frame(width: 196, height: 196)
                     BreathLotus(isRunning: running && !paused, phase: $breathPhase)
                 }
-                .onChange(of: breathPhase) { phase in
+                .onChange(of: breathPhase) { _, phase in
                     liveActivity.update(phase: phase, paused: paused)
                 }
 
@@ -378,12 +398,12 @@ struct MeditationView: View {
                         ForEach(durations, id: \.self) { m in
                             Button {
                                 if m > 15 && !paywallGate.isPro {
-                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                    Haptics.tap()
                                     paywallGate.requestPaywall(reason: .longMeditation)
                                     return
                                 }
                                 minutes = m
-                                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                Haptics.tap()
                             } label: {
                                 HStack(spacing: 2) {
                                     Text("\(m)")
@@ -438,10 +458,12 @@ struct MeditationView: View {
                     Button {
                         if running && !paused { pause() } else { start() }
                     } label: {
+                        // Both glyphs are now optically centred on identical canvases,
+                        // so play and pause sit dead-centre in the gold circle.
                         Image(running && !paused ? "IconPause" : "IconPlay")
                             .resizable()
                             .scaledToFit()
-                            .frame(width: 28, height: 28)
+                            .frame(width: 22, height: 22)
                             .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                             .frame(width: 72, height: 72)
                             .background(Circle().fill(Color.adaptiveGold))
@@ -501,7 +523,7 @@ struct MeditationView: View {
     private func soundChip(_ s: AmbientSound?, label: String) -> some View {
         let isSelected = s?.id == selectedSound?.id
         return Button {
-            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            Haptics.tap()
             selectedSound = s
         } label: {
             HStack(spacing: 5) {
@@ -617,8 +639,15 @@ struct MeditationView: View {
         audio.stop()
         liveActivity.endSession()
         AppStore.shared.logMeditation()
+        // Contribute the completed sit to Apple Health as Mindful Minutes, so the
+        // practice counts where the rest of the user's wellbeing lives.
+        if sessionTotal > 0 {
+            HealthKitManager.shared.logMindfulSession(
+                from: Date().addingTimeInterval(-Double(sessionTotal)),
+                to: Date())
+        }
         SoundEffects.sessionComplete()
-        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        Haptics.success()
         AudioEngine.playCompletionChime()
         withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) { showComplete = true }
     }
@@ -635,8 +664,262 @@ struct JournalView: View {
     @State private var text = ""
     @State private var gratitude = ""
     @State private var mood: String?
+    @State private var usedPrompt: String?
+    @State private var showLookBack = false
 
     @FocusState private var textEditorFocused: Bool
+
+    private var isHi: Bool { lang.current == .hindi }
+    private var canSave: Bool {
+        !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            || !gratitude.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    /// Warm, time-aware opening line — the page greets you before you type.
+    private var journalGreeting: String {
+        let hour = Calendar.current.component(.hour, from: Date())
+        if isHi {
+            if hour < 12 { return "सुप्रभात। लिखने के लिए यह शांत समय अच्छा है।" }
+            if hour < 17 { return "यह पन्ना तुम्हारा है — कोई और इसे नहीं पढ़ेगा।" }
+            return "दिन ढल रहा है। जो मन में है, उसे उतार दो।"
+        }
+        if hour < 12 { return "Good morning. This is a quiet place to begin." }
+        if hour < 17 { return "This page is only yours — nobody else can read it." }
+        return "The day is closing. Put down what you're carrying."
+    }
+
+    /// Gentle rhythm, never pressure: how many days you wrote this week.
+    private var writingRhythm: String? {
+        let cal = Calendar.current
+        let days = Set(store.journal.map { cal.startOfDay(for: $0.date) })
+        let weekStart = cal.date(byAdding: .day, value: -6, to: cal.startOfDay(for: Date())) ?? Date()
+        let thisWeek = days.filter { $0 >= weekStart }.count
+        guard thisWeek > 0 else { return nil }
+        if isHi { return "इस सप्ताह \(thisWeek) दिन लिखा — कुछ लिखा होना ही काफ़ी है।" }
+        return "\(thisWeek) day\(thisWeek == 1 ? "" : "s") written this week — that is already enough."
+    }
+
+    /// A past entry from at least a week ago — the "look back" that makes this
+    /// journal feel like a lifelong notebook instead of a text box.
+    private var lookBackEntry: JournalEntry? {
+        let cutoff = Calendar.current.date(byAdding: .day, value: -7, to: Date()) ?? Date()
+        let older = store.journal.filter { $0.date < cutoff && !$0.text.isEmpty }
+        return older.max(by: { $0.date < $1.date })
+    }
+
+    // MARK: Journal pieces
+    // Each piece is its own small view: it keeps the page readable, keeps the
+    // SwiftUI type-checker fast, and makes the flow easy to reorder later.
+
+    private var journalEditor: some View {
+        TextEditor(text: $text)
+            .focused($textEditorFocused)
+            .frame(minHeight: 140)
+            .padding(10)
+            .scrollContentBackground(.hidden)
+            .background(RoundedRectangle(cornerRadius: 16).fill(Color.adaptiveCard))
+            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.adaptiveGold.opacity(0.25), lineWidth: 1))
+            .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button(isHi ? "हो गया" : "Done") { textEditorFocused = false }
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundColor(.adaptiveGold)
+                }
+            }
+    }
+
+    private var journalMoodRow: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(isHi ? "आज मैं महसूस कर रहा/रही हूँ" : "Today I feel")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundColor(.adaptiveText)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(MoodItem.all) { m in
+                        journalMoodChip(m)
+                    }
+                }
+            }
+        }
+    }
+
+    private func journalMoodChip(_ m: MoodItem) -> some View {
+        let picked = mood == m.titleEn
+        return Button {
+            mood = picked ? nil : m.titleEn
+            textEditorFocused = false
+            Haptics.tap()
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: m.iconName)
+                    .font(.system(size: 11, weight: .medium))
+                Text(isHi ? m.titleHi : m.titleEn)
+                    .font(.system(size: 12, weight: .medium))
+            }
+            .foregroundColor(picked ? Color(red: 30/255, green: 24/255, blue: 14/255) : .adaptiveText)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(Capsule().fill(picked ? Color.adaptiveGold : Color.adaptiveCard))
+            .overlay(Capsule().stroke(Color.adaptiveGold.opacity(0.3), lineWidth: 1))
+        }
+        .buttonStyle(SmoothPressStyle())
+        .accessibilityLabel(isHi ? "\(m.titleHi) महसूस हुआ" : "Felt \(m.titleEn)")
+        .accessibilityAddTraits(picked ? [.isSelected] : [])
+    }
+
+    private var journalGratitudeField: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(isHi ? "जिसके लिए आभारी हूँ" : "What I'm grateful for")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundColor(.adaptiveText)
+            TextField(isHi ? "कुछ जोड़ें…" : "Add something…", text: $gratitude)
+                .font(.system(size: 14))
+                .submitLabel(.done)
+                .onSubmit { textEditorFocused = false }
+                .padding(12)
+                .background(RoundedRectangle(cornerRadius: 14).fill(Color.adaptiveCard))
+                .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.adaptiveGold.opacity(0.2), lineWidth: 1))
+        }
+    }
+
+    private var saveEntryButton: some View {
+        Button(action: saveEntry) {
+            HStack(spacing: 7) {
+                Text(isHi ? "एंट्री सहेजें" : "Save Entry")
+                    .font(.system(size: 15, weight: .semibold))
+                Image(systemName: "checkmark")
+                    .font(.system(size: 13, weight: .semibold))
+            }
+            .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+            .frame(maxWidth: .infinity)
+            .frame(height: 48)
+            .background(Capsule().fill(Color.adaptiveGold.opacity(canSave ? 1 : 0.45)))
+        }
+        .buttonStyle(SmoothPressStyle())
+        .disabled(!canSave)
+        .accessibilityHint(canSave ? "" : "Write something first")
+        .padding(.top, 4)
+    }
+
+    // Look back — your own words from a week or more ago.
+    @ViewBuilder
+    private var lookBackSection: some View {
+        if let older = lookBackEntry {
+            VStack(alignment: .leading, spacing: 10) {
+                Button {
+                    withAnimation(.easeInOut(duration: 0.25)) { showLookBack.toggle() }
+                } label: {
+                    lookBackRow(older)
+                }
+                .buttonStyle(SmoothPressStyle())
+                .accessibilityLabel(isHi ? "पुरानी एंट्री देखें" : "Look back at an older entry")
+
+                if showLookBack {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(older.text)
+                            .font(.custom("Georgia", size: 14))
+                            .lineSpacing(3)
+                            .foregroundColor(.adaptiveText)
+                        Text(isHi ? "— तुम, उस दिन" : "— you, back then")
+                            .font(.system(size: 11))
+                            .foregroundColor(.adaptiveSecondary)
+                    }
+                    .padding(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(RoundedRectangle(cornerRadius: 16).fill(Color.adaptiveGold.opacity(0.07)))
+                    .transition(.opacity)
+                }
+            }
+        }
+    }
+
+    private func lookBackRow(_ older: JournalEntry) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: "clock.arrow.circlepath")
+                .font(.system(size: 13))
+                .foregroundColor(.adaptiveGold)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(isHi ? "पीछे मुड़कर देखो" : "Look back")
+                    .font(.system(size: 12.5, weight: .semibold))
+                    .foregroundColor(.adaptiveText)
+                Text(lookBackLabel(older.date))
+                    .font(.system(size: 11))
+                    .foregroundColor(.adaptiveSecondary)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: showLookBack ? "chevron.up" : "chevron.down")
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundColor(.adaptiveSecondary)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 14).fill(Color.adaptiveCard))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.adaptiveGold.opacity(0.2), lineWidth: 1))
+    }
+
+    /// Plant the day's question in the page and put the cursor there.
+    private func usePrompt(_ prompt: String) {
+        withAnimation(.easeOut(duration: 0.2)) { usedPrompt = prompt }
+        let spacer = text.isEmpty ? "" : "\n\n"
+        text += spacer + prompt + "\n"
+        textEditorFocused = true
+        Haptics.tap()
+    }
+
+    private func saveEntry() {
+        store.addJournal(JournalEntry(text: text, gratitude: gratitude, mood: mood))
+        // The mood you name here also counts as a check-in, so the weekly and
+        // monthly reflections see the whole picture.
+        if let mood { store.logMoodPick(mood) }
+        SoundEffects.journalSaved()
+        text = ""
+        gratitude = ""
+        mood = nil
+        usedPrompt = nil
+        showLookBack = false
+        Haptics.success()
+        textEditorFocused = false
+        ToastCenter.shared.show(isHi ? "तुम्हारे शब्द सुरक्षित हैं 🪷" : "Your words are kept 🪷", seconds: 2.5)
+    }
+
+    /// First-run invitation. Extracted so the journal body stays small enough
+    /// for the Swift type-checker to chew through quickly.
+    private var journalEmptyState: some View {
+        VStack(spacing: 10) {
+            Image(systemName: "feather")
+                .font(.system(size: 30))
+                .foregroundColor(.adaptiveGold.opacity(0.8))
+            Text(isHi ? "तुम्हारे शब्द यहाँ सुरक्षित हैं — केवल इसी डिवाइस पर।"
+                      : "Your words are safe here — private, only on your device.")
+                .font(.system(size: 13))
+                .multilineTextAlignment(.center)
+                .foregroundColor(.adaptiveSecondary)
+            Button {
+                textEditorFocused = true
+            } label: {
+                Text(isHi ? "पहली पंक्ति लिखो ✍️" : "Write your first line ✍️")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 10)
+                    .background(Capsule().fill(Color.adaptiveGold))
+            }
+            .buttonStyle(SmoothPressStyle())
+            .accessibilityLabel("Write your first line")
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 18)
+        .background(RoundedRectangle(cornerRadius: 16).fill(Color.adaptiveCard))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.adaptiveGold.opacity(0.2), lineWidth: 1))
+    }
+
+    /// Kept as a small function: the inline version of this string was heavy
+    /// enough to slow the Swift type-checker down badly.
+    private func lookBackLabel(_ date: Date) -> String {
+        let formatted = date.formatted(date: .abbreviated, time: .omitted)
+        return isHi ? "\(formatted) को लिखा" : "You wrote this on \(formatted)"
+    }
 
     var body: some View {
         ZStack {
@@ -644,121 +927,50 @@ struct JournalView: View {
             ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
                         Text(Date.now.formatted(date: .complete, time: .omitted))
-                            .font(.system(size: 13))
-                            .foregroundColor(.adaptiveSecondary)
-
-                        Text(lang.current == .hindi ? "आज मन में क्या है?" : "What's on your mind today?")
-                            .font(.custom("Georgia", size: 18))
-                            .foregroundColor(.adaptiveText)
-                        Text(lang.current == .hindi
-                             ? "कुछ भी लिखें — छोटा या बड़ा। यह केवल आपका है।"
-                             : "Write anything — long or one line. This is only yours.")
                             .font(.system(size: 12))
                             .foregroundColor(.adaptiveSecondary)
 
-                        if store.journal.isEmpty {
-                            VStack(spacing: 10) {
-                                Image(systemName: "feather")
-                                    .font(.system(size: 30))
-                                    .foregroundColor(.adaptiveGold.opacity(0.8))
-                                Text("Your words are safe here — private, only on your device.")
-                                    .font(.system(size: 13))
-                                    .multilineTextAlignment(.center)
-                                    .foregroundColor(.adaptiveSecondary)
-                                Button {
-                                    textEditorFocused = true
-                                } label: {
-                                    Text("Write your first line ✍️")
-                                        .font(.system(size: 14, weight: .semibold))
-                                        .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
-                                        .padding(.horizontal, 18)
-                                        .padding(.vertical, 10)
-                                        .background(Capsule().fill(Color.adaptiveGold))
-                                }
-                                .buttonStyle(SmoothPressStyle())
-                                .accessibilityLabel("Write your first line")
-                            }
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 18)
-                            .background(RoundedRectangle(cornerRadius: 16).fill(Color.adaptiveCard))
-                            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.adaptiveGold.opacity(0.2), lineWidth: 1))
-                        }
+                        Text(lang.current == .hindi ? "आज मन में क्या है?" : "What's on your mind today?")
+                            .font(.custom("Georgia", size: 20))
+                            .foregroundColor(.adaptiveText)
+                        Text(journalGreeting)
+                            .font(.system(size: 12.5))
+                            .lineSpacing(2)
+                            .foregroundColor(.adaptiveSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
 
-                        // Reflection prompt — one per day, for when words don't come
-                        JournalReflectionPrompt()
-
-                        TextEditor(text: $text)
-                            .focused($textEditorFocused)
-                            .frame(minHeight: 130)
-                            .padding(10)
-                            .scrollContentBackground(.hidden)
-                            .background(RoundedRectangle(cornerRadius: 16).fill(Color.adaptiveCard))
-                            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.adaptiveGold.opacity(0.25), lineWidth: 1))
-                            .toolbar {
-                                ToolbarItemGroup(placement: .keyboard) {
-                                    Spacer()
-                                    Button(lang.current == .hindi ? "हो गया" : "Done") {
-                                        textEditorFocused = false
-                                    }
-                                    .font(.system(size: 15, weight: .semibold))
+                        if let rhythm = writingRhythm {
+                            HStack(spacing: 6) {
+                                Image(systemName: "leaf.fill")
+                                    .font(.system(size: 10))
                                     .foregroundColor(.adaptiveGold)
-                                }
+                                Text(rhythm)
+                                    .font(.system(size: 11.5))
+                                    .foregroundColor(.adaptiveSecondary)
                             }
-
-                        Text("Today I feel").font(.system(size: 14, weight: .semibold)).foregroundColor(.adaptiveText)
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 8) {
-                                ForEach(MoodItem.all) { m in
-                                    Button(m.titleEn) {
-                                        mood = (mood == m.titleEn) ? nil : m.titleEn
-                                        // Dismiss keyboard after picking mood
-                                        textEditorFocused = false
-                                    }
-                                    .font(.system(size: 12, weight: .medium))
-                                    .foregroundColor(.adaptiveText)
-                                    .padding(.horizontal, 13)
-                                    .padding(.vertical, 8)
-                                    .background(Capsule().fill(mood == m.titleEn ? Color.adaptiveGold : Color.adaptiveCard))
-                                    .overlay(Capsule().stroke(Color.adaptiveGold.opacity(0.3), lineWidth: 1))
-                                }
-                            }
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 6)
+                            .background(Capsule().fill(Color.adaptiveGold.opacity(0.10)))
+                            .accessibilityElement(children: .combine)
                         }
 
-                        Text("What I'm grateful for").font(.system(size: 14, weight: .semibold)).foregroundColor(.adaptiveText)
-                        TextField("Add something…", text: $gratitude)
-                            .font(.system(size: 14))
-                            .padding(12)
-                            .background(RoundedRectangle(cornerRadius: 14).fill(Color.adaptiveCard))
+                        lookBackSection
 
-                    Button {
-                        let entry = JournalEntry(text: text, gratitude: gratitude, mood: mood)
-                        store.addJournal(entry)
-                        SoundEffects.journalSaved()
-                        text = ""; gratitude = ""; mood = nil
-                        UINotificationFeedbackGenerator().notificationOccurred(.success)
-                        textEditorFocused = false
-                        ToastCenter.shared.show(
-                            lang.current == .hindi ? "शांति से सेव हो गया 🪷" : "Saved quietly 🪷",
-                            seconds: 2.5)
-                    } label: {
-                        HStack {
-                            Text("Save Entry")
-                                .font(.system(size: 15, weight: .semibold))
-                            if !text.isEmpty || !gratitude.isEmpty {
-                                Image(systemName: "checkmark")
-                                    .font(.system(size: 13, weight: .semibold))
-                            }
-                        }
-                        .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 48)
-                        .background(Capsule().fill(Color.adaptiveGold))
-                    }
-                    .buttonStyle(SmoothPressStyle())
-                    .padding(.top, 4)
+                        if store.journal.isEmpty { journalEmptyState }
+
+                        // Reflection prompt — one per day, for when words don't come.
+                        // Tapping it plants the question in the page.
+                        JournalReflectionPrompt(isHi: isHi, onUse: { prompt in
+                            usePrompt(prompt)
+                        })
+
+                        journalEditor
+                        journalMoodRow
+                        journalGratitudeField
+                        saveEntryButton
 
                     if !store.journal.isEmpty {
-                        Text("Past Reflections")
+                        Text(isHi ? "पिछली बातें" : "Past Reflections")
                             .font(.custom("Georgia", size: 18))
                             .foregroundColor(.adaptiveText)
                             .padding(.top, 8)
@@ -774,7 +986,7 @@ struct JournalView: View {
                 .scrollDismissesKeyboard(.interactively)
             }
         }
-        .navigationTitle("My Journal")
+        .navigationTitle(isHi ? "मेरा जर्नल" : "My Journal")
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
@@ -884,7 +1096,7 @@ private struct SidebarDrawerView: View {
 }
 
 enum NavDest: Hashable, Identifiable {
-    case dailyVerse, learn, community, settings, sounds, guide, notifications, progress, bookmarks
+    case dailyVerse, learn, reflections, settings, sounds, guide, notifications, progress, bookmarks
     var id: Self { self }
 }
 // MARK: - Bookmarks (saved verses)
@@ -1144,7 +1356,7 @@ struct SettingsScreen: View {
                         HStack(spacing: 10) {
                             ForEach(ThemeMode.allCases) { m in
                                 Button {
-                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                    Haptics.tap()
                                     withAnimation(.easeInOut(duration: 0.3)) { theme.mode = m }
                                 } label: {
                                     VStack(spacing: 7) {
@@ -1217,7 +1429,7 @@ struct SettingsScreen: View {
                             Picker("", selection: Binding(
                                 get: { store.profile.textScale },
                                 set: { newValue in
-                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                    Haptics.tap()
                                     store.profile.textScale = newValue
                                     store.persist()
                                 })) {
@@ -1236,7 +1448,7 @@ struct SettingsScreen: View {
                         Toggle(isOn: Binding(
                             get: { store.profile.soundEffectsEnabled },
                             set: { on in
-                                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                Haptics.tap()
                                 store.profile.soundEffectsEnabled = on
                                 if on { DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { SoundEffects.tap() } }
                             })) {
@@ -1246,6 +1458,55 @@ struct SettingsScreen: View {
                                     .foregroundColor(.adaptiveGold)
                                     .frame(width: 24)
                                 Text(lang.current == .hindi ? "ध्वनि प्रभाव" : "Sound Effects")
+                                    .font(.system(size: 14))
+                                    .foregroundColor(.adaptiveText)
+                            }
+                        }
+                        .tint(Color.adaptiveGold)
+                        // Effects level. Every sound ships at one mastered level, so
+                        // this is a plain trim rather than a per-sound mix — the
+                        // user's only real decision is how present the app is.
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack(spacing: 12) {
+                                Image(systemName: "slider.horizontal.3")
+                                    .font(.system(size: 14))
+                                    .foregroundColor(.adaptiveGold)
+                                    .frame(width: 24)
+                                Text(lang.current == .hindi ? "ध्वनि स्तर" : "Effects Volume")
+                                    .font(.system(size: 14))
+                                    .foregroundColor(.adaptiveText)
+                                Spacer()
+                                Text("\(Int((store.profile.soundEffectVolume * 100).rounded()))%")
+                                    .font(.system(size: 12))
+                                    .foregroundColor(.adaptiveSecondary)
+                            }
+                            Slider(value: Binding(
+                                get: { store.profile.soundEffectVolume },
+                                set: { store.profile.soundEffectVolume = $0 }), in: 0...1)
+                                .tint(Color.adaptiveGold)
+                                .disabled(!store.profile.soundEffectsEnabled)
+                                .opacity(store.profile.soundEffectsEnabled ? 1 : 0.4)
+                                .accessibilityLabel(lang.current == .hindi ? "ध्वनि स्तर" : "Effects volume")
+                        }
+                        Divider().background(Color.adaptiveHairline)
+                        // Touch feedback — Core Haptics where available.
+                        Toggle(isOn: Binding(
+                            get: { store.profile.hapticsEnabled },
+                            set: { on in
+                                if on {
+                                    store.profile.hapticsEnabled = true
+                                    Haptics.soft()
+                                } else {
+                                    Haptics.shared.pause()
+                                    store.profile.hapticsEnabled = false
+                                }
+                            })) {
+                            HStack(spacing: 12) {
+                                Image(systemName: "hand.tap.fill")
+                                    .font(.system(size: 14))
+                                    .foregroundColor(.adaptiveGold)
+                                    .frame(width: 24)
+                                Text(lang.current == .hindi ? "स्पर्श प्रतिक्रिया" : "Touch Feedback")
                                     .font(.system(size: 14))
                                     .foregroundColor(.adaptiveText)
                             }
@@ -1335,7 +1596,7 @@ struct SettingsScreen: View {
             UIApplication.shared.setAlternateIconName(target) { error in
                 if let error { print("Icon change failed: \(error.localizedDescription)") }
             }
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            Haptics.medium()
         } label: {
             VStack(spacing: 8) {
                 Image(iconSet == "AppIconNight" ? "LogoMark" : "LogoMark")
@@ -1516,21 +1777,33 @@ struct VerseSearchView: View {
 struct MoreView: View {
     @ObservedObject private var lang = LanguageManager.shared
     private var hi: Bool { lang.current == .hindi }
+    @State private var showJar = false
+    @State private var showMoodCover = false
+    @State private var showDiya = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 moreSection(hi ? "साधना" : "PRACTICE", rows: [
-                    AnyView(moreRow("Mood Check", icon: "heart.text.square.fill") { MoodCoverHost() }),
+                    AnyView(moreButton("Mood Check", icon: "heart.text.square.fill", id: "more_mood") { showMoodCover = true }),
+                    AnyView(moreButton(hi ? "विस्डम जार" : "Wisdom Jar", icon: "archivebox.fill", id: "more_wisdom_jar") { showJar = true }),
+                    AnyView(moreButton(hi ? "अपना दीया जलाएँ" : "Light Your Diya", icon: "flame.fill", id: "more_diya") { showDiya = true }),
                     AnyView(moreRow("Daily Verse", icon: "book.fill", id: "more_daily_verse") { DailyVerseCover() }),
                     AnyView(moreRow(hi ? "प्रकृति की ध्वनियाँ" : "Ambient Sounds", icon: "speaker.wave.2.fill") { AmbientSoundsView() }),
                     AnyView(moreRow(hi ? "कृष्ण मार्गदर्शक" : "Krishna Guide", icon: "sparkles") { KrishnaGuideView() }),
                     AnyView(moreRow(hi ? "सूचनाएँ" : "Notifications", icon: "bell.fill") { NotificationsView() }),
                     AnyView(moreRow(hi ? "मेरी प्रगति" : "My Progress", icon: "chart.bar.fill") { ProgressView2() }),
                 ])
+                // This menu is now the single directory: everything that used to live
+                // only on Home's tile grid has to be reachable from here.
+                moreSection(hi ? "अभ्यास" : "PRACTICE LIBRARY", rows: [
+                    AnyView(moreRow(hi ? "जप माला" : "Japa Mala · Prayer Counter", icon: "circle.grid.cross") { JapaMalaView() }),
+                    AnyView(moreRow(hi ? "गीता पुस्तकालय" : "Gita Library", icon: "books.vertical.fill") { GitaLibraryView() }),
+                    AnyView(moreRow(hi ? "कृतज्ञता जार" : "Gratitude Jar", icon: "hands.and.sparkles.fill") { GratitudeJarView() }),
+                ])
                 moreSection(hi ? "सीखें" : "GROW", rows: [
                     AnyView(moreRow(hi ? "सीखें और बढ़ें" : "Learn & Grow", icon: "graduationcap.fill") { LearnView() }),
-                    AnyView(moreRow(hi ? "सत्संग समुदाय" : "Satsang Community", icon: "person.2.fill") { CommunityView() }),
+                    AnyView(moreRow(hi ? "चिंतन" : "Reflections", icon: "quote.bubble.fill") { ReflectionsView() }),
                 ])
                 moreSection(hi ? "आपके लिए" : "FOR YOU", rows: [
                     AnyView(moreRow(hi ? "श्लोक खोजें" : "Search Verses", icon: "magnifyingglass") { VerseSearchView() }),
@@ -1544,6 +1817,14 @@ struct MoreView: View {
         }
         .background(Color.adaptiveBackground.ignoresSafeArea())
         .navigationTitle(hi ? "और" : "More")
+        .fullScreenCover(isPresented: $showJar) { WisdomJarView() }
+        // A full-screen cover, not a push: the picker + verse belong on 100% of
+        // the screen (a pushed copy showed the tab bar and clipped the card).
+        .fullScreenCover(isPresented: $showMoodCover) { MoodCoverView() }
+        // The morning ritual lives here now: opened on purpose, never on launch.
+        .fullScreenCover(isPresented: $showDiya) {
+            DiyaRitualView { withAnimation(.easeInOut(duration: 0.4)) { showDiya = false } }
+        }
     }
 
     // MARK: card menu pieces
@@ -1558,6 +1839,39 @@ struct MoreView: View {
                 ForEach(rows.indices, id: \.self) { i in rows[i] }
             }
         }
+    }
+
+    /// Same look as `moreRow`, but for actions that present instead of pushing
+    /// (the Wisdom Jar is a full-screen ritual, not a page in the stack).
+    private func moreButton(_ title: String, icon: String, id: String? = nil,
+                            action: @escaping () -> Void) -> some View {
+        Button(action: action) { moreRowLabel(title, icon: icon) }
+            .buttonStyle(SmoothPressStyle())
+            .accessibilityIdentifier(id ?? title)
+            .accessibilityLabel(title)
+    }
+
+    private func moreRowLabel(_ title: String, icon: String) -> some View {
+        HStack(spacing: 13) {
+            Image(systemName: icon)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundColor(.adaptiveGold)
+                .frame(width: 38, height: 38)
+                .background(Circle().fill(Color.adaptiveGold.opacity(0.13)))
+            Text(title)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundColor(.adaptiveText)
+            Spacer()
+            Image(systemName: "chevron.right")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundColor(.adaptiveGold.opacity(0.55))
+        }
+        .padding(.horizontal, 13)
+        .padding(.vertical, 9)
+        .background(RoundedRectangle(cornerRadius: 17, style: .continuous)
+            .fill(Color.adaptiveCard.opacity(0.96)))
+        .overlay(RoundedRectangle(cornerRadius: 17, style: .continuous)
+            .stroke(Color.adaptiveHairline, lineWidth: 1))
     }
 
     private func moreRow<Content: View>(_ title: String, icon: String, id: String? = nil,
@@ -1658,7 +1972,7 @@ struct LearnView: View {
                         HStack(spacing: 10) {
                             ForEach(categories, id: \.self) { cat in
                                 Button {
-                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                    Haptics.tap()
                                     withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
                                         selectedCategory = cat
                                     }
@@ -1846,26 +2160,288 @@ struct LearnCard: View {
     }
 }
 
-// MARK: - Satsang Community (static preview for now)
-struct CommunityView: View {
-    let posts = [
-        ("Anjali", "How do you stay positive during difficult times?"),
-        ("Rohan", "This verse changed my life when I was overwhelmed."),
-        ("Meera", "Grateful for this community. Krishna is always with us.")
-    ]
-    var body: some View {
-        List(posts, id: \.0) { p in
-            VStack(alignment: .leading, spacing: 5) {
-                Text(p.0).font(.system(size: 14, weight: .semibold)).foregroundColor(.adaptiveText)
-                Text(p.1).font(.system(size: 13)).foregroundColor(.adaptiveSecondary)
-            }
-            .padding(.vertical, 4)
-            .listRowBackground(Color.adaptiveCard)
-        }
-        .scrollContentBackground(.hidden)
-        .background(Color.adaptiveBackground)
-        .navigationTitle("Satsang Community")
+// MARK: - Reflections
+//
+// This screen used to be "Satsang Community": three posts attributed to invented
+// people (Anjali, Rohan, Meera), with no backend, no way to post and no way to
+// reply. That is fabricated social proof — it reads as fake to a user and is a
+// real App Store risk (guideline 1.1.6).
+//
+// It is now an honest surface built only from things the user actually wrote:
+// their gratitude jar, the verses they kept, and their own journal. Where there
+// is nothing yet, it says so plainly and offers the shortest path to begin,
+// rather than inventing content to fill the space.
+struct ReflectionsView: View {
+    @ObservedObject private var store = AppStore.shared
+    @ObservedObject private var lang = LanguageManager.shared
+
+    private var hi: Bool { lang.current == .hindi }
+
+    private var today: GitaVerse { verseOfTheDay() }
+
+    /// Most recent first, capped so the screen stays a glance, not an archive.
+    private var gratitude: [GratitudeEntry] {
+        store.profile.gratitudeEntries.sorted { $0.date > $1.date }.prefix(5).map { $0 }
     }
+    private var keptVerses: [SavedVerse] {
+        store.savedVerses.sorted { $0.date > $1.date }.prefix(5).map { $0 }
+    }
+    private var journalEntries: [JournalEntry] {
+        store.journal
+            .filter { !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+            .sorted { $0.date > $1.date }
+            .prefix(3).map { $0 }
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                header
+                todaysPrompt
+                gratitudeSection
+                keptSection
+                journalSection
+                footer
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 6)
+            .padding(.bottom, 40)
+        }
+        .background(Color.adaptiveBackground.ignoresSafeArea())
+        .navigationTitle(hi ? "चिंतन" : "Reflections")
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(hi ? "आपके अपने शब्द" : "YOUR OWN WORDS")
+                .font(.system(size: 10, weight: .semibold))
+                .tracking(2)
+                .foregroundColor(.adaptiveGold)
+            Text(hi
+                 ? "कुछ भी यहाँ किसी और का नहीं है — जो आपने लिखा, वही यहाँ दिखता है।"
+                 : "Nothing here belongs to anyone else. It is only what you have written.")
+                .font(.system(size: 13))
+                .foregroundColor(.adaptiveSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// The same verse of the day the rest of the app shows, framed as a question
+    /// to sit with rather than a card to dismiss.
+    private var todaysPrompt: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sectionLabel(hi ? "आज का चिंतन" : "TODAY'S REFLECTION", icon: "leaf.fill")
+            VStack(alignment: .leading, spacing: 10) {
+                Text(today.ref)
+                    .font(.system(size: 10, weight: .semibold))
+                    .tracking(1.5)
+                    .foregroundColor(.adaptiveGold)
+                Text(today.sanskrit)
+                    .font(.custom("Georgia", size: 15))
+                    .foregroundColor(.adaptiveText)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(hi ? today.hindi : today.english)
+                    .font(.system(size: 14))
+                    .foregroundColor(.adaptiveText)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let step = hi ? today.actionHi.nonEmpty : today.action.nonEmpty {
+                    Divider().overlay(Color.adaptiveHairline)
+                    HStack(alignment: .top, spacing: 8) {
+                        Image(systemName: "figure.walk")
+                            .font(.system(size: 12))
+                            .foregroundColor(.adaptiveGold)
+                        Text(step)
+                            .font(.system(size: 13))
+                            .foregroundColor(.adaptiveSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(card)
+        }
+    }
+
+    @ViewBuilder
+    private var gratitudeSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sectionLabel(hi ? "कृतज्ञता" : "GRATITUDE", icon: "hands.and.sparkles.fill")
+            if gratitude.isEmpty {
+                emptyCard(hi ? "अभी जार खाली है।" : "Your gratitude jar is empty for now.",
+                          hint: hi ? "एक पंक्ति लिखें जिसके लिए आज आप कृतज्ञ हैं।"
+                                   : "Write one line for something you are grateful for today.") {
+                    GratitudeJarView()
+                }
+            } else {
+                ForEach(gratitude) { entry in
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(entry.text)
+                            .font(.system(size: 14))
+                            .foregroundColor(.adaptiveText)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text(entry.date.formatted(date: .abbreviated, time: .omitted))
+                            .font(.system(size: 10))
+                            .foregroundColor(.adaptiveSecondary)
+                    }
+                    .padding(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(card)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var keptSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sectionLabel(hi ? "जो श्लोक आपने रखे" : "WORDS YOU KEPT",
+                         icon: "bookmark.fill")
+            if keptVerses.isEmpty {
+                emptyCard(hi ? "अभी कोई श्लोक सहेजा नहीं गया।"
+                             : "You haven't kept any verses yet.",
+                          hint: hi ? "किसी भी श्लोक पर ♥ दबाकर उसे यहाँ रखें।"
+                                   : "Tap ♥ on any verse to keep it here.") {
+                    BookmarksView()
+                }
+            } else {
+                ForEach(keptVerses) { saved in
+                    NavigationLink {
+                        DailyVerseView()
+                    } label: {
+                        HStack(alignment: .top, spacing: 10) {
+                            Image(systemName: "heart.fill")
+                                .font(.system(size: 11))
+                                .foregroundColor(.adaptiveGold)
+                                .padding(.top, 2)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Bhagavad Gita \u{00B7} \(saved.id)")
+                                    .font(.system(size: 10, weight: .semibold))
+                                    .tracking(1.2)
+                                    .foregroundColor(.adaptiveGold)
+                                Text(saved.text ?? (hi ? "सहेजा गया श्लोक" : "A verse you kept."))
+                                    .font(.system(size: 13))
+                                    .foregroundColor(.adaptiveText)
+                                    .multilineTextAlignment(.leading)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            Spacer(minLength: 0)
+                        }
+                        .padding(14)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(card)
+                    }
+                    .buttonStyle(SmoothPressStyle())
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var journalSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sectionLabel(hi ? "आपके जर्नल से" : "FROM YOUR JOURNAL", icon: "text.book.closed.fill")
+            if journalEntries.isEmpty {
+                emptyCard(hi ? "जर्नल अभी खाली है।" : "Your journal is empty for now.",
+                          hint: hi ? "आज जो मन में है, दो पंक्तियों में लिखें।"
+                                   : "Write two lines about what is on your mind today.") {
+                    JournalView()
+                }
+            } else {
+                ForEach(journalEntries) { entry in
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(spacing: 8) {
+                            if let mood = entry.mood {
+                                Text(mood)
+                                    .font(.system(size: 10, weight: .semibold))
+                                    .tracking(1.0)
+                                    .foregroundColor(.adaptiveGold)
+                            }
+                            Text(entry.date.formatted(date: .abbreviated, time: .omitted))
+                                .font(.system(size: 10))
+                                .foregroundColor(.adaptiveSecondary)
+                        }
+                        Text(entry.text)
+                            .font(.custom("Georgia", size: 13.5))
+                            .foregroundColor(.adaptiveText)
+                            .lineLimit(4)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(card)
+                }
+            }
+        }
+    }
+
+    private var footer: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Divider().overlay(Color.adaptiveHairline)
+            Text(hi
+                 ? "यह सब आपके डिवाइस पर ही रहता है। कोई खाता नहीं, कोई सर्वर नहीं।"
+                 : "All of this stays on your device. No account, no server, nothing shared.")
+                .font(.system(size: 11))
+                .foregroundColor(.adaptiveSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.top, 4)
+    }
+
+    // MARK: Building blocks
+
+    private var card: some View {
+        RoundedRectangle(cornerRadius: 16, style: .continuous)
+            .fill(Color.adaptiveCard)
+            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(Color.adaptiveHairline, lineWidth: 1))
+    }
+
+    private func sectionLabel(_ text: String, icon: String) -> some View {
+        HStack(spacing: 7) {
+            Image(systemName: icon)
+                .font(.system(size: 11))
+                .foregroundColor(.adaptiveGold)
+            Text(text)
+                .font(.system(size: 10, weight: .semibold))
+                .tracking(1.6)
+                .foregroundColor(.adaptiveSecondary)
+        }
+    }
+
+    /// An honest empty state: it names the gap and offers the shortest way to fill it.
+    private func emptyCard<Destination: View>(
+        _ title: String, hint: String,
+        @ViewBuilder destination: @escaping () -> Destination
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title)
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundColor(.adaptiveText)
+            Text(hint)
+                .font(.system(size: 12))
+                .foregroundColor(.adaptiveSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            NavigationLink { destination() } label: {
+                HStack(spacing: 5) {
+                    Text(hi ? "शुरू करें" : "Begin")
+                        .font(.system(size: 12, weight: .semibold))
+                    Image(systemName: "arrow.right")
+                        .font(.system(size: 10, weight: .semibold))
+                }
+                .foregroundColor(.adaptiveGold)
+            }
+            .buttonStyle(SmoothPressStyle())
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(card)
+    }
+}
+
+private extension String {
+    /// `nil` when empty, so optional UI fields collapse cleanly.
+    var nonEmpty: String? { isEmpty ? nil : self }
 }
 
 
