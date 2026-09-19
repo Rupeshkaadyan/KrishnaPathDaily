@@ -364,7 +364,15 @@ struct PracticeHeatmapCard: View {
                 RoundedRectangle(cornerRadius: 4, style: .continuous)
                     .stroke(selected?.date == day.date ? Color.adaptiveGold : .clear, lineWidth: 1.5)
             )
-            .onTapGesture { day.isFuture ? nil : withAnimation(.easeOut(duration: 0.2)) { selected = day } }
+            // Deliberately an early return, not `day.isFuture ? nil : withAnimation(…)`.
+            // A ternary that yields nil on one branch needs Void to unify with
+            // Void?, which the Xcode 27 toolchain accepted and Xcode 26.6 rejected
+            // outright: "'nil' cannot be used in context expecting type 'Void'" —
+            // that difference failed the first CI run. This form is valid on both.
+            .onTapGesture {
+                guard !day.isFuture else { return }
+                withAnimation(.easeOut(duration: 0.2)) { selected = day }
+            }
             .accessibilityLabel(accessibilityText(day))
     }
 

@@ -53,13 +53,56 @@ final class PracticeHeatmapTests: XCTestCase {
 @MainActor
 final class KrishnaGuideEngineTests: XCTestCase {
 
+    private var originalLanguage: AppLanguage!
+
+    override func setUp() {
+        super.setUp()
+        // The engine reads LanguageManager.shared — app-wide state the user can
+        // leave in Hindi. Without pinning it, these assertions passed on a fresh
+        // CI simulator and failed on any device set to हिन्दी, which is exactly
+        // how this suite went red. Each test states the language it is testing.
+        originalLanguage = LanguageManager.shared.current
+        LanguageManager.shared.current = .english
+    }
+
+    override func tearDown() {
+        LanguageManager.shared.current = originalLanguage
+        super.tearDown()
+    }
+
     func testExamQuestionReachesExamTopicEvenWithEarlierKeyword() {
-        // "sleep" appears earlier in the topic table; the exam keywords must
-        // still win because the question matches MORE of them.
+        // "sleep" AND "can't sleep" both match, and they match the same words.
+        // Counting them separately scored sleep 2 against exam's 1, so the sleep
+        // opener answered an exam question. Merging the overlap lets the exam
+        // topic win its own question.
         let reply = KrishnaGuideEngine.respond(to: "I can't sleep before my exam")
         XCTAssertNotNil(reply.verse)
+        XCTAssertTrue(reply.text.contains("Equal in success and failure"),
+                      "an exam question must reach the exam topic, got: \(reply.text)")
         // The grounded reply cites the verse it drew.
         XCTAssertTrue(reply.text.contains("Gita"), "reply must name its source: \(reply.text)")
+    }
+
+    func testHindiReplyIsHindiThroughout() {
+        // The opener is authored body copy. It used to stay English while the
+        // citation switched to Hindi, so one reply changed language halfway.
+        LanguageManager.shared.current = .hindi
+        let reply = KrishnaGuideEngine.respond(to: "मेरी परीक्षा का पेपर कल है")
+        XCTAssertTrue(reply.text.contains("सफलता और असफलता"),
+                      "a Hindi question must be answered in Hindi, got: \(reply.text)")
+        XCTAssertFalse(reply.text.contains("Equal in success and failure"),
+                       "English body copy leaked into a Hindi reply: \(reply.text)")
+        XCTAssertTrue(reply.text.contains("गीता"),
+                      "Hindi reply must cite its source: \(reply.text)")
+    }
+
+    func testEveryTopicOpenerExistsInBothLanguages() {
+        // Every topic the engine can pick must have Hindi body copy, or the
+        // mixed-language reply comes straight back through another door.
+        let openers = KrishnaGuideEngine.debugOpenerCount
+        XCTAssertGreaterThan(openers.total, 20, "the topic table should not shrink silently")
+        XCTAssertEqual(openers.translated, openers.total,
+                       "every topic needs a Hindi opener as well as an English one")
     }
 
     func testEveryVerseReplyCitesItsReference() {

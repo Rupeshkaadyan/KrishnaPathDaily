@@ -1,0 +1,14 @@
+# Files that exist in the tree but deliberately do NOT ship.
+#
+# The gate (Tools/check_project.py) fails when a file under Sources/,
+# Resources/ or Tests/ is not referenced by the project. That check exists
+# because a file which looks present but never ships is exactly how the
+# Hindi String Catalog sat in the tree, inert, for a whole build cycle.
+#
+# These entries are the deliberate exceptions: material kept in the repo on
+# purpose but intentionally not bundled. The count is printed on every run,
+# so exemptions stay visible instead of silently shrinking the gate.
+#
+# Format: <path or directory prefix>  # reason
+#
+Resources/Art  # salvaged reference art (2acac24): icons ship from the Asset catalog as imagesets and wallpapers are rendered at runtime by WallpaperMaker, so these ~5.7 MB of source files are design reference only and are deliberately not bundled

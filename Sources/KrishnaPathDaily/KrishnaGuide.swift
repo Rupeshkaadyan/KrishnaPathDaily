@@ -12,10 +12,14 @@ struct GuideMessage: Identifiable {
 // Maps what the user is feeling/asking to real Bhagavad Gita verses
 // with a short, practical reflection — always grounded in scripture.
 //
-// Matching is SCORED, not first-match: every topic's keywords are counted and
-// the highest score wins, so "I can't sleep before my exam" reaches the exam
-// topic even though "sleep" appears earlier in the table. Every reply then
-// cites the verse it drew and applies it — the answer names its source.
+// Matching is SCORED, not first-match, and it counts distinct PHRASES rather
+// than keyword hits: "I can't sleep before my exam" used to score 2 for sleep
+// (both "sleep" and "can't sleep" matched the same words) against 1 for exam,
+// so the sleep opener answered an exam question. Overlapping matches now merge
+// into one, and a tie goes to the topic matched LATEST in the sentence — in
+// "…before my exam", the trailing clause is what is actually being asked.
+// Every reply then cites the verse it drew and applies it: the answer names
+// its source, and both the opener and the citation follow the user's language.
 @MainActor
 enum KrishnaGuideEngine {
 
@@ -23,7 +27,9 @@ enum KrishnaGuideEngine {
         let keys: [String]     // English keywords (lowercased)
         let hiKeys: [String]   // Devanagari keywords — matched against raw input
         let moods: [String]
-        let intro: String
+        let intro: String      // English opener
+        let introHi: String    // the opener in Hindi — without it a Hindi reply
+                               // opened in English and then cited in Hindi
     }
 
     // Suggested follow-up chips shown after each reply (topic = keys[0])
@@ -45,112 +51,190 @@ enum KrishnaGuideEngine {
     private static let topics: [Topic] = [
         Topic(keys: ["stress", "stressed", "pressure", "overwhelm", "burnout"], hiKeys: ["तनाव", "दबाव"],
               moods: ["Worried", "Tired"],
-              intro: "I hear you. When the weight feels heavy, remember this:"),
+              intro: "I hear you. When the weight feels heavy, remember this:",
+              introHi: "मैं समझता हूँ। जब भार भारी लगे, तब यह याद रखिए:"),
         Topic(keys: ["anxious", "anxiety", "worry", "worried", "panic", "overthinking"], hiKeys: ["चिंता", "घबरा"],
               moods: ["Worried", "Lost"],
-              intro: "Do not carry tomorrow's burden today. Hear this:"),
+              intro: "Do not carry tomorrow's burden today. Hear this:",
+              introHi: "कल का बोझ आज मत उठाइए। यह सुनिए:"),
         Topic(keys: ["afraid", "fear", "scared", "terrified"], hiKeys: ["डर", "भय"],
               moods: ["Worried", "Sad"],
-              intro: "Fear loses size when you look at it beside the soul. Hear this:"),
+              intro: "Fear loses size when you look at it beside the soul. Hear this:",
+              introHi: "जब आप भय को आत्मा के पास रखकर देखते हैं, तब वह छोटा हो जाता है। यह सुनिए:"),
         Topic(keys: ["sad", "sadness", "depress", "cry", "tears", "heartbroken", "breakup"], hiKeys: ["दुख", "उदास", "रो"],
               moods: ["Sad"],
-              intro: "Even Arjuna despaired on the battlefield — and he found light. So will you:"),
+              intro: "Even Arjuna despaired on the battlefield — and he found light. So will you:",
+              introHi: "अर्जुन भी युद्धभूमि में टूटे थे — और उन्हें प्रकाश मिला। आपको भी मिलेगा:"),
         Topic(keys: ["lonely", "alone", "nobody", "isolated", "no friends"], hiKeys: ["अकेल"],
               moods: ["Sad", "Grateful"],
-              intro: "You are not as alone as the silence suggests. Hear this:"),
+              intro: "You are not as alone as the silence suggests. Hear this:",
+              introHi: "आप उतने अकेले नहीं हैं जितना यह मौन कहता है। यह सुनिए:"),
         Topic(keys: ["grief", "grieving", "lost someone", "passed away", "died", "mourning"], hiKeys: ["शोक", "खो दिया"],
               moods: ["Sad", "Lost"],
-              intro: "What you love has not perished — only changed form. This is the deepest consolation:"),
+              intro: "What you love has not perished — only changed form. This is the deepest consolation:",
+              introHi: "जिससे आप प्रेम करते हैं वह नष्ट नहीं हुआ — केवल रूप बदला है। यह गहरी सांत्वना है:"),
         Topic(keys: ["angry", "anger", "rage", "furious", "irritated", "frustrated", "mad at", "resent"], hiKeys: ["गुस्सा", "क्रोध"],
               moods: ["Angry"],
-              intro: "Anger is fire that burns its own vessel first. The Gita teaches:"),
+              intro: "Anger is fire that burns its own vessel first. The Gita teaches:",
+              introHi: "क्रोध वह अग्नि है जो पहले अपने ही पात्र को जलाती है। गीता सिखाती है:"),
         Topic(keys: ["tired", "exhausted", "no energy", "give up", "quit", "can't go on", "drained"], hiKeys: ["थक"],
               moods: ["Tired"],
-              intro: "Rest, but do not abandon the path. Even a little effort protects you:"),
+              intro: "Rest, but do not abandon the path. Even a little effort protects you:",
+              introHi: "विश्राम कीजिए, पर मार्ग मत छोड़िए। थोड़ा-सा प्रयास भी आपकी रक्षा करता है:"),
         Topic(keys: ["lost", "direction", "purpose", "confused", "what should i do", "which way", "meaning of life"], hiKeys: ["उद्देश्य", "रास्ता", "भटक"],
               moods: ["Lost", "Focus"],
-              intro: "When the road is unclear, your own road is always the right one:"),
+              intro: "When the road is unclear, your own road is always the right one:",
+              introHi: "जब रास्ता स्पष्ट न हो, तब अपना रास्ता ही सही रास्ता होता है:"),
         Topic(keys: ["career", "job", "work stress", "boss", "office", "interview", "promotion"], hiKeys: ["नौकरी", "करियर"],
               moods: ["Lost", "Focus"],
-              intro: "Your work is your offering — the result was never yours to carry:"),
+              intro: "Your work is your offering — the result was never yours to carry:",
+              introHi: "आपका कर्म ही आपका अर्पण है — फल कभी आपका बोझ नहीं था:"),
         Topic(keys: ["peace", "calm", "quiet", "still", "peaceful mind"], hiKeys: ["शांति", "सुकून"],
               moods: ["Peaceful"],
-              intro: "Peace is not found — it is uncovered, beneath the noise:"),
+              intro: "Peace is not found — it is uncovered, beneath the noise:",
+              introHi: "शांति मिलती नहीं — वह शोर के नीचे से खुलती है:"),
         Topic(keys: ["focus", "distracted", "concentrate", "study", "studying", "procrastinat", "discipline", "mind wanders"], hiKeys: ["एकाग्र", "ध्यान नहीं"],
               moods: ["Focus"],
-              intro: "The restless mind is tamed by practice, not by force:"),
+              intro: "The restless mind is tamed by practice, not by force:",
+              introHi: "चंचल मन अभ्यास से वश में आता है, बल से नहीं:"),
         Topic(keys: ["exam", "test", "marks", "result", "failure", "fail", "failures"], hiKeys: ["परीक्षा", "पेपर"],
               moods: ["Focus", "Worried"],
-              intro: "Equal in success and failure — that evenness is Yoga itself:"),
+              intro: "Equal in success and failure — that evenness is Yoga itself:",
+              introHi: "सफलता और असफलता में समान रहना — वही योग है:"),
         Topic(keys: ["grateful", "gratitude", "thank", "blessed", "happy", "joy"], hiKeys: ["कृतज्ञ", "खुश"],
               moods: ["Grateful"],
-              intro: "A grateful heart is already walking with Me:"),
+              intro: "A grateful heart is already walking with Me:",
+              introHi: "कृतज्ञ हृदय मेरे साथ चल रहा है:"),
         Topic(keys: ["love", "relationship", "partner", "marriage", "girlfriend", "boyfriend", "fight with"], hiKeys: ["प्यार", "रिश्ता"],
               moods: ["Peaceful", "Sad"],
-              intro: "Act with love, release the fruit of it. This holds for all bonds:"),
+              intro: "Act with love, release the fruit of it. This holds for all bonds:",
+              introHi: "प्रेम से कर्म कीजिए, फल छोड़ दीजिए। यह हर रिश्ते पर लागू होता है:"),
         Topic(keys: ["family", "parents", "mother", "father", "children", "household", "home tension"], hiKeys: ["परिवार", "माता", "पिता"],
               moods: ["Peaceful", "Angry"],
-              intro: "Family is where karma teaches its hardest lessons with its softest faces. Hold this:"),
+              intro: "Family is where karma teaches its hardest lessons with its softest faces. Hold this:",
+              introHi: "परिवार वहीं है जहाँ कर्म सबसे कठिन पाठ सबसे कोमल चेहरों से सिखाता है। यह थामिए:"),
         Topic(keys: ["forgive", "forgiveness", "grudge", "hate someone", "can't let go"], hiKeys: ["माफ", "क्षमा"],
               moods: ["Angry", "Peaceful"],
-              intro: "Forgiveness frees the one who gives it most of all. Hear this:"),
+              intro: "Forgiveness frees the one who gives it most of all. Hear this:",
+              introHi: "क्षमा सबसे अधिक उसे मुक्त करती है जो क्षमा करता है। यह सुनिए:"),
         Topic(keys: ["duty", "karma", "dharma", "responsibility", "obligation"], hiKeys: ["कर्तव्य", "धर्म"],
               moods: ["Focus", "Worried"],
-              intro: "Do your part fully — the rest was never your burden:"),
+              intro: "Do your part fully — the rest was never your burden:",
+              introHi: "अपना हिस्सा पूरा कीजिए — शेष कभी आपका बोझ नहीं था:"),
         Topic(keys: ["death", "dying", "die", "immortal", "soul", "afterlife"], hiKeys: ["मृत्यु", "आत्मा"],
               moods: ["Lost"],
-              intro: "The soul is never slain. This is the deepest consolation:"),
+              intro: "The soul is never slain. This is the deepest consolation:",
+              introHi: "आत्मा कभी मारी नहीं जाती। यह गहरी सांत्वना है:"),
         Topic(keys: ["ego", "pride", "arrogant", "humble", "humility", "jealous", "envy", "comparison"], hiKeys: ["अहंकार", "ईर्ष्या"],
               moods: ["Peaceful"],
-              intro: "The one free of ego is dear to Me. Reflect on this:"),
+              intro: "The one free of ego is dear to Me. Reflect on this:",
+              introHi: "जो अहंकार से मुक्त है, वही मुझे प्रिय है। इस पर विचार कीजिए:"),
         Topic(keys: ["god", "krishna", "devotion", "bhakti", "pray", "prayer", "faith", "believe"], hiKeys: ["भक्ति", "प्रार्थना", "ईश्वर"],
               moods: ["Grateful"],
-              intro: "Whatever you do, do it as an offering — and I receive it with love:"),
+              intro: "Whatever you do, do it as an offering — and I receive it with love:",
+              introHi: "जो भी करें, उसे अर्पण समझकर करें — मैं उसे प्रेम से स्वीकार करता हूँ:"),
         Topic(keys: ["success", "win", "achieve", "ambition", "goals"], hiKeys: ["सफल", "लक्ष्य"],
               moods: ["Focus", "Grateful"],
-              intro: "Act with an even mind, and success follows without disturbing you:"),
+              intro: "Act with an even mind, and success follows without disturbing you:",
+              introHi: "समान मन से कर्म कीजिए, सफलता बिना विचलित किए पीछे आएगी:"),
         Topic(keys: ["sleep", "insomnia", "restless night", "can't sleep", "awake at night"], hiKeys: ["नींद", "अनिद्रा"],
               moods: ["Tired", "Peaceful"],
-              intro: "A mind held in the present rests easily. Before sleep, hold this:"),
+              intro: "A mind held in the present rests easily. Before sleep, hold this:",
+              introHi: "वर्तमान में टिका मन सहज आराम पाता है। सोने से पहले यह थामिए:"),
         Topic(keys: ["meditate", "meditation", "why meditate", "how to meditate"], hiKeys: ["ध्यान"],
               moods: ["Peaceful", "Focus"],
-              intro: "Meditation is the art of coming home to yourself. Begin here:"),
+              intro: "Meditation is the art of coming home to yourself. Begin here:",
+              introHi: "ध्यान स्वयं के घर लौटने की कला है। यहाँ से आरंभ कीजिए:"),
         Topic(keys: ["health", "illness", "sick", "pain", "body", "disease"], hiKeys: ["बीमार", "स्वास्थ्य", "दर्द"],
               moods: ["Tired", "Sad"],
-              intro: "The body has its seasons — the soul remains untouched. Hold this:"),
+              intro: "The body has its seasons — the soul remains untouched. Hold this:",
+              introHi: "शरीर के अपने मौसम हैं — आत्मा अछूती रहती है। यह थामिए:"),
         Topic(keys: ["money", "debt", "financial", "poor", "broke", "wealth"], hiKeys: ["पैसा", "कर्ज", "धन"],
               moods: ["Worried", "Grateful"],
-              intro: "Wealth comes and goes; what you are remains. Steady yourself with this:"),
+              intro: "Wealth comes and goes; what you are remains. Steady yourself with this:",
+              introHi: "धन आता-जाता है; जो आप हैं वह रहता है। इससे स्वयं को स्थिर कीजिए:"),
         Topic(keys: ["discipline", "lazy", "laziness", "motivation", "can't start", "habit"], hiKeys: ["आलस", "आदत"],
               moods: ["Focus", "Tired"],
-              intro: "Discipline is remembering what you want. Begin small, begin now:"),
+              intro: "Discipline is remembering what you want. Begin small, begin now:",
+              introHi: "अनुशासन यह याद रखना है कि आप क्या चाहते हैं। छोटा आरंभ कीजिए, अभी:"),
         Topic(keys: ["guilt", "regret", "ashamed", "my fault", "mistake"], hiKeys: ["पछतावा", "अपराध"],
               moods: ["Sad", "Lost"],
-              intro: "The boat of knowledge carries every repentant heart. Hear this:")
+              intro: "The boat of knowledge carries every repentant heart. Hear this:",
+              introHi: "ज्ञान की नौका हर पश्चातापी हृदय को पार लगाती है। यह सुनिए:")
     ]
+
+    /// Test seam. A topic without a Hindi opener produces a reply that opens in
+    /// English and cites in Hindi, so the count of translated openers is part of
+    /// the engine's contract, not a private detail — asserted in
+    /// KrishnaGuideEngineTests.
+    static var debugOpenerCount: (total: Int, translated: Int) {
+        (topics.count, topics.filter { !$0.introHi.isEmpty }.count)
+    }
 
     /// Stable across launches — String.hashValue is seeded per-process, so the
     /// old rotation handed a different verse for the same question every run.
     private static func stableHash(_ s: String) -> Int {
         s.unicodeScalars.reduce(5381) { ($0 &* 33 &+ Int($1.value)) & 0x7FFFFFFF }
+    }    /// How well one topic answers a question: how many DISTINCT regions of it
+    /// the question matches, and how late the last region sits.
+    ///
+    /// The regions matter more than the raw hits. "I can't sleep before my
+    /// exam" contains both "sleep" and "can't sleep", and counting keys
+    /// separately scored the sleep topic 2 — beating exam's 1 — on a question
+    /// that is really about the exam. All overlapping matches are merged into
+    /// one region and the count is regions, so double-matching the same words
+    /// cannot inflate a score. A tie goes to the topic matched LATEST in the
+    /// sentence: in "…before my exam", the trailing clause is what is asked.
+    /// Offsets from the Hindi haystack are only compared when a question mixes
+    /// scripts, which is rare and only affects the tiebreak.
+    private static func score(_ topic: Topic, in q: String, raw: String)
+    -> (phrases: Int, last: Int) {
+        var spans: [(start: Int, end: Int)] = []
+        for (haystack, keys) in [(q, topic.keys), (raw, topic.hiKeys)] {
+            for key in keys {
+                var from = haystack.startIndex
+                while let found = haystack.range(of: key, range: from..<haystack.endIndex) {
+                    spans.append((haystack.distance(from: haystack.startIndex,
+                                                    to: found.lowerBound),
+                                  haystack.distance(from: haystack.startIndex,
+                                                    to: found.upperBound)))
+                    from = found.upperBound
+                }
+            }
+        }
+        guard !spans.isEmpty else { return (0, -1) }
+
+        spans.sort { $0.start < $1.start }
+        var merged: [(start: Int, end: Int)] = []
+        for span in spans {
+            if var current = merged.last, span.start <= current.end {
+                current.end = max(current.end, span.end)
+                merged[merged.count - 1] = current
+            } else {
+                merged.append(span)
+            }
+        }
+        return (merged.count, merged.last!.end)
     }
 
     static func respond(to input: String) -> GuideMessage {
         let isHi = LanguageManager.shared.current == .hindi
         let q = input.lowercased()
 
-        // 1 — Score every topic; the best total wins, so mixed questions reach
-        // the topic that actually matches most of what was asked.
-        var best: (topic: Topic, score: Int)?
+        // 1 — Score every topic; the best answer to what was actually asked
+        //    wins, with ties going to the latest match.
+        var best: (topic: Topic, phrases: Int, last: Int)?
         for topic in topics {
-            var score = 0
-            for key in topic.keys where q.contains(key) { score += 1 }
-            for key in topic.hiKeys where input.contains(key) { score += 2 }
-            if score > 0, best == nil || score > best!.score { best = (topic, score) }
+            let (phrases, last) = score(topic, in: q, raw: input)
+            guard phrases > 0 else { continue }
+            if best == nil || phrases > best!.phrases
+                || (phrases == best!.phrases && last > best!.last) {
+                best = (topic, phrases, last)
+            }
         }
 
         if let hit = best, let verse = pickVerse(for: hit.topic.moods, seed: input) {
-            return grounded(hit.topic.intro, verse: verse, isHi: isHi)
+            return grounded(isHi ? hit.topic.introHi : hit.topic.intro, verse: verse, isHi: isHi)
         }
 
         // 2 — Greetings & identity

@@ -1,0 +1,86 @@
+# Known English-only user-facing strings.
+#
+# The gate (Tools/check_strings.py) fails on NEW English-only UI text in
+# the app target. These entries are the debt that already existed: they
+# are admitted here rather than silently passing, and the count is
+# printed on every run. Removing a line means the string was translated.
+#
+# Format: <literal>  # reason
+#
+A  # typographic sample glyph, language-neutral
+A  C A L M E R  Y O U  # stylised wordmark, never translated
+A calmer mind. A brighter you.  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+A gentle daily reminder keeps your practice alive. No spam, ever.  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Add gratitude line  # a11y label, screen is otherwise bilingual
+Add to collection  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Allow  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Allow Photos access so the wallpaper can be saved.  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Allow notifications  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Ambient Sounds  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Ancient Wisdom · Modern Living · A Calmer You  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Ask: \(chip.label)  # a11y label, screen is otherwise bilingual
+BHAGAVAD GITA  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Back  # a11y label, screen is otherwise bilingual
+Back to home  # a11y label, screen is otherwise bilingual
+Begin Your\nJourney  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Begin with Krishna  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Bhagavad Gita \(ref)  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Bhagavad Gita \(v.id)  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Bhagavad Gita \u{00B7} \(saved.id)  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Bookmarks  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Browse the Gita  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Cancel  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Clear search  # a11y label, screen is otherwise bilingual
+Close  # a11y label, screen is otherwise bilingual
+Close paywall  # a11y label, screen is otherwise bilingual
+Close verse  # a11y label, screen is otherwise bilingual
+Create  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Delete entry  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Dismiss upgrade sheet  # a11y label, screen is otherwise bilingual
+Export journal  # a11y label, screen is otherwise bilingual
+Grateful: \(entry.gratitude)  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Group saved verses — Bedtime, Morning, Courage…  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+I already have an account  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Journal entries per day  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+KRISHNA PATH  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+KRISHNA PATH DAILY  # brand name, never translated
+KRISHNA PATH PRO  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Krishna Path Daily  # brand name, never translated
+Krishna Path Daily logo  # a11y label, screen is otherwise bilingual
+Learn & Grow  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Light the diya  # a11y label, screen is otherwise bilingual
+Long-press a saved verse to add it here.  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Make wallpaper from verse  # a11y label, screen is otherwise bilingual
+More menu  # a11y label, screen is otherwise bilingual
+Name  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+New collection  # a11y label, screen is otherwise bilingual
+Next page  # a11y label, screen is otherwise bilingual
+Open Settings  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Play softly during meditation, journaling, or before sleep. Loops endlessly, gentle on battery.  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Pro  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Reflection prompt: \(prompt)  # a11y label, screen is otherwise bilingual
+Reminders repeat daily. Adjust the times in iOS Settings if you wish.  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Save verse wallpaper to Photos  # a11y label, screen is otherwise bilingual
+Search verses  # a11y label, screen is otherwise bilingual
+Skip  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Stay in the present. Your effort is never wasted.  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Tap ♥ on any verse to keep it here.  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Theme \(m.rawValue)  # a11y label, screen is otherwise bilingual
+Theme: \(theme.mode.rawValue). Tap to change.  # a11y label, screen is otherwise bilingual
+This Week  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Tip: tap any feeling below  # a11y label, screen is otherwise bilingual
+WISDOM JAR  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Wallpaper  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+What weighs on your heart today? Open the mood picker  # a11y label, screen is otherwise bilingual
+Write your first line  # a11y label, screen is otherwise bilingual
+Your Journey  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+Your name (optional)  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+\(label) soundscape  # a11y label, screen is otherwise bilingual
+\(m) minutes  # a11y label, screen is otherwise bilingual
+\(minutes) min read  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+\(mood.titleEn) mood. Double tap to receive guidance.  # a11y label, screen is otherwise bilingual
+\(store.diyaDaysLabel) days of lighting the diya  # a11y label, screen is otherwise bilingual
+· felt \(m)  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+— Bhagavad Gita · \(v.ref)  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+— Bhagavad Gita, \(ref) —  # tracked Hindi debt (ROADMAP: finish Hindi body copy)
+🔥 \(store.profile.streakDays)-day streak · \(store.profile.reflections) reflections  # tracked Hindi debt (ROADMAP: finish Hindi body copy)

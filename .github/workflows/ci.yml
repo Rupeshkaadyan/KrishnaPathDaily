@@ -1,11 +1,31 @@
 name: CI
 
-# Every push and every pull request. The point is to catch the class of bug this
-# repo keeps producing by hand: a widget URL that routes nowhere, a sound that
-# never plays, a Hindi key with no translation, a scheme that stopped compiling.
+# What this catches, and why each job exists:
+#
+#   project-file     the .xcodeproj is generated, so a hand edit, a different
+#                    generator version, or a file that never gets added to
+#                    project.yml fails here instead of shipping inert.
+#   build-and-test   all three schemes build and the whole test suite runs.
+#   content-gates    Hindi coverage, audio mastering, and the entitlement guard
+#                    that keeps the HealthKit signing wall from coming back.
+#   nightly-archive  archives unsigned and asserts what the bundle actually
+#                    contains — widget, Hindi strings, audio, the kpd:// scheme.
+#                    Runs nightly and on demand; not on every push because an
+#                    archive costs minutes and cannot break between commits.
+#
+# The toolchain is PINNED (see env below and Tools/ci/select_xcode.sh). The first
+# CI run failed on a line that compiled cleanly on the developer's machine: CI
+# had Xcode 26.6, the machine had 27.0, and 26.6 rejects a nil-yielding ternary in
+# a Void context. "Newest available" also changes under you whenever GitHub
+# refreshes an image, so a build could go red with no commit behind it.
+#
+# Run everything below locally with: Tools/ci_preflight.sh --archive
+
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "0 3 * * *"   # nightly archive check, 03:00 UTC
   workflow_dispatch:
 
 concurrency:
@@ -18,63 +38,53 @@ permissions:
 env:
   PROJECT: KrishnaPathDaily.xcodeproj
   SCHEME: KrishnaPathDaily
+  # Bumping either pin is a deliberate, reviewed change: XCODE_VERSION is what
+  # CI compiles with, XCODEGEN_VERSION is what wrote the committed .xcodeproj
+  # (so a bump means regenerating and committing the project too).
+  XCODE_VERSION: "26.6"
+  XCODEGEN_VERSION: "2.46.0"
 
 jobs:
+  project-file:
+    name: project.yml is the source of truth
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the pinned xcodegen
+        run: Tools/ci/install_xcodegen.sh
+
+      - name: Regenerate the project
+        run: xcodegen generate
+
+      - name: Enforce project.yml
+        run: Tools/check_project.py
+
   build-and-test:
-    name: Build all three schemes + run tests
+    name: Build three schemes and run the tests (Xcode 26.6)
     runs-on: macos-26
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
-      - name: Select the newest Xcode on the image
+      - name: Select Xcode ${{ env.XCODE_VERSION }}
         run: |
-          LATEST=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -1)
-          if [ -z "$LATEST" ]; then
-            echo "::error::No Xcode found on this runner image"
-            exit 1
-          fi
-          echo "Using $LATEST"
-          sudo xcode-select --switch "$LATEST"
-          xcodebuild -version
+          DEV=$(Tools/ci/select_xcode.sh --print)
+          echo "DEVELOPER_DIR=$DEV" >> "$GITHUB_ENV"
+          "$DEV/usr/bin/xcodebuild" -version
 
-      - name: Check an iOS simulator runtime actually exists
-        run: |
-          # Runner images have shipped Xcode WITHOUT its matching simulator
-          # runtime (actions/runner-images#13853, #14146). Detecting it here makes
-          # the failure name the real cause instead of surfacing as a cryptic
-          # "Unable to find a destination matching..." from xcodebuild.
-          xcrun simctl list runtimes
-          if ! xcrun simctl list runtimes | grep -q "iOS"; then
-            echo "::error::This runner's Xcode has no iOS simulator runtime installed."
-            exit 1
-          fi
-          # Resolve a UDID, not a name: images carry several runtimes, and a
-          # device NAME present in more than one makes -destination ambiguous
-          # ("Unable to find a device matching...").
-          LINE=$(xcrun simctl list devices available | grep "iPhone" | head -1)
-          UDID=$(echo "$LINE" \
-            | grep -oE '[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}' | head -1)
-          if [ -z "$UDID" ]; then
-            echo "::error::No iPhone simulator device is available on this image."
-            exit 1
-          fi
-          echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
-          echo "Selected simulator: $LINE"
-
-      - name: Install xcodegen
-        run: brew install xcodegen
+      - name: Install the pinned xcodegen
+        run: Tools/ci/install_xcodegen.sh
 
       - name: Regenerate the project from project.yml
-        run: |
-          # The .xcodeproj is generated, so this proves project.yml is the real
-          # source of truth — a new file that was never added to it fails here
-          # rather than silently shipping.
-          xcodegen generate
-          echo "--- pbxproj drift (informational; xcodegen versions differ) ---"
-          git diff --stat -- '*.pbxproj' || true
+        run: xcodegen generate
 
-      - name: Cache Xcode build products
+      - name: Resolve a simulator
+        run: |
+          echo "SIM_UDID=$(Tools/ci/select_simulator.sh)" >> "$GITHUB_ENV"
+
+      - name: Cache build products
         uses: actions/cache@v4
         with:
           path: ~/Library/Developer/Xcode/DerivedData
@@ -116,15 +126,87 @@ jobs:
           path: /tmp/kpd-test.log
           if-no-files-found: ignore
 
-  audio-gate:
-    name: Audio gate (57 assets)
+  content-gates:
+    name: Hindi coverage, entitlements, audio
     runs-on: macos-26
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+
+      # Blocks new English-only user-facing text. Existing debt is admitted in
+      # Tools/strings-allowlist.txt and its size is printed on every run.
+      - name: Hindi coverage gate
+        run: Tools/check_strings.sh
+
+      # Fails if the project ever requires a portal capability again — the wall
+      # that HealthKit put in front of every build, on every machine.
+      - name: Entitlement guard
+        run: Tools/check_entitlements.sh
 
       - name: Install ffmpeg
         run: brew install ffmpeg
 
       - name: Assert the mastering standard and that every referenced asset exists
         run: Tools/check_audio.sh
+
+  nightly-archive:
+    name: Nightly unsigned archive
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode ${{ env.XCODE_VERSION }}
+        run: |
+          DEV=$(Tools/ci/select_xcode.sh --print)
+          echo "DEVELOPER_DIR=$DEV" >> "$GITHUB_ENV"
+          "$DEV/usr/bin/xcodebuild" -version
+
+      - name: Install the pinned xcodegen
+        run: Tools/ci/install_xcodegen.sh
+
+      - name: Regenerate the project from project.yml
+        run: xcodegen generate
+
+      - name: Archive (unsigned)
+        run: |
+          # Unsigned on purpose: no certificate, profile or portal capability, so
+          # this runs on any machine and any fork. It verifies the build and the
+          # bundle contents, not the signature.
+          xcodebuild -project "$PROJECT" -scheme "$SCHEME" \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/KrishnaPathDaily.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO -quiet archive
+
+      - name: Assert the archive contains what the app promises
+        run: Tools/ci/check_archive.sh "$RUNNER_TEMP/KrishnaPathDaily.xcarchive"
+
+      - name: Write an evidence manifest
+        if: always()
+        run: |
+          A="$RUNNER_TEMP/KrishnaPathDaily.xcarchive"
+          {
+            echo "commit:         $GITHUB_SHA"
+            echo "xcode:          $(xcodebuild -version | tr '\n' ' ')"
+            echo "xcodegen:       $(xcodegen --version 2>&1)"
+            echo "archive:        $A"
+            [ -d "$A" ] && echo "archive size:   $(du -sh "$A" | cut -f1)"
+            echo
+            echo "== payload =="
+            [ -d "$A/Products/Applications" ] && \
+              find "$A/Products/Applications" -maxdepth 3 \
+                \( -name '*.app' -o -name '*.appex' -o -name '*.lproj' \) | sort
+            echo
+            echo "== contract check =="
+            Tools/ci/check_archive.sh "$A" 2>&1 || true
+          } > "$RUNNER_TEMP/archive-manifest.txt"
+          cat "$RUNNER_TEMP/archive-manifest.txt"
+
+      - name: Keep the manifest as evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-archive-manifest
+          path: ${{ runner.temp }}/archive-manifest.txt
+          if-no-files-found: ignore
