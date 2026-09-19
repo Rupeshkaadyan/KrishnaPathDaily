@@ -172,10 +172,10 @@ restart, because "don't break your streak" is the opposite of calm. So:
 
 | # | Item | Why it matters |
 |---|------|----------------|
-| 1 | Finish Hindi | Still the biggest untapped win. Needs a `Localizable.xcstrings` migration and translation of all body copy — the `GitaHindi` table is the foundation |
+| 1 | Finish Hindi body copy | The String Catalog now ships (`Resources/Localizable.xcstrings` → `en.lproj`/`hi.lproj`) and tests keep it complete. What remains is body copy in the secondary screens, which still uses inline bilingual ternaries rather than catalog keys |
 | 2 | Hindi for the other 681 verses | `GitaHindi` covers 20 of 701. The library can grow into it a chapter at a time |
-| 3 | Ground the Krishna Guide in scripture | It is still keyword matching over ~11 topics presented as a conversation |
-| 4 | Artwork for the new sounds | Singing Bowls, Veena and Himalayan Wind borrow existing artwork |
+| 3 | ~~Ground the Krishna Guide in scripture~~ | **Done** — scored matching, Hindi keywords, and replies that cite the verse they drew (see KrishnaGuide.swift) |
+| 4 | Bespoke artwork for three sounds | Singing Bowls, Veena and Himalayan Wind reuse the app's own AI-generated art. Documented in CONTENT_RIGHTS_AUDIT.md as internal reuse — no third-party claim; bespoke art is a polish item only |
 | 5 | Swift Charts | Progress and insights still use hand-rolled bars |
 | 6 | TipKit | Replace the bespoke `coachMoodTipSeen` flag with real, discoverable tips |
 | 7 | On-device semantic verse search | `NaturalLanguage` over the 701-verse library so "how I feel" finds fitting verses — no backend, no API cost |

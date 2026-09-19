@@ -25,6 +25,9 @@ targets:
       - path: Sources/KrishnaPathDaily
       - path: Sources/Shared
       - path: Resources/Assets.xcassets
+      # The String Catalog compiles into en.lproj/hi.lproj inside the bundle;
+      # without this entry it is inert (listed resources are explicit here).
+      - path: Resources/Localizable.xcstrings
       - path: Resources/Audio
         type: folder
     dependencies:

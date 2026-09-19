@@ -11,8 +11,20 @@ struct GuideMessage: Identifiable {
 // MARK: - Local Gita wisdom engine (fully offline, no API)
 // Maps what the user is feeling/asking to real Bhagavad Gita verses
 // with a short, practical reflection — always grounded in scripture.
+//
+// Matching is SCORED, not first-match: every topic's keywords are counted and
+// the highest score wins, so "I can't sleep before my exam" reaches the exam
+// topic even though "sleep" appears earlier in the table. Every reply then
+// cites the verse it drew and applies it — the answer names its source.
 @MainActor
 enum KrishnaGuideEngine {
+
+    private struct Topic {
+        let keys: [String]     // English keywords (lowercased)
+        let hiKeys: [String]   // Devanagari keywords — matched against raw input
+        let moods: [String]
+        let intro: String
+    }
 
     // Suggested follow-up chips shown after each reply (topic = keys[0])
     static let suggestedChips: [(label: String, query: String)] = [
@@ -30,95 +42,178 @@ enum KrishnaGuideEngine {
         ("Finding purpose", "I want to find my purpose in life")
     ]
 
+    private static let topics: [Topic] = [
+        Topic(keys: ["stress", "stressed", "pressure", "overwhelm", "burnout"], hiKeys: ["तनाव", "दबाव"],
+              moods: ["Worried", "Tired"],
+              intro: "I hear you. When the weight feels heavy, remember this:"),
+        Topic(keys: ["anxious", "anxiety", "worry", "worried", "panic", "overthinking"], hiKeys: ["चिंता", "घबरा"],
+              moods: ["Worried", "Lost"],
+              intro: "Do not carry tomorrow's burden today. Hear this:"),
+        Topic(keys: ["afraid", "fear", "scared", "terrified"], hiKeys: ["डर", "भय"],
+              moods: ["Worried", "Sad"],
+              intro: "Fear loses size when you look at it beside the soul. Hear this:"),
+        Topic(keys: ["sad", "sadness", "depress", "cry", "tears", "heartbroken", "breakup"], hiKeys: ["दुख", "उदास", "रो"],
+              moods: ["Sad"],
+              intro: "Even Arjuna despaired on the battlefield — and he found light. So will you:"),
+        Topic(keys: ["lonely", "alone", "nobody", "isolated", "no friends"], hiKeys: ["अकेल"],
+              moods: ["Sad", "Grateful"],
+              intro: "You are not as alone as the silence suggests. Hear this:"),
+        Topic(keys: ["grief", "grieving", "lost someone", "passed away", "died", "mourning"], hiKeys: ["शोक", "खो दिया"],
+              moods: ["Sad", "Lost"],
+              intro: "What you love has not perished — only changed form. This is the deepest consolation:"),
+        Topic(keys: ["angry", "anger", "rage", "furious", "irritated", "frustrated", "mad at", "resent"], hiKeys: ["गुस्सा", "क्रोध"],
+              moods: ["Angry"],
+              intro: "Anger is fire that burns its own vessel first. The Gita teaches:"),
+        Topic(keys: ["tired", "exhausted", "no energy", "give up", "quit", "can't go on", "drained"], hiKeys: ["थक"],
+              moods: ["Tired"],
+              intro: "Rest, but do not abandon the path. Even a little effort protects you:"),
+        Topic(keys: ["lost", "direction", "purpose", "confused", "what should i do", "which way", "meaning of life"], hiKeys: ["उद्देश्य", "रास्ता", "भटक"],
+              moods: ["Lost", "Focus"],
+              intro: "When the road is unclear, your own road is always the right one:"),
+        Topic(keys: ["career", "job", "work stress", "boss", "office", "interview", "promotion"], hiKeys: ["नौकरी", "करियर"],
+              moods: ["Lost", "Focus"],
+              intro: "Your work is your offering — the result was never yours to carry:"),
+        Topic(keys: ["peace", "calm", "quiet", "still", "peaceful mind"], hiKeys: ["शांति", "सुकून"],
+              moods: ["Peaceful"],
+              intro: "Peace is not found — it is uncovered, beneath the noise:"),
+        Topic(keys: ["focus", "distracted", "concentrate", "study", "studying", "procrastinat", "discipline", "mind wanders"], hiKeys: ["एकाग्र", "ध्यान नहीं"],
+              moods: ["Focus"],
+              intro: "The restless mind is tamed by practice, not by force:"),
+        Topic(keys: ["exam", "test", "marks", "result", "failure", "fail", "failures"], hiKeys: ["परीक्षा", "पेपर"],
+              moods: ["Focus", "Worried"],
+              intro: "Equal in success and failure — that evenness is Yoga itself:"),
+        Topic(keys: ["grateful", "gratitude", "thank", "blessed", "happy", "joy"], hiKeys: ["कृतज्ञ", "खुश"],
+              moods: ["Grateful"],
+              intro: "A grateful heart is already walking with Me:"),
+        Topic(keys: ["love", "relationship", "partner", "marriage", "girlfriend", "boyfriend", "fight with"], hiKeys: ["प्यार", "रिश्ता"],
+              moods: ["Peaceful", "Sad"],
+              intro: "Act with love, release the fruit of it. This holds for all bonds:"),
+        Topic(keys: ["family", "parents", "mother", "father", "children", "household", "home tension"], hiKeys: ["परिवार", "माता", "पिता"],
+              moods: ["Peaceful", "Angry"],
+              intro: "Family is where karma teaches its hardest lessons with its softest faces. Hold this:"),
+        Topic(keys: ["forgive", "forgiveness", "grudge", "hate someone", "can't let go"], hiKeys: ["माफ", "क्षमा"],
+              moods: ["Angry", "Peaceful"],
+              intro: "Forgiveness frees the one who gives it most of all. Hear this:"),
+        Topic(keys: ["duty", "karma", "dharma", "responsibility", "obligation"], hiKeys: ["कर्तव्य", "धर्म"],
+              moods: ["Focus", "Worried"],
+              intro: "Do your part fully — the rest was never your burden:"),
+        Topic(keys: ["death", "dying", "die", "immortal", "soul", "afterlife"], hiKeys: ["मृत्यु", "आत्मा"],
+              moods: ["Lost"],
+              intro: "The soul is never slain. This is the deepest consolation:"),
+        Topic(keys: ["ego", "pride", "arrogant", "humble", "humility", "jealous", "envy", "comparison"], hiKeys: ["अहंकार", "ईर्ष्या"],
+              moods: ["Peaceful"],
+              intro: "The one free of ego is dear to Me. Reflect on this:"),
+        Topic(keys: ["god", "krishna", "devotion", "bhakti", "pray", "prayer", "faith", "believe"], hiKeys: ["भक्ति", "प्रार्थना", "ईश्वर"],
+              moods: ["Grateful"],
+              intro: "Whatever you do, do it as an offering — and I receive it with love:"),
+        Topic(keys: ["success", "win", "achieve", "ambition", "goals"], hiKeys: ["सफल", "लक्ष्य"],
+              moods: ["Focus", "Grateful"],
+              intro: "Act with an even mind, and success follows without disturbing you:"),
+        Topic(keys: ["sleep", "insomnia", "restless night", "can't sleep", "awake at night"], hiKeys: ["नींद", "अनिद्रा"],
+              moods: ["Tired", "Peaceful"],
+              intro: "A mind held in the present rests easily. Before sleep, hold this:"),
+        Topic(keys: ["meditate", "meditation", "why meditate", "how to meditate"], hiKeys: ["ध्यान"],
+              moods: ["Peaceful", "Focus"],
+              intro: "Meditation is the art of coming home to yourself. Begin here:"),
+        Topic(keys: ["health", "illness", "sick", "pain", "body", "disease"], hiKeys: ["बीमार", "स्वास्थ्य", "दर्द"],
+              moods: ["Tired", "Sad"],
+              intro: "The body has its seasons — the soul remains untouched. Hold this:"),
+        Topic(keys: ["money", "debt", "financial", "poor", "broke", "wealth"], hiKeys: ["पैसा", "कर्ज", "धन"],
+              moods: ["Worried", "Grateful"],
+              intro: "Wealth comes and goes; what you are remains. Steady yourself with this:"),
+        Topic(keys: ["discipline", "lazy", "laziness", "motivation", "can't start", "habit"], hiKeys: ["आलस", "आदत"],
+              moods: ["Focus", "Tired"],
+              intro: "Discipline is remembering what you want. Begin small, begin now:"),
+        Topic(keys: ["guilt", "regret", "ashamed", "my fault", "mistake"], hiKeys: ["पछतावा", "अपराध"],
+              moods: ["Sad", "Lost"],
+              intro: "The boat of knowledge carries every repentant heart. Hear this:")
+    ]
+
+    /// Stable across launches — String.hashValue is seeded per-process, so the
+    /// old rotation handed a different verse for the same question every run.
+    private static func stableHash(_ s: String) -> Int {
+        s.unicodeScalars.reduce(5381) { ($0 &* 33 &+ Int($1.value)) & 0x7FFFFFFF }
+    }
+
     static func respond(to input: String) -> GuideMessage {
+        let isHi = LanguageManager.shared.current == .hindi
         let q = input.lowercased()
 
-        // Topic table: keyword sets → matched moods + guidance.
-        // Ordered from specific to general; first match wins.
-        let topics: [(keys: [String], moods: [String], intro: String)] = [
-            (["stress", "stressed", "pressure", "overwhelm", "burnout"], ["Worried", "Tired"],
-             "I hear you. When the weight feels heavy, remember this:"),
-            (["anxious", "anxiety", "worry", "worried", "panic", "overthinking"], ["Worried", "Lost"],
-             "Do not carry tomorrow's burden today. Hear this:"),
-            (["afraid", "fear", "scared", "terrified"], ["Worried", "Sad"],
-             "Fear loses size when you look at it beside the soul. Hear this:"),
-            (["sad", "sadness", "depress", "cry", "tears", "heartbroken", "breakup"], ["Sad"],
-             "Even Arjuna despaired on the battlefield — and he found light. So will you:"),
-            (["lonely", "alone", "nobody", "isolated", "no friends"], ["Sad", "Grateful"],
-             "You are not as alone as the silence suggests. Hear this:"),
-            (["grief", "grieving", "lost someone", "passed away", "died", "mourning"], ["Sad", "Lost"],
-             "What you love has not perished — only changed form. This is the deepest consolation:"),
-            (["angry", "anger", "rage", "furious", "irritated", "frustrated", "mad at", "resent"], ["Angry"],
-             "Anger is fire that burns its own vessel first. The Gita teaches:"),
-            (["tired", "exhausted", "no energy", "give up", "quit", "can't go on", "drained"], ["Tired"],
-             "Rest, but do not abandon the path. Even a little effort protects you:"),
-            (["lost", "direction", "purpose", "confused", "what should i do", "which way", "meaning of life"], ["Lost", "Focus"],
-             "When the road is unclear, your own road is always the right one:"),
-            (["career", "job", "work stress", "boss", "office", "interview", "promotion"], ["Lost", "Focus"],
-             "Your work is your offering — the result was never yours to carry:"),
-            (["peace", "calm", "quiet", "still", "peaceful mind"], ["Peaceful"],
-             "Peace is not found — it is uncovered, beneath the noise:"),
-            (["focus", "distracted", "concentrate", "study", "studying", "procrastinat", "discipline", "mind wanders"], ["Focus"],
-             "The restless mind is tamed by practice, not by force:"),
-            (["exam", "test", "marks", "result", "failure", "fail", "failures"], ["Focus", "Worried"],
-             "Equal in success and failure — that evenness is Yoga itself:"),
-            (["grateful", "gratitude", "thank", "blessed", "happy", "joy"], ["Grateful"],
-             "A grateful heart is already walking with Me:"),
-            (["love", "relationship", "partner", "marriage", "girlfriend", "boyfriend", "fight with"], ["Peaceful", "Sad"],
-             "Act with love, release the fruit of it. This holds for all bonds:"),
-            (["family", "parents", "mother", "father", "children", "household", "home tension"], ["Peaceful", "Angry"],
-             "Family is where karma teaches its hardest lessons with its softest faces. Hold this:"),
-            (["forgive", "forgiveness", "grudge", "hate someone", "can't let go"], ["Angry", "Peaceful"],
-             "Forgiveness frees the one who gives it most of all. Hear this:"),
-            (["duty", "karma", "dharma", "responsibility", "obligation"], ["Focus", "Worried"],
-             "Do your part fully — the rest was never your burden:"),
-            (["death", "dying", "die", "immortal", "soul", "afterlife"], ["Lost"],
-             "The soul is never slain. This is the deepest consolation:"),
-            (["ego", "pride", "arrogant", "humble", "humility", "jealous", "envy", "comparison"], ["Peaceful"],
-             "The one free of ego is dear to Me. Reflect on this:"),
-            (["god", "krishna", "devotion", "bhakti", "pray", "prayer", "faith", "believe"], ["Grateful"],
-             "Whatever you do, do it as an offering — and I receive it with love:"),
-            (["success", "win", "achieve", "ambition", "goals"], ["Focus", "Grateful"],
-             "Act with an even mind, and success follows without disturbing you:"),
-            (["sleep", "insomnia", "restless night", "can't sleep", "awake at night"], ["Tired", "Peaceful"],
-             "A mind held in the present rests easily. Before sleep, hold this:"),
-            (["meditate", "meditation", "why meditate", "how to meditate"], ["Peaceful", "Focus"],
-             "Meditation is the art of coming home to yourself. Begin here:"),
-            (["health", "illness", "sick", "pain", "body", "disease"], ["Tired", "Sad"],
-             "The body has its seasons — the soul remains untouched. Hold this:"),
-            (["money", "debt", "financial", "poor", "broke", "wealth"], ["Worried", "Grateful"],
-             "Wealth comes and goes; what you are remains. Steady yourself with this:"),
-            (["discipline", "lazy", "laziness", "motivation", "can't start", "habit"], ["Focus", "Tired"],
-             "Discipline is remembering what you want. Begin small, begin now:"),
-            (["guilt", "regret", "ashamed", "my fault", "mistake"], ["Sad", "Lost"],
-             "The boat of knowledge carries every repentant heart. Hear this:")
-        ]
-
+        // 1 — Score every topic; the best total wins, so mixed questions reach
+        // the topic that actually matches most of what was asked.
+        var best: (topic: Topic, score: Int)?
         for topic in topics {
-            if topic.keys.contains(where: { q.contains($0) }) {
-                let verses = topic.moods.compactMap { gitaVersesByMood[$0] }.flatMap { $0 }
-                // Rotate through the topic's verses so repeat questions get fresh light
-                if !verses.isEmpty {
-                    let idx = abs(input.hashValue) % verses.count
-                    return GuideMessage(isUser: false, text: topic.intro, verse: verses[idx])
-                }
-            }
+            var score = 0
+            for key in topic.keys where q.contains(key) { score += 1 }
+            for key in topic.hiKeys where input.contains(key) { score += 2 }
+            if score > 0, best == nil || score > best!.score { best = (topic, score) }
         }
 
-        // Greetings & identity
+        if let hit = best, let verse = pickVerse(for: hit.topic.moods, seed: input) {
+            return grounded(hit.topic.intro, verse: verse, isHi: isHi)
+        }
+
+        // 2 — Greetings & identity
         if ["hi", "hello", "hey", "namaste", "hare krishna", "pranam", "good morning", "good evening", "good night"].contains(where: { q.contains($0) }) {
             let name = AppStore.shared.profile.name
             return GuideMessage(isUser: false,
-                                text: "Namaste, \(name). I am here with you — tell me what weighs on your heart today.",
+                                text: isHi
+                                    ? "नमस्ते, \(name). मैं यहीं हूँ — बताइए, आज मन पर क्या है।"
+                                    : "Namaste, \(name). I am here with you — tell me what weighs on your heart today.",
                                 verse: nil)
         }
 
-        // Fallback: a rotating verse of comfort from the whole Gita set.
+        // 3 — Text match: even unlisted topics deserve a RELEVANT verse, not a
+        // random one. The question's own words are looked up in the verses.
+        if let matched = matchVerseText(q) {
+            return grounded(isHi
+                            ? "यह सुनकर अच्छा लगा। इस पर गीता का उत्तर सुनिए:"
+                            : "Thank you for naming it. Here is what the Gita says to that:",
+                            verse: matched, isHi: isHi)
+        }
+
+        // 4 — Fallback: a rotating verse of comfort from the whole Gita set.
         let all = gitaVersesByMood.values.flatMap { $0 }
-        let v = all.randomElement()!
-        return GuideMessage(isUser: false,
-                            text: "Whatever is on your heart, the Gita has a lamp for it. Sit with this for a moment:",
-                            verse: v)
+        let v = all[stableHash(q) % all.count]
+        return grounded(isHi
+                        ? "जो भी मन में है, गीता के पास उसके लिए एक दीपक है। इसे थोड़ी देर साथ रखिए:"
+                        : "Whatever is on your heart, the Gita has a lamp for it. Sit with this for a moment:",
+                        verse: v, isHi: isHi)
+    }
+
+    /// The reply NAMES its source and applies the verse's own authored meaning —
+    /// the scripture card below the bubble shows the verse itself.
+    private static func grounded(_ intro: String, verse: GitaVerse, isHi: Bool) -> GuideMessage {
+        let application = isHi ? verse.whyHi : verse.why
+        let citation = isHi ? "गीता \(verse.ref) इसी बात पर:" : "Gita \(verse.ref) speaks to exactly this:"
+        let text = application.isEmpty
+            ? intro
+            : "\(intro)\n\n\(citation) \(application)"
+        return GuideMessage(isUser: false, text: text, verse: verse)
+    }
+
+    private static func pickVerse(for moods: [String], seed: String) -> GitaVerse? {
+        let verses = moods.compactMap { gitaVersesByMood[$0] }.flatMap { $0 }
+        guard !verses.isEmpty else { return nil }
+        return verses[stableHash(seed) % verses.count]
+    }
+
+    /// Scores every verse by how many of the question's meaningful words appear
+    /// in the verse's English line or its authored meaning.
+    private static func matchVerseText(_ q: String) -> GitaVerse? {
+        let words = q.split(separator: " ")
+            .map(String.init)
+            .filter { $0.count > 2 }
+        guard words.count >= 2 else { return nil }
+        var bestVerse: GitaVerse?
+        var bestScore = 0
+        for v in allGitaVerses {
+            let haystack = "\(v.english) \(v.why)".lowercased()
+            let score = words.reduce(0) { $0 + (haystack.contains($1) ? 1 : 0) }
+            if score > bestScore { bestScore = score; bestVerse = v }
+        }
+        // Require more than a stray word to claim relevance.
+        return bestScore >= 2 ? bestVerse : nil
     }
 }
 
@@ -185,10 +280,10 @@ struct KrishnaGuideView: View {
                 .clipShape(Circle())
                 .overlay(Circle().stroke(Color.adaptiveGold.opacity(0.5), lineWidth: 1))
             VStack(alignment: .leading, spacing: 1) {
-                Text("Chat with Krishna")
+                Text(loc(.guideHeaderTitle))
                     .font(.custom("Georgia", size: 16).bold())
                     .foregroundColor(.adaptiveText)
-                Text("Ancient wisdom · Always here")
+                Text(loc(.guideHeaderSub))
                     .font(.system(size: 11))
                     .foregroundColor(.adaptiveSecondary)
             }
@@ -204,10 +299,10 @@ struct KrishnaGuideView: View {
                 .resizable().scaledToFit()
                 .frame(width: 34, height: 34)
                 .foregroundColor(.adaptiveGold)
-            Text("What weighs on your heart today?")
+            Text(loc(.guideWelcomeTitle))
                 .font(.custom("Georgia", size: 19).bold())
                 .foregroundColor(.adaptiveText)
-            Text("Name it — Arjuna did. Guidance from the Bhagavad Gita follows.")
+            Text(loc(.guideWelcomeSub))
                 .font(.system(size: 13))
                 .multilineTextAlignment(.center)
                 .foregroundColor(.adaptiveSecondary)
@@ -224,7 +319,7 @@ struct KrishnaGuideView: View {
     // Suggested conversation starters (tap to ask)
     private var starterChips: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Try asking…")
+            Text(loc(.guideTryAsking))
                 .font(.system(size: 11, weight: .semibold))
                 .tracking(1)
                 .foregroundColor(.adaptiveSecondary)
@@ -356,7 +451,7 @@ struct KrishnaGuideView: View {
     // MARK: Input bar
     private var inputBar: some View {
         HStack(spacing: 10) {
-            TextField("Type your message...", text: $input, axis: .vertical)
+            TextField(loc(.guideInputPlaceholder), text: $input, axis: .vertical)
                 .font(.system(size: 15))
                 .foregroundColor(.adaptiveText)
                 .lineLimit(1...4)
@@ -378,7 +473,7 @@ struct KrishnaGuideView: View {
             .buttonStyle(SmoothPressStyle())
             .disabled(input.trimmingCharacters(in: .whitespaces).isEmpty)
             .opacity(input.trimmingCharacters(in: .whitespaces).isEmpty ? 0.5 : 1)
-            .accessibilityLabel("Send message")
+            .accessibilityLabel(loc(.guideSend))
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)

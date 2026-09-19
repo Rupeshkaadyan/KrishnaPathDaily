@@ -1819,7 +1819,7 @@ struct MoreView: View {
         }
         .background(Color.adaptiveBackground.ignoresSafeArea())
         .navigationTitle(hi ? "और" : "More")
-        .fullScreenCover(isPresented: $showJar) { WisdomJarView() }
+        .fullScreenCover(isPresented: $showJar) { WisdomJarView { showJar = false } }
         // A full-screen cover, not a push: the picker + verse belong on 100% of
         // the screen (a pushed copy showed the tab bar and clipped the card).
         .fullScreenCover(isPresented: $showMoodCover) { MoodCoverView() }

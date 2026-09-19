@@ -460,6 +460,13 @@ extension View {
 // MARK: - The screen
 
 struct WisdomJarView: View {
+    /// Provided by whoever presents the Jar (Home, More, the mood flow, the iPad
+    /// sidebar cover) so dismissal is a deterministic callback, never an
+    /// environment lookup — `dismiss()` resolves against the nearest presentation
+    /// context, which the pushed-sidebar path got wrong. The ritual also hides
+    /// all system chrome, so it has always needed to own its own exit.
+    var onClose: (() -> Void)? = nil
+
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var scheme
     @Environment(\.scenePhase) private var scenePhase
@@ -477,6 +484,10 @@ struct WisdomJarView: View {
     @State private var shareCard: WisdomCard?
     /// Answer to "Did this land?" for this ritual — replaced by a quiet thank-you.
     @State private var landedAnswer: Bool?
+    /// Butterfly emission (see `ButterflySwarm`). New id per burst so identical
+    /// colours still re-trigger the animation.
+    @State private var burst: ButterflyBurst?
+    @State private var burstID = 0
 
     // MARK: Physical state
     /// Live drag translation. The jar leans with the hand and springs back.
@@ -490,6 +501,13 @@ struct WisdomJarView: View {
 
     private var isHi: Bool { lang.current == .hindi }
     private var reduceMotion: Bool { UIAccessibility.isReduceMotionEnabled }
+
+    /// The one way out of the ritual. Presenters that own the presentation pass
+    /// `onClose`; anything else falls back to the environment.
+    private func close() {
+        parallax.stop()
+        if let onClose { onClose() } else { dismiss() }
+    }
 
     /// Tilt used to light and angle the cards, normalised to roughly -1...1.
     ///
@@ -542,6 +560,12 @@ struct WisdomJarView: View {
         ZStack {
             scene
             content
+            // Butterflies fly over everything, from the jar's mouth. The whole
+            // swarm is one Canvas layer — see JarParticles.swift.
+            if !reduceMotion {
+                ButterflySwarm(burst: burst)
+                    .ignoresSafeArea()
+            }
         }
         .preferredColorScheme(.dark)
         .statusBarHidden(false)
@@ -586,13 +610,15 @@ struct WisdomJarView: View {
                     .rotation3DEffect(.degrees(Double(-drag.height) * 0.02),
                                       axis: (x: 1, y: 0, z: 0), perspective: 0.5)
                     .offset(x: parallax.offset.width + drag.width * 0.14,
-                            y: parallax.offset.height + drag.height * 0.06)
+                            y: parallax.offset.height + drag.height * 0.06
+                               + (breathing ? 5 : -5)) // idle float — the jar is never frozen
                     .animation(.easeInOut(duration: 0.6), value: artwork)
 
                 // Candlelight halo — it leads the art a little, so the light reads
                 // as sitting in front of the glass rather than painted on it.
                 RadialGradient(colors: [Color(red: 0.95, green: 0.72, blue: 0.35).opacity(0.16), .clear],
-                               center: UnitPoint(x: 0.5 + Double(drag.width) / 2600, y: 0.52),
+                               center: UnitPoint(x: 0.5 + Double(drag.width) / 2600 + (breathing ? 0.012 : -0.012),
+                                                 y: 0.52),
                                startRadius: 20, endRadius: geo.size.height * 0.45)
                     .blendMode(.plusLighter)
 
@@ -607,6 +633,17 @@ struct WisdomJarView: View {
                     .rotationEffect(.degrees(12))
                     .offset(x: -drag.width * 0.22)
                     .allowsHitTesting(false)
+
+                // Dust with depth: the far layer moves at half the drag, the near
+                // layer overshoots it — parallax is what places them in space.
+                if !reduceMotion {
+                    DepthMotes(count: 14, drag: drag, depth: 0.5, opacity: 0.10)
+                    DepthMotes(count: 10, drag: drag, depth: 1.6, opacity: 0.15)
+                    // Dim residents keep the jar alive while it waits.
+                    if session.phase == .entry || session.phase == .picking {
+                        ButterflySwarm(ambient: true)
+                    }
+                }
             }
             .ignoresSafeArea()
         }
@@ -690,7 +727,7 @@ struct WisdomJarView: View {
         HStack {
             Button {
                 Haptics.tap()
-                dismiss()
+                close()
             } label: {
                 Image(systemName: "chevron.left")
                     .font(.system(size: 16, weight: .semibold))
@@ -1023,29 +1060,34 @@ struct WisdomJarView: View {
                     .padding(.top, 2)
                 }
 
-                // Save / Share for the first (or only) card
+                // Save / Share for the first (or only) card.
+                // Save only exists when there is a verse: bookmarks are keyed by
+                // verse ref, so a card without scripture has nothing to save —
+                // the old silent no-op read as a broken button.
                 if let first = session.pickedCards.first {
                     HStack(spacing: 12) {
-                        Button {
-                            guard let v = first.libraryVerse else { return }
-                            Haptics.success()
-                            store.toggleSaved(v.ref, text: v.english)
-                            ToastCenter.shared.show(
-                                store.isSaved(v.ref)
-                                    ? (isHi ? "श्लोक सेव हो गया 🔖" : "Verse saved 🔖")
-                                    : (isHi ? "सेव हटा दिया" : "Removed from saved"),
-                                seconds: 2.2)
-                        } label: {
-                            Label(isHi ? "सेव" : "Save", systemImage: savedIcon(for: first))
-                                .font(.system(size: 13, weight: .semibold))
-                                .foregroundColor(.white)
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 46)
-                                .glassCapsule()
-                                .overlay(Capsule().stroke(Color.white.opacity(0.2), lineWidth: 1))
+                        if first.libraryVerse != nil {
+                            Button {
+                                guard let v = first.libraryVerse else { return }
+                                Haptics.success()
+                                store.toggleSaved(v.ref, text: v.english)
+                                ToastCenter.shared.show(
+                                    store.isSaved(v.ref)
+                                        ? (isHi ? "श्लोक सेव हो गया 🔖" : "Verse saved 🔖")
+                                        : (isHi ? "सेव हटा दिया" : "Removed from saved"),
+                                    seconds: 2.2)
+                            } label: {
+                                Label(isHi ? "सेव" : "Save", systemImage: savedIcon(for: first))
+                                    .font(.system(size: 13, weight: .semibold))
+                                    .foregroundColor(.white)
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 46)
+                                    .glassCapsule()
+                                    .overlay(Capsule().stroke(Color.white.opacity(0.2), lineWidth: 1))
+                            }
+                            .buttonStyle(SmoothPressStyle())
+                            .accessibilityLabel(isHi ? "श्लोक सहेजें" : "Save this verse")
                         }
-                        .buttonStyle(SmoothPressStyle())
-                        .accessibilityLabel(isHi ? "श्लोक सहेजें" : "Save this verse")
 
                         Button {
                             shareCard = first
@@ -1079,8 +1121,7 @@ struct WisdomJarView: View {
 
                 Button {
                     Haptics.tap()
-                    parallax.stop()
-                    dismiss()
+                    close()
                 } label: {
                     Text(isHi ? "आज के लिए बस इतना" : "I'm done for today")
                         .font(.system(size: 14, weight: .semibold))
@@ -1222,7 +1263,17 @@ struct WisdomJarView: View {
         // Never accept a second tap mid-reach — one hand, one card.
         guard session.phase == .picking, !isReaching else { return }
         var generator = SystemRandomNumberGenerator()
-        guard session.pick(using: &generator) != nil else { return }
+        guard let picked = session.pick(using: &generator) else { return }
+
+        // The card's own light escapes the jar: a burst of glowing butterflies
+        // in the drawn card's colour, rising from the mouth.
+        if !reduceMotion {
+            burstID += 1
+            burst = ButterflyBurst(id: burstID,
+                                   point: CGPoint(x: 0.5, y: 0.40),
+                                   tint: UIColor(picked.accent),
+                                   count: 12)
+        }
 
         rise = 0
         flip = 0

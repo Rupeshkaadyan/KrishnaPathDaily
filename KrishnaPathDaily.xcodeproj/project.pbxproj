@@ -36,6 +36,7 @@
 		4BBFC3000AD2180A12EE5CA0 /* PetalFall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3311B128FEC4F8392A0E9A6C /* PetalFall.swift */; };
 		4E6647E50E37EAF11E3C0525 /* WisdomJarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3146BCE7C31D73282FD9B44B /* WisdomJarTests.swift */; };
 		5095CB9B99B11ADA4E85430C /* AppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11761D8EFCF5FDC440CA6B41 /* AppShortcuts.swift */; };
+		5EA8091EC28DB90E73A8D3DF /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = EE274F44FF8E889E33D2A28C /* Localizable.xcstrings */; };
 		5F0B8FAB036080C24F16378E /* AudioAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17BF103036203F404C2EE8F4 /* AudioAssets.swift */; };
 		5F9B58E630D7C392367ED1AA /* JournalLock.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6BDE27CD3F97D59E9A9818B /* JournalLock.swift */; };
 		6AEA962D098217396358E84C /* Glass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 805276D61124A055598F19CC /* Glass.swift */; };
@@ -65,12 +66,15 @@
 		B6F60B0548543BE519BB6583 /* MoodPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAF763016A4044DE8C8DC151 /* MoodPickerView.swift */; };
 		B71E6EFE45B64A22D28239DC /* StreakAndProfileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30D22E8D75DEC62EFFA5B05 /* StreakAndProfileTests.swift */; };
 		B9747C876044FBD7FBD7BBD3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 146E20F1E2B1442EEF872F1A /* Assets.xcassets */; };
+		BAAE079F7AF54B29EDFE37CA /* PracticeHeatmapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B526DF7DED58EC645C47F88A /* PracticeHeatmapTests.swift */; };
 		BBD2F360B04863FF321E6741 /* KrishnaPathWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F933F0DC5A9A64CA1124EF74 /* KrishnaPathWidgets.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		C498034B548FE2CD8FB5DDA8 /* GitaHindi.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91C19BFED5C6B7DDE25D9696 /* GitaHindi.swift */; };
 		C86E5838FDC98E830DE51D70 /* MalaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04270B7460743D4077B38E4F /* MalaTests.swift */; };
+		D13CBECEC4A10D473EF2D109 /* JarParticles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8020F99B95FB905C34AC0ADE /* JarParticles.swift */; };
 		D6018256B217F4C7ADEA5C6F /* AmbientSoundsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 216D1DFFF43E774DF5663D72 /* AmbientSoundsView.swift */; };
 		D75B4F26450A94B0DBDCDF3A /* Toasts.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5D38034805C322D7E49CCB3 /* Toasts.swift */; };
 		DA6E88F6558621EBF05A27E6 /* Progress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D47E8D164EB072CC0E1CAA0 /* Progress.swift */; };
+		E00AAF2A2D1A07022B02EA13 /* DeepLinkRoutingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD3E22E22C9CDF9227F7381 /* DeepLinkRoutingTests.swift */; };
 		E46A33CE86F46201E2A21654 /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B5F9B2B492B851D986623C /* HealthKitManager.swift */; };
 		E86CE234E44E793BE462C3B2 /* KrishnaPathDailyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */; };
 		E8E8C00EE59A7C0928C94C1D /* PerfProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 181D71EE252F895DCAE10765 /* PerfProbe.swift */; };
@@ -78,6 +82,7 @@
 		EC272AA65A3D41E55EDFAE48 /* DeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B35ABB3EE2DB361F01BC628 /* DeepLink.swift */; };
 		ED0F93F5EF886DF2052A4FCC /* VerseShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C83F2FC66EBD5230F26C10 /* VerseShareSheet.swift */; };
 		ED15812B1FCBD2013B6AB8DE /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71537D699E2647B9A9603EE6 /* Store.swift */; };
+		EFBB7BF397B142F72AEE0E94 /* StringCatalogCompletenessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A23CE1C152E1EF50473E6138 /* StringCatalogCompletenessTests.swift */; };
 		F12DD82AB4B6E93E6C41AA02 /* GitaVerses.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD91F100A15B236A642CE895 /* GitaVerses.swift */; };
 		F23D1E1733A1DDA12811492C /* GitaDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D07B1D28ADCBADA699481BB1 /* GitaDataTests.swift */; };
 		F488694034BD5B3B4CBEB7BA /* GitaLibraryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746F58C43C91F80F32ABDC51 /* GitaLibraryViews.swift */; };
@@ -152,6 +157,7 @@
 		72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaPathDailyApp.swift; sourceTree = "<group>"; };
 		746C54F6F1004C1B2AEB85F6 /* AudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngine.swift; sourceTree = "<group>"; };
 		746F58C43C91F80F32ABDC51 /* GitaLibraryViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitaLibraryViews.swift; sourceTree = "<group>"; };
+		8020F99B95FB905C34AC0ADE /* JarParticles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JarParticles.swift; sourceTree = "<group>"; };
 		805276D61124A055598F19CC /* Glass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glass.swift; sourceTree = "<group>"; };
 		87B5358E5DB357A0FA6C1B58 /* KrishnaPathDailyTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = KrishnaPathDailyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8B35ABB3EE2DB361F01BC628 /* DeepLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepLink.swift; sourceTree = "<group>"; };
@@ -162,11 +168,13 @@
 		91C19BFED5C6B7DDE25D9696 /* GitaHindi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitaHindi.swift; sourceTree = "<group>"; };
 		972D32268E1D3A97C19A5348 /* BreathingLotus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingLotus.swift; sourceTree = "<group>"; };
 		A1FBBBF18537C12B3C706D11 /* KrishnaPathControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaPathControls.swift; sourceTree = "<group>"; };
+		A23CE1C152E1EF50473E6138 /* StringCatalogCompletenessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringCatalogCompletenessTests.swift; sourceTree = "<group>"; };
 		A5D38034805C322D7E49CCB3 /* Toasts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Toasts.swift; sourceTree = "<group>"; };
 		A9B5F9B2B492B851D986623C /* HealthKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
 		ADCF8AFB8B92FD6CEDE429B9 /* HelpFAQView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpFAQView.swift; sourceTree = "<group>"; };
 		AE4AD2A18C207A41714EFCEC /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		B1C83F2FC66EBD5230F26C10 /* VerseShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerseShareSheet.swift; sourceTree = "<group>"; };
+		B526DF7DED58EC645C47F88A /* PracticeHeatmapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeHeatmapTests.swift; sourceTree = "<group>"; };
 		BAF763016A4044DE8C8DC151 /* MoodPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodPickerView.swift; sourceTree = "<group>"; };
 		BCAAF512EF27812F8BBF65B4 /* VerseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerseView.swift; sourceTree = "<group>"; };
 		C260DD9F0DB5AFDEF525ACEE /* WallpaperMaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperMaker.swift; sourceTree = "<group>"; };
@@ -178,11 +186,13 @@
 		D9C3B40833DA64B1B6BEFFFE /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
 		DD91F100A15B236A642CE895 /* GitaVerses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitaVerses.swift; sourceTree = "<group>"; };
 		EDDD4C22768614598D399917 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		EE274F44FF8E889E33D2A28C /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		F0CB1EBF33D567BFDB93DF93 /* SoundEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundEffects.swift; sourceTree = "<group>"; };
 		F29836EFF97D86E75CF2A1B1 /* Audio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Audio; path = Resources/Audio; sourceTree = SOURCE_ROOT; };
 		F30D22E8D75DEC62EFFA5B05 /* StreakAndProfileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakAndProfileTests.swift; sourceTree = "<group>"; };
 		F6BDE27CD3F97D59E9A9818B /* JournalLock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalLock.swift; sourceTree = "<group>"; };
 		F933F0DC5A9A64CA1124EF74 /* KrishnaPathWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = KrishnaPathWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		FBD3E22E22C9CDF9227F7381 /* DeepLinkRoutingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepLinkRoutingTests.swift; sourceTree = "<group>"; };
 		FF42340274EE4FAB1A8446FF /* JapaMalaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JapaMalaView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -222,6 +232,7 @@
 			isa = PBXGroup;
 			children = (
 				146E20F1E2B1442EEF872F1A /* Assets.xcassets */,
+				EE274F44FF8E889E33D2A28C /* Localizable.xcstrings */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -254,11 +265,14 @@
 			isa = PBXGroup;
 			children = (
 				8F9327CD6278EC92EE3B70EE /* AudioAssetTests.swift */,
+				FBD3E22E22C9CDF9227F7381 /* DeepLinkRoutingTests.swift */,
 				1B55D5E73C96D29D883359D0 /* DiyaRitualTests.swift */,
 				D07B1D28ADCBADA699481BB1 /* GitaDataTests.swift */,
 				60AFC816BCD84F615C34BC20 /* KarmaTests.swift */,
 				04270B7460743D4077B38E4F /* MalaTests.swift */,
+				B526DF7DED58EC645C47F88A /* PracticeHeatmapTests.swift */,
 				F30D22E8D75DEC62EFFA5B05 /* StreakAndProfileTests.swift */,
+				A23CE1C152E1EF50473E6138 /* StringCatalogCompletenessTests.swift */,
 				0C7025CCDC5C572CEB9B382F /* WisdomJarHindiTests.swift */,
 				3146BCE7C31D73282FD9B44B /* WisdomJarTests.swift */,
 			);
@@ -289,6 +303,7 @@
 				A9B5F9B2B492B851D986623C /* HealthKitManager.swift */,
 				ADCF8AFB8B92FD6CEDE429B9 /* HelpFAQView.swift */,
 				FF42340274EE4FAB1A8446FF /* JapaMalaView.swift */,
+				8020F99B95FB905C34AC0ADE /* JarParticles.swift */,
 				F6BDE27CD3F97D59E9A9818B /* JournalLock.swift */,
 				37A2E9DCB6C41A5E4C2A89C0 /* KrishnaGuide.swift */,
 				72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */,
@@ -459,6 +474,7 @@
 			files = (
 				B9747C876044FBD7FBD7BBD3 /* Assets.xcassets in Resources */,
 				A4AE8A07D567BDAB00470FF7 /* Audio in Resources */,
+				5EA8091EC28DB90E73A8D3DF /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -470,11 +486,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				836E9CA19A42CBB897D388C8 /* AudioAssetTests.swift in Sources */,
+				E00AAF2A2D1A07022B02EA13 /* DeepLinkRoutingTests.swift in Sources */,
 				3881179F051687D15808C062 /* DiyaRitualTests.swift in Sources */,
 				F23D1E1733A1DDA12811492C /* GitaDataTests.swift in Sources */,
 				FCD4AD00FAB4D12878EF330C /* KarmaTests.swift in Sources */,
 				C86E5838FDC98E830DE51D70 /* MalaTests.swift in Sources */,
+				BAAE079F7AF54B29EDFE37CA /* PracticeHeatmapTests.swift in Sources */,
 				B71E6EFE45B64A22D28239DC /* StreakAndProfileTests.swift in Sources */,
+				EFBB7BF397B142F72AEE0E94 /* StringCatalogCompletenessTests.swift in Sources */,
 				AF8CC57B78B0B8FBDA5E9431 /* WisdomJarHindiTests.swift in Sources */,
 				4E6647E50E37EAF11E3C0525 /* WisdomJarTests.swift in Sources */,
 			);
@@ -542,6 +561,7 @@
 				E46A33CE86F46201E2A21654 /* HealthKitManager.swift in Sources */,
 				1951D49FCA66F9D4CE894A75 /* HelpFAQView.swift in Sources */,
 				15F6A097B31CBA4646120671 /* JapaMalaView.swift in Sources */,
+				D13CBECEC4A10D473EF2D109 /* JarParticles.swift in Sources */,
 				5F9B58E630D7C392367ED1AA /* JournalLock.swift in Sources */,
 				72885B16F7E9F4D7B6FA220A /* Karma.swift in Sources */,
 				8C8607AF91C163C2C0FE57C4 /* KrishnaGuide.swift in Sources */,

@@ -133,6 +133,11 @@ struct ProgressView2: View {
                 }
                 .padding(.horizontal, 18)
 
+                // Practice heatmap — five weeks of showing up, in minutes.
+                // Deliberately streak-FREE: rest days render as rest, not gaps.
+                PracticeHeatmapCard()
+                    .padding(.horizontal, 18)
+
                 // Weekly journal chart
                 VStack(alignment: .leading, spacing: 14) {
                     Text("This Week")
@@ -233,5 +238,156 @@ struct ProgressView2: View {
             }
             Spacer()
         }
+    }
+}
+
+// MARK: - Practice heatmap
+// Five weeks of showing up, coloured by minutes practised. Deliberately
+// streak-FREE: a rest day renders as rest (a quiet tile), never as a gap or a
+// failure — the research that reshaped this screen found streak mechanics make
+// people quit after one missed day.
+
+/// Pure model — unit-tested. A day grid is easy to get subtly wrong (off-by-one
+/// on "today", week boundaries, trimming), so the math lives here.
+/// (`PracticeDay` is already taken by the shared day-key helper this grid
+/// deliberately reuses for its store keys.)
+struct HeatmapDay: Equatable {
+    var date: Date
+    var minutes: Int
+    var isFuture: Bool
+}
+
+enum PracticeGrid {
+    /// The 35 days ending today, oldest first, one entry per day.
+    /// `minutesFor` receives `yyyy-MM-dd` keys exactly as the store stores them.
+    static func fiveWeeks(today: Date, calendar: Calendar = .current,
+                          minutesFor: (String) -> Int) -> [HeatmapDay] {
+        let startOfDay = calendar.startOfDay(for: today)
+        return (0..<35).reversed().compactMap { offset in
+            guard let day = calendar.date(byAdding: .day, value: -offset, to: startOfDay) else { return nil }
+            // The shared day-key helper — the same keys the store writes.
+            let key = PracticeDay.key(day)
+            let isFuture = day > startOfDay
+            return HeatmapDay(date: day,
+                              minutes: isFuture ? 0 : minutesFor(key),
+                              isFuture: isFuture)
+        }
+    }
+
+    /// 0…1 intensity for a day's minutes, tuned for reading, not comparison.
+    static func intensity(minutes: Int) -> Double {
+        guard minutes > 0 else { return 0 }
+        return min(1, 0.35 + Double(minutes) / 40.0)
+    }
+}
+
+extension Array {
+    /// Splits into consecutive chunks of `size` (last one may be shorter).
+    /// Local stand-in for Swift Algorithms' `chunked(into:)` — one dependency
+    /// for six lines wasn't worth it.
+    func weeksOf(_ size: Int) -> [[Element]] {
+        guard size > 0 else { return [self] }
+        return stride(from: 0, to: count, by: size).map { Array(self[$0..<Swift.min($0 + size, count)]) }
+    }
+}
+
+struct PracticeHeatmapCard: View {
+    @ObservedObject private var store = AppStore.shared
+    @ObservedObject private var lang = LanguageManager.shared
+    @State private var selected: HeatmapDay?
+
+    private var isHi: Bool { lang.current == .hindi }
+
+    private var days: [HeatmapDay] {
+        PracticeGrid.fiveWeeks(today: Date()) { key in
+            store.profile.practiceMinutesByDay[key] ?? 0
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(loc(.heatmapTitle))
+                .font(.custom("Georgia", size: 17).bold())
+                .foregroundColor(.adaptiveText)
+            Text(loc(.heatmapSub))
+                .font(.system(size: 12))
+                .foregroundColor(.adaptiveSecondary)
+
+            let weeks = days.weeksOf(7)
+            VStack(spacing: 5) {
+                ForEach(weeks.indices, id: \.self) { week in
+                    HStack(spacing: 5) {
+                        ForEach(weeks[week].indices, id: \.self) { idx in
+                            let day = weeks[week][idx]
+                            dayCell(day)
+                        }
+                    }
+                }
+            }
+
+            // Legend + selected-day detail
+            HStack {
+                if let selected {
+                    Text(detailText(selected))
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundColor(.adaptiveText)
+                } else {
+                    HStack(spacing: 4) {
+                        ForEach([0, 4, 10, 25, 60], id: \.self) { m in
+                            RoundedRectangle(cornerRadius: 2.5, style: .continuous)
+                                .fill(cellFill(minutes: m))
+                                .frame(width: 12, height: 12)
+                        }
+                        Text(loc(.heatmapLess))
+                            .font(.system(size: 10))
+                            .foregroundColor(.adaptiveSecondary)
+                        Text(loc(.heatmapMore))
+                            .font(.system(size: 10))
+                            .foregroundColor(.adaptiveSecondary)
+                            .padding(.leading, -2)
+                    }
+                }
+                Spacer()
+            }
+            .frame(minHeight: 18)
+        }
+        .padding(18)
+        .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Color.adaptiveCard))
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
+    }
+
+    private func dayCell(_ day: HeatmapDay) -> some View {
+        RoundedRectangle(cornerRadius: 4, style: .continuous)
+            .fill(cellFill(minutes: day.minutes))
+            .aspectRatio(1, contentMode: .fit)
+            .overlay(
+                RoundedRectangle(cornerRadius: 4, style: .continuous)
+                    .stroke(selected?.date == day.date ? Color.adaptiveGold : .clear, lineWidth: 1.5)
+            )
+            .onTapGesture { day.isFuture ? nil : withAnimation(.easeOut(duration: 0.2)) { selected = day } }
+            .accessibilityLabel(accessibilityText(day))
+    }
+
+    private func cellFill(minutes: Int) -> Color {
+        guard minutes > 0 else { return Color.adaptiveHairline.opacity(0.5) }
+        return Color.adaptiveGold.opacity(0.25 + 0.65 * PracticeGrid.intensity(minutes: minutes))
+    }
+
+    private func detailText(_ day: HeatmapDay) -> String {
+        let cal = Calendar.current
+        let df = DateFormatter()
+        df.locale = Locale.current
+        df.dateFormat = isHi ? "d MMM" : "MMM d"
+        let label = df.string(from: day.date)
+        if day.minutes > 0 {
+            return isHi ? "\(label): \(day.minutes) मिनट अभ्यास" : "\(label): \(day.minutes) min of practice"
+        }
+        return cal.isDateInToday(day.date)
+            ? loc(.heatmapTodayNotYet)
+            : String(format: isHi ? "%@: आराम का दिन" : "%@: a rest day", label)
+    }
+
+    private func accessibilityText(_ day: HeatmapDay) -> String {
+        day.isFuture ? "" : detailText(day)
     }
 }

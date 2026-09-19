@@ -25,10 +25,16 @@ Audited: 2026-09-19, against commit 762d6d0 + the Sound & Polish wave.
 | Widgets | 4 SHIPPED — Daily Verse (small/medium/large + Lock Screen), Your Practice (streak + time invested), Today's Small Step, plus the meditation Live Activity. All use a 7-day pre-built timeline, so rollover never depends on WidgetKit's refresh budget | Sources/Widget |
 | App Group | OFF by default, flag-gated like HealthKit. When enabled, the two practice widgets show real numbers; without it they show a start-here state rather than a fabricated zero. See APPGROUP.md | SharedDefaults.swift |
 | Practice narrative | SHIPPED — lifetime time invested, distinct days practised, sessions, mala rounds. Every figure measured; nothing estimated | Progress.swift |
+| Test suite | 130 tests, 0 failures — including catalog completeness, deep-link routing for every `kpd://` URL the widgets emit, heatmap grid math, and Guide matching/citation | Tests/ |
 | Re-entry reminders | SHIPPED — scheduled *forward* from the last practice at 7/14/30 days, so they can only fire after a real absence. Never fires on day 1; copy never mentions the streak | Notifications.swift |
 | Watch app | SHIPPED (watchOS 9) | Sources/Watch |
 | Siri/Shortcuts | SHIPPED (AppShortcuts + Info.plist items) | code |
-| Languages | English complete. Hindi covers navigation, verse screens, sounds, settings and the ritual surfaces via `L10n` (~70 keys); body copy in several secondary screens is still English-only — see ROADMAP | AppLanguage.swift |
+| Languages | English complete. Hindi ships as a real String Catalog: `Resources/Localizable.xcstrings` compiles into `en.lproj`/`hi.lproj` in the bundle, and every key is cross-checked against the `L10n` resolver by tests (catalog ↔ table parity, no orphans, no missing Hindi). Covers navigation, verse screens, sounds, settings, the ritual surfaces, the Krishna Guide UI, the mood picker and the practice heatmap. Body copy in some secondary screens remains English-only — see ROADMAP | Localizable.xcstrings + AppLanguage.swift |
+| String Catalog | SHIPPED — `Resources/Localizable.xcstrings` (en + hi). Verified in the built product: `KrishnaPathDaily.app/hi.lproj/Localizable.strings` | Resources/ |
+| Wisdom Jar butterflies | SHIPPED — 12 glowing butterflies rise from the jar in the drawn card's colour, plus 3 ambient residents while the jar waits. Drawn in code in one Canvas layer (no assets); disabled under Reduce Motion | JarParticles.swift |
+| Wisdom Jar depth | SHIPPED — extruded card edge, tilt-tracked rim light and sheen, 3-deep deck, parallax dust at two depths, idle scene float | WisdomJarView.swift + JarParticles.swift |
+| Practice heatmap | SHIPPED — 35 days coloured by minutes practised, streak-free by design (rest renders as rest, never as a miss); tap a day for its detail | Progress.swift |
+| Krishna Guide grounding | SHIPPED — scored topic matching (not first-match), Hindi keywords, and every reply names the verse it drew and applies that verse's own authored meaning. Unlisted topics match against verse text before falling back | KrishnaGuide.swift |
 | Pricing | Pro: monthly + yearly + lifetime (StoreKit 2). Scripture, journal, moods, library free | Store.swift |
 | Privacy | 100% on-device. Zero third-party packages. Zero networking code. No analytics/ads/tracking. Journal stored with complete file protection | grep audit of Sources/ + project.yml |
 | iOS target | 26.0 · watchOS 9 · iPhone + iPad | project.yml |

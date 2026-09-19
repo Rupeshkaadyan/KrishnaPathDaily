@@ -97,6 +97,46 @@ enum MoodArt {
     }
 }
 
+/// The mood screen's two full-size images — `BackgroundSunrise` is 941×1672 —
+/// decode synchronously inside the cover's FIRST layout pass, which is where the
+/// perceived "1 second" presentation lag lives (the routing itself measures
+/// ~170 ms). Warmed from Home's idle time with the same pattern as `MoodArt`,
+/// so by the time the user taps, the bitmaps are already resident.
+@MainActor
+enum CoverArt {
+    private static var cache: [String: UIImage] = [:]
+    private static var warmed = false
+
+    static var sunrise: UIImage { image("BackgroundSunrise") }
+    static var logo: UIImage { image("LogoMark") }
+
+    private static func image(_ name: String) -> UIImage {
+        if let hit = cache[name] { return hit }
+        let img = UIImage(named: name) ?? UIImage()
+        cache[name] = img
+        return img
+    }
+
+    static func warm() {
+        guard !warmed else { return }
+        warmed = true
+        let names = ["BackgroundSunrise", "LogoMark"]
+        DispatchQueue.global(qos: .utility).async {
+            var loaded: [String: UIImage] = [:]
+            for name in names {
+                guard var img = UIImage(named: name) else { continue }
+                let t0 = CFAbsoluteTimeGetCurrent()
+                if let decoded = img.preparingForDisplay() { img = decoded }
+                loaded[name] = img
+                #if DEBUG
+                print(String(format: "🖼 decoded %@ in %.1f ms", name, (CFAbsoluteTimeGetCurrent() - t0) * 1000))
+                #endif
+            }
+            DispatchQueue.main.async { cache.merge(loaded) { _, new in new } }
+        }
+    }
+}
+
 // MARK: - Sacred Geometry (Metatron's Cube — drawn in code)
 struct SacredGeometryBackground: View {
     var body: some View {
@@ -134,7 +174,9 @@ struct SacredGeometryBackground: View {
 struct BottomHeroSection: View {
     var body: some View {
         ZStack(alignment: .bottom) {
-            Image("BackgroundSunrise")
+            // Pre-decoded bitmap (see `CoverArt`) — never decodes on the
+            // presented frame.
+            Image(uiImage: CoverArt.sunrise)
                 .resizable()
                 .scaledToFill()
                 .frame(height: 185)
@@ -151,7 +193,7 @@ struct BottomHeroSection: View {
                     .fill(Color.adaptiveGold.opacity(0.7))
                     .frame(width: 90, height: 1)
 
-                Text("A BETTER YOU BEGINS WITH A SMALL HONEST STEP")
+                Text(loc(.brandBetterYou))
                     .font(.system(size: 10, weight: .medium))
                     .tracking(1.2)
                     .foregroundColor(.white)
@@ -166,6 +208,7 @@ struct BottomHeroSection: View {
             .padding(.bottom, 30)
         }
         .frame(height: 185)
+        .onAppear { PerfProbe.since("mood.present", "picker hero drawn") }
     }
 }
 
@@ -232,7 +275,12 @@ struct MoodPickerView: View {
             PerfProbe.since("mood.present", "mood picker onAppear")
             handleDebugLaunch()
         }
-        .onAppear { MoodArt.warm() }
+        .onAppear {
+            MoodArt.warm()
+            // Second trigger: if the user reaches the picker before Home warmed
+            // the art, this still beats the first frame (async off-main).
+            CoverArt.warm()
+        }
         // The picker's own chrome only belongs to the picker. While a feeling is
         // open the verse screen owns the top bar (it has its own back chevron),
         // so showing these too stacked two back buttons on top of each other.
@@ -243,7 +291,7 @@ struct MoodPickerView: View {
         // mood flow down with it — this keeps you exactly where you were.
         .overlay { PaywallOverlay() }
         .fullScreenCover(isPresented: $showJarFromVerse) {
-            WisdomJarView()
+            WisdomJarView { showJarFromVerse = false }
         }
     }
 
@@ -321,7 +369,7 @@ struct MoodPickerView: View {
                         .font(.custom("Georgia", size: 22))
                         .bold()
                         .foregroundColor(.adaptiveText)
-                    Text("— A CALMER YOU —")
+                    Text(loc(.brandCalmerYou))
                         .font(.system(size: 9, weight: .semibold))
                         .tracking(1.5)
                         .foregroundColor(.adaptiveSecondary)
@@ -329,9 +377,10 @@ struct MoodPickerView: View {
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
-                Text("One").font(.system(size: 11)).foregroundColor(.adaptiveSecondary)
-                Text("Step").font(.system(size: 11)).foregroundColor(.adaptiveSecondary)
-                Text("Closer").font(.system(size: 11)).foregroundColor(.adaptiveSecondary)
+                Text(loc(.brandCloser))
+                    .font(.system(size: 11))
+                    .foregroundColor(.adaptiveSecondary)
+                    .multilineTextAlignment(.trailing)
             }
         }
         .padding(.horizontal, 20)
@@ -348,10 +397,10 @@ struct MoodPickerView: View {
 
     private var questionSection: some View {
         VStack(spacing: 6) {
-            Text("What weighs on your heart today?")
+            Text(loc(.moodQuestion))
                 .font(.custom("Georgia", size: 24))
                 .foregroundColor(.adaptiveText)
-            Text("You are not the first to feel this — Arjuna felt it too.")
+            Text(loc(.moodArjuna))
                 .font(.system(size: 13))
                 .foregroundColor(.adaptiveSecondary)
         }

@@ -359,6 +359,13 @@ struct MainShellView: View {
     @State private var showMood = false
     @State private var milestone: Int?
     @State private var showSoundPlayer = false
+    /// iPad sidebar: the Jar is a full-screen cover, never a push — the ritual
+    /// hides all nav chrome and owns 100% of the screen (its own comment says
+    /// so); pushing it produced a chevron that dismissed the wrong context.
+    @State private var sidebarJarCover = false
+    /// Automation entry to the Jar (`--open-jar`): the shell owns this cover so
+    /// the debug flag can drive it without touching Home.
+    @State private var debugJarCover = false
     @ObservedObject private var lang = LanguageManager.shared
     @ObservedObject private var paywall = PaywallStore.shared
     @ObservedObject private var store = AppStore.shared
@@ -366,12 +373,35 @@ struct MainShellView: View {
 
     var body: some View {
         shell
+            // Automated first-frame measurement of the mood cover (simctl runs).
+            // Marks the same "mood.present" probe the Home button sets.
+            .onAppear {
+                #if DEBUG
+                PerfProbe.mark("shell.appear")
+                if ProcessInfo.processInfo.arguments.contains("--probe-mood-present") {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                        PerfProbe.mark("mood.present")
+                        showMood = true
+                    }
+                }
+                if ProcessInfo.processInfo.arguments.contains("--open-jar") {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                        debugJarCover = true
+                    }
+                }
+                #endif
+            }
+            .fullScreenCover(isPresented: $debugJarCover) {
+                WisdomJarView { debugJarCover = false }
+            }
             .onChange(of: deepLink.pendingRoute) { _, route in
                 guard let route else { return }
                 switch route {
                 case .meditate: tab = 1
                 case .journal:  tab = 2
-                case .mood:     showMood = true   // MoodPickerView consumes pendingMood
+                case .mood:
+                    PerfProbe.mark("mood.present")   // same probe the Home button sets — the deep link IS a user tap for measurement
+                    showMood = true                  // MoodPickerView consumes pendingMood
                 case .verse:    break             // Home quote card is the verse surface
                 case .mala, .library, .gratitude, .progress:
                     tab = 0                        // HomeView consumes pendingHomeNav
@@ -485,7 +515,10 @@ struct MainShellView: View {
                     NavigationLink { JapaMalaView() } label: { Label(loc(.japaMala), systemImage: "circle.grid.cross") }
                     NavigationLink { GitaLibraryView() } label: { Label(loc(.gitaLibrary), systemImage: "books.vertical.fill") }
                     NavigationLink { GratitudeJarView() } label: { Label(loc(.gratitude), systemImage: "hands.and.sparkles.fill") }
-                    NavigationLink { WisdomJarView() } label: { Label(loc(.wisdomJar), systemImage: "archivebox.fill") }
+                    Button {
+                        sidebarJarCover = true
+                    } label: { Label(loc(.wisdomJar), systemImage: "archivebox.fill") }
+                        .buttonStyle(.plain)
                 }
                 Section(loc(.yourSpace)) {
                     NavigationLink { ProgressView2() } label: { Label(loc(.myProgress), systemImage: "chart.line.uptrend.xyaxis") }
@@ -497,6 +530,9 @@ struct MainShellView: View {
             .listStyle(.sidebar)
         } detail: {
             detail
+        }
+        .fullScreenCover(isPresented: $sidebarJarCover) {
+            WisdomJarView { sidebarJarCover = false }
         }
     }
 
@@ -681,7 +717,9 @@ struct HomeView: View {
                     weeklyInsight = weeklyInsightIfDue()
                     // Load the mood glyphs during Home's idle moment so the picker's
                     // first frame is layout only — this is what "instant" costs.
+                    // CoverArt adds the 941×1672 sunrise + logo bitmaps.
                     MoodArt.warm()
+                    CoverArt.warm()
                 }
 
                 ScrollView {
@@ -915,7 +953,7 @@ struct HomeView: View {
         }
         .fullScreenCover(isPresented: $showVerse) { DailyVerseCover() }
         .fullScreenCover(isPresented: $showSleep) { SleepRitualView() }
-        .fullScreenCover(isPresented: $showJar) { WisdomJarView() }
+        .fullScreenCover(isPresented: $showJar) { WisdomJarView { showJar = false } }
         .onReceive(deepLink.$pendingHomeNav) { route in
             guard let route else { return }
             withAnimation(.easeInOut(duration: 0.25)) {

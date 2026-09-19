@@ -7,12 +7,15 @@ Rule: scripture itself is public domain; modern renderings, art, and audio need 
 |---|---|---|
 | Sanskrit shlokas (701 library + 80 mood pools) | Ancient public-domain scripture | Public domain |
 | English translations (library) | Public-domain rendering (Telang-style prose) | Public domain — VERIFY wording is not copied from a modern copyrighted translation (e.g., Easwaran, Prabhupada, Sivananda editions still in copyright) |
-| Hindi meanings (mood pools) | Original writing for this app | NEEDS HUMAN CONFIRMATION — owner must confirm wording is original, not lifted from a copyrighted Hindi edition |
+| Hindi meanings (mood pools, 80-verse daily pool) | Original writing for this app | NEEDS HUMAN CONFIRMATION — owner must confirm wording is original, not lifted from a copyrighted Hindi edition |
+| Hindi meanings (Wisdom Jar — 6 verses outside the pool: 2.20, 3.19, 3.35, 6.40, 16.2, 17.16) | Original writing for this app, authored against the public-domain Sanskrit (`Sources/Shared/GitaHindi.swift`) | Original — owned by the app. Plain-word meaning, labelled in-app as Krishna Path's own, never presented as a licensed translation |
 | "Why this matters" commentary | Original writing (app-specific) | Original — owned by the app |
 | "One small step" actions | Original writing (app-specific) | Original |
 | Guided-meditation scripts | Original writing (app-specific) | Original |
 | Krishna Guide topics | Original writing | Original |
 | Learn & Grow lessons | Original writing | Original |
+| Krishna Guide replies (scored matching + per-verse grounding) | Original code + the app's own `why`/`action` text, quoting the public-domain Sanskrit/English already audited above; every reply names the verse it drew | Original — no external text introduced |
+| UI strings, English and Hindi (String Catalog) | Original writing for this app (`Resources/Localizable.xcstrings`) | Original — owned by the app |
 
 ## 2. Audio (Resources/Audio/ — 57 files)
 | Asset | Source | Status |
@@ -26,6 +29,14 @@ The previous pack was assembled via external audio tools, which is why it carrie
 commercial redistribution. That question no longer exists: the audio is now
 generated deterministically by a script in this repo, so the provenance is the
 repository itself.
+
+### Artwork shown with three sounds
+
+`Singing Bowls`, `Veena` and `Himalayan Wind` (added with the second audio wave) display
+artwork that already existed in the app rather than bespoke images — see `ROADMAP.md`.
+This is *internal reuse*: the images are the same AI-generated art already listed in
+section 3, so it adds **no new third-party claim** and no new permission to obtain. The
+existing "confirm the generating tool's commercial terms" item covers them.
 
 Regenerate and verify at any time:
 
@@ -58,6 +69,8 @@ LUFS (a 40 dB spread, so some sounds were inaudible and others blared), and fell
 | Wallpapers (home day/night, verse, meditation, splash, onboarding) | AI-generated concept art provided by owner | NEEDS HUMAN CONFIRMATION — confirm generation tool's commercial terms; no third-party stock watermarks present (spot-checked) |
 | App icons (day/night variants), LogoMark, mood illustrations | AI-generated for this app | Same confirmation needed |
 | SF Symbols (all UI icons) | Apple-provided, licensed with app development | Apple standard license |
+| Wisdom Jar butterflies + dust motes | **Drawn in code** (`Sources/KrishnaPathDaily/JarParticles.swift`) — vector shapes in a SwiftUI Canvas, no image assets | Original — no external rights |
+| Practice heatmap, 3D card surfaces | **Drawn in code** — shapes and gradients, no assets | Original — no external rights |
 
 ## 4. Fonts
 | Asset | Source | Status |
@@ -72,5 +85,8 @@ LUFS (a 40 dB spread, so some sounds were inaudible and others blared), and fell
 
 ## Open items before submission (all NEEDS HUMAN)
 1. Confirm English translation wording is public-domain or original (spot-check 10 verses against copyrighted editions).
-2. Confirm Hindi mood-verse wording is original.
-3. Keep generation receipts for all AI audio + images as proof of permission chain.
+2. Confirm Hindi mood-verse wording is original (the 80-verse pool). The 6 Wisdom Jar
+   meanings authored for this app are already this app's own writing and need no check.
+3. Keep generation receipts for all AI images as proof of permission chain — this now
+   also covers the three sounds that reuse that artwork. Audio needs no receipt: it is
+   reproducible from `Tools/Audio/generate_audio.py`.

@@ -29,7 +29,20 @@ final class LanguageManager: ObservableObject {
     }
 }
 
-// MARK: - Localized strings (the ~40 core UI strings users see most)
+// MARK: - Localized strings
+//
+// Resources/Localizable.xcstrings is the String Catalog — the shipping source
+// of truth. This enum NAMES the keys (the catalog's key set mirrors it: raw
+// case names, plus dotted keys for screens migrated later) and its built-in
+// table stays as the resolver: it is compile-checked (a missing translation is
+// a build error, not a blank label at runtime), works in the unit-test host
+// where no language bundle exists, and reacts instantly to the in-app language
+// toggle — Bundle-based lookup cannot do that, because it reads the launch
+// locale, not the user's in-app choice.
+//
+// StringCatalogCompletenessTests cross-checks catalog ↔ table, so the two can
+// only move together. Adding a string = add the case here + both rows in the
+// catalog file.
 enum L10n: String, CaseIterable {
     case home, meditate, journal, profile
     case goodMorning, goodAfternoon, goodEvening
@@ -45,6 +58,13 @@ enum L10n: String, CaseIterable {
     case guidance, appearance, preferences, about
     case on, loops, version, onDevice
     case japaMala, gitaLibrary, gratitude, practice, explore, yourSpace
+    // Screens migrated onto loc() — the Guide and the practice heatmap.
+    case guideHeaderTitle, guideHeaderSub, guideWelcomeTitle, guideWelcomeSub
+    case guideTryAsking, guideInputPlaceholder, guideSend
+    case heatmapTitle, heatmapSub, heatmapLess, heatmapMore, heatmapTodayNotYet
+    // Mood picker header — was hardcoded English until this migration.
+    case moodQuestion, moodArjuna
+    case brandBetterYou, brandCalmerYou, brandCloser
 
     func text(_ lang: AppLanguage) -> String {
         let hi: [L10n: String] = [
@@ -63,7 +83,17 @@ enum L10n: String, CaseIterable {
             .guidance: "आज का मार्गदर्शन", .appearance: "रूप-रंग", .preferences: "पसंद", .about: "ऐप के बारे में",
             .on: "चालू", .loops: "लूप्स", .version: "संस्करण", .onDevice: "डिवाइस पर ही",
             .japaMala: "जप माला · जप काउंटर", .gitaLibrary: "गीता पुस्तकालय", .gratitude: "कृतज्ञता",
-            .practice: "साधना", .explore: "खोजें", .yourSpace: "आप"
+            .practice: "साधना", .explore: "खोजें", .yourSpace: "आप",
+            .guideHeaderTitle: "कृष्ण से बातचीत", .guideHeaderSub: "प्राचीन ज्ञान · सदा उपलब्ध",
+            .guideWelcomeTitle: "आज मन पर क्या है?",
+            .guideWelcomeSub: "कहिए — अर्जुन ने भी कहा था। गीता का मार्गदर्शन आपके साथ है।",
+            .guideTryAsking: "ऐसे पूछें…", .guideInputPlaceholder: "अपना संदेश लिखें…", .guideSend: "संदेश भेजें",
+            .heatmapTitle: "आपके 35 दिन", .heatmapSub: "रंग = मिनट। खाली दिन आराम है, कमी नहीं।",
+            .heatmapLess: "कम", .heatmapMore: "ज़्यादा",
+            .heatmapTodayNotYet: "आज: अभी तक नहीं — देर नहीं हुई",
+            .moodQuestion: "आज मन पर क्या है?", .moodArjuna: "आप पहले नहीं हैं — अर्जुन ने भी यही महसूस किया था।",
+            .brandBetterYou: "एक बेहतर आप — एक छोटे, सच्चे कदम से",
+            .brandCalmerYou: "— एक शांत आप —", .brandCloser: "एक कदम और पास"
         ]
         let en: [L10n: String] = [
             .home: "Home", .meditate: "Meditate", .journal: "Journal", .profile: "Profile",
@@ -81,7 +111,17 @@ enum L10n: String, CaseIterable {
             .guidance: "Today's Guidance", .appearance: "Appearance", .preferences: "Preferences", .about: "About",
             .on: "on", .loops: "loops", .version: "Version", .onDevice: "On-device only",
             .japaMala: "Japa Mala · Prayer Counter", .gitaLibrary: "Gita Library", .gratitude: "Gratitude",
-            .practice: "Practice", .explore: "Explore", .yourSpace: "You"
+            .practice: "Practice", .explore: "Explore", .yourSpace: "You",
+            .guideHeaderTitle: "Chat with Krishna", .guideHeaderSub: "Ancient wisdom · Always here",
+            .guideWelcomeTitle: "What weighs on your heart today?",
+            .guideWelcomeSub: "Name it — Arjuna did. Guidance from the Bhagavad Gita follows.",
+            .guideTryAsking: "Try asking…", .guideInputPlaceholder: "Type your message...", .guideSend: "Send message",
+            .heatmapTitle: "Your Last 35 Days", .heatmapSub: "Colour = minutes. A blank day is rest, not a miss.",
+            .heatmapLess: "less", .heatmapMore: "more",
+            .heatmapTodayNotYet: "Today: not yet — there's still time",
+            .moodQuestion: "What weighs on your heart today?", .moodArjuna: "You are not the first to feel this — Arjuna felt it too.",
+            .brandBetterYou: "A BETTER YOU BEGINS WITH A SMALL HONEST STEP",
+            .brandCalmerYou: "— A CALMER YOU —", .brandCloser: "One Step Closer"
         ]
         return lang == .hindi ? hi[self] ?? "" : en[self] ?? ""
     }
