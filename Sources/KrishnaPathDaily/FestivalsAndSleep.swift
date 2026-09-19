@@ -150,7 +150,7 @@ struct FestivalVerseCover: View {
                                 .font(.system(size: 17, weight: .semibold))
                                 .foregroundColor(.white)
                                 .frame(width: 44, height: 44)
-                                .background(Circle().fill(.ultraThinMaterial))
+                                .glassCircle()
                         }
                         .accessibilityLabel("Close")
                         Spacer()

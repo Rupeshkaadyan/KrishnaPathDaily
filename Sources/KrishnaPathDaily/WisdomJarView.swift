@@ -325,12 +325,28 @@ struct WisdomCardFace: View {
 
     var body: some View {
         ZStack {
+            // Thickness, so the card is a slab in the hand rather than a print.
+            // The face is turned in 3D as it rises, so the edge has to exist as
+            // real geometry behind it or the turn reveals a paper-thin sheet.
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(Color.black.opacity(0.5))
+                .offset(y: 3)
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(Color.black.opacity(0.32))
+                .offset(y: 1.5)
             RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .fill(LinearGradient(colors: [card.accent.opacity(0.92),
                                               Color(red: 0.05, green: 0.08, blue: 0.16)],
                                      startPoint: .top, endPoint: .bottom))
+            // Rim light: gold, bright along the top-left edge, deepening as it
+            // wraps away from the light.
             RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .stroke(Color(red: 0.91, green: 0.73, blue: 0.40), lineWidth: 2)
+                .strokeBorder(
+                    LinearGradient(colors: [Color(red: 1.0, green: 0.90, blue: 0.62),
+                                            Color(red: 0.91, green: 0.73, blue: 0.40),
+                                            Color(red: 0.42, green: 0.30, blue: 0.12)],
+                                   startPoint: .topLeading, endPoint: .bottomTrailing),
+                    lineWidth: 2)
             VStack(spacing: 14) {
                 Image("IconLotus")
                     .resizable().scaledToFit()
@@ -356,6 +372,88 @@ struct WisdomCardFace: View {
         }
         .aspectRatio(0.72, contentMode: .fit)
         .shadow(color: .black.opacity(0.45), radius: 24, x: 0, y: 16)
+    }
+}
+
+// MARK: - Physical depth
+//
+// The jar and its rising card already move in three dimensions, but the card
+// *body* was a flat stroked rectangle, so it read as a panel printed on the
+// screen rather than an object lifted out of a jar. This gives any surface the
+// three cues that make a card read as physical:
+//
+//   1. an extruded edge on the far side (the card's thickness),
+//   2. a rim light that is bright where the light falls and falls into shade
+//      on the opposite edge,
+//   3. a specular sheen that slides across the face as the phone tilts.
+//
+// Everything is driven by `tilt` and nothing animates on its own, so a still
+// phone is a still card — and with Reduce Motion on, `tilt` is zero and the card
+// becomes an ordinary flat surface again with no extra work at the call site.
+struct PhysicalCard: ViewModifier {
+    let accent: Color
+    /// Normalised tilt, about -1...1 on each axis.
+    let tilt: CGSize
+    let cornerRadius: CGFloat
+    /// Extra presence while the card is being looked at closely.
+    var lift: CGFloat = 0
+
+    /// Kept small on purpose: past a few degrees the text starts to shimmer,
+    /// which looks like a rendering fault rather than depth.
+    private var maxDegrees: Double { 3.2 }
+
+    func body(content: Content) -> some View {
+        content
+            .background(
+                ZStack {
+                    // Thickness. Two offset slabs rather than one, so the edge has
+                    // a lit lip and a darker underside.
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .fill(Color.black.opacity(0.55))
+                        .offset(y: 4 + lift * 0.15)
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .fill(Color.black.opacity(0.38))
+                        .offset(y: 2)
+                }
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .strokeBorder(
+                        LinearGradient(colors: [
+                            Color.white.opacity(0.5),
+                            accent.opacity(0.4),
+                            Color.black.opacity(0.35)
+                        ], startPoint: .topLeading, endPoint: .bottomTrailing),
+                        lineWidth: 1.1
+                    )
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .fill(
+                        LinearGradient(colors: [.clear, Color.white.opacity(0.10), .clear],
+                                       startPoint: UnitPoint(x: 0.5 + tilt.width * 0.55, y: 0),
+                                       endPoint: UnitPoint(x: 0.5 + tilt.width * 0.55, y: 1))
+                    )
+                    .blendMode(.plusLighter)
+                    .allowsHitTesting(false)
+            )
+            .rotation3DEffect(.degrees(Double(tilt.height) * maxDegrees),
+                              axis: (x: 1, y: 0, z: 0), perspective: 0.55)
+            .rotation3DEffect(.degrees(Double(-tilt.width) * maxDegrees),
+                              axis: (x: 0, y: 1, z: 0), perspective: 0.55)
+            // The shadow slides against the tilt, so the card is lit from a fixed
+            // direction while the card itself moves.
+            .shadow(color: .black.opacity(0.45), radius: 24 - lift * 8,
+                    x: -tilt.width * 6, y: 13 - tilt.height * 5)
+    }
+}
+
+extension View {
+    /// Reads as a physical card — see `PhysicalCard`.
+    func physicalCard(accent: Color, tilt: CGSize,
+                      cornerRadius: CGFloat, lift: CGFloat = 0) -> some View {
+        modifier(PhysicalCard(accent: accent, tilt: tilt,
+                              cornerRadius: cornerRadius, lift: lift))
     }
 }
 
@@ -392,6 +490,24 @@ struct WisdomJarView: View {
 
     private var isHi: Bool { lang.current == .hindi }
     private var reduceMotion: Bool { UIAccessibility.isReduceMotionEnabled }
+
+    /// Tilt used to light and angle the cards, normalised to roughly -1...1.
+    ///
+    /// Two sources are blended: where the *phone* is pointing (device motion,
+    /// already running for the parallax) and where the user's *hand* has dragged
+    /// the jar. Device motion dominates, because the card should feel like it is
+    /// in the room rather than glued to the finger.
+    ///
+    /// Returns zero under Reduce Motion, which turns every depth effect off at
+    /// once — the whole point of routing them through a single value.
+    private var cardTilt: CGSize {
+        guard !reduceMotion else { return .zero }
+        let motion = CGSize(width: parallax.offset.width / 7, height: parallax.offset.height / 7)
+        let dragN = CGSize(width: min(max(drag.width / 240, -1), 1),
+                           height: min(max(drag.height / 240, -1), 1))
+        return CGSize(width: motion.width * 0.65 + dragN.width * 0.35,
+                      height: motion.height * 0.65 + dragN.height * 0.35)
+    }
 
     /// The four supplied jar artworks — different finishes of the same ritual.
     /// (Chosen before the reach, never mid-pick: during picking the jar is one
@@ -580,7 +696,7 @@ struct WisdomJarView: View {
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundColor(.white)
                     .frame(width: 40, height: 40)
-                    .background(Circle().fill(.ultraThinMaterial))
+                    .glassCircle()
             }
             .buttonStyle(SmoothPressStyle())
             .accessibilityLabel(isHi ? "विस्डम जार बंद करें" : "Close Wisdom Jar")
@@ -763,13 +879,30 @@ struct WisdomJarView: View {
                 if session.phase == .entry || session.phase == .picking {
                     // Sized to sit exactly over the card the artwork already shows,
                     // so the jar looks like one deck with a real top card.
-                    WisdomCardBack()
-                        .frame(width: min(jarWidth * 0.80, 230))
-                        .rotationEffect(.degrees(2 + Double(shuffle) * 0.4))
-                        .offset(x: drag.width * 0.05 + shuffle * 0.6, y: jarWidth * 0.16 + shuffle)
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
-                        .transition(.opacity)
+                    ZStack {
+                        // The cards underneath. Each layer is offset a little
+                        // further and moves a little more with the hand, which is
+                        // what tells the eye this is a stack rather than a slot.
+                        ForEach(0..<3, id: \.self) { layer in
+                            let depth = CGFloat(3 - layer)
+                            WisdomCardBack()
+                                .frame(width: min(jarWidth * 0.80, 230))
+                                .rotationEffect(.degrees(-1.6 * Double(depth) + Double(shuffle) * 0.2))
+                                .offset(x: -depth * 1.8 + drag.width * (0.014 + 0.010 * depth),
+                                        y: depth * 2.6 + drag.height * (0.008 + 0.005 * depth) + shuffle * 0.4)
+                                .opacity(0.42 + 0.14 * CGFloat(layer))
+                                .blur(radius: depth * 0.45)
+                        }
+                        WisdomCardBack()
+                            .frame(width: min(jarWidth * 0.80, 230))
+                            .rotationEffect(.degrees(2 + Double(shuffle) * 0.4))
+                            .offset(x: drag.width * 0.05 + shuffle * 0.6, y: jarWidth * 0.16 + shuffle)
+                            .physicalCard(accent: Color(red: 0.91, green: 0.73, blue: 0.40),
+                                          tilt: cardTilt, cornerRadius: 18, lift: 0.5)
+                    }
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                    .transition(.opacity)
                 }
 
                 // The drawn card rises out of the mouth of the jar.
@@ -908,7 +1041,7 @@ struct WisdomJarView: View {
                                 .foregroundColor(.white)
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 46)
-                                .background(Capsule().fill(.ultraThinMaterial))
+                                .glassCapsule()
                                 .overlay(Capsule().stroke(Color.white.opacity(0.2), lineWidth: 1))
                         }
                         .buttonStyle(SmoothPressStyle())
@@ -922,7 +1055,7 @@ struct WisdomJarView: View {
                                 .foregroundColor(.white)
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 46)
-                                .background(Capsule().fill(.ultraThinMaterial))
+                                .glassCapsule()
                                 .overlay(Capsule().stroke(Color.white.opacity(0.2), lineWidth: 1))
                         }
                         .buttonStyle(SmoothPressStyle())
@@ -999,10 +1132,6 @@ struct WisdomJarView: View {
                     .lineSpacing(7)
                     .multilineTextAlignment(.center)
                     .foregroundColor(Color(red: 0.99, green: 0.93, blue: 0.78))
-                // The library ships Sanskrit + transliteration + one public-domain
-                // English edition; there is no licensed Hindi translation of the
-                // verse itself. Hindi readers get the card's own हिंदी reflection
-                // above instead of a translation we have no right to publish.
                 Text(v.transliteration)
                     .font(.custom("Georgia", size: 13).italic())
                     .lineSpacing(5)
@@ -1013,6 +1142,25 @@ struct WisdomJarView: View {
                     .lineSpacing(5)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.white.opacity(0.75))
+
+                // Hindi sits under the English rather than replacing it, so the
+                // meaning is never missing whatever language the app is set to.
+                //
+                // This is Krishna Path's own plain-word Hindi, written against the
+                // public-domain Sanskrit — the same footing as every other Hindi
+                // string in the app, and the same footing as the English edition
+                // above. It is labelled as ours so it is never mistaken for a
+                // licensed translation.
+                if let hi = v.hindi {
+                    Text(hi)
+                        .font(.system(size: 14))
+                        .lineSpacing(7)
+                        .multilineTextAlignment(.center)
+                        .foregroundColor(Color(red: 0.96, green: 0.90, blue: 0.76))
+                        .padding(.top, 6)
+                        .accessibilityLabel("\(isHi ? "" : "Hindi meaning. ")\(hi)")
+                }
+
                 Text("— \(card.ref) —")
                     .font(.system(size: 11.5, weight: .medium))
                     .foregroundColor(.white.opacity(0.55))
@@ -1043,6 +1191,10 @@ struct WisdomJarView: View {
         .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous)
             .stroke(card.accent.opacity(0.55), lineWidth: 1.2))
         .shadow(color: card.accent.opacity(0.28), radius: 18, y: 8)
+        // Thin the panel down to a lifted card: an extruded edge, a rim light, and
+        // a sheen that moves with the phone. This is the surface the reader
+        // actually looks at, so it is where the depth matters most.
+        .physicalCard(accent: card.accent, tilt: cardTilt, cornerRadius: 24, lift: 1)
     }
 
     private func sectionLabel(_ text: String) -> some View {

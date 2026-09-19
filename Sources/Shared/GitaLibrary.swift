@@ -759,13 +759,16 @@ enum GitaLibrary {
         gitaLibrary.first { $0.chapter == chapter && $0.verse == verse }
     }
 
-    /// Keyword search across English translation + transliteration + "2.47"-style refs.
+    /// Keyword search across Hindi meaning + English translation + transliteration
+    /// + "2.47"-style refs. Hindi is included so a Hindi speaker can find a verse
+    /// by the words they actually know, rather than having to search in English.
     static func search(_ query: String) -> [GitaLibraryVerse] {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard q.count >= 2 else { return [] }
         return gitaLibrary.filter { v in
             v.english.lowercased().contains(q)
                 || v.transliteration.lowercased().contains(q)
+                || v.hindi?.lowercased().contains(q) == true
                 || v.id == q
                 || v.ref.lowercased().contains(q)
         }

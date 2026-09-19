@@ -274,6 +274,16 @@ struct LibraryVerseDetail: View {
                         .foregroundColor(.adaptiveSecondary)
                         .padding(.horizontal, 4)
 
+                    // Hindi sits under the English rather than replacing it.
+                    if let hi = verse.hindi {
+                        Text(hi)
+                            .font(.system(size: 14 * store.profile.effectiveTextScale))
+                            .lineSpacing(5)
+                            .multilineTextAlignment(.center)
+                            .foregroundColor(.adaptiveText)
+                            .padding(.horizontal, 4)
+                    }
+
                     actionRow
                 }
                 .padding(22)
@@ -295,7 +305,7 @@ struct LibraryVerseDetail: View {
         }
         .sheet(isPresented: $showShare) {
             VerseShareSheet(sanskrit: verse.sanskrit,
-                            hindi: translitAsHindiFallback,
+                            hindi: hindiOrTransliteration,
                             english: verse.english, ref: verse.ref)
         }
         .sheet(isPresented: $showWallpaper) {
@@ -303,8 +313,11 @@ struct LibraryVerseDetail: View {
         }
     }
 
-    /// Library verses have no Hindi translation — use transliteration for the share card's middle line.
-    private var translitAsHindiFallback: String { verse.transliteration }
+    /// The share card's middle line: our own Hindi meaning where the app has one,
+    /// and the transliteration where it does not. Previously this was *always* the
+    /// transliteration, which put a Latin-script phonetic line under a "हिन्दी"
+    /// heading — not Hindi at all.
+    private var hindiOrTransliteration: String { verse.hindi ?? verse.transliteration }
 
     private var sanskritDisplay: String {
         guard memorizing, hiddenWords > 0 else { return verse.sanskrit }

@@ -25,13 +25,38 @@ final class NotificationCenterManager: ObservableObject {
     @Published var enabled: [String: Bool] = [:]
     @Published var authorized = false
 
+    // MARK: Gently returning — for the person who stopped
+    //
+    // Research on this category is consistent on two points: a day-one lapse nudge
+    // is wasted (someone one day behind does not need telling), and a two-week gap
+    // is exactly when a bridge matters. So these are scheduled *forward* from the
+    // most recent practice rather than fired on a fixed daily schedule.
+    //
+    // The consequence is that they can only ever arrive after a genuine absence: a
+    // user who practised today pushes all three further out, and they may never
+    // fire at all. That is the intended behaviour, not a limitation.
+    //
+    // The copy never mentions the streak, a number missed, or anything owed. A
+    // lapsed user who feels scolded does not come back; one who feels welcomed does.
+    static let reentryGaps = [7, 14, 30]
+    static let reentryKey = "kpd.reentry"
+
+    @Published var reentryEnabled = true
+
     private init() {
         let d = UserDefaults.standard
         // Default: daily verse on, others on too (all can be toggled off)
         for r in Self.reminders {
             enabled[r.id] = d.object(forKey: "notif.\(r.id)") as? Bool ?? true
         }
+        reentryEnabled = d.object(forKey: Self.reentryKey) as? Bool ?? true
         Task { await refreshAuthorization() }
+    }
+
+    func setReentryEnabled(_ on: Bool) {
+        reentryEnabled = on
+        UserDefaults.standard.set(on, forKey: Self.reentryKey)
+        Task { await rescheduleAll() }
     }
 
     func refreshAuthorization() async {
@@ -87,13 +112,69 @@ final class NotificationCenterManager: ObservableObject {
             let req = UNNotificationRequest(identifier: "kpd.\(r.id)", content: content, trigger: trigger)
             try? await center.add(req)
         }
+
+        // Deliberately last: the loop above clears every pending request, so the
+        // re-entry schedule has to be laid down after it, not before.
+        await scheduleReentry(from: Date())
+    }
+
+    /// Reschedules the three return messages relative to `now`. Called after every
+    /// recorded practice, so practising pushes them all further away.
+    func reentryAfterPractice(now: Date = Date()) {
+        Task { await scheduleReentry(from: now) }
+    }
+
+    private func scheduleReentry(from now: Date) async {
+        let center = UNUserNotificationCenter.current()
+        let calendar = Calendar.current
+        let hi = LanguageManager.shared.current == .hindi
+
+        let copy: [(gap: Int, title: String, body: String)] = [
+            (7,
+             hi ? "एक शांत क्षण अब भी यहीं है" : "A quiet moment is still here",
+             hi ? "जीवन व्यस्त हो जाता है। जब तैयार हो, लौट आओ।"
+                : "Life gets busy. Come back whenever you are ready."),
+            (14,
+             hi ? "तुम्हारा अभ्यास कहीं नहीं गया" : "Your practice didn't go anywhere",
+             hi ? "दो मिनट काफ़ी हैं। बस शुरू करो।"
+                : "Two minutes is enough. Just begin."),
+            (30,
+             hi ? "छोटे कदम से फिर शुरू करो" : "Start again with one small step",
+             hi ? "कुछ खोया नहीं। एक छोटा कदम फिर रास्ता बना देता है।"
+                : "Nothing is lost. One small step rebuilds the path.")
+        ]
+
+        for item in copy {
+            let identifier = "kpd.reentry.\(item.gap)"
+            // Always clear first, so a reschedule can never leave a stale duplicate
+            // sitting in the queue alongside the new one.
+            center.removePendingNotificationRequests(withIdentifiers: [identifier])
+            guard authorized, reentryEnabled else { continue }
+            guard let fireDay = calendar.date(byAdding: .day, value: item.gap, to: now) else { continue }
+
+            let content = UNMutableNotificationContent()
+            content.title = item.title
+            content.body = item.body
+            content.sound = .default
+
+            var comps = calendar.dateComponents([.year, .month, .day], from: fireDay)
+            comps.hour = 10
+            comps.minute = 0
+            let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
+            try? await center.add(UNNotificationRequest(identifier: identifier,
+                                                        content: content,
+                                                        trigger: trigger))
+        }
     }
 }
 
 // MARK: - Notifications screen
 struct NotificationsView: View {
     @StateObject private var manager = NotificationCenterManager.shared
+    @ObservedObject private var lang = LanguageManager.shared
     @State private var askingPermission = false
+
+    private var isHi: Bool { lang.current == .hindi }
 
     var body: some View {
         ScrollView {
@@ -178,6 +259,42 @@ struct NotificationsView: View {
                 .padding(.horizontal, 18)
                 .padding(.top, 6)
 
+                // Gently returning. Its own card, because it behaves differently from
+                // the daily reminders above: it is scheduled forward from the last
+                // practice, so it can only arrive after a real absence.
+                VStack(spacing: 0) {
+                    HStack(spacing: 14) {
+                        Image(systemName: "arrow.uturn.backward.circle.fill")
+                            .font(.system(size: 16, weight: .medium))
+                            .foregroundColor(.adaptiveGold)
+                            .frame(width: 34, height: 34)
+                            .background(Circle().fill(Color.adaptiveGold.opacity(0.13)))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(isHi ? "कोमल वापसी" : "Gently returning")
+                                .font(.system(size: 15, weight: .medium))
+                                .foregroundColor(.adaptiveText)
+                            Text(isHi ? "ड्यों के बाद एक बार — कोई डाँट नहीं"
+                                      : "Once if you drift away — never a scold")
+                                .font(.system(size: 12))
+                                .foregroundColor(.adaptiveSecondary)
+                        }
+                        Spacer()
+                        Toggle("", isOn: Binding(
+                            get: { manager.reentryEnabled },
+                            set: { on in
+                                Haptics.tap()
+                                manager.setReentryEnabled(on)
+                            }))
+                            .labelsHidden()
+                            .tint(Color.adaptiveGold)
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 13)
+                }
+                .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.adaptiveCard))
+                .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
+                .padding(.horizontal, 18)
+
                 Text("Reminders repeat daily. Adjust the times in iOS Settings if you wish.")
                     .font(.system(size: 11))
                     .foregroundColor(.adaptiveSecondary)
@@ -185,7 +302,7 @@ struct NotificationsView: View {
             }
         }
         .background(Color.adaptiveBackground.ignoresSafeArea())
-        .navigationTitle("Notifications")
+        .navigationTitle(isHi ? "सूचनाएँ" : "Notifications")
         .navigationBarTitleDisplayMode(.inline)
         .task { await manager.refreshAuthorization(); await manager.rescheduleAll() }
     }

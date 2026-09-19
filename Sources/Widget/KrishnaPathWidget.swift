@@ -10,8 +10,22 @@ struct VerseEntry: TimelineEntry {
     let verse: GitaVerse
 }
 
-// MARK: - Provider — one entry per calendar day, refresh after midnight
+// MARK: - Provider — seven pre-built days, advanced by the system clock
+//
+// This used to submit a *single* entry and ask WidgetKit to come back after
+// midnight with `policy: .after(nextMidnight)`. That policy is a request, not a
+// promise: WidgetKit budgets refreshes, and when the budget is tight the one
+// dated entry just sits there — which is why the widget could show yesterday's
+// verse for days.
+//
+// Building a week of entries up front removes the dependency entirely. The
+// timeline loader advances through them by date on its own, so midnight
+// rollover needs no refresh budget at all. `.atEnd` then asks for a new week
+// once the last entry has passed.
 struct VerseProvider: TimelineProvider {
+    /// How many days are pre-built in one timeline.
+    static let daysAhead = 7
+
     func placeholder(in context: Context) -> VerseEntry {
         VerseEntry(date: Date(), verse: verseOfTheDay())
     }
@@ -21,10 +35,12 @@ struct VerseProvider: TimelineProvider {
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<VerseEntry>) -> Void) {
-        let now = Date()
-        let entry = VerseEntry(date: now, verse: verseOfTheDay(now))
-        let nextMidnight = Calendar.current.startOfDay(for: now).addingTimeInterval(86_400 + 120)
-        completion(Timeline(entries: [entry], policy: .after(nextMidnight)))
+        // Each entry is dated at midnight and resolves its own day's verse, so the
+        // handover is exact rather than approximate.
+        let entries = DailySequence.days(count: Self.daysAhead).map {
+            VerseEntry(date: $0, verse: verseOfTheDay($0))
+        }
+        completion(Timeline(entries: entries, policy: .atEnd))
     }
 }
 
@@ -287,14 +303,18 @@ struct DailyVerseWidget: Widget {
 struct KrishnaPathWidgets: WidgetBundle {
     var body: some Widget {
         DailyVerseWidget()
+        // Motivation, not obligation: what the user has built, and one small act
+        // for today. Both degrade honestly when the App Group is not enabled.
+        PracticeWidget()
+        TodayStepWidget()
         #if canImport(ActivityKit)
         MeditationLiveActivity()
         #endif
-        // Control Center (iOS 18): reaching a breath or today's verse without
-        // unlocking the phone or hunting for the app icon.
-        if #available(iOS 18.0, *) {
-            KrishnaBreathingControl()
-            DailyVerseControl()
-        }
+        // Control Center: reaching a breath, today's verse or today's small step
+        // without unlocking the phone or hunting for the app icon. No availability
+        // check — the deployment target is iOS 26.
+        KrishnaBreathingControl()
+        DailyVerseControl()
+        TodayStepControl()
     }
 }

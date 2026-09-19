@@ -2,17 +2,20 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
-// MARK: - Control Center controls (iOS 18)
+// MARK: - Control Center controls
 //
-// The two things worth reaching from Control Center without unlocking anything or
-// hunting for the app: starting a breath, and today's verse.
+// The things worth reaching from Control Center without unlocking anything or
+// hunting for the app: starting a breath, today's verse, and today's small step.
+//
+// The `@available(iOS 18.0, *)` guards these once needed are gone — the app's
+// deployment target is iOS 26, so every control API here is unconditionally
+// available and an availability check would only be noise.
 //
 // These live in the widget extension, so they cannot call into the app directly.
 // Instead each control opens the app through the `kpd://` URL scheme the app
 // already routes (`DeepLink.Route`) — one navigation path for widget taps, Siri
 // and links, rather than a second mechanism that could drift out of sync.
 
-@available(iOS 18.0, *)
 struct StartBreathingControlIntent: AppIntent {
     static let title: LocalizedStringResource = "Start Breathing"
     static let description: IntentDescription =
@@ -23,7 +26,6 @@ struct StartBreathingControlIntent: AppIntent {
     }
 }
 
-@available(iOS 18.0, *)
 struct TodayVerseControlIntent: AppIntent {
     static let title: LocalizedStringResource = "Today's Verse"
     static let description: IntentDescription = "Open today's shloka."
@@ -33,7 +35,6 @@ struct TodayVerseControlIntent: AppIntent {
     }
 }
 
-@available(iOS 18.0, *)
 struct KrishnaBreathingControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "KrishnaBreathingControl") {
@@ -46,7 +47,6 @@ struct KrishnaBreathingControl: ControlWidget {
     }
 }
 
-@available(iOS 18.0, *)
 struct DailyVerseControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "DailyVerseControl") {
@@ -56,5 +56,26 @@ struct DailyVerseControl: ControlWidget {
         }
         .displayName("Today's Verse")
         .description("Open today's shloka from the Bhagavad Gita.")
+    }
+}
+
+struct TodayStepControlIntent: AppIntent {
+    static let title: LocalizedStringResource = "Today's Small Step"
+    static let description: IntentDescription = "Open today's one small real-world act."
+
+    func perform() async throws -> some IntentResult & OpensIntent {
+        .result(opensIntent: OpenURLIntent(URL(string: "kpd://karma")!))
+    }
+}
+
+struct TodayStepControl: ControlWidget {
+    var body: some ControlWidgetConfiguration {
+        StaticControlConfiguration(kind: "TodayStepControl") {
+            ControlWidgetButton(action: TodayStepControlIntent()) {
+                Label("Small Step", systemImage: "hands.sparkles.fill")
+            }
+        }
+        .displayName("Today's Small Step")
+        .description("Open today's one small act — the practice that lives outside the phone.")
     }
 }

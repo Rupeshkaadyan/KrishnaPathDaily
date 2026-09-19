@@ -64,7 +64,7 @@ struct DailyVerseView: View {
                             .foregroundColor(.white.opacity(0.85))
                             .padding(.horizontal, 12)
                             .padding(.vertical, 6)
-                            .background(Capsule().fill(.ultraThinMaterial))
+                            .glassCapsule()
                     }
                     .padding(.horizontal, 16)
                     .padding(.top, 8)
@@ -638,7 +638,9 @@ struct MeditationView: View {
         scale = 1.0
         audio.stop()
         liveActivity.endSession()
-        AppStore.shared.logMeditation()
+        // `sessionTotal` is the session's own length in minutes, so the lifetime
+        // total is measured rather than estimated.
+        AppStore.shared.logMeditation(minutes: sessionTotal)
         // Contribute the completed sit to Apple Health as Mindful Minutes, so the
         // practice counts where the rest of the user's wellbeing lives.
         if sessionTotal > 0 {

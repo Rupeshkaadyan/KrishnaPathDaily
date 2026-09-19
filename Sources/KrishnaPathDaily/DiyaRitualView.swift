@@ -45,7 +45,7 @@ struct DiyaRitualView: View {
                             .foregroundColor(.white.opacity(0.75))
                             .padding(.horizontal, 14)
                             .padding(.vertical, 8)
-                            .background(Capsule().fill(.ultraThinMaterial))
+                            .glassCapsule()
                     }
                     .accessibilityLabel(hi ? "अभी नहीं — अनुष्ठान छोड़ें" : "Not now — skip the ritual")
                 }

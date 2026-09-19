@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 // MARK: - Profile (lightweight, offline, no accounts)
 // Tolerant decoding: missing or extra fields never wipe a user's data.
@@ -11,6 +12,7 @@ struct UserProfile: Codable, Equatable {
         case soundEffectsEnabled, soundEffectVolume, hapticsEnabled, visitedChapters, journalLockEnabled
         case coachMoodTipSeen
         case diyaLitDay, diyaLitDaysTotal, diyaRitualDoneDay
+        case practiceMinutesLifetime, practiceMinutesByDay, practiceDays
     }
 
     init(name: String = "Seeker", streakDays: Int = 0, reflections: Int = 0, meditations: Int = 0,
@@ -25,7 +27,9 @@ struct UserProfile: Codable, Equatable {
          visitedChapters: [Int] = [],
          journalLockEnabled: Bool = false,
          coachMoodTipSeen: Bool = false,
-         diyaLitDay: String = "", diyaLitDaysTotal: Int = 0, diyaRitualDoneDay: String = "") {
+         diyaLitDay: String = "", diyaLitDaysTotal: Int = 0, diyaRitualDoneDay: String = "",
+         practiceMinutesLifetime: Int = 0, practiceMinutesByDay: [String: Int] = [:],
+         practiceDays: [String] = []) {
         self.name = name; self.streakDays = streakDays; self.reflections = reflections
         self.meditations = meditations; self.onboarded = onboarded; self.lastOpenDay = lastOpenDay
         self.freezesAvailable = freezesAvailable; self.lastFreezeGrantDay = lastFreezeGrantDay
@@ -48,6 +52,9 @@ struct UserProfile: Codable, Equatable {
         self.diyaLitDay = diyaLitDay
         self.diyaLitDaysTotal = diyaLitDaysTotal
         self.diyaRitualDoneDay = diyaRitualDoneDay
+        self.practiceMinutesLifetime = practiceMinutesLifetime
+        self.practiceMinutesByDay = practiceMinutesByDay
+        self.practiceDays = practiceDays
     }
 
     init(from decoder: Decoder) throws {
@@ -81,6 +88,9 @@ struct UserProfile: Codable, Equatable {
         diyaLitDay = try c.decodeIfPresent(String.self, forKey: .diyaLitDay) ?? ""
         diyaLitDaysTotal = try c.decodeIfPresent(Int.self, forKey: .diyaLitDaysTotal) ?? 0
         diyaRitualDoneDay = try c.decodeIfPresent(String.self, forKey: .diyaRitualDoneDay) ?? ""
+        practiceMinutesLifetime = try c.decodeIfPresent(Int.self, forKey: .practiceMinutesLifetime) ?? 0
+        practiceMinutesByDay = try c.decodeIfPresent([String: Int].self, forKey: .practiceMinutesByDay) ?? [:]
+        practiceDays = try c.decodeIfPresent([String].self, forKey: .practiceDays) ?? []
     }
     var name: String
     var streakDays: Int = 0
@@ -111,6 +121,15 @@ struct UserProfile: Codable, Equatable {
     var diyaLitDay: String = "" // yyyy-mm-dd — last day the morning diya was lit
     var diyaLitDaysTotal: Int = 0 // "Lit for N days" — resets softly after a gap, never shames
     var diyaRitualDoneDay: String = "" // yyyy-mm-dd — today's ritual already shown
+    /// Time actually sat with, in minutes. Only ever incremented by sessions that
+    /// measure their own length (timed breathing and meditation), so this number
+    /// is real rather than estimated.
+    var practiceMinutesLifetime: Int = 0
+    var practiceMinutesByDay: [String: Int] = [:] // yyyy-mm-dd -> minutes (trimmed to 35 days)
+    /// Every distinct day anything was practised, sorted ascending. Kept as keys
+    /// rather than a count so "was today counted?" is answerable, and so a practice
+    /// calendar becomes possible later without another migration.
+    var practiceDays: [String] = []
 
     /// Effective text scale. 0.0 = Auto: follow the user's system Dynamic Type
     /// (xLarge body ≈ 1.15, accessibility sizes go higher). Custom picks pass through.
@@ -307,6 +326,8 @@ final class AppStore: ObservableObject {
 
     func addJournal(_ entry: JournalEntry) {
         journal.insert(entry, at: 0)
+        // Writing a reflection is a practice in its own right.
+        notePractice()
         // A new entry is a deliberate act — land it on disk immediately.
         flushJournal()
         profile.reflections = journal.count
@@ -315,9 +336,7 @@ final class AppStore: ObservableObject {
     /// Track which feelings the user checks — lifetime counts + per-day log for the weekly report.
     func logMoodPick(_ mood: String) {
         profile.moodPicks[mood, default: 0] += 1
-        let fmt = DateFormatter()
-        fmt.dateFormat = "yyyy-MM-dd"
-        let day = fmt.string(from: Date())
+        let day = dayKey()
         profile.moodLogByDay[day, default: []].append(mood)
         // keep only the last 35 days
         if profile.moodLogByDay.count > 35 {
@@ -333,7 +352,10 @@ final class AppStore: ObservableObject {
         profile.visitedChapters.append(number)
     }
 
-    func logMeditation() {
+    /// A completed sit. `minutes` is the session's own measured length — pass 0
+    /// when the caller genuinely cannot know it, so the lifetime total never
+    /// contains a guessed number.
+    func logMeditation(minutes: Int = 0) {
         profile.meditations += 1
         let fmt = DateFormatter()
         fmt.dateFormat = "yyyy-MM-dd"
@@ -343,6 +365,68 @@ final class AppStore: ObservableObject {
             let keep = profile.meditationsByDay.sorted { $0.key > $1.key }.prefix(35).map { ($0.key, $0.value) }
             profile.meditationsByDay = Dictionary(keep, uniquingKeysWith: { a, _ in a })
         }
+        if minutes > 0 {
+            profile.practiceMinutesLifetime += minutes
+            profile.practiceMinutesByDay[day, default: 0] += minutes
+            if profile.practiceMinutesByDay.count > 35 {
+                let keep = profile.practiceMinutesByDay.sorted { $0.key > $1.key }.prefix(35).map { ($0.key, $0.value) }
+                profile.practiceMinutesByDay = Dictionary(keep, uniquingKeysWith: { a, _ in a })
+            }
+        }
+
+        notePractice()
+    }
+
+    /// Marks the day as practised and refreshes the widget snapshot.
+    ///
+    /// Called only from genuine completions — never from a settings change, which
+    /// would count a day for merely toggling a switch.
+    func notePractice(now: Date = Date()) {
+        markPractisedToday(now: now)
+        writeSharedSnapshot(now: now)
+        // Push the "gently returning" messages further out. Practising today is
+        // exactly what should silence them, so this runs on every completion.
+        NotificationCenterManager.shared.reentryAfterPractice(now: now)
+    }
+
+    /// Records today as a practised day, at most once. Every practice route funnels
+    /// through here, so the tally counts distinct days rather than sessions — which
+    /// is the honest denominator for "on how many days have I actually turned up?".
+    func markPractisedToday(now: Date = Date()) {
+        let day = PracticeDay.key(now)
+        guard !profile.practiceDays.contains(day) else { return }
+        profile.practiceDays.append(day)
+        profile.practiceDays.sort()
+        // A decade of daily practice is ~3,650 short strings; beyond that, drop the
+        // oldest so the file cannot grow without bound.
+        if profile.practiceDays.count > 3_650 {
+            profile.practiceDays.removeFirst(profile.practiceDays.count - 3_650)
+        }
+    }
+
+    /// Mirror the numbers a widget can show into the App Group container.
+    ///
+    /// A no-op unless the build carries the App Group capability, so calling it
+    /// from ordinary mutations costs nothing on a build without one.
+    func writeSharedSnapshot(now: Date = Date()) {
+        // Wake the widgets whether or not they can read the snapshot: the verse
+        // widget's own day can roll over on the back of a single practice, and
+        // without an App Group it still has a week of pre-built entries to move on to.
+        WidgetCenter.shared.reloadAllTimelines()
+        guard PracticeSnapshotStore.isEnabled else { return }
+        let today = PracticeDay.key(now)
+        PracticeSnapshotStore.write(
+            PracticeSnapshot(
+                streakDays: profile.streakDays,
+                lifetimeMinutes: profile.practiceMinutesLifetime,
+                japaRoundsLifetime: profile.malaRoundsLifetime,
+                reflections: profile.reflections,
+                savedVerses: savedVerses.count,
+                practiceDays: profile.practiceDays.count,
+                todayStepDone: profile.lastKarmaDoneDay == today,
+                updatedAt: now
+            )
+        )
     }
 
     // MARK: Weekly reflection report
@@ -428,9 +512,8 @@ final class AppStore: ObservableObject {
     }
 
     func completeKarma() {
-        let fmt = DateFormatter()
-        fmt.dateFormat = "yyyy-MM-dd"
-        profile.lastKarmaDoneDay = fmt.string(from: Date())
+        profile.lastKarmaDoneDay = dayKey()
+        notePractice()
     }
 
     // MARK: Japa Mala (108-bead counter)
@@ -469,6 +552,7 @@ final class AppStore: ObservableObject {
             profile.malaBeadsToday = 0
             profile.malaRoundsLifetime += 1
             profile.malaRoundsByDay[today, default: 0] += 1
+            notePractice()
             return true
         }
         return false
@@ -627,11 +711,11 @@ enum DailyVerse {
 
 extension AppStore {
 
+    /// Kept as a method because call sites read better as `dayKey(now)`, but the
+    /// implementation lives in one place now — `PracticeDay` — so the app, the
+    /// widget snapshot and the tests can never disagree about where a day ends.
     func dayKey(_ date: Date = Date()) -> String {
-        let f = DateFormatter()
-        f.dateFormat = "yyyy-MM-dd"
-        f.locale = Locale(identifier: "en_US_POSIX")
-        return f.string(from: date)
+        PracticeDay.key(date)
     }
 
     /// True when today's morning ritual hasn't been completed yet.
@@ -653,6 +737,9 @@ extension AppStore {
                 profile.diyaLitDaysTotal = 1
             }
             profile.diyaLitDay = today
+            // The ritual counts as practice only when it was actually performed;
+            // skipping it is a valid choice, not a day of practice.
+            notePractice()
         }
         persist()
     }

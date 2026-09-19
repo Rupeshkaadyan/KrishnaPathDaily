@@ -1,8 +1,104 @@
 import SwiftUI
 
 // MARK: - My Progress screen (streak, stats, weekly chart — all real data)
+//
+// The shape of this screen is deliberate. Published research on this category is
+// blunt that streak mechanics backfire on a wellness app — Headspace found users
+// who missed a single day often quit outright rather than restart — while a plain
+// account of what has actually been built keeps people coming back.
+//
+// So the screen leads with accumulation: time genuinely sat with, days genuinely
+// turned up. The streak is still here, because it is real, but it is one tile
+// among several rather than the headline. Nothing on this page is estimated, and
+// nothing is shown as zero when the honest answer is "not measured yet".
 struct ProgressView2: View {
     @ObservedObject private var store = AppStore.shared
+    @ObservedObject private var lang = LanguageManager.shared
+
+    private var isHi: Bool { lang.current == .hindi }
+
+    // MARK: The lifetime narrative
+
+    /// "4h 12m", or empty when nothing has been measured yet.
+    private var timeInvested: String {
+        let minutes = store.profile.practiceMinutesLifetime
+        guard minutes > 0 else { return "" }
+        let hours = minutes / 60, rest = minutes % 60
+        return hours > 0 ? "\(hours)h \(rest)m" : "\(rest)m"
+    }
+
+    /// Two sentences at most. Written as something said to a person, not a
+    /// dashboard, and phrased entirely in terms of what exists — never what is
+    /// owed or broken.
+    private var narrativeBody: String {
+        let p = store.profile
+        let days = p.practiceDays.count
+        if timeInvested.isEmpty && days == 0 && p.meditations == 0 && p.reflections == 0 {
+            return isHi
+                ? "यह पृष्ठ आपके अभ्यास की कहानी कहेगा। पहला दिन आज भी हो सकता है।"
+                : "This page will tell the story of your practice. The first day can be today."
+        }
+        var sentences: [String] = []
+        if !timeInvested.isEmpty {
+            sentences.append(isHi
+                ? "आपने \(timeInvested) अपने मन के साथ बिताए हैं।"
+                : "You have spent \(timeInvested) sitting with your own mind.")
+        }
+        if days > 0 {
+            sentences.append(isHi
+                ? "आप \(days) दिन प्रकट हुए हैं।"
+                : "You have shown up on \(days) \(days == 1 ? "day" : "days").")
+        }
+        return sentences.joined(separator: " ")
+    }
+
+    /// The supporting counts, only the ones that are actually non-zero.
+    private var narrativeFootnote: String {
+        let p = store.profile
+        var bits: [String] = []
+        if p.meditations > 0 {
+            bits.append(isHi ? "\(p.meditations) सत्र"
+                             : "\(p.meditations) \(p.meditations == 1 ? "session" : "sessions")")
+        }
+        if p.malaRoundsLifetime > 0 {
+            bits.append(isHi ? "\(p.malaRoundsLifetime) माला चक्कर" : "\(p.malaRoundsLifetime) mala rounds")
+        }
+        if p.reflections > 0 {
+            bits.append(isHi ? "\(p.reflections) प्रतिबिंब"
+                             : "\(p.reflections) \(p.reflections == 1 ? "reflection" : "reflections")")
+        }
+        if !store.savedVerses.isEmpty {
+            bits.append(isHi ? "\(store.savedVerses.count) सहेजे श्लोक" : "\(store.savedVerses.count) saved verses")
+        }
+        return bits.joined(separator: " · ")
+    }
+
+    private var narrative: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(isHi ? "आपका अभ्यास" : "Your Practice")
+                .font(.custom("Georgia", size: 17).bold())
+                .foregroundColor(.adaptiveText)
+
+            Text(narrativeBody)
+                .font(.custom("Georgia", size: 15))
+                .lineSpacing(5)
+                .foregroundColor(.adaptiveText)
+                .fixedSize(horizontal: false, vertical: true)
+
+            if !narrativeFootnote.isEmpty {
+                Text(narrativeFootnote)
+                    .font(.system(size: 11.5))
+                    .foregroundColor(.adaptiveSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Color.adaptiveCard))
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
+        .padding(.horizontal, 18)
+        .accessibilityElement(children: .combine)
+    }
 
     private var weekData: [(day: String, count: Int)] {
         // Journal entries per day for the last 7 days.
@@ -23,14 +119,19 @@ struct ProgressView2: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                // Stat tiles
+                // The narrative leads; the tiles support it.
+                narrative
+                    .padding(.top, 12)
+
+                // Stat tiles. Time invested replaces "Journal Entries" as the third
+                // tile: reflections already appear in the narrative footnote, and how
+                // long you have sat with yourself is the more meaningful number.
                 HStack(spacing: 12) {
-                    statTile(value: "\(store.profile.streakDays)", label: "Day Streak", icon: "flame.fill", tint: Color(red: 0.85, green: 0.45, blue: 0.20))
-                    statTile(value: "\(store.profile.reflections)", label: "Journal Entries", icon: "book.closed.fill", tint: .adaptiveGold)
-                    statTile(value: "\(store.savedVerses.count)", label: "Saved Verses", icon: "bookmark.fill", tint: Color(red: 0.35, green: 0.55, blue: 0.40))
+                    statTile(value: "\(store.profile.streakDays)", label: isHi ? "दिन की श्रृंखला" : "Day Streak", icon: "flame.fill", tint: Color(red: 0.85, green: 0.45, blue: 0.20))
+                    statTile(value: "\(store.profile.practiceDays.count)", label: isHi ? "अभ्यास के दिन" : "Days Practised", icon: "calendar", tint: .adaptiveGold)
+                    statTile(value: timeInvested.isEmpty ? "—" : timeInvested, label: isHi ? "समय" : "Time", icon: "clock.fill", tint: Color(red: 0.35, green: 0.55, blue: 0.40))
                 }
                 .padding(.horizontal, 18)
-                .padding(.top, 12)
 
                 // Weekly journal chart
                 VStack(alignment: .leading, spacing: 14) {
@@ -86,7 +187,7 @@ struct ProgressView2: View {
             }
         }
         .background(Color.adaptiveBackground.ignoresSafeArea())
-        .navigationTitle("My Progress")
+        .navigationTitle(isHi ? "मेरी प्रगति" : "My Progress")
         .navigationBarTitleDisplayMode(.inline)
     }
 

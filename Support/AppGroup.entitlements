@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  Opt-in. Referenced only when CODE_SIGN_ENTITLEMENTS points at this file,
+	  which project.yml leaves commented out by default — see APPGROUP.md.
+
+	  The group must exist on the App ID in the Apple Developer portal and be
+	  enabled on the provisioning profile for BOTH the app and the widget, or
+	  every build fails to sign. That is exactly the failure mode that once made
+	  HealthKit block this project entirely, so this file is inert until asked
+	  for.
+	-->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.krishnapathensemble.krishnapathendaily</string>
+	</array>
+</dict>
+</plist>

@@ -2,9 +2,12 @@ name: KrishnaPathDaily
 options:
   bundleIdPrefix: com.krishnapathensemble
   deploymentTarget:
-    iOS: "18.0"
+    # iOS 26 is deliberate: it is what unlocks Liquid Glass, and the app now uses
+    # glassEffect and its morphing transitions with no fallback path. Moving this
+    # line back is the single lever that re-admits iOS 18/25 devices.
+    iOS: "26.0"
     watchOS: "9.0"
-  xcodeVersion: "15.0"
+  xcodeVersion: "17.0"
 
 settings:
   base:
@@ -78,6 +81,22 @@ targets:
     #
     # With them off, HealthKitManager is a no-op stub and the app builds and
     # signs anywhere, for any team, with no capability configured at all.
+    # ---------------------------------------------------------------------
+    #
+    # ---------------------------------------------------------------------
+    # App Group is ALSO OPT-IN, for the same reason. Widgets run in their own
+    # process and cannot read the app's UserDefaults, so the streak and lifetime
+    # minutes widgets need an App Group to see real numbers. Enable it the same
+    # way — after doing the portal steps in APPGROUP.md, uncomment both lines
+    # below (they must be set on BOTH the app and the widget target) and re-run
+    # `xcodegen generate`:
+    #
+    #   CODE_SIGN_ENTITLEMENTS: Support/AppGroup.entitlements
+    #   SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) APP_GROUP_ENABLED
+    #
+    # With it off, PracticeSnapshotStore reads and writes nothing, and every
+    # widget falls back to content derived from the bundle and the date. The app
+    # is never blocked by it.
     # ---------------------------------------------------------------------
     settings:
       base:

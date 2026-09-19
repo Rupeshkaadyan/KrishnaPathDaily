@@ -107,17 +107,80 @@ library that measured badly.
 
 ---
 
+## v5 — Hindi, Depth & iOS 26 (this wave)
+
+The trigger was three reports: no Hindi in the Wisdom Jar, a card that looked flat,
+and a widget whose text never changed after a day. Two of those turned out to be
+real defects rather than missing features.
+
+### The Wisdom Jar × Hindi
+
+| # | Item | Status | Notes |
+|---|------|--------|-------|
+| 1 | Why there was no Hindi | ✅ | Two causes. The card's own text was simply switched off by the app language. The scripture block was the real defect: it renders a `GitaLibraryVerse`, and that type has no Hindi field at all |
+| 2 | Reuse what already existed | ✅ | 14 of the 20 Jar verses already had Hindi sitting in the daily pool, unreachable. `GitaHindi` derives its table from the pool rather than duplicating it |
+| 3 | Author the gap | ✅ | 6 verses the pool never covered (2.20, 3.19, 3.35, 6.40, 16.2, 17.16) |
+| 4 | Show both, never either | ✅ | Hindi sits under the English in the card and in the Gita Library, so meaning is never missing whatever the app language is |
+| 5 | Library search | ✅ | Hindi is now searchable, so a Hindi speaker can find a verse by the words they actually know |
+| 6 | Fix a false claim in the code | ✅ | `GitaLibraryViews` labelled a Latin transliteration as "हिन्दी" on share cards. The comment claiming no licensed Hindi existed is corrected: this is our own wording, on the same footing as the English edition |
+
+### The Wisdom Jar × depth
+
+| # | Item | Status | Notes |
+|---|------|--------|-------|
+| 7 | `PhysicalCard` treatment | ✅ | Extruded edge, rim light, tilt-tracked specular sheen — the card reads as an object, not a panel |
+| 8 | A real deck | ✅ | 3 staggered cards behind the top one, each moving a little more with the hand |
+| 9 | One tilt value | ✅ | Device motion blended with drag, routed through a single `cardTilt` — so Reduce Motion turns every depth effect off at once |
+
+### Widgets that don't go stale
+
+| # | Item | Status | Notes |
+|---|------|--------|-------|
+| 10 | The stale-text bug | ✅ | `getTimeline` built **one** entry and used `policy: .after(midnight)`. `.after` is a request WidgetKit can ignore, so yesterday's verse could sit there for days |
+| 11 | Pre-built week | ✅ | 7 dated entries + `policy: .atEnd`. Rollover is now deterministic and independent of refresh budget |
+| 12 | Your Practice widget | ✅ | Streak ring + time invested. Never a scold for a missed day |
+| 13 | Today's Small Step widget | ✅ | Works with no App Group at all — pure date + bundled content |
+| 14 | Progress control | ✅ | Third Control Center control |
+
+### Retention, built from research
+
+Published work on this category is blunt: streak mechanics *backfire* on a wellness
+app. Headspace found users who missed a single day often quit outright rather than
+restart, because "don't break your streak" is the opposite of calm. So:
+
+| # | Item | Status | Notes |
+|---|------|--------|-------|
+| 15 | Lifetime narrative | ✅ | "You have spent 4h 12m sitting with your own mind. You have shown up on 62 days." Leads the Progress screen; the streak is demoted to one tile |
+| 16 | Record real duration | ✅ | Previously no duration was stored anywhere — only session counts. Minutes now come from the session's own measured length |
+| 17 | Distinct days practised | ✅ | `practiceDays` is a list of day keys, so "was today counted?" is answerable and a practice calendar is possible later |
+| 18 | Re-entry flow | ✅ | 7/14/30 days of genuine absence, scheduled forward from the last practice so they can only fire after a real gap. Never day 1 |
+| 19 | No-shame copy | ✅ | Never mentions the streak, a missed number, or anything owed |
+| 20 | App Group (opt-in) | ✅ | Same flag-gated pattern as HealthKit, so it can never block a build. Without it the widgets show a start-here state, never a fake zero. See APPGROUP.md |
+
+### iOS 26
+
+| # | Item | Status | Notes |
+|---|------|--------|-------|
+| 21 | Deployment target 26.0 | ✅ | Was 18.0. **Drops iOS 18/25 devices** — this is the lever to reverse if that matters |
+| 22 | Liquid Glass | ✅ | The 9 surfaces the app painted itself now use real glass instead of `.ultraThinMaterial`, which read as a grey scrim beside it |
+| 23 | Modern Live Activity API | ✅ | The `contentState:` family was deprecated in 16.2; now uses `ActivityContent` with `staleDate` set to the session end |
+| 24 | Remove dead availability gates | ✅ | Five `@available(iOS 18.0, *)` checks that the new target made noise |
+
+---
+
 ## Next
 
 | # | Item | Why it matters |
 |---|------|----------------|
-| 1 | Finish Hindi | The single biggest untapped win for this app's actual market. Needs a `Localizable.xcstrings` migration and translation of all body copy |
-| 2 | Artwork for the new sounds | Singing Bowls, Veena and Himalayan Wind currently borrow existing artwork |
-| 3 | Swift Charts | Progress and insights still use hand-rolled bars |
-| 4 | TipKit | Replace the bespoke `coachMoodTipSeen` flag with real, discoverable tips |
-| 5 | On-device semantic verse search | `NaturalLanguage` over the 701-verse library so "how I feel" finds fitting verses — no backend, no API cost |
-| 6 | App group + iCloud sync | Also unlocks a shared channel between app and widget |
-| 7 | App Store submission | Needs the HealthKit capability enabled on the App ID to match the entitlement |
+| 1 | Finish Hindi | Still the biggest untapped win. Needs a `Localizable.xcstrings` migration and translation of all body copy — the `GitaHindi` table is the foundation |
+| 2 | Hindi for the other 681 verses | `GitaHindi` covers 20 of 701. The library can grow into it a chapter at a time |
+| 3 | Ground the Krishna Guide in scripture | It is still keyword matching over ~11 topics presented as a conversation |
+| 4 | Artwork for the new sounds | Singing Bowls, Veena and Himalayan Wind borrow existing artwork |
+| 5 | Swift Charts | Progress and insights still use hand-rolled bars |
+| 6 | TipKit | Replace the bespoke `coachMoodTipSeen` flag with real, discoverable tips |
+| 7 | On-device semantic verse search | `NaturalLanguage` over the 701-verse library so "how I feel" finds fitting verses — no backend, no API cost |
+| 8 | iCloud sync | CloudKit, journal only. Now needs only the CloudKit container on top of the App Group this wave added |
+| 9 | App Store submission | Needs the HealthKit and App Groups capabilities enabled on the App ID to match the entitlements that are currently commented out |
 
 ---
 

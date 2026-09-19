@@ -373,8 +373,10 @@ struct MainShellView: View {
                 case .journal:  tab = 2
                 case .mood:     showMood = true   // MoodPickerView consumes pendingMood
                 case .verse:    break             // Home quote card is the verse surface
-                case .mala, .library, .gratitude:
+                case .mala, .library, .gratitude, .progress:
                     tab = 0                        // HomeView consumes pendingHomeNav
+                case .todayStep:
+                    tab = 0                        // today's step lives on Home
                 }
                 deepLink.pendingRoute = nil
             }
@@ -645,6 +647,7 @@ struct HomeView: View {
     @State private var showMala = false
     @State private var showLibrary = false
     @State private var showGratitude = false
+    @State private var showProgress = false
     @State private var showJar = false
     @State private var showSleep = false
     @State private var breatheIn = false   // slow Ken Burns + glow rhythm
@@ -703,7 +706,7 @@ struct HomeView: View {
                                 }
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 7)
-                                .background(Capsule().fill(.ultraThinMaterial))
+                                .glassCapsule()
                                 .accessibilityLabel("\(store.diyaDaysLabel) days of lighting the diya")
                             }
                             NavigationLink { MoreView() } label: {
@@ -711,7 +714,7 @@ struct HomeView: View {
                                     .font(.system(size: 16, weight: .semibold))
                                     .foregroundColor(.adaptiveGold)
                                     .frame(width: 38, height: 38)
-                                    .background(Circle().fill(.ultraThinMaterial))
+                                    .glassCircle()
                             }
                             .accessibilityLabel("More menu")
                         }
@@ -908,6 +911,7 @@ struct HomeView: View {
             .navigationDestination(isPresented: $showMala) { JapaMalaView() }
             .navigationDestination(isPresented: $showLibrary) { GitaLibraryView() }
             .navigationDestination(isPresented: $showGratitude) { GratitudeJarView() }
+            .navigationDestination(isPresented: $showProgress) { ProgressView2() }
         }
         .fullScreenCover(isPresented: $showVerse) { DailyVerseCover() }
         .fullScreenCover(isPresented: $showSleep) { SleepRitualView() }
@@ -918,6 +922,7 @@ struct HomeView: View {
                 if route == .mala { showMala = true }
                 if route == .library { showLibrary = true }
                 if route == .gratitude { showGratitude = true }
+                if route == .progress { showProgress = true }
             }
             deepLink.pendingHomeNav = nil
         }

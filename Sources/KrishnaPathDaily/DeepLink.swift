@@ -14,6 +14,8 @@ final class DeepLink: ObservableObject {
         case mala           // japa mala counter
         case library        // full Gita library
         case gratitude      // gratitude jar
+        case progress       // my progress
+        case todayStep      // today's small step (lives on Home)
 
         static func parse(_ url: URL) -> Route? {
             guard url.scheme == "kpd" else { return nil }
@@ -24,6 +26,8 @@ final class DeepLink: ObservableObject {
             case "mala": return .mala
             case "library", "gita": return .library
             case "gratitude": return .gratitude
+            case "progress": return .progress
+            case "karma", "step": return .todayStep
             case "mood":
                 let comps = URLComponents(url: url, resolvingAgainstBaseURL: false)
                 let name = comps?.queryItems?.first(where: { $0.name == "name" })?.value ?? ""
@@ -43,8 +47,11 @@ final class DeepLink: ObservableObject {
         switch route {
         case .mood(let name):
             pendingMood = name
-        case .mala, .library, .gratitude:
+        case .mala, .library, .gratitude, .progress:
             pendingHomeNav = route
+        case .todayStep:
+            // Today's step already lives on Home, so there is nothing to push.
+            break
         default:
             break
         }

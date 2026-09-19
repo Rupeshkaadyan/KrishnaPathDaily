@@ -119,7 +119,7 @@ private struct SoundCard: View {
                     HStack {
                         Spacer()
                         ZStack {
-                            Circle().fill(.ultraThinMaterial).frame(width: 34, height: 34)
+                            Color.clear.frame(width: 34, height: 34).glassCircle()
                             Image(systemName: isLocked ? "lock.fill" : (isPlaying ? "pause.fill" : "play.fill"))
                                 .font(.system(size: 13, weight: .bold))
                                 .foregroundColor(isLocked ? Color.adaptiveGold : .white)
