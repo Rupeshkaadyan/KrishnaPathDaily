@@ -26,6 +26,7 @@ Audited: 2026-09-19, against commit 762d6d0 + the Sound & Polish wave.
 | App Group | OFF by default, flag-gated like HealthKit. When enabled, the two practice widgets show real numbers; without it they show a start-here state rather than a fabricated zero. See APPGROUP.md | SharedDefaults.swift |
 | Practice narrative | SHIPPED — lifetime time invested, distinct days practised, sessions, mala rounds. Every figure measured; nothing estimated | Progress.swift |
 | Test suite | 130 tests, 0 failures — including catalog completeness, deep-link routing for every `kpd://` URL the widgets emit, heatmap grid math, and Guide matching/citation | Tests/ |
+| Continuous integration | SHIPPED — GitHub Actions on every push: regenerates the project from `project.yml`, builds all three schemes (app, widgets, watch), runs the full test suite, and runs the audio gate over all 57 assets as a second job | .github/workflows/ci.yml |
 | Re-entry reminders | SHIPPED — scheduled *forward* from the last practice at 7/14/30 days, so they can only fire after a real absence. Never fires on day 1; copy never mentions the streak | Notifications.swift |
 | Watch app | SHIPPED (watchOS 9) | Sources/Watch |
 | Siri/Shortcuts | SHIPPED (AppShortcuts + Info.plist items) | code |

@@ -1,0 +1,130 @@
+name: CI
+
+# Every push and every pull request. The point is to catch the class of bug this
+# repo keeps producing by hand: a widget URL that routes nowhere, a sound that
+# never plays, a Hindi key with no translation, a scheme that stopped compiling.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PROJECT: KrishnaPathDaily.xcodeproj
+  SCHEME: KrishnaPathDaily
+
+jobs:
+  build-and-test:
+    name: Build all three schemes + run tests
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select the newest Xcode on the image
+        run: |
+          LATEST=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -1)
+          if [ -z "$LATEST" ]; then
+            echo "::error::No Xcode found on this runner image"
+            exit 1
+          fi
+          echo "Using $LATEST"
+          sudo xcode-select --switch "$LATEST"
+          xcodebuild -version
+
+      - name: Check an iOS simulator runtime actually exists
+        run: |
+          # Runner images have shipped Xcode WITHOUT its matching simulator
+          # runtime (actions/runner-images#13853, #14146). Detecting it here makes
+          # the failure name the real cause instead of surfacing as a cryptic
+          # "Unable to find a destination matching..." from xcodebuild.
+          xcrun simctl list runtimes
+          if ! xcrun simctl list runtimes | grep -q "iOS"; then
+            echo "::error::This runner's Xcode has no iOS simulator runtime installed."
+            exit 1
+          fi
+          # Resolve a UDID, not a name: images carry several runtimes, and a
+          # device NAME present in more than one makes -destination ambiguous
+          # ("Unable to find a device matching...").
+          LINE=$(xcrun simctl list devices available | grep "iPhone" | head -1)
+          UDID=$(echo "$LINE" \
+            | grep -oE '[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}' | head -1)
+          if [ -z "$UDID" ]; then
+            echo "::error::No iPhone simulator device is available on this image."
+            exit 1
+          fi
+          echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
+          echo "Selected simulator: $LINE"
+
+      - name: Install xcodegen
+        run: brew install xcodegen
+
+      - name: Regenerate the project from project.yml
+        run: |
+          # The .xcodeproj is generated, so this proves project.yml is the real
+          # source of truth — a new file that was never added to it fails here
+          # rather than silently shipping.
+          xcodegen generate
+          echo "--- pbxproj drift (informational; xcodegen versions differ) ---"
+          git diff --stat -- '*.pbxproj' || true
+
+      - name: Cache Xcode build products
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Developer/Xcode/DerivedData
+          key: deriveddata-${{ runner.os }}-${{ hashFiles('project.yml') }}-${{ github.sha }}
+          restore-keys: |
+            deriveddata-${{ runner.os }}-${{ hashFiles('project.yml') }}-
+            deriveddata-${{ runner.os }}-
+
+      - name: Build app scheme
+        run: |
+          xcodebuild -project "$PROJECT" -scheme "$SCHEME" \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" \
+            CODE_SIGNING_ALLOWED=NO -quiet build
+
+      - name: Build widget extension scheme
+        run: |
+          xcodebuild -project "$PROJECT" -scheme KrishnaPathWidgets \
+            -destination "generic/platform=iOS Simulator" \
+            CODE_SIGNING_ALLOWED=NO -quiet build
+
+      - name: Build watch scheme
+        run: |
+          xcodebuild -project "$PROJECT" -scheme KrishnaPathWatch \
+            -destination "generic/platform=watchOS Simulator" \
+            CODE_SIGNING_ALLOWED=NO -quiet build
+
+      - name: Run the test suite
+        run: |
+          set -o pipefail
+          xcodebuild -project "$PROJECT" -scheme "$SCHEME" \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" \
+            CODE_SIGNING_ALLOWED=NO test | tee /tmp/kpd-test.log
+
+      - name: Upload the test log when something fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-log
+          path: /tmp/kpd-test.log
+          if-no-files-found: ignore
+
+  audio-gate:
+    name: Audio gate (57 assets)
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: brew install ffmpeg
+
+      - name: Assert the mastering standard and that every referenced asset exists
+        run: Tools/check_audio.sh
