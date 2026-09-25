@@ -107,17 +107,19 @@ else
 fi
 
 # --- the watch app ----------------------------------------------------------
-# Reported, not failed: the watch target builds under its own scheme but is not
-# embedded in the iOS archive, so today it would not reach users. Making that a
-# hard failure would keep the nightly red until the project decides which way to
-# go, which is a decision, not a regression.
+# The watch app is embedded (project.yml lists it as an embed dependency), so
+# the archive must carry it — a missing Watch/ directory now means the build
+# lost the companion wiring, which is a regression, not a decision.
 if grep -q "^  KrishnaPathWatch:" project.yml 2>/dev/null; then
-    if [ -d "$app/Watch" ]; then
-        ok "watch app embedded at Watch/"
+    if [ -d "$app/Watch/KrishnaPathWatch.app" ]; then
+        companion=$(plutil -extract WKCompanionAppBundleIdentifier raw "$app/Watch/KrishnaPathWatch.app/Info.plist" 2>/dev/null || echo "")
+        if [ "$companion" = "com.krishnapathensemble.krishnapathendaily" ]; then
+            ok "watch app embedded with correct companion identifier"
+        else
+            bad "watch app embedded but WKCompanionAppBundleIdentifier is '$companion'"
+        fi
     else
-        note "KrishnaPathWatch builds under its own scheme but is NOT embedded in the iOS archive."
-        note "  A companion watch app has to be copied into Watch/ inside the app bundle to ship."
-        note "  Until then the watch app is unreachable from the App Store build."
+        bad "watch app missing at Watch/KrishnaPathWatch.app — the embed dependency was lost"
     fi
 fi
 

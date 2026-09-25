@@ -52,6 +52,7 @@
 		8A415C8E2C5CE90495D8B27D /* KrishnaPathControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1FBBBF18537C12B3C706D11 /* KrishnaPathControls.swift */; };
 		8C8607AF91C163C2C0FE57C4 /* KrishnaGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37A2E9DCB6C41A5E4C2A89C0 /* KrishnaGuide.swift */; };
 		8F726EB2B4270EC990A3A3C5 /* MeditationActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51879487F36CBD46E090B2B9 /* MeditationActivity.swift */; };
+		8F8922E87FA61BB45889B64F /* KrishnaPathWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 451B2D7524A7A42AACC908BA /* KrishnaPathWatch.app */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		924162C60498B81A9D27CB4F /* SharedDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A350A194BE2BB1D2026A7F4 /* SharedDefaults.swift */; };
 		9C647E7E96576EF542927B32 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22699C80C981A7488F2BBECA /* AppLanguage.swift */; };
 		9C6FED6CBD9EFA14E096BEF7 /* FestivalsAndSleep.swift in Sources */ = {isa = PBXBuildFile; fileRef = D66D2FD87A662D3A3B84733C /* FestivalsAndSleep.swift */; };
@@ -93,6 +94,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		67F56034E2525BEB05E2E40A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FA1165F566B4429EFBAA7596 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 32196D9877DE75AE4AF960F8;
+			remoteInfo = KrishnaPathWatch;
+		};
 		91335245AD01FCCE2F8D0367 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = FA1165F566B4429EFBAA7596 /* Project object */;
@@ -119,6 +127,17 @@
 				BBD2F360B04863FF321E6741 /* KrishnaPathWidgets.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		912A307D3C0F3C2ABAE40D73 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				8F8922E87FA61BB45889B64F /* KrishnaPathWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -391,11 +410,13 @@
 				B63F4A15C5E599A6097F4FBB /* Sources */,
 				0E64A334A74E05C4EA8AC2A8 /* Resources */,
 				1B916AA565B66F05E76DABEC /* Embed Foundation Extensions */,
+				912A307D3C0F3C2ABAE40D73 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				4F3850B0A3F73C4A51C51BD1 /* PBXTargetDependency */,
+				6DE4098BEC51180018351405 /* PBXTargetDependency */,
 			);
 			name = KrishnaPathDaily;
 			packageProductDependencies = (
@@ -598,6 +619,11 @@
 			isa = PBXTargetDependency;
 			target = F53745EA52ECD7C3EEAC2E7A /* KrishnaPathWidgets */;
 			targetProxy = 91335245AD01FCCE2F8D0367 /* PBXContainerItemProxy */;
+		};
+		6DE4098BEC51180018351405 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 32196D9877DE75AE4AF960F8 /* KrishnaPathWatch */;
+			targetProxy = 67F56034E2525BEB05E2E40A /* PBXContainerItemProxy */;
 		};
 		9FAABE7A72F1DC3EA1144740 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;

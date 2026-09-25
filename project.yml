@@ -34,6 +34,13 @@ targets:
       - target: KrishnaPathWidgets
         embed: true
         codeSign: true
+      # The watch app ships inside the iOS bundle (Watch/ folder). Its App ID
+      # and profile already exist on the free team, so this adds no signing
+      # surface — but it does mean the watch app rides every archive, which
+      # the nightly check now asserts.
+      - target: KrishnaPathWatch
+        embed: true
+        codeSign: true
     info:
       path: Support/Info.plist
       properties:
@@ -126,6 +133,9 @@ targets:
       properties:
         CFBundleDisplayName: Krishna Path
         WKApplication: true
+        # Points at the iOS app so the system treats this watch app as its
+        # companion (installed alongside, not as a standalone App Store app).
+        WKCompanionAppBundleIdentifier: com.krishnapathensemble.krishnapathendaily
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.krishnapathensemble.krishnapathendaily.watchkitapp
