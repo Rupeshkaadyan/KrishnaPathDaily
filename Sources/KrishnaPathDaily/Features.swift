@@ -3,6 +3,7 @@ import SwiftUI
 // Visible circular back button used on wallpaper + custom-nav screens
 struct NavigationBackButton: View {
     @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var lang = LanguageManager.shared
     var body: some View {
         Button { dismiss() } label: {
             Image(systemName: "chevron.left")
@@ -14,7 +15,7 @@ struct NavigationBackButton: View {
                 .contentShape(Circle())
         }
         .buttonStyle(SmoothPressStyle())
-        .accessibilityLabel("Back")
+        .accessibilityLabel(lang.current == .hindi ? "वापस" : "Back")
     }
 }
 
@@ -234,7 +235,7 @@ struct DailyVerseView: View {
                     .padding(.horizontal, 20).padding(.vertical, 11)
                     .background(Capsule().stroke(Color.adaptiveGold.opacity(0.6), lineWidth: 1))
                 }
-                .accessibilityLabel("Make wallpaper from verse")
+                .accessibilityLabel(isHi ? "श्लोक से वॉलपेपर बनाएँ" : "Make wallpaper from verse")
 
                 Button {
                     shareVerse = verse
@@ -263,12 +264,14 @@ struct DailyVerseView: View {
 // Full-screen cover variant (used from Home tile)
 struct DailyVerseCover: View {
     @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var lang = LanguageManager.shared
+    private var isHi: Bool { lang.current == .hindi }
     var body: some View {
         NavigationStack { DailyVerseView() }
         .toolbar {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button { dismiss() } label: { Image("IconBack").resizable().scaledToFit().frame(width: 18, height: 18).foregroundColor(.adaptiveGold) }
-                    .accessibilityLabel("Close verse")
+                    .accessibilityLabel(isHi ? "श्लोक बंद करें" : "Close verse")
             }
         }
     }
@@ -323,7 +326,7 @@ private struct JournalReflectionPrompt: View {
             .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Color.adaptiveGold.opacity(0.18), lineWidth: 1))
         }
         .buttonStyle(SmoothPressStyle())
-        .accessibilityLabel("Reflection prompt: \(prompt)")
+        .accessibilityLabel(isHi ? "चिंतन संकेत: \(prompt)" : "Reflection prompt: \(prompt)")
         .accessibilityHint("Double-tap to start writing about this")
     }
 }
@@ -333,6 +336,7 @@ struct MeditationView: View {
     @Environment(\.colorScheme) private var scheme
     @ObservedObject private var audio = AudioEngine.shared
     @ObservedObject private var lang = LanguageManager.shared
+    private var isHi: Bool { lang.current == .hindi }
     @ObservedObject private var liveActivity = LiveActivityManager.shared
     @State private var minutes = 5
     @State private var running = false
@@ -417,7 +421,7 @@ struct MeditationView: View {
                             }
                             .background(Capsule().fill(minutes == m ? Color.adaptiveGold : Color.white.opacity(0.14)))
                             .buttonStyle(SmoothPressStyle())
-                            .accessibilityLabel("\(m) minutes" + (m > 15 && !paywallGate.isPro ? " — Pro" : ""))
+                            .accessibilityLabel(minutesLabel(m))
                         }
                     }
 
@@ -520,6 +524,13 @@ struct MeditationView: View {
         return lang.current == .hindi ? "मन शांत करो। उनकी उपस्थिति महसूस करो।" : "Calm your mind. Feel His presence."
     }
 
+    /// A11y label for a duration chip, e.g. "10 minutes" or "20 minutes — Pro".
+    private func minutesLabel(_ m: Int) -> String {
+        var text = "\(m) \(isHi ? "मिनट" : "minutes")"
+        if m > 15 && !paywallGate.isPro { text += isHi ? " — प्रो" : " — Pro" }
+        return text
+    }
+
     private func soundChip(_ s: AmbientSound?, label: String) -> some View {
         let isSelected = s?.id == selectedSound?.id
         return Button {
@@ -540,7 +551,7 @@ struct MeditationView: View {
             .background(Capsule().fill(isSelected ? Color.adaptiveGold : Color.white.opacity(0.12)))
         }
         .buttonStyle(SmoothPressStyle())
-        .accessibilityLabel("\(label) soundscape")
+        .accessibilityLabel(isHi ? "\(label) ध्वनि" : "\(label) soundscape")
     }
 
     private var completionOverlay: some View {
@@ -908,7 +919,7 @@ struct JournalView: View {
                     .background(Capsule().fill(Color.adaptiveGold))
             }
             .buttonStyle(SmoothPressStyle())
-            .accessibilityLabel("Write your first line")
+            .accessibilityLabel(isHi ? "पहली पंक्ति लिखें" : "Write your first line")
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 18)
@@ -998,7 +1009,7 @@ struct JournalView: View {
                         .font(.system(size: 14, weight: .medium))
                         .foregroundColor(.adaptiveGold)
                 }
-                .accessibilityLabel("Export journal")
+                .accessibilityLabel(isHi ? "जर्नल निर्यात करें" : "Export journal")
                 .disabled(store.journal.isEmpty)
             }
         }
@@ -1035,6 +1046,9 @@ struct JournalView: View {
 struct JournalEntryCard: View {
     let entry: JournalEntry
     let store: AppStore
+    @ObservedObject private var lang = LanguageManager.shared
+
+    private var isHi: Bool { lang.current == .hindi }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -1043,14 +1057,14 @@ struct JournalEntryCard: View {
                     .font(.system(size: 11))
                     .foregroundColor(.adaptiveSecondary)
                 if let m = entry.mood {
-                    Text("· felt \(m)").font(.system(size: 11)).foregroundColor(.adaptiveGold)
+                    Text(isHi ? "· भाव \(m)" : "· felt \(m)").font(.system(size: 11)).foregroundColor(.adaptiveGold)
                 }
             }
             if !entry.text.isEmpty { Text(entry.text).font(.system(size: 14)).foregroundColor(.adaptiveText) }
             if !entry.gratitude.isEmpty {
                 HStack(spacing: 4) {
                     Image(systemName: "heart.fill").font(.system(size: 10)).foregroundColor(.adaptiveGold)
-                    Text("Grateful: \(entry.gratitude)").font(.system(size: 12).italic()).foregroundColor(.adaptiveSecondary)
+                    Text(isHi ? "कृतज्ञ: \(entry.gratitude)" : "Grateful: \(entry.gratitude)").font(.system(size: 12).italic()).foregroundColor(.adaptiveSecondary)
                 }
             }
         }
@@ -1062,10 +1076,10 @@ struct JournalEntryCard: View {
             Button(role: .destructive) {
                 deleteWithUndo()
             } label: {
-                Label("Delete entry", systemImage: "trash")
+                Label(isHi ? "प्रविष्टि हटाएँ" : "Delete entry", systemImage: "trash")
             }
         }
-        .accessibilityAction(named: "Delete entry") {
+        .accessibilityAction(named: isHi ? "प्रविष्टि हटाएँ" : "Delete entry") {
             deleteWithUndo()
         }
     }
@@ -1104,9 +1118,11 @@ enum NavDest: Hashable, Identifiable {
 // MARK: - Bookmarks (saved verses)
 struct BookmarksView: View {
     @ObservedObject private var store = AppStore.shared
+    @ObservedObject private var lang = LanguageManager.shared
     @State private var showingNewCollection = false
     @State private var newCollectionName = ""
 
+    private var isHi: Bool { lang.current == .hindi }
     var body: some View {
         Group {
             if store.savedVerses.isEmpty && store.profile.collections.isEmpty {
@@ -1114,14 +1130,14 @@ struct BookmarksView: View {
                     Image(systemName: "bookmark.fill")
                         .font(.system(size: 32))
                         .foregroundColor(.adaptiveGold.opacity(0.8))
-                    Text("Tap ♥ on any verse to keep it here.")
+                    Text(isHi ? "किसी भी श्लोक पर ♥ दबाकर उसे यहाँ रखें।" : "Tap ♥ on any verse to keep it here.")
                         .font(.system(size: 14))
                         .multilineTextAlignment(.center)
                         .foregroundColor(.adaptiveSecondary)
                     NavigationLink {
                         GitaLibraryView()
                     } label: {
-                        Text("Browse the Gita")
+                        Text(isHi ? "गीता ब्राउज़ करें" : "Browse the Gita")
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                             .padding(.horizontal, 18)
@@ -1129,7 +1145,7 @@ struct BookmarksView: View {
                             .background(Capsule().fill(Color.adaptiveGold))
                     }
                     .buttonStyle(SmoothPressStyle())
-                    .accessibilityLabel("Browse the Gita")
+                    .accessibilityLabel(isHi ? "गीता ब्राउज़ करें" : "Browse the Gita")
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(30)
@@ -1137,7 +1153,7 @@ struct BookmarksView: View {
                 List {
                     // Collections
                     if !store.profile.collections.isEmpty {
-                        Section("Collections") {
+                        Section(isHi ? "कोलेक्शन" : "Collections") {
                             ForEach(store.profile.collections.keys.sorted(), id: \.self) { name in
                                 NavigationLink {
                                     CollectionDetailView(name: name)
@@ -1161,10 +1177,10 @@ struct BookmarksView: View {
                     }
 
                     // Saved verses
-                    Section("Saved Verses") {
+                    Section(isHi ? "सहेजे गए श्लोक" : "Saved Verses") {
                         ForEach(store.savedVerses) { v in
                             VStack(alignment: .leading, spacing: 4) {
-                                Text("Bhagavad Gita \(v.id)").font(.system(size: 14, weight: .medium)).foregroundColor(.adaptiveText)
+                                Text(isHi ? "भगवद् गीता \(v.id)" : "Bhagavad Gita \(v.id)").font(.system(size: 14, weight: .medium)).foregroundColor(.adaptiveText)
                                 if let text = v.text {
                                     Text(text)
                                         .font(.custom("Georgia", size: 12).italic())
@@ -1182,7 +1198,7 @@ struct BookmarksView: View {
                                         }
                                     }
                                 } label: {
-                                    Label("Add to collection", systemImage: "folder.badge.plus")
+                                    Label(isHi ? "कोलेक्शन में जोड़ें" : "Add to collection", systemImage: "folder.badge.plus")
                                 }
                             }
                         }
@@ -1194,7 +1210,7 @@ struct BookmarksView: View {
             }
         }
         .background(Color.adaptiveBackground)
-        .navigationTitle("Bookmarks")
+        .navigationTitle(isHi ? "बुकमार्क" : "Bookmarks")
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
@@ -1202,19 +1218,19 @@ struct BookmarksView: View {
                 } label: {
                     Image(systemName: "folder.badge.plus")
                 }
-                .accessibilityLabel("New collection")
+                .accessibilityLabel(isHi ? "नया कोलेक्शन" : "New collection")
             }
         }
-        .alert("New Collection", isPresented: $showingNewCollection) {
-            TextField("Name", text: $newCollectionName)
-            Button("Create") {
+        .alert(isHi ? "नया कोलेक्शन" : "New Collection", isPresented: $showingNewCollection) {
+            TextField(isHi ? "नाम" : "Name", text: $newCollectionName)
+            Button(isHi ? "बनाएँ" : "Create") {
                 let name = newCollectionName.trimmingCharacters(in: .whitespaces)
                 if !name.isEmpty { store.profile.collections[name] = store.profile.collections[name] ?? [] }
                 newCollectionName = ""
             }
-            Button("Cancel", role: .cancel) { newCollectionName = "" }
+            Button(loc(.cancel), role: .cancel) { newCollectionName = "" }
         } message: {
-            Text("Group saved verses — Bedtime, Morning, Courage…")
+            Text(isHi ? "सहेजे गए श्लोक इकट्ठा करें — सोने से पहले, सुबह, साहस…" : "Group saved verses — Bedtime, Morning, Courage…")
         }
     }
 }
@@ -1223,18 +1239,21 @@ struct BookmarksView: View {
 struct CollectionDetailView: View {
     let name: String
     @ObservedObject private var store = AppStore.shared
+    @ObservedObject private var lang = LanguageManager.shared
+
+    private var isHi: Bool { lang.current == .hindi }
 
     var body: some View {
         Group {
             let refs = store.verses(inCollection: name)
             if refs.isEmpty {
-                Text("Long-press a saved verse to add it here.")
+                Text(isHi ? "यहाँ जोड़ने के लिए किसी सहेजे श्लोक को देर तक दबाएँ।" : "Long-press a saved verse to add it here.")
                     .foregroundColor(.adaptiveSecondary)
             } else {
                 List {
                     ForEach(refs, id: \.self) { ref in
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("Bhagavad Gita \(ref)")
+                            Text(isHi ? "भगवद् गीता \(ref)" : "Bhagavad Gita \(ref)")
                                 .font(.system(size: 14, weight: .medium))
                                 .foregroundColor(.adaptiveText)
                             if let saved = store.savedVerses.first(where: { $0.id == ref }), let text = saved.text {
@@ -1263,6 +1282,8 @@ struct SettingsScreen: View {
     @ObservedObject private var manager = NotificationCenterManager.shared
     @ObservedObject private var lang = LanguageManager.shared
     @ObservedObject private var paywall = PaywallStore.shared
+
+    private var isHi: Bool { lang.current == .hindi }
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
@@ -1294,7 +1315,7 @@ struct SettingsScreen: View {
                                         seconds: 2)
                                 }
                                 #endif
-                            Text("🔥 \(store.profile.streakDays)-day streak · \(store.profile.reflections) reflections")
+                            Text(isHi ? "🔥 \(store.profile.streakDays)-दिन की लय · \(store.profile.reflections) चिंतन" : "🔥 \(store.profile.streakDays)-day streak · \(store.profile.reflections) reflections")
                                 .font(.system(size: 12))
                                 .foregroundColor(.adaptiveSecondary)
                         }
@@ -1316,7 +1337,7 @@ struct SettingsScreen: View {
 
                     // Krishna Path Pro
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("KRISHNA PATH PRO")
+                        Text(isHi ? "कृष्ण पाथ प्रो" : "KRISHNA PATH PRO")
                             .font(.system(size: 11, weight: .semibold))
                             .tracking(1.5)
                             .foregroundColor(.adaptiveSecondary)
@@ -1334,7 +1355,7 @@ struct SettingsScreen: View {
                                     .foregroundColor(.adaptiveText)
                                 Spacer()
                                 if !paywall.isPro {
-                                    Text("Pro")
+                                    Text(isHi ? "प्रो" : "Pro")
                                         .font(.system(size: 10, weight: .bold))
                                         .tracking(1)
                                         .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
@@ -1377,7 +1398,7 @@ struct SettingsScreen: View {
                                         .stroke(theme.mode == m ? Color.adaptiveGold : Color.adaptiveHairline, lineWidth: 1))
                                 }
                                 .buttonStyle(SmoothPressStyle())
-                                .accessibilityLabel("Theme \(m.rawValue)")
+                                .accessibilityLabel(isHi ? "\(m.rawValue) थीम" : "Theme \(m.rawValue)")
                             }
                         }
                     }
@@ -1567,7 +1588,7 @@ struct SettingsScreen: View {
                         Text("Krishna Path Daily · \(loc(.version)) \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")")
                             .font(.system(size: 11))
                             .foregroundColor(.adaptiveSecondary)
-                        Text("Ancient Wisdom · Modern Living · A Calmer You")
+                        Text(isHi ? "प्राचीन ज्ञान · आधुनिक जीवन · एक शांत आप" : "Ancient Wisdom · Modern Living · A Calmer You")
                             .font(.system(size: 10))
                             .foregroundColor(.adaptiveSecondary.opacity(0.8))
                     }
@@ -1660,6 +1681,7 @@ struct SettingsScreen: View {
 // MARK: - Verse Search (find by keyword or feeling)
 struct VerseSearchView: View {
     @ObservedObject private var lang = LanguageManager.shared
+    private var isHi: Bool { lang.current == .hindi }
     @State private var query = ""
     @State private var selected: GitaVerse?
     @FocusState private var searchFocused: Bool
@@ -1683,14 +1705,14 @@ struct VerseSearchView: View {
                     .foregroundColor(.adaptiveText)
                     .focused($searchFocused)
                     .submitLabel(.search)
-                    .accessibilityLabel("Search verses")
+                    .accessibilityLabel(isHi ? "श्लोक खोजें" : "Search verses")
                 if !query.isEmpty {
                     Button { query = "" } label: {
                         Image(systemName: "xmark.circle.fill")
                             .font(.system(size: 14))
                             .foregroundColor(.adaptiveSecondary)
                     }
-                    .accessibilityLabel("Clear search")
+                    .accessibilityLabel(isHi ? "खोज साफ़ करें" : "Clear search")
                 }
             }
             .padding(.horizontal, 14)
@@ -1955,6 +1977,9 @@ struct MiniLesson: Identifiable, Equatable {
 // MARK: - Learn & Grow (card list with filter chips)
 struct LearnView: View {
     @Environment(\.colorScheme) private var scheme
+    @ObservedObject private var lang = LanguageManager.shared
+
+    private var isHi: Bool { lang.current == .hindi }
 
     private let categories = ["All", "Gita", "Life", "Mind", "Relations"]
     @State private var selectedCategory = "All"
@@ -2012,7 +2037,7 @@ struct LearnView: View {
                 }
             }
         }
-        .navigationTitle("Learn & Grow")
+        .navigationTitle(isHi ? "सीखें और बढ़ें" : "Learn & Grow")
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -2112,6 +2137,9 @@ struct LearnCard: View {
     let title: String
     let category: String
     let minutes: Int
+    @ObservedObject private var lang = LanguageManager.shared
+
+    private var isHi: Bool { lang.current == .hindi }
 
     var body: some View {
         HStack(spacing: 14) {
@@ -2132,7 +2160,7 @@ struct LearnCard: View {
                     .font(.system(size: 15, weight: .medium))
                     .foregroundColor(.adaptiveText)
                     .lineLimit(2)
-                Text("\(minutes) min read")
+                Text(isHi ? "\(minutes) मिनट पाठ" : "\(minutes) min read")
                     .font(.system(size: 12))
                     .foregroundColor(.adaptiveSecondary)
             }
@@ -2317,7 +2345,7 @@ struct ReflectionsView: View {
                                 .foregroundColor(.adaptiveGold)
                                 .padding(.top, 2)
                             VStack(alignment: .leading, spacing: 4) {
-                                Text("Bhagavad Gita \u{00B7} \(saved.id)")
+                                Text(hi ? "भगवद् गीता · \(saved.id)" : "Bhagavad Gita \u{00B7} \(saved.id)")
                                     .font(.system(size: 10, weight: .semibold))
                                     .tracking(1.2)
                                     .foregroundColor(.adaptiveGold)

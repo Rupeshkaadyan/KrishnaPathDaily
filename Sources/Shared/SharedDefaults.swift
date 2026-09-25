@@ -82,6 +82,55 @@ enum PracticeSnapshotStore {
     }
 }
 
+// MARK: - Shared japa counter
+//
+// The interactive Japa widget counts beads in the widget process, so its number
+// needs the same shared container the snapshot uses — an App Group. Gated
+// identically: with the group off there is no honest count in the widget, so
+// `beadsToday` returns nil and the widget shows its open-the-mala state instead
+// of a zero it cannot prove.
+enum JapaCounterStore {
+    private static let byDayKey = "kpd.japaBeadsByDay"
+    private static let lifetimeKey = "kpd.japaLifetimeBeads"
+
+    private static var defaults: UserDefaults? {
+        #if APP_GROUP_ENABLED
+        return UserDefaults(suiteName: PracticeSnapshotStore.appGroupID)
+        #else
+        return nil
+        #endif
+    }
+
+    /// Beads counted today, or nil when no shared store exists.
+    static func beadsToday(on date: Date = Date()) -> Int? {
+        guard let defaults,
+              let dict = defaults.dictionary(forKey: byDayKey) as? [String: Int]
+        else { return nil }
+        return dict[PracticeDay.key(date)]
+    }
+
+    /// One bead counted. Returns false when there is no shared store — the
+    /// caller then hands the tap to the app instead of pretending.
+    @discardableResult
+    static func count(on date: Date = Date()) -> Bool {
+        guard let defaults else { return false }
+        let day = PracticeDay.key(date)
+        var dict = (defaults.dictionary(forKey: byDayKey) as? [String: Int]) ?? [:]
+        dict[day, default: 0] += 1
+        defaults.set(dict, forKey: byDayKey)
+        let lifetime = defaults.integer(forKey: lifetimeKey) + 1
+        defaults.set(lifetime, forKey: lifetimeKey)
+        return true
+    }
+
+    /// Lifetime beads, or nil when no shared store exists.
+    static func lifetimeBeads() -> Int? {
+        guard let defaults else { return nil }
+        let beads = defaults.integer(forKey: lifetimeKey)
+        return beads > 0 ? beads : nil
+    }
+}
+
 // MARK: - Day keys
 //
 // Every part of the app that counts a day — streaks, japa, mood logs, the

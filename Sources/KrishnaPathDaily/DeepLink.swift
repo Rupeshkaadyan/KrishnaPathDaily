@@ -15,6 +15,7 @@ final class DeepLink: ObservableObject {
         case library        // full Gita library
         case gratitude      // gratitude jar
         case progress       // my progress
+        case jar            // the Wisdom Jar ritual
         case todayStep      // today's small step (lives on Home)
 
         static func parse(_ url: URL) -> Route? {
@@ -27,6 +28,7 @@ final class DeepLink: ObservableObject {
             case "library", "gita": return .library
             case "gratitude": return .gratitude
             case "progress": return .progress
+            case "jar", "wisdom": return .jar
             case "karma", "step": return .todayStep
             case "mood":
                 let comps = URLComponents(url: url, resolvingAgainstBaseURL: false)
@@ -137,29 +139,81 @@ struct StartBreathingIntent: AppIntent {
 }
 
 @available(iOS 16.0, *)
+struct OpenWisdomJarIntent: AppIntent {
+    static let title: LocalizedStringResource = "Draw a Wisdom Card"
+    static let description: IntentDescription = "Open the Wisdom Jar and draw today's card."
+    static let openAppWhenRun: Bool = true
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        DeepLink.shared.pendingRoute = .jar
+        return .result()
+    }
+}
+
+@available(iOS 16.0, *)
+struct OpenJapaIntent: AppIntent {
+    static let title: LocalizedStringResource = "Count a Bead"
+    static let description: IntentDescription = "Open the Japa Mala to continue your round."
+    static let openAppWhenRun: Bool = true
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        DeepLink.shared.pendingRoute = .mala
+        return .result()
+    }
+}
+
+@available(iOS 16.0, *)
 struct KrishnaPathShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: OpenFeelingIntent(),
                     phrases: [
                         "I feel \(\.$mood) in \(.applicationName)",
                         "Feeling \(\.$mood) in \(.applicationName)",
-                        "\(\.$mood) in \(.applicationName)"
+                        "\(\.$mood) in \(.applicationName)",
+                        // Hindi speakers ask in Hindi; Siri matches phrases
+                        // across the whole vocabulary regardless of device language.
+                        "मैं \(\.$mood) हूँ \(.applicationName) में",
+                        "\(.applicationName) में मेरी स्थिति बताओ"
                     ],
                     shortTitle: "Open My Feeling",
                     systemImageName: "heart.fill")
         AppShortcut(intent: TodaysVerseIntent(),
                     phrases: [
                         "Today's verse in \(.applicationName)",
-                        "Daily verse in \(.applicationName)"
+                        "Daily verse in \(.applicationName)",
+                        "आज का श्लोक \(.applicationName) में",
+                        "दैनिक श्लोक \(.applicationName) में"
                     ],
                     shortTitle: "Today's Verse",
                     systemImageName: "book.fill")
         AppShortcut(intent: StartBreathingIntent(),
                     phrases: [
                         "Start breathing in \(.applicationName)",
-                        "Meditate in \(.applicationName)"
+                        "Meditate in \(.applicationName)",
+                        "श्वास शुरू करो \(.applicationName) में",
+                        "ध्यान करो \(.applicationName) में"
                     ],
                     shortTitle: "Start Breathing",
                     systemImageName: "wind")
+        AppShortcut(intent: OpenWisdomJarIntent(),
+                    phrases: [
+                        "Draw a card in \(.applicationName)",
+                        "Open the wisdom jar in \(.applicationName)",
+                        "ताशीया निकालो \(.applicationName) से",
+                        "विस्डम जार खोलो \(.applicationName) में"
+                    ],
+                    shortTitle: "Draw a Wisdom Card",
+                    systemImageName: "square.stack.3d.up.fill")
+        AppShortcut(intent: OpenJapaIntent(),
+                    phrases: [
+                        "Count a bead in \(.applicationName)",
+                        "Open my japa mala in \(.applicationName)",
+                        "जप माला खोलो \(.applicationName) में",
+                        "माला गिननी है \(.applicationName) में"
+                    ],
+                    shortTitle: "Count a Bead",
+                    systemImageName: "circle.circle.fill")
     }
 }

@@ -221,6 +221,9 @@ struct MoodPickerView: View {
     @Environment(\.colorScheme) private var scheme
     @ObservedObject private var theme = ThemeManager.shared
     @ObservedObject private var paywall = PaywallStore.shared
+    @ObservedObject private var lang = LanguageManager.shared
+
+    private var isHi: Bool { lang.current == .hindi }
 
     let moods: [MoodItem] = MoodItem.all
     @Environment(\.horizontalSizeClass) private var hSize
@@ -316,7 +319,7 @@ struct MoodPickerView: View {
             .overlay(Capsule().stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1))
         }
         .buttonStyle(SmoothPressStyle())
-        .accessibilityLabel("Back to home")
+        .accessibilityLabel(isHi ? "होम पर वापस" : "Back to home")
         .padding(.leading, 16)
         .padding(.top, 54)
     }
@@ -338,7 +341,7 @@ struct MoodPickerView: View {
                 .overlay(Circle().stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1))
         }
         .buttonStyle(SmoothPressStyle())
-        .accessibilityLabel("Theme: \(theme.mode.rawValue). Tap to change.")
+        .accessibilityLabel(isHi ? "थीम: \(theme.mode.rawValue). बदलने के लिए छुएँ।" : "Theme: \(theme.mode.rawValue). Tap to change.")
         .padding(.trailing, 16)
         .padding(.top, 54)
     }
@@ -362,7 +365,7 @@ struct MoodPickerView: View {
                     .clipShape(Circle())
                     .overlay(Circle().stroke(Color.adaptiveGold.opacity(0.4), lineWidth: 1))
                     .shadow(color: Color.black.opacity(scheme == .dark ? 0.35 : 0.08), radius: 4, x: 0, y: 2)
-                    .accessibilityLabel("Krishna Path Daily logo")
+                    .accessibilityLabel(isHi ? "कृष्ण पाथ डेली लोगो" : "Krishna Path Daily logo")
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Krishna Path Daily")
@@ -484,7 +487,7 @@ struct MoodPickerView: View {
                     .shadow(color: Color.black.opacity(scheme == .dark ? 0.26 : 0.06), radius: 7, x: 0, y: 4)
                 }
                 .buttonStyle(SmoothPressStyle())
-                .accessibilityLabel("\(mood.titleEn) mood. Double tap to receive guidance.")
+                .accessibilityLabel(isHi ? "\(mood.titleHi) भाव। मार्गदर्शन के लिए दो बार छुएँ।" : "\(mood.titleEn) mood. Double tap to receive guidance.")
                 .accessibilityHint(LanguageManager.shared.current == .hindi
                                    ? "दूसरा श्लोक देखने के लिए बाएँ स्वाइप करें"
                                    : "Swipe left or right for another verse")

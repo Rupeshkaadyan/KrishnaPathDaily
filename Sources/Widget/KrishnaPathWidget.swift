@@ -307,6 +307,9 @@ struct KrishnaPathWidgets: WidgetBundle {
         // for today. Both degrade honestly when the App Group is not enabled.
         PracticeWidget()
         TodayStepWidget()
+        // Interactive mala: counts a bead in the widget when the App Group
+        // exists; otherwise opens the app's real counter. Never invents a zero.
+        JapaWidget()
         #if canImport(ActivityKit)
         MeditationLiveActivity()
         #endif

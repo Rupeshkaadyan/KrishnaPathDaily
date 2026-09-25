@@ -20,8 +20,13 @@ final class PracticeHeatmapTests: XCTestCase {
     }
 
     func testTodayIsAlwaysLast() {
-        let grid = PracticeGrid.fiveWeeks(today: date(2026, 9, 20), calendar: calendar) { _ in 0 }
-        XCTAssertTrue(calendar.isDateInToday(grid.last!.date))
+        // Date-dependent assertions (isDateInToday against a hardcoded day)
+        // only pass when the suite runs on that very day — this one sat quiet
+        // for five days and then broke. The grid must simply END on the date
+        // it was handed, never beyond it.
+        let today = date(2026, 9, 20)
+        let grid = PracticeGrid.fiveWeeks(today: today, calendar: calendar) { _ in 0 }
+        XCTAssertEqual(grid.last!.date, today)
         XCTAssertFalse(grid.last!.isFuture)
     }
 

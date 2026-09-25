@@ -53,7 +53,8 @@ PATTERNS = [
 ]
 
 # Same-line evidence that a literal is already bilingual / catalog-backed.
-BILINGUAL_MARKERS = ("isHi", "loc(", "LanguageManager", "lang.current", "for: lang")
+# ("hi ?" is Features.swift's local spelling of the same language check.)
+BILINGUAL_MARKERS = ("isHi", "loc(", "LanguageManager", "lang.current", "for: lang", "hi ?")
 
 # Permanently exempt: brand wordmarks and typographic specimens. These are the
 # same in every language, so they are exemptions rather than debt.

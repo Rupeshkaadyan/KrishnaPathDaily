@@ -282,6 +282,9 @@ struct WisdomJarSession {
 // MARK: - Hand-drawn card art (no bitmaps: crisp at any size, theme-adaptive)
 
 struct WisdomCardBack: View {
+    @ObservedObject private var lang = LanguageManager.shared
+
+    private var isHi: Bool { lang.current == .hindi }
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 18, style: .continuous)
@@ -298,13 +301,13 @@ struct WisdomCardBack: View {
                     .resizable().scaledToFit()
                     .frame(width: 52, height: 52)
                     .foregroundColor(Color(red: 0.91, green: 0.73, blue: 0.40))
-                Text("KRISHNA PATH")
+                Text(isHi ? "कृष्ण पाथ" : "KRISHNA PATH")
                     .font(.custom("Georgia", size: 15).bold())
                     .tracking(1.0)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
                     .foregroundColor(Color(red: 1.0, green: 0.97, blue: 0.90))
-                Text("WISDOM JAR")
+                Text(isHi ? "विस्डम जार" : "WISDOM JAR")
                     .font(.system(size: 9, weight: .semibold))
                     .tracking(3)
                     .lineLimit(1)

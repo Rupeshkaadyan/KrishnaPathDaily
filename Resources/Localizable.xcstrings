@@ -1,80 +1,1286 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "home" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Home" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "होम" } } } },
-    "meditate" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Meditate" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "ध्यान" } } } },
-    "journal" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Journal" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "जर्नल" } } } },
-    "profile" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Profile" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "प्रोफ़ाइल" } } } },
-    "goodMorning" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Good Morning ☀️" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "सुप्रभात ☀️" } } } },
-    "goodAfternoon" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Good Afternoon 🌤" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "शुभ अपराह्न 🌤" } } } },
-    "goodEvening" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Good Evening 🌙" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "शुभ संध्या 🌙" } } } },
-    "todaysGuidance" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Today's Guidance" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "आज का मार्गदर्शन" } } } },
-    "todaysVerse" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Today's Verse" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "आज का श्लोक" } } } },
-    "dailyVerse" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Daily Verse" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "दैनिक श्लोक" } } } },
-    "moodCheck" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Mood Check" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "मन की स्थिति" } } } },
-    "learnGrow" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Learn & Grow" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "सीखें और बढ़ें" } } } },
-    "reflections" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Reflections" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "चिंतन" } } } },
-    "settings" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Settings" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "सेटिंग्स" } } } },
-    "sounds" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Ambient Sounds" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "अंबिएंट ध्वनियाँ" } } } },
-    "krishnaGuide" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Krishna Guide" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "कृष्ण गाइड" } } } },
-    "notifications" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Notifications" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "सूचनाएँ" } } } },
-    "myProgress" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "My Progress" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "मेरी प्रगति" } } } },
-    "wisdomJar" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Wisdom Jar" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "विस्डम जार" } } } },
-    "savedVerses" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Saved Verses" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "सहेजे गए श्लोक" } } } },
-    "language" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Language" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "भाषा" } } } },
-    "privacy" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Privacy" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "गोपनीयता" } } } },
-    "theme" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Theme" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "थीम" } } } },
-    "howFeeling" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "How are you feeling today?" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "आज आप कैसा महसूस कर रहे हैं?" } } } },
-    "chooseMood" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose a mood, and let Krishna guide you." } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "एक भाव चुनें, और कृष्ण को आपका मार्गदर्शन करने दें।" } } } },
-    "beginJourney" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Begin Your Journey" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "अपनी यात्रा शुरू करें" } } } },
-    "getStarted" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Get Started" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "शुरू करें" } } } },
-    "next" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Next" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "आगे" } } } },
-    "back" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Back" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "वापस" } } } },
-    "close" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Close" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "बंद करें" } } } },
-    "save" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Save" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "सहेजें" } } } },
-    "cancel" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancel" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "रद्द करें" } } } },
-    "done" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Done" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "पूर्ण" } } } },
-    "nowPlaying" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Now playing" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "बज रहा है" } } } },
-    "paused" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Paused" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "रुका हुआ" } } } },
-    "playSound" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Play sound" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "ध्वनि चलाएँ" } } } },
-    "pauseSound" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Pause sound" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "ध्वनि रोकें" } } } },
-    "stopSound" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Stop sound" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "ध्वनि बंद करें" } } } },
-    "proTitle" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Krishna Path Pro" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "कृष्ण पाथ प्रो" } } } },
-    "proOwned" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Pro active 🪷" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "प्रो सक्रिय है 🪷" } } } },
-    "restore" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Restore" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "पुनर्स्थापित करें" } } } },
-    "scriptureFree" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Scripture always free" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "श्लोक हमेशा मुफ़्त" } } } },
-    "upgrade" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Upgrade to Pro" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "प्रो अनलॉक करें" } } } },
-    "guidance" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Today's Guidance" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "आज का मार्गदर्शन" } } } },
-    "appearance" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Appearance" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "रूप-रंग" } } } },
-    "preferences" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Preferences" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "पसंद" } } } },
-    "about" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "About" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "ऐप के बारे में" } } } },
-    "on" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "on" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "चालू" } } } },
-    "loops" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "loops" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "लूप्स" } } } },
-    "version" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Version" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "संस्करण" } } } },
-    "onDevice" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "On-device only" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "डिवाइस पर ही" } } } },
-    "japaMala" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Japa Mala · Prayer Counter" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "जप माला · जप काउंटर" } } } },
-    "gitaLibrary" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Gita Library" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "गीता पुस्तकालय" } } } },
-    "gratitude" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Gratitude" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "कृतज्ञता" } } } },
-    "practice" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Practice" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "साधना" } } } },
-    "explore" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Explore" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "खोजें" } } } },
-    "yourSpace" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "You" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "आप" } } } },
-    "guideHeaderTitle" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Chat with Krishna" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "कृष्ण से बातचीत" } } } },
-    "guideHeaderSub" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Ancient wisdom · Always here" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "प्राचीन ज्ञान · सदा उपलब्ध" } } } },
-    "guideWelcomeTitle" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "What weighs on your heart today?" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "आज मन पर क्या है?" } } } },
-    "guideWelcomeSub" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Name it — Arjuna did. Guidance from the Bhagavad Gita follows." } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "कहिए — अर्जुन ने भी कहा था। गीता का मार्गदर्शन आपके साथ है।" } } } },
-    "guideTryAsking" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Try asking…" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "ऐसे पूछें…" } } } },
-    "guideInputPlaceholder" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Type your message..." } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "अपना संदेश लिखें…" } } } },
-    "guideSend" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Send message" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "संदेश भेजें" } } } },
-    "heatmapTitle" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Your Last 35 Days" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "आपके 35 दिन" } } } },
-    "heatmapSub" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Colour = minutes. A blank day is rest, not a miss." } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "रंग = मिनट। खाली दिन आराम है, कमी नहीं।" } } } },
-    "heatmapLess" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "less" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "कम" } } } },
-    "heatmapMore" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "more" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "ज़्यादा" } } } },
-    "heatmapTodayNotYet" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Today: not yet — there's still time" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "आज: अभी तक नहीं — देर नहीं हुई" } } } },
-    "moodQuestion" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "What weighs on your heart today?" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "आज मन पर क्या है?" } } } },
-    "moodArjuna" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "You are not the first to feel this — Arjuna felt it too." } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "आप पहले नहीं हैं — अर्जुन ने भी यही महसूस किया था।" } } } },
-    "brandBetterYou" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "A BETTER YOU BEGINS WITH A SMALL HONEST STEP" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "एक बेहतर आप — एक छोटे, सच्चे कदम से" } } } },
-    "brandCalmerYou" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "— A CALMER YOU —" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "— एक शांत आप —" } } } },
-    "brandCloser" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "One Step Closer" } }, "hi" : { "stringUnit" : { "state" : "translated", "value" : "एक कदम और पास" } } } }
+  "sourceLanguage": "en",
+  "strings": {
+    "about": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप के बारे में"
+          }
+        }
+      }
+    },
+    "appearance": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रूप-रंग"
+          }
+        }
+      }
+    },
+    "back": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वापस"
+          }
+        }
+      }
+    },
+    "beginJourney": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begin Your Journey"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपनी यात्रा शुरू करें"
+          }
+        }
+      }
+    },
+    "brandBetterYou": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A BETTER YOU BEGINS WITH A SMALL HONEST STEP"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक बेहतर आप — एक छोटे, सच्चे कदम से"
+          }
+        }
+      }
+    },
+    "brandCalmerYou": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "— A CALMER YOU —"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "— एक शांत आप —"
+          }
+        }
+      }
+    },
+    "brandCloser": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One Step Closer"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक कदम और पास"
+          }
+        }
+      }
+    },
+    "cancel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रद्द करें"
+          }
+        }
+      }
+    },
+    "chooseMood": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a mood, and let Krishna guide you."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक भाव चुनें, और कृष्ण को आपका मार्गदर्शन करने दें।"
+          }
+        }
+      }
+    },
+    "close": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बंद करें"
+          }
+        }
+      }
+    },
+    "dailyVerse": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily Verse"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दैनिक श्लोक"
+          }
+        }
+      }
+    },
+    "done": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूर्ण"
+          }
+        }
+      }
+    },
+    "explore": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explore"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खोजें"
+          }
+        }
+      }
+    },
+    "getStarted": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get Started"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुरू करें"
+          }
+        }
+      }
+    },
+    "gitaLibrary": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gita Library"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गीता पुस्तकालय"
+          }
+        }
+      }
+    },
+    "goodAfternoon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good Afternoon 🌤"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुभ अपराह्न 🌤"
+          }
+        }
+      }
+    },
+    "goodEvening": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good Evening 🌙"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुभ संध्या 🌙"
+          }
+        }
+      }
+    },
+    "goodMorning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good Morning ☀️"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुप्रभात ☀️"
+          }
+        }
+      }
+    },
+    "gratitude": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratitude"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कृतज्ञता"
+          }
+        }
+      }
+    },
+    "guidance": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's Guidance"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज का मार्गदर्शन"
+          }
+        }
+      }
+    },
+    "guideHeaderSub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancient wisdom · Always here"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्राचीन ज्ञान · सदा उपलब्ध"
+          }
+        }
+      }
+    },
+    "guideHeaderTitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat with Krishna"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कृष्ण से बातचीत"
+          }
+        }
+      }
+    },
+    "guideInputPlaceholder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type your message..."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना संदेश लिखें…"
+          }
+        }
+      }
+    },
+    "guideSend": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send message"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "संदेश भेजें"
+          }
+        }
+      }
+    },
+    "guideTryAsking": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try asking…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐसे पूछें…"
+          }
+        }
+      }
+    },
+    "guideWelcomeSub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name it — Arjuna did. Guidance from the Bhagavad Gita follows."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कहिए — अर्जुन ने भी कहा था। गीता का मार्गदर्शन आपके साथ है।"
+          }
+        }
+      }
+    },
+    "guideWelcomeTitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What weighs on your heart today?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज मन पर क्या है?"
+          }
+        }
+      }
+    },
+    "heatmapLess": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "less"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कम"
+          }
+        }
+      }
+    },
+    "heatmapMore": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "more"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज़्यादा"
+          }
+        }
+      }
+    },
+    "heatmapSub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colour = minutes. A blank day is rest, not a miss."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रंग = मिनट। खाली दिन आराम है, कमी नहीं।"
+          }
+        }
+      }
+    },
+    "heatmapTitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Last 35 Days"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके 35 दिन"
+          }
+        }
+      }
+    },
+    "heatmapTodayNotYet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today: not yet — there's still time"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज: अभी तक नहीं — देर नहीं हुई"
+          }
+        }
+      }
+    },
+    "home": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "होम"
+          }
+        }
+      }
+    },
+    "howFeeling": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How are you feeling today?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज आप कैसा महसूस कर रहे हैं?"
+          }
+        }
+      }
+    },
+    "japaMala": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Japa Mala · Prayer Counter"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जप माला · जप काउंटर"
+          }
+        }
+      }
+    },
+    "japaWidgetDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Count beads without opening the app — or open it to continue your round."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिना ऐप खोले माला गिनें — या जप जारी रखने के लिए ऐप खोलें।"
+          }
+        }
+      }
+    },
+    "japaWidgetHeader": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JAPA MALA"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जप माला"
+          }
+        }
+      }
+    },
+    "japaWidgetInvite": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "108 beads. One mind. It starts here."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "108 मोती। एक मन। शुरुआत यहीं से।"
+          }
+        }
+      }
+    },
+    "japaWidgetName": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Japa Mala"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जप माला"
+          }
+        }
+      }
+    },
+    "japaWidgetOpenMala": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open your mala"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "माला खोलें"
+          }
+        }
+      }
+    },
+    "japaWidgetTapToCount": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the bead to count"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मोती गिनने के लिए छुएँ"
+          }
+        }
+      }
+    },
+    "journal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जर्नल"
+          }
+        }
+      }
+    },
+    "krishnaGuide": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krishna Guide"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कृष्ण गाइड"
+          }
+        }
+      }
+    },
+    "language": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "भाषा"
+          }
+        }
+      }
+    },
+    "learnGrow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Learn & Grow"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सीखें और बढ़ें"
+          }
+        }
+      }
+    },
+    "loops": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "loops"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लूप्स"
+          }
+        }
+      }
+    },
+    "meditate": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meditate"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ध्यान"
+          }
+        }
+      }
+    },
+    "moodArjuna": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are not the first to feel this — Arjuna felt it too."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप पहले नहीं हैं — अर्जुन ने भी यही महसूस किया था।"
+          }
+        }
+      }
+    },
+    "moodCheck": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mood Check"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मन की स्थिति"
+          }
+        }
+      }
+    },
+    "moodQuestion": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What weighs on your heart today?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज मन पर क्या है?"
+          }
+        }
+      }
+    },
+    "myProgress": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My Progress"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेरी प्रगति"
+          }
+        }
+      }
+    },
+    "next": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आगे"
+          }
+        }
+      }
+    },
+    "notifications": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सूचनाएँ"
+          }
+        }
+      }
+    },
+    "nowPlaying": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now playing"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बज रहा है"
+          }
+        }
+      }
+    },
+    "on": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "on"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चालू"
+          }
+        }
+      }
+    },
+    "onDevice": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device only"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डिवाइस पर ही"
+          }
+        }
+      }
+    },
+    "pauseSound": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause sound"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ध्वनि रोकें"
+          }
+        }
+      }
+    },
+    "paused": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रुका हुआ"
+          }
+        }
+      }
+    },
+    "playSound": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play sound"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ध्वनि चलाएँ"
+          }
+        }
+      }
+    },
+    "practice": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साधना"
+          }
+        }
+      }
+    },
+    "preferences": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preferences"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पसंद"
+          }
+        }
+      }
+    },
+    "privacy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गोपनीयता"
+          }
+        }
+      }
+    },
+    "proOwned": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro active 🪷"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रो सक्रिय है 🪷"
+          }
+        }
+      }
+    },
+    "proTitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krishna Path Pro"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कृष्ण पाथ प्रो"
+          }
+        }
+      }
+    },
+    "profile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रोफ़ाइल"
+          }
+        }
+      }
+    },
+    "reflections": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reflections"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चिंतन"
+          }
+        }
+      }
+    },
+    "restore": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पुनर्स्थापित करें"
+          }
+        }
+      }
+    },
+    "save": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सहेजें"
+          }
+        }
+      }
+    },
+    "savedVerses": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved Verses"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सहेजे गए श्लोक"
+          }
+        }
+      }
+    },
+    "scriptureFree": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scripture always free"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "श्लोक हमेशा मुफ़्त"
+          }
+        }
+      }
+    },
+    "settings": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सेटिंग्स"
+          }
+        }
+      }
+    },
+    "sounds": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambient Sounds"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अंबिएंट ध्वनियाँ"
+          }
+        }
+      }
+    },
+    "stopSound": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop sound"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ध्वनि बंद करें"
+          }
+        }
+      }
+    },
+    "theme": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theme"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "थीम"
+          }
+        }
+      }
+    },
+    "todaysGuidance": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's Guidance"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज का मार्गदर्शन"
+          }
+        }
+      }
+    },
+    "todaysVerse": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's Verse"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज का श्लोक"
+          }
+        }
+      }
+    },
+    "upgrade": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upgrade to Pro"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रो अनलॉक करें"
+          }
+        }
+      }
+    },
+    "version": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "संस्करण"
+          }
+        }
+      }
+    },
+    "wisdomJar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wisdom Jar"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विस्डम जार"
+          }
+        }
+      }
+    },
+    "yourSpace": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप"
+          }
+        }
+      }
+    }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

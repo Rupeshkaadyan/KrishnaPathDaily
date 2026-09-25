@@ -96,12 +96,23 @@ struct OnboardingFlowView: View {
     @State private var nameInput = ""
     @State private var appear = false
     @State private var notifAsk = false
+    @ObservedObject private var lang = LanguageManager.shared
 
-    private let pages: [(image: String, title: String, sub: String)] = [
-        ("onboarding_01_night", "More Peace\nIn Your Daily Life", "Find clarity, strength and happiness with timeless wisdom."),
-        ("onboarding_02_night", "Guidance\nFor Real Life", "Practical lessons from the Bhagavad Gita for modern living."),
-        ("onboarding_03_night", "You Are\nNot Alone", "Krishna's wisdom is always with you.")
-    ]
+    private var isHi: Bool { lang.current == .hindi }
+
+    private var pages: [(image: String, title: String, sub: String)] {
+        [
+            ("onboarding_01_night",
+             isHi ? "और शांति\nअपने दैनिक जीवन में" : "More Peace\nIn Your Daily Life",
+             isHi ? "सदाकालीन ज्ञान से स्पष्टता, शक्ति और सुख पाएँ।" : "Find clarity, strength and happiness with timeless wisdom."),
+            ("onboarding_02_night",
+             isHi ? "वास्तविक जीवन के लिए\nमार्गदर्शन" : "Guidance\nFor Real Life",
+             isHi ? "आधुनिक जीवन के लिए गीता के व्यावहारिक पाठ।" : "Practical lessons from the Bhagavad Gita for modern living."),
+            ("onboarding_03_night",
+             isHi ? "आप अकेले\nनहीं हैं" : "You Are\nNot Alone",
+             isHi ? "कृष्ण का ज्ञान सदा आपके साथ है।" : "Krishna's wisdom is always with you.")
+        ]
+    }
 
     var body: some View {
         ZStack {
@@ -137,7 +148,7 @@ struct OnboardingFlowView: View {
                     .offset(y: appear ? 0 : 14)
 
                     HStack {
-                        Button("Skip") { withAnimation { page = 3 } }
+                        Button(isHi ? "छोड़ें" : "Skip") { withAnimation { page = 3 } }
                             .font(.system(size: 14, weight: .medium))
                             .foregroundColor(.white)
                             .shadow(color: .black.opacity(0.5), radius: 3, y: 1)
@@ -153,7 +164,7 @@ struct OnboardingFlowView: View {
                                 .background(Circle().fill(Color(red: 0.976, green: 0.905, blue: 0.686)))
                                 .overlay(Circle().stroke(Color.black.opacity(0.25), lineWidth: 0.5))
                                 .shadow(color: .black.opacity(0.35), radius: 8, y: 4)
-                                .accessibilityLabel("Next page")
+                                .accessibilityLabel(isHi ? "अगला पेज" : "Next page")
                         }
                         .buttonStyle(SmoothPressStyle())
                     }
@@ -216,17 +227,17 @@ struct OnboardingFlowView: View {
                     .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous)
                         .stroke(Color.adaptiveGold.opacity(0.5), lineWidth: 1))
                     .shadow(radius: 10)
-                Text("Begin Your\nJourney")
+                Text(isHi ? "अपनी यात्रा\nशुरू करें" : "Begin Your\nJourney")
                     .font(.custom("Georgia", size: 30).bold())
                     .multilineTextAlignment(.center)
                     .foregroundColor(Color(red: 0.30, green: 0.20, blue: 0.08))
                     .shadow(color: .white.opacity(0.5), radius: 3, x: 0, y: 1)
-                Text("A calmer mind. A brighter you.")
+                Text(isHi ? "एक शांत मन। एक उज्जवल आप।" : "A calmer mind. A brighter you.")
                     .font(.system(size: 14))
                     .foregroundColor(Color(red: 0.35, green: 0.26, blue: 0.14))
                     .shadow(color: .white.opacity(0.45), radius: 2, x: 0, y: 1)
 
-                TextField("Your name (optional)", text: $nameInput)
+                TextField(isHi ? "आपका नाम (वैकल्पिक)" : "Your name (optional)", text: $nameInput)
                     .textFieldStyle(.plain)
                     .multilineTextAlignment(.center)
                     .font(.system(size: 15))
@@ -243,7 +254,7 @@ struct OnboardingFlowView: View {
                     Haptics.medium()
                     finishOnboarding()
                 } label: {
-                    Text("Begin with Krishna")
+                    Text(isHi ? "कृष्ण के साथ शुरू करें" : "Begin with Krishna")
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
@@ -257,7 +268,7 @@ struct OnboardingFlowView: View {
                 Button {
                     finishOnboarding()
                 } label: {
-                    Text("I already have an account")
+                    Text(isHi ? "मेरा खाता पहले से है" : "I already have an account")
                         .font(.system(size: 13))
                         .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.10))
                         .underline()
@@ -405,6 +416,11 @@ struct MainShellView: View {
                 case .verse:    break             // Home quote card is the verse surface
                 case .mala, .library, .gratitude, .progress:
                     tab = 0                        // HomeView consumes pendingHomeNav
+                case .jar:
+                    // Same cover the iPad sidebar presents — the ritual is
+                    // always a full-screen cover, never a push (see its own
+                    // comment on the state declaration).
+                    sidebarJarCover = true
                 case .todayStep:
                     tab = 0                        // today's step lives on Home
                 }
@@ -674,6 +690,7 @@ struct HomeView: View {
     @ObservedObject private var store = AppStore.shared
     @ObservedObject private var deepLink = DeepLink.shared
     @ObservedObject private var lang = LanguageManager.shared
+    private var isHi: Bool { lang.current == .hindi }
     @Environment(\.colorScheme) private var scheme
     @State private var showVerse = false
     @State private var showLearn = false
@@ -745,7 +762,7 @@ struct HomeView: View {
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 7)
                                 .glassCapsule()
-                                .accessibilityLabel("\(store.diyaDaysLabel) days of lighting the diya")
+                                .accessibilityLabel(isHi ? "\(store.diyaDaysLabel) दिन दीया जलाया" : "\(store.diyaDaysLabel) days of lighting the diya")
                             }
                             NavigationLink { MoreView() } label: {
                                 Image(systemName: "line.3.horizontal")
@@ -754,7 +771,7 @@ struct HomeView: View {
                                     .frame(width: 38, height: 38)
                                     .glassCircle()
                             }
-                            .accessibilityLabel("More menu")
+                            .accessibilityLabel(isHi ? "और मेनू" : "More menu")
                         }
                         .padding(.top, 6)
 
@@ -788,7 +805,7 @@ struct HomeView: View {
                                     .stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1))
                             }
                             .buttonStyle(SmoothPressStyle())
-                            .accessibilityLabel("Tip: tap any feeling below")
+                            .accessibilityLabel(isHi ? "संकेत: नीचे कोई भाव छुएँ" : "Tip: tap any feeling below")
                             .transition(.opacity)
                         }
 
@@ -824,7 +841,7 @@ struct HomeView: View {
                             .shadow(color: .black.opacity(scheme == .dark ? 0.30 : 0.14), radius: 12, y: 5)
                         }
                         .buttonStyle(SmoothPressStyle())
-                        .accessibilityLabel("What weighs on your heart today? Open the mood picker")
+                        .accessibilityLabel(isHi ? "आज मन पर क्या है? मूड पिकर खोलें" : "What weighs on your heart today? Open the mood picker")
 
                         // THE SECOND DOOR — the Wisdom Jar. Mood = you tell the app;
                         // the jar = you stop choosing and let a message find you.
@@ -894,7 +911,7 @@ struct HomeView: View {
                                     Text(loc(.guidance))
                                         .font(.system(size: 16, weight: .bold))
                                         .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.08))
-                                    Text("Stay in the present. Your effort is never wasted.")
+                                    Text(isHi ? "वर्तमान में रहो। तुम्हारा प्रयास कभी व्यर्थ नहीं।" : "Stay in the present. Your effort is never wasted.")
                                         .font(.system(size: 13))
                                         .foregroundColor(Color(red: 0.32, green: 0.24, blue: 0.11))
                                 }
@@ -982,7 +999,7 @@ struct HomeView: View {
                 .foregroundColor(.white)
                 .lineSpacing(4)
                 .lineLimit(4)
-            Text("— Bhagavad Gita · \(v.ref)")
+            Text(isHi ? "— भगवद् गीता · \(v.ref)" : "— Bhagavad Gita · \(v.ref)")
                 .font(.system(size: 12))
                 .foregroundColor(Color(red: 0.976, green: 0.905, blue: 0.686))
         }

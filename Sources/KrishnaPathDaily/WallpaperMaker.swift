@@ -132,8 +132,11 @@ struct WallpaperMakerSheet: View {
     let ref: String
 
     @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var lang = LanguageManager.shared
     @State private var state: SaveState = .preview
     @State private var authDenied = false
+
+    private var isHi: Bool { lang.current == .hindi }
 
     enum SaveState { case preview, saving, saved, failed }
 
@@ -175,28 +178,28 @@ struct WallpaperMakerSheet: View {
                     }
                     .buttonStyle(SmoothPressStyle())
                     .disabled(state == .saving || state == .saved)
-                    .accessibilityLabel("Save verse wallpaper to Photos")
+                    .accessibilityLabel(isHi ? "श्लोक वॉलपेपर फ़ोटो में सहेजें" : "Save verse wallpaper to Photos")
 
                     Spacer(minLength: 20)
                 }
             }
-            .navigationTitle("Wallpaper")
+            .navigationTitle(isHi ? "वॉलपेपर" : "Wallpaper")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button { dismiss() } label: {
                         Image(systemName: "xmark.circle.fill").foregroundColor(.adaptiveSecondary)
                     }
-                    .accessibilityLabel("Close")
+                    .accessibilityLabel(loc(.close))
                 }
             }
-            .alert("Photos access needed", isPresented: $authDenied) {
-                Button("Open Settings") {
+            .alert(isHi ? "फ़ोटो एक्सेस चाहिए" : "Photos access needed", isPresented: $authDenied) {
+                Button(isHi ? "सेटिंग्स खोलें" : "Open Settings") {
                     if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                 }
-                Button("Cancel", role: .cancel) {}
+                Button(loc(.cancel), role: .cancel) {}
             } message: {
-                Text("Allow Photos access so the wallpaper can be saved.")
+                Text(isHi ? "वॉलपेपर सहेजने के लिए फ़ोटो की अनुमति दें।" : "Allow Photos access so the wallpaper can be saved.")
             }
         }
     }

@@ -92,7 +92,7 @@ struct GratitudeJarView: View {
                         }
                         .buttonStyle(SmoothPressStyle())
                         .disabled(newLine.trimmingCharacters(in: .whitespaces).isEmpty)
-                        .accessibilityLabel("Add gratitude line")
+                        .accessibilityLabel(isHi ? "कृतज्ञता पंक्ति जोड़ें" : "Add gratitude line")
                     }
                     .padding(.horizontal, 20)
 

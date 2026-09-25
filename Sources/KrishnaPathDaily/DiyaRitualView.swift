@@ -11,6 +11,7 @@ struct DiyaRitualView: View {
 
     @ObservedObject private var store = AppStore.shared
     @ObservedObject private var lang = LanguageManager.shared
+    private var isHi: Bool { lang.current == .hindi }
     @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -167,7 +168,7 @@ struct DiyaRitualView: View {
                         .shadow(color: .black.opacity(0.35), radius: 8, y: 4)
                 }
                 .buttonStyle(SmoothPressStyle())
-                .accessibilityLabel("Light the diya")
+                .accessibilityLabel(isHi ? "दीया जलाएँ" : "Light the diya")
                 .transition(.opacity)
             }
         }

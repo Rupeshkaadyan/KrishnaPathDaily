@@ -7,6 +7,8 @@ struct AmbientSoundsView: View {
     @ObservedObject private var paywall = PaywallStore.shared
     @State private var category = "All"
 
+    private var isHi: Bool { lang.current == .hindi }
+
     private let categories = ["All", "Temple", "Nature", "Meditation", "Night"]
 
     private func matches(_ s: AmbientSound) -> Bool {
@@ -64,7 +66,7 @@ struct AmbientSoundsView: View {
                 }
                 .padding(.horizontal, 18)
 
-                Text("Play softly during meditation, journaling, or before sleep. Loops endlessly, gentle on battery.")
+                Text(isHi ? "ध्यान, जर्नलिंग या नींद से पहले कोमलता से बजें। अंतहीन लूप, बैटरी पर हल्का।" : "Play softly during meditation, journaling, or before sleep. Loops endlessly, gentle on battery.")
                     .font(.system(size: 11))
                     .foregroundColor(.adaptiveSecondary)
                     .padding(.horizontal, 22)
@@ -72,7 +74,7 @@ struct AmbientSoundsView: View {
             }
         }
         .background(Color.adaptiveBackground.ignoresSafeArea())
-        .navigationTitle("Ambient Sounds")
+        .navigationTitle(isHi ? "अंबिएंट ध्वनियाँ" : "Ambient Sounds")
         .navigationBarTitleDisplayMode(.inline)
         // The now-playing pill is hosted app-wide in the shell (MainShellView),
         // so it is always reachable — including after a sound starts from the

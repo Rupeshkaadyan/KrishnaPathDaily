@@ -65,6 +65,9 @@ enum L10n: String, CaseIterable {
     // Mood picker header — was hardcoded English until this migration.
     case moodQuestion, moodArjuna
     case brandBetterYou, brandCalmerYou, brandCloser
+    // Japa widget (bilingual from birth).
+    case japaWidgetName, japaWidgetDescription, japaWidgetHeader
+    case japaWidgetTapToCount, japaWidgetInvite, japaWidgetOpenMala
 
     func text(_ lang: AppLanguage) -> String {
         let hi: [L10n: String] = [
@@ -93,7 +96,12 @@ enum L10n: String, CaseIterable {
             .heatmapTodayNotYet: "आज: अभी तक नहीं — देर नहीं हुई",
             .moodQuestion: "आज मन पर क्या है?", .moodArjuna: "आप पहले नहीं हैं — अर्जुन ने भी यही महसूस किया था।",
             .brandBetterYou: "एक बेहतर आप — एक छोटे, सच्चे कदम से",
-            .brandCalmerYou: "— एक शांत आप —", .brandCloser: "एक कदम और पास"
+            .brandCalmerYou: "— एक शांत आप —", .brandCloser: "एक कदम और पास",
+            .japaWidgetName: "जप माला", .japaWidgetDescription: "बिना ऐप खोले माला गिनें — या जप जारी रखने के लिए ऐप खोलें।",
+            .japaWidgetHeader: "जप माला",
+            .japaWidgetTapToCount: "मोती गिनने के लिए छुएँ",
+            .japaWidgetInvite: "108 मोती। एक मन। शुरुआत यहीं से।",
+            .japaWidgetOpenMala: "माला खोलें"
         ]
         let en: [L10n: String] = [
             .home: "Home", .meditate: "Meditate", .journal: "Journal", .profile: "Profile",
@@ -121,7 +129,12 @@ enum L10n: String, CaseIterable {
             .heatmapTodayNotYet: "Today: not yet — there's still time",
             .moodQuestion: "What weighs on your heart today?", .moodArjuna: "You are not the first to feel this — Arjuna felt it too.",
             .brandBetterYou: "A BETTER YOU BEGINS WITH A SMALL HONEST STEP",
-            .brandCalmerYou: "— A CALMER YOU —", .brandCloser: "One Step Closer"
+            .brandCalmerYou: "— A CALMER YOU —", .brandCloser: "One Step Closer",
+            .japaWidgetName: "Japa Mala", .japaWidgetDescription: "Count beads without opening the app — or open it to continue your round.",
+            .japaWidgetHeader: "JAPA MALA",
+            .japaWidgetTapToCount: "Tap the bead to count",
+            .japaWidgetInvite: "108 beads. One mind. It starts here.",
+            .japaWidgetOpenMala: "Open your mala"
         ]
         return lang == .hindi ? hi[self] ?? "" : en[self] ?? ""
     }

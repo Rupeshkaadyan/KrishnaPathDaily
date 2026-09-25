@@ -39,6 +39,7 @@
 		5EA8091EC28DB90E73A8D3DF /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = EE274F44FF8E889E33D2A28C /* Localizable.xcstrings */; };
 		5F0B8FAB036080C24F16378E /* AudioAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17BF103036203F404C2EE8F4 /* AudioAssets.swift */; };
 		5F9B58E630D7C392367ED1AA /* JournalLock.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6BDE27CD3F97D59E9A9818B /* JournalLock.swift */; };
+		68B8B1AB412471A5798824B6 /* JapaWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DA01D8511328B665483D012 /* JapaWidget.swift */; };
 		6AEA962D098217396358E84C /* Glass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 805276D61124A055598F19CC /* Glass.swift */; };
 		6D9334C9AAEAA90B87CFE010 /* PrivacyPolicyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F18188C8991CAF1629ECC59 /* PrivacyPolicyView.swift */; };
 		7190FAD59A205E86D0152177 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE4AD2A18C207A41714EFCEC /* Theme.swift */; };
@@ -129,6 +130,7 @@
 		05FAECDE31EBCE474D4CFF26 /* MeditationLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationLiveActivity.swift; sourceTree = "<group>"; };
 		0C519997292A2D5B713604C4 /* Content.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Content.swift; sourceTree = "<group>"; };
 		0C7025CCDC5C572CEB9B382F /* WisdomJarHindiTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WisdomJarHindiTests.swift; sourceTree = "<group>"; };
+		0DA01D8511328B665483D012 /* JapaWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JapaWidget.swift; sourceTree = "<group>"; };
 		0F18188C8991CAF1629ECC59 /* PrivacyPolicyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyPolicyView.swift; sourceTree = "<group>"; };
 		11761D8EFCF5FDC440CA6B41 /* AppShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShortcuts.swift; sourceTree = "<group>"; };
 		146E20F1E2B1442EEF872F1A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -219,6 +221,7 @@
 		28FF4D3D556CB804D7574AFD /* Widget */ = {
 			isa = PBXGroup;
 			children = (
+				0DA01D8511328B665483D012 /* JapaWidget.swift */,
 				A1FBBBF18537C12B3C706D11 /* KrishnaPathControls.swift */,
 				8FDE784A9B0CF1677A34A1DE /* KrishnaPathPracticeWidgets.swift */,
 				3AC96FD285941B3C4CAA0A55 /* KrishnaPathWidget.swift */,
@@ -507,6 +510,7 @@
 				AC8BC65F60638AA4EFBEE12B /* GitaHindi.swift in Sources */,
 				358976FA9479034FF8D4BEF8 /* GitaLibrary.swift in Sources */,
 				F12DD82AB4B6E93E6C41AA02 /* GitaVerses.swift in Sources */,
+				68B8B1AB412471A5798824B6 /* JapaWidget.swift in Sources */,
 				35F0C6CEA9224FD119BA433F /* Karma.swift in Sources */,
 				8A415C8E2C5CE90495D8B27D /* KrishnaPathControls.swift in Sources */,
 				8049FD1B44723ACE1C6413EF /* KrishnaPathPracticeWidgets.swift in Sources */,

@@ -158,7 +158,7 @@ struct PaywallOverlay: View {
                     // Deliberately not "Close …": the sheet's own Close button is
                     // labelled "Close", and two matching labels made automated
                     // taps ambiguous.
-                    .accessibilityLabel("Dismiss upgrade sheet")
+                    .accessibilityLabel(LanguageManager.shared.current == .hindi ? "अपग्रेड शीट बंद करें" : "Dismiss upgrade sheet")
                     .accessibilityAddTraits(.isButton)
 
                 NavigationStack {
@@ -303,7 +303,7 @@ struct PaywallView: View {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 20))
                         .foregroundColor(.adaptiveSecondary)
-                        .accessibilityLabel("Close paywall")
+                        .accessibilityLabel(LanguageManager.shared.current == .hindi ? "पेवॉल बंद करें" : "Close paywall")
                 }
                 .accessibilityLabel(loc(.close))
             }

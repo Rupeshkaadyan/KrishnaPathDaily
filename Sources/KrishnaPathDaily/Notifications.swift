@@ -185,10 +185,10 @@ struct NotificationsView: View {
                         Image(systemName: "bell.badge.fill")
                             .font(.system(size: 30))
                             .foregroundColor(.adaptiveGold)
-                        Text("Allow notifications")
+                        Text(isHi ? "सूचनाएँ की अनुमति" : "Allow notifications")
                             .font(.custom("Georgia", size: 17).bold())
                             .foregroundColor(.adaptiveText)
-                        Text("A gentle daily reminder keeps your practice alive. No spam, ever.")
+                        Text(isHi ? "एक कोमल दैनिक स्मरण आपकी साधना को जीवंत रखता है। स्पैम कभी नहीं।" : "A gentle daily reminder keeps your practice alive. No spam, ever.")
                             .font(.system(size: 13))
                             .multilineTextAlignment(.center)
                             .foregroundColor(.adaptiveSecondary)
@@ -199,7 +199,7 @@ struct NotificationsView: View {
                                 askingPermission = false
                             }
                         } label: {
-                            Text("Allow")
+                            Text(isHi ? "अनुमति दें" : "Allow")
                                 .font(.system(size: 15, weight: .semibold))
                                 .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                                 .frame(maxWidth: .infinity)
@@ -295,7 +295,7 @@ struct NotificationsView: View {
                 .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
                 .padding(.horizontal, 18)
 
-                Text("Reminders repeat daily. Adjust the times in iOS Settings if you wish.")
+                Text(isHi ? "स्मरण रोज़ दोहराए जाते हैं। चाहें तो समय iOS सेटिंग्स में बदलें।" : "Reminders repeat daily. Adjust the times in iOS Settings if you wish.")
                     .font(.system(size: 11))
                     .foregroundColor(.adaptiveSecondary)
                     .padding(.bottom, 24)

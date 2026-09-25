@@ -140,10 +140,10 @@ struct ProgressView2: View {
 
                 // Weekly journal chart
                 VStack(alignment: .leading, spacing: 14) {
-                    Text("This Week")
+                    Text(isHi ? "यह सप्ताह" : "This Week")
                         .font(.custom("Georgia", size: 17).bold())
                         .foregroundColor(.adaptiveText)
-                    Text("Journal entries per day")
+                    Text(isHi ? "प्रति दिन जर्नल प्रविष्टियाँ" : "Journal entries per day")
                         .font(.system(size: 12))
                         .foregroundColor(.adaptiveSecondary)
 
@@ -169,7 +169,7 @@ struct ProgressView2: View {
 
                 // Journey milestones
                 VStack(alignment: .leading, spacing: 14) {
-                    Text("Your Journey")
+                    Text(isHi ? "आपकी यात्रा" : "Your Journey")
                         .font(.custom("Georgia", size: 17).bold())
                         .foregroundColor(.adaptiveText)
 

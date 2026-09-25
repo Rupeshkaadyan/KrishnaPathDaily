@@ -307,6 +307,9 @@ struct KrishnaGuideView: View {
     @State private var input = ""
     @State private var isTyping = false
     @FocusState private var inputFocused: Bool
+    @ObservedObject private var lang = LanguageManager.shared
+
+    private var isHi: Bool { lang.current == .hindi }
 
     var body: some View {
         ZStack {
@@ -424,7 +427,7 @@ struct KrishnaGuideView: View {
                                 .overlay(Capsule().stroke(Color.adaptiveGold.opacity(0.4), lineWidth: 1))
                         }
                         .buttonStyle(SmoothPressStyle())
-                        .accessibilityLabel("Ask: \(chip.label)")
+                        .accessibilityLabel(isHi ? "पूछें: \(chip.label)" : "Ask: \(chip.label)")
                     }
                 }
                 .padding(.horizontal, 4)
@@ -468,7 +471,7 @@ struct KrishnaGuideView: View {
                             .multilineTextAlignment(.center)
                             .lineSpacing(3)
                             .foregroundColor(.adaptiveSecondary)
-                        Text("— Bhagavad Gita · \(v.ref)")
+                        Text(isHi ? "— भगवद् गीता · \(v.ref)" : "— Bhagavad Gita · \(v.ref)")
                             .font(.system(size: 10, weight: .semibold))
                             .tracking(0.5)
                             .foregroundColor(.adaptiveGold)
@@ -503,7 +506,7 @@ struct KrishnaGuideView: View {
                                             .overlay(Capsule().stroke(Color.adaptiveGold.opacity(0.35), lineWidth: 1))
                                     }
                                     .buttonStyle(SmoothPressStyle())
-                                    .accessibilityLabel("Ask: \(chip.label)")
+                                    .accessibilityLabel(isHi ? "पूछें: \(chip.label)" : "Ask: \(chip.label)")
                                 }
                             }
                         }

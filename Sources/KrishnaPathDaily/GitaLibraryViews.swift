@@ -60,7 +60,7 @@ struct GitaLibraryView: View {
                 Button { query = ""; isSearching = false } label: {
                     Image(systemName: "xmark.circle.fill").foregroundColor(.adaptiveSecondary)
                 }
-                .accessibilityLabel("Clear search")
+                .accessibilityLabel(isHi ? "खोज साफ़ करें" : "Clear search")
             }
         }
         .padding(12)
@@ -240,7 +240,7 @@ struct LibraryVerseDetail: View {
             Color.adaptiveBackground.ignoresSafeArea()
             ScrollView {
                 VStack(spacing: 18) {
-                    Text("BHAGAVAD GITA")
+                    Text(isHi ? "भगवद् गीता" : "BHAGAVAD GITA")
                         .font(.system(size: 10, weight: .semibold))
                         .tracking(2.2)
                         .foregroundColor(.adaptiveGold)

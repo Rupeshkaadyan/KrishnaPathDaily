@@ -152,7 +152,7 @@ struct FestivalVerseCover: View {
                                 .frame(width: 44, height: 44)
                                 .glassCircle()
                         }
-                        .accessibilityLabel("Close")
+                        .accessibilityLabel(isHi ? "बंद करें" : "Close")
                         Spacer()
                     }
                     .padding(.horizontal, 20)

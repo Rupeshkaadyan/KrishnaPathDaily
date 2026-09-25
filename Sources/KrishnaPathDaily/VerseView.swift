@@ -196,7 +196,7 @@ struct VerseView: View {
             .overlay(Capsule().stroke(Color.adaptiveGold.opacity(0.28), lineWidth: 1))
 
             VStack(spacing: 4) {
-                Text("BHAGAVAD GITA")
+                Text(isHi ? "भगवद् गीता" : "BHAGAVAD GITA")
                     .font(.system(size: 10, weight: .semibold))
                     .tracking(2.0)
                     .foregroundColor(.adaptiveGold)
