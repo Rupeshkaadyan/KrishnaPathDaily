@@ -81,6 +81,14 @@ Audited: 2026-09-19, against commit 762d6d0 + the Sound & Polish wave.
 - DEBUG only: --seed-onboarded launch-arg (forces shell + ritual due) for visual QA.
 
 
+## Growth & Debt Wave (Sep 2026)
+- **Hindi Siri**: all five App Shortcuts carry Hindi phrases ("आज का श्लोक", "श्वास शुरू करो", "ताशीया निकालो"…); new intents: draw a wisdom card (`kpd://jar`), open the japa mala.
+- **Interactive Japa widget**: taps count a bead on the Home Screen when the App Group exists; until then it opens the real mala (honest degradation, never a fake zero). Lock Screen accessory ring included.
+- **Watch app ships**: embedded at `Watch/KrishnaPathWatch.app` with `WKCompanionAppBundleIdentifier`; nightly archive asserts it (hard failure if lost).
+- **Hindi debt closed**: strings gate now reports 0 new + 5 permanent exemptions (brands, specimen glyph, share-card citation); allow-list went 77 → 5. Onboarding, notifications, wallpaper, library, Guide, mood picker, store, diya, journal, bookmarks and settings are fully bilingual, visible text and a11y.
+- **Fixed**: `testTodayIsAlwaysLast` was date-dependent (passed only when run on Sep 20). CI caught the class; the suite now pins every date assertion.
+- Tests: 132 unit green; all three schemes build; archive contract: widget + en/hi strings (927 Devanagari) + 57 audio + kpd:// + watch, all asserted.
+
 ## Cleanup & Optimization Wave
 - **Removed**: Guided Meditations section (no natural human voice available; system TTS harmed the calm). Deep link, paywall reason, More-menu row all removed. Restore path documented when licensed VO budget exists.
 - **Removed dead assets**: 9 unused imagesets + 5 orphan audio files + 9 duplicate asset children (unassigned 2k wallpapers, extra logos/icons) - smaller bundle, zero behavior change (verified by grep before deletion).
