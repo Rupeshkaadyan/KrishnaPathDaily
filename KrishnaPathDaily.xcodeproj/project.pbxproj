@@ -35,6 +35,7 @@
 		47B864A1E38C37D1160AE5D2 /* VerseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCAAF512EF27812F8BBF65B4 /* VerseView.swift */; };
 		4BBFC3000AD2180A12EE5CA0 /* PetalFall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3311B128FEC4F8392A0E9A6C /* PetalFall.swift */; };
 		4E6647E50E37EAF11E3C0525 /* WisdomJarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3146BCE7C31D73282FD9B44B /* WisdomJarTests.swift */; };
+		4F812920D91F31AC400D2044 /* WidgetVerseLanguageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C2BD0599016ACE8BBC619B3 /* WidgetVerseLanguageTests.swift */; };
 		5095CB9B99B11ADA4E85430C /* AppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11761D8EFCF5FDC440CA6B41 /* AppShortcuts.swift */; };
 		5EA8091EC28DB90E73A8D3DF /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = EE274F44FF8E889E33D2A28C /* Localizable.xcstrings */; };
 		5F0B8FAB036080C24F16378E /* AudioAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17BF103036203F404C2EE8F4 /* AudioAssets.swift */; };
@@ -49,6 +50,7 @@
 		8049FD1B44723ACE1C6413EF /* KrishnaPathPracticeWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FDE784A9B0CF1677A34A1DE /* KrishnaPathPracticeWidgets.swift */; };
 		80C85144CB889FDF51B885BA /* BreathingLotus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 972D32268E1D3A97C19A5348 /* BreathingLotus.swift */; };
 		836E9CA19A42CBB897D388C8 /* AudioAssetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F9327CD6278EC92EE3B70EE /* AudioAssetTests.swift */; };
+		87E188096AC210771CDC5136 /* WidgetVerseLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC03DA71A7B1CF6B0EC9A6A5 /* WidgetVerseLanguage.swift */; };
 		8A415C8E2C5CE90495D8B27D /* KrishnaPathControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1FBBBF18537C12B3C706D11 /* KrishnaPathControls.swift */; };
 		8C8607AF91C163C2C0FE57C4 /* KrishnaGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37A2E9DCB6C41A5E4C2A89C0 /* KrishnaGuide.swift */; };
 		8F726EB2B4270EC990A3A3C5 /* MeditationActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51879487F36CBD46E090B2B9 /* MeditationActivity.swift */; };
@@ -69,8 +71,10 @@
 		B71E6EFE45B64A22D28239DC /* StreakAndProfileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30D22E8D75DEC62EFFA5B05 /* StreakAndProfileTests.swift */; };
 		B9747C876044FBD7FBD7BBD3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 146E20F1E2B1442EEF872F1A /* Assets.xcassets */; };
 		BAAE079F7AF54B29EDFE37CA /* PracticeHeatmapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B526DF7DED58EC645C47F88A /* PracticeHeatmapTests.swift */; };
+		BB821BE4018EDEFFB2F4E6EA /* WidgetVerseLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC03DA71A7B1CF6B0EC9A6A5 /* WidgetVerseLanguage.swift */; };
 		BBD2F360B04863FF321E6741 /* KrishnaPathWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F933F0DC5A9A64CA1124EF74 /* KrishnaPathWidgets.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		C498034B548FE2CD8FB5DDA8 /* GitaHindi.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91C19BFED5C6B7DDE25D9696 /* GitaHindi.swift */; };
+		C76C1E9138ED6DD2546F65E5 /* WidgetVerseLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC03DA71A7B1CF6B0EC9A6A5 /* WidgetVerseLanguage.swift */; };
 		C86E5838FDC98E830DE51D70 /* MalaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04270B7460743D4077B38E4F /* MalaTests.swift */; };
 		D13CBECEC4A10D473EF2D109 /* JarParticles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8020F99B95FB905C34AC0ADE /* JarParticles.swift */; };
 		D6018256B217F4C7ADEA5C6F /* AmbientSoundsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 216D1DFFF43E774DF5663D72 /* AmbientSoundsView.swift */; };
@@ -188,6 +192,7 @@
 		913BFEE124B34E7B9720F66F /* GratitudeAndInsight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GratitudeAndInsight.swift; sourceTree = "<group>"; };
 		91C19BFED5C6B7DDE25D9696 /* GitaHindi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitaHindi.swift; sourceTree = "<group>"; };
 		972D32268E1D3A97C19A5348 /* BreathingLotus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingLotus.swift; sourceTree = "<group>"; };
+		9C2BD0599016ACE8BBC619B3 /* WidgetVerseLanguageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetVerseLanguageTests.swift; sourceTree = "<group>"; };
 		A1FBBBF18537C12B3C706D11 /* KrishnaPathControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaPathControls.swift; sourceTree = "<group>"; };
 		A23CE1C152E1EF50473E6138 /* StringCatalogCompletenessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringCatalogCompletenessTests.swift; sourceTree = "<group>"; };
 		A5D38034805C322D7E49CCB3 /* Toasts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Toasts.swift; sourceTree = "<group>"; };
@@ -202,6 +207,7 @@
 		C4C8B91CEEB166880650C7B6 /* WisdomJarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WisdomJarView.swift; sourceTree = "<group>"; };
 		CAB1DAF42CF069C897D28013 /* KrishnaPathDaily.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = KrishnaPathDaily.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CBD43007F58B8AEBA4072339 /* NarrationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NarrationEngine.swift; sourceTree = "<group>"; };
+		CC03DA71A7B1CF6B0EC9A6A5 /* WidgetVerseLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetVerseLanguage.swift; sourceTree = "<group>"; };
 		D07B1D28ADCBADA699481BB1 /* GitaDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitaDataTests.swift; sourceTree = "<group>"; };
 		D66D2FD87A662D3A3B84733C /* FestivalsAndSleep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalsAndSleep.swift; sourceTree = "<group>"; };
 		D9C3B40833DA64B1B6BEFFFE /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
@@ -278,6 +284,7 @@
 				05A03940D6E87D94DA2FFC73 /* Karma.swift */,
 				51879487F36CBD46E090B2B9 /* MeditationActivity.swift */,
 				1A350A194BE2BB1D2026A7F4 /* SharedDefaults.swift */,
+				CC03DA71A7B1CF6B0EC9A6A5 /* WidgetVerseLanguage.swift */,
 			);
 			name = Shared;
 			path = Sources/Shared;
@@ -295,6 +302,7 @@
 				B526DF7DED58EC645C47F88A /* PracticeHeatmapTests.swift */,
 				F30D22E8D75DEC62EFFA5B05 /* StreakAndProfileTests.swift */,
 				A23CE1C152E1EF50473E6138 /* StringCatalogCompletenessTests.swift */,
+				9C2BD0599016ACE8BBC619B3 /* WidgetVerseLanguageTests.swift */,
 				0C7025CCDC5C572CEB9B382F /* WisdomJarHindiTests.swift */,
 				3146BCE7C31D73282FD9B44B /* WisdomJarTests.swift */,
 			);
@@ -518,6 +526,7 @@
 				BAAE079F7AF54B29EDFE37CA /* PracticeHeatmapTests.swift in Sources */,
 				B71E6EFE45B64A22D28239DC /* StreakAndProfileTests.swift in Sources */,
 				EFBB7BF397B142F72AEE0E94 /* StringCatalogCompletenessTests.swift in Sources */,
+				4F812920D91F31AC400D2044 /* WidgetVerseLanguageTests.swift in Sources */,
 				AF8CC57B78B0B8FBDA5E9431 /* WisdomJarHindiTests.swift in Sources */,
 				4E6647E50E37EAF11E3C0525 /* WisdomJarTests.swift in Sources */,
 			);
@@ -539,6 +548,7 @@
 				0B2E0EB525FD5B82F05C3F9B /* MeditationActivity.swift in Sources */,
 				40833373EA0E788933E97B85 /* MeditationLiveActivity.swift in Sources */,
 				924162C60498B81A9D27CB4F /* SharedDefaults.swift in Sources */,
+				BB821BE4018EDEFFB2F4E6EA /* WidgetVerseLanguage.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -554,6 +564,7 @@
 				37D5427516517526207D3D55 /* KrishnaPathWatchApp.swift in Sources */,
 				B62ABA326434F801034AE83E /* MeditationActivity.swift in Sources */,
 				A787AE7737C2A4929936544D /* SharedDefaults.swift in Sources */,
+				C76C1E9138ED6DD2546F65E5 /* WidgetVerseLanguage.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -608,6 +619,7 @@
 				ED0F93F5EF886DF2052A4FCC /* VerseShareSheet.swift in Sources */,
 				47B864A1E38C37D1160AE5D2 /* VerseView.swift in Sources */,
 				1BBB667DDD8EE9DE5D30547A /* WallpaperMaker.swift in Sources */,
+				87E188096AC210771CDC5136 /* WidgetVerseLanguage.swift in Sources */,
 				23B7BDA5F89074F9CAB0978D /* WisdomJarView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

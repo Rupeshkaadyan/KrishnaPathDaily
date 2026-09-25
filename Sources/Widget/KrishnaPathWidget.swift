@@ -1,5 +1,6 @@
 import WidgetKit
 import SwiftUI
+import AppIntents
 #if canImport(ActivityKit)
 import ActivityKit
 #endif
@@ -8,6 +9,10 @@ import ActivityKit
 struct VerseEntry: TimelineEntry {
     let date: Date
     let verse: GitaVerse
+    /// The language the user picked for THIS widget placement, via long-press
+    /// → Edit. Defaults to .both, which is exactly what the widget has always
+    /// shown — so every existing placement renders unchanged until edited.
+    let language: WidgetVerseLanguage
 }
 
 // MARK: - Provider — seven pre-built days, advanced by the system clock
@@ -22,25 +27,36 @@ struct VerseEntry: TimelineEntry {
 // timeline loader advances through them by date on its own, so midnight
 // rollover needs no refresh budget at all. `.atEnd` then asks for a new week
 // once the last entry has passed.
-struct VerseProvider: TimelineProvider {
+/// The long-press configuration: which language this placement shows.
+struct VerseLanguageIntent: WidgetConfigurationIntent {
+    static let title: LocalizedStringResource = "Verse Language"
+    static let description = IntentDescription("Choose the language this widget shows.")
+
+    @Parameter(title: "Language", default: .both) var language: WidgetVerseLanguage
+}
+
+// AppIntentTimelineProvider (not the plain one) is what lets the user's
+// configuration reach the timeline: WidgetKit hands the chosen language to
+// every entry built here, without any App Group or shared storage.
+struct VerseProvider: AppIntentTimelineProvider {
     /// How many days are pre-built in one timeline.
     static let daysAhead = 7
 
     func placeholder(in context: Context) -> VerseEntry {
-        VerseEntry(date: Date(), verse: verseOfTheDay())
+        VerseEntry(date: Date(), verse: verseOfTheDay(), language: .both)
     }
 
-    func getSnapshot(in context: Context, completion: @escaping (VerseEntry) -> Void) {
-        completion(VerseEntry(date: Date(), verse: verseOfTheDay()))
+    func snapshot(for configuration: VerseLanguageIntent, in context: Context) async -> VerseEntry {
+        VerseEntry(date: Date(), verse: verseOfTheDay(), language: configuration.language)
     }
 
-    func getTimeline(in context: Context, completion: @escaping (Timeline<VerseEntry>) -> Void) {
+    func timeline(for configuration: VerseLanguageIntent, in context: Context) async -> Timeline<VerseEntry> {
         // Each entry is dated at midnight and resolves its own day's verse, so the
         // handover is exact rather than approximate.
         let entries = DailySequence.days(count: Self.daysAhead).map {
-            VerseEntry(date: $0, verse: verseOfTheDay($0))
+            VerseEntry(date: $0, verse: verseOfTheDay($0), language: configuration.language)
         }
-        completion(Timeline(entries: entries, policy: .atEnd))
+        return Timeline(entries: entries, policy: .atEnd)
     }
 }
 
@@ -142,7 +158,9 @@ struct VerseEntryView: View {
                         .foregroundColor(t.secondary)
                 }
                 Rectangle().fill(t.gold.opacity(0.4)).frame(height: 0.8).padding(.vertical, 7)
-                Text(v.english)
+                // One line fits here: it follows the placement's language pick
+                // ("Both" resolves to English, as this slot has always shown).
+                Text(entry.language.primaryText(of: v))
                     .font(.custom("Georgia", size: 14).italic())
                     .foregroundColor(t.text)
                     .lineLimit(5)
@@ -159,37 +177,45 @@ struct VerseEntryView: View {
             .padding(2)
 
         case .systemMedium:
+            // Two columns when "Both"; a single full-width column for one language.
             HStack(alignment: .top, spacing: 13) {
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack(spacing: 5) {
-                        MiniLotus().fill(t.gold).frame(width: 13, height: 12)
-                        Text(v.ref.replacingOccurrences(of: "Chapter ", with: "Ch. "))
-                            .font(.system(size: 11, weight: .bold))
-                            .foregroundColor(t.gold)
+                if entry.language.showsEnglish {
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(spacing: 5) {
+                            MiniLotus().fill(t.gold).frame(width: 13, height: 12)
+                            Text(v.ref.replacingOccurrences(of: "Chapter ", with: "Ch. "))
+                                .font(.system(size: 11, weight: .bold))
+                                .foregroundColor(t.gold)
+                        }
+                        Rectangle().fill(t.gold.opacity(0.4)).frame(width: 30, height: 0.8)
+                        Text(v.english)
+                            .font(.custom("Georgia", size: 14).italic())
+                            .foregroundColor(t.text)
+                            .lineLimit(4)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
-                    Rectangle().fill(t.gold.opacity(0.4)).frame(width: 30, height: 0.8)
-                    Text(v.english)
-                        .font(.custom("Georgia", size: 14).italic())
-                        .foregroundColor(t.text)
-                        .lineLimit(4)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                Rectangle().fill(t.gold.opacity(0.35)).frame(width: 0.8)
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("हिन्दी")
-                        .font(.system(size: 9, weight: .bold))
-                        .tracking(1)
-                        .foregroundColor(t.secondary)
-                    Text(v.hindi)
-                        .font(.system(size: 13.5))
-                        .foregroundColor(t.text.opacity(0.92))
-                        .lineLimit(7)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
+                if entry.language.showsHindi && entry.language.showsEnglish {
+                    Rectangle().fill(t.gold.opacity(0.35)).frame(width: 0.8)
                 }
-                .frame(width: 122, alignment: .leading)
+                if entry.language.showsHindi {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("हिन्दी")
+                            .font(.system(size: 9, weight: .bold))
+                            .tracking(1)
+                            .foregroundColor(t.secondary)
+                        Text(v.hindi)
+                            .font(.system(size: 13.5))
+                            .foregroundColor(t.text.opacity(0.92))
+                            .lineLimit(7)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: entry.language.showsEnglish ? 122 : .infinity,
+                           alignment: .leading)
+                }
             }
 
         case .systemLarge:
@@ -206,24 +232,28 @@ struct VerseEntryView: View {
                         .foregroundColor(t.secondary)
                 }
                 Rectangle().fill(t.gold.opacity(0.4)).frame(height: 0.8)
-                Text(v.english)
-                    .font(.custom("Georgia", size: 16).italic())
-                    .foregroundColor(t.text)
-                    .lineLimit(4)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(v.hindi)
-                    .font(.system(size: 14))
-                    .foregroundColor(t.text.opacity(0.9))
-                    .lineLimit(3)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
+                if entry.language.showsEnglish {
+                    Text(v.english)
+                        .font(.custom("Georgia", size: 16).italic())
+                        .foregroundColor(t.text)
+                        .lineLimit(4)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if entry.language.showsHindi {
+                    Text(v.hindi)
+                        .font(.system(size: 14))
+                        .foregroundColor(t.text.opacity(0.9))
+                        .lineLimit(entry.language.showsEnglish ? 3 : 6)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Spacer(minLength: 2)
                 HStack(spacing: 6) {
                     Image(systemName: "hands.sparkles.fill")
                         .font(.system(size: 10))
                         .foregroundColor(t.gold)
-                    Text(todaysKarmaTask().text)
+                    Text(entry.language == .hindi ? todaysKarmaTask().hindi : todaysKarmaTask().text)
                         .font(.system(size: 11, weight: .medium))
                         .foregroundColor(t.secondary)
                         .lineLimit(2)
@@ -249,7 +279,7 @@ struct VerseEntryView: View {
 
         case .accessoryInline:
             // Single text slot on the Lock Screen
-            Text("🪷 \(shortRef) · \(v.english)")
+            Text("🪷 \(shortRef) · \(entry.language.primaryText(of: v))")
                 .font(.system(size: 13).italic())
                 .lineLimit(1)
 
@@ -261,7 +291,7 @@ struct VerseEntryView: View {
                         .font(.system(size: 11, weight: .bold))
                         .foregroundColor(t.gold)
                 }
-                Text(v.english)
+                Text(entry.language.primaryText(of: v))
                     .font(.custom("Georgia", size: 12.5).italic())
                     .lineLimit(3)
                     .multilineTextAlignment(.leading)
@@ -290,7 +320,12 @@ extension View {
 // MARK: - Widget declaration
 struct DailyVerseWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "DailyVerseWidget", provider: VerseProvider()) { entry in
+        // AppIntentConfiguration is what gives every placement its own
+        // long-press → Edit language picker. The kind string is unchanged, so
+        // existing placements keep their timeline data.
+        AppIntentConfiguration(kind: "DailyVerseWidget",
+                               intent: VerseLanguageIntent.self,
+                               provider: VerseProvider()) { entry in
             VerseEntryView(entry: entry)
         }
         .configurationDisplayName("Verse of the Day")
