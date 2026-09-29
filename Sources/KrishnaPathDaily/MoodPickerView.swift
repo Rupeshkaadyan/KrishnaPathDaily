@@ -270,6 +270,9 @@ struct MoodPickerView: View {
         .onChange(of: selectedMood) { _, mood in
             if let mood {
                 AudioEngine.shared.startMoodBed(forMood: mood.titleEn)
+                // Telling the app how you feel IS the check-in — record it so
+                // tomorrow's Home can offer the same door back (see continueSuggestion).
+                AppStore.shared.recordLastRitual(.mood)
             } else {
                 AudioEngine.shared.stopMoodBed()
             }
@@ -294,7 +297,7 @@ struct MoodPickerView: View {
         // mood flow down with it — this keeps you exactly where you were.
         .overlay { PaywallOverlay() }
         .fullScreenCover(isPresented: $showJarFromVerse) {
-            WisdomJarView { showJarFromVerse = false }
+            WisdomJarView(isPresented: $showJarFromVerse)
         }
     }
 

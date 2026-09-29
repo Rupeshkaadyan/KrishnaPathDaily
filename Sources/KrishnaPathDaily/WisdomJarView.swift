@@ -464,11 +464,19 @@ extension View {
 
 struct WisdomJarView: View {
     /// Provided by whoever presents the Jar (Home, More, the mood flow, the iPad
-    /// sidebar cover) so dismissal is a deterministic callback, never an
-    /// environment lookup — `dismiss()` resolves against the nearest presentation
-    /// context, which the pushed-sidebar path got wrong. The ritual also hides
-    /// all system chrome, so it has always needed to own its own exit.
+    /// sidebar cover, the kpd:// deep-link shell) so dismissal is a deterministic
+    /// callback, never an environment lookup — `dismiss()` resolves against the
+    /// nearest presentation context, which the pushed-sidebar path got wrong. The
+    /// ritual also hides all system chrome, so it has always needed to own its own
+    /// exit.
     var onClose: (() -> Void)? = nil
+
+    /// Preferred dismissal channel: the presenter's own presentation binding.
+    /// A closure can go stale when SwiftUI re-creates the cover's body (app
+    /// resume, notification relaunch) — writing the binding cannot, because the
+    /// presenter's `@State` IS the thing SwiftUI observes. `onClose` stays for
+    /// presenters that also want to react to the exit.
+    var isPresented: Binding<Bool>? = nil
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var scheme
@@ -505,11 +513,17 @@ struct WisdomJarView: View {
     private var isHi: Bool { lang.current == .hindi }
     private var reduceMotion: Bool { UIAccessibility.isReduceMotionEnabled }
 
-    /// The one way out of the ritual. Presenters that own the presentation pass
-    /// `onClose`; anything else falls back to the environment.
+    /// The one way out of the ritual. The binding wins (it is the presenter's
+    /// source of truth), then the explicit closure, then the environment.
     private func close() {
         parallax.stop()
-        if let onClose { onClose() } else { dismiss() }
+        if let isPresented {
+            isPresented.wrappedValue = false
+        } else if let onClose {
+            onClose()
+        } else {
+            dismiss()
+        }
     }
 
     /// Tilt used to light and angle the cards, normalised to roughly -1...1.
@@ -584,6 +598,17 @@ struct WisdomJarView: View {
             withAnimation(.easeInOut(duration: 3.2).repeatForever(autoreverses: true)) { breathing = true }
         }
         .onDisappear { parallax.stop() }
+        // Fail-safe exit: the edge-swipe must always work, even if an overlay
+        // bug ever swallows the chevron's tap again.
+        .gesture(
+            DragGesture(minimumDistance: 18, coordinateSpace: .global)
+                .onEnded { value in
+                    let swipe = value.translation.width
+                    let backish = value.startLocation.x < 44 && swipe > 60
+                    let downish = value.translation.height > 140 && abs(swipe) < 80
+                    if (backish || downish) && !isReaching { close() }
+                }
+        )
         .onChange(of: scenePhase) { _, phase in
             // Coming back from the background must never show a half-drawn card.
             if phase == .active { withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) { settle() } }
@@ -721,6 +746,10 @@ struct WisdomJarView: View {
             stage = .revealed
             Haptics.success()
             settle()
+            // A drawn card is the jar ritual, done — remember it for tomorrow's
+            // one-tap continue. (The background-reconcile path in settle() must
+            // not record: no genuine pick happened there.)
+            AppStore.shared.recordLastRitual(.jar)
         }
     }
 
@@ -736,12 +765,23 @@ struct WisdomJarView: View {
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundColor(.white)
                     .frame(width: 40, height: 40)
-                    .glassCircle()
+                    // Plain fill, not `.glassEffect(.interactive())`: the iOS 26
+                    // interactive glass has a real record of swallowing taps inside
+                    // full-screen covers, and this button is the ritual's only exit.
+                    .background(Circle().fill(Color.white.opacity(0.14)))
+                    .overlay(Circle().stroke(Color.white.opacity(0.22), lineWidth: 1))
             }
             .buttonStyle(SmoothPressStyle())
             .accessibilityLabel(isHi ? "विस्डम जार बंद करें" : "Close Wisdom Jar")
 
             Spacer()
+
+            // The header strip is itself a way out: a wide, forgiving target
+            // beside the 40pt chevron. Cheap insurance against a dead chevron.
+            Color.clear
+                .contentShape(Rectangle())
+                .onTapGesture { close() }
+                .accessibilityHidden(true)
 
             VStack(spacing: 3) {
                 Image("IconLotus")
@@ -1085,7 +1125,9 @@ struct WisdomJarView: View {
                                     .foregroundColor(.white)
                                     .frame(maxWidth: .infinity)
                                     .frame(height: 46)
-                                    .glassCapsule()
+                                    // Same de-glassing as the back chevron above: standard
+                                    // hit-testing over iOS 26 interactive glass.
+                                    .background(Capsule().fill(Color.white.opacity(0.14)))
                                     .overlay(Capsule().stroke(Color.white.opacity(0.2), lineWidth: 1))
                             }
                             .buttonStyle(SmoothPressStyle())
@@ -1100,7 +1142,9 @@ struct WisdomJarView: View {
                                 .foregroundColor(.white)
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 46)
-                                .glassCapsule()
+                                // Same de-glassing as the back chevron above: standard
+                                // hit-testing over iOS 26 interactive glass.
+                                .background(Capsule().fill(Color.white.opacity(0.14)))
                                 .overlay(Capsule().stroke(Color.white.opacity(0.2), lineWidth: 1))
                         }
                         .buttonStyle(SmoothPressStyle())

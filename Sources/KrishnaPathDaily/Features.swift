@@ -652,6 +652,7 @@ struct MeditationView: View {
         // `sessionTotal` is the session's own length in minutes, so the lifetime
         // total is measured rather than estimated.
         AppStore.shared.logMeditation(minutes: sessionTotal)
+        AppStore.shared.recordLastRitual(.breathe)
         // Contribute the completed sit to Apple Health as Mindful Minutes, so the
         // practice counts where the rest of the user's wellbeing lives.
         if sessionTotal > 0 {
@@ -1841,7 +1842,7 @@ struct MoreView: View {
         }
         .background(Color.adaptiveBackground.ignoresSafeArea())
         .navigationTitle(hi ? "और" : "More")
-        .fullScreenCover(isPresented: $showJar) { WisdomJarView { showJar = false } }
+        .fullScreenCover(isPresented: $showJar) { WisdomJarView(isPresented: $showJar) }
         // A full-screen cover, not a push: the picker + verse belong on 100% of
         // the screen (a pushed copy showed the tab bar and clipped the card).
         .fullScreenCover(isPresented: $showMoodCover) { MoodCoverView() }

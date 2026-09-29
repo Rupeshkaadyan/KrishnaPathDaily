@@ -43,6 +43,18 @@ final class NotificationCenterManager: ObservableObject {
 
     @Published var reentryEnabled = true
 
+    // MARK: The evening nudge — "today is still open"
+    //
+    // The re-entry messages wait for a real absence; this one works the other end
+    // of the habit: the day that is quietly slipping by with no practice in it
+    // yet. It fires in the evening while the day can still be saved, and is
+    // cancelled the moment anything is practised — so a user who showed up is
+    // never told they didn't. Honesty by construction, not by copywriting.
+    static let eveningNudgeKey = "kpd.eveningNudge"
+    static let eveningNudgeIdentifier = "kpd.eveningNudge"
+
+    @Published var eveningNudgeEnabled = true
+
     private init() {
         let d = UserDefaults.standard
         // Default: daily verse on, others on too (all can be toggled off)
@@ -50,12 +62,19 @@ final class NotificationCenterManager: ObservableObject {
             enabled[r.id] = d.object(forKey: "notif.\(r.id)") as? Bool ?? true
         }
         reentryEnabled = d.object(forKey: Self.reentryKey) as? Bool ?? true
+        eveningNudgeEnabled = d.object(forKey: Self.eveningNudgeKey) as? Bool ?? true
         Task { await refreshAuthorization() }
     }
 
     func setReentryEnabled(_ on: Bool) {
         reentryEnabled = on
         UserDefaults.standard.set(on, forKey: Self.reentryKey)
+        Task { await rescheduleAll() }
+    }
+
+    func setEveningNudgeEnabled(_ on: Bool) {
+        eveningNudgeEnabled = on
+        UserDefaults.standard.set(on, forKey: Self.eveningNudgeKey)
         Task { await rescheduleAll() }
     }
 
@@ -116,6 +135,7 @@ final class NotificationCenterManager: ObservableObject {
         // Deliberately last: the loop above clears every pending request, so the
         // re-entry schedule has to be laid down after it, not before.
         await scheduleReentry(from: Date())
+        await scheduleEveningNudge()
     }
 
     /// Reschedules the three return messages relative to `now`. Called after every
@@ -165,6 +185,42 @@ final class NotificationCenterManager: ObservableObject {
                                                         content: content,
                                                         trigger: trigger))
         }
+    }
+
+    /// Tonight's single nudge, if the day is still open. "Still open" is decided
+    /// by `continueSuggestion` — the same gate as Home's continue card, so the
+    /// notification can never promise something the app contradicts. Scheduled
+    /// afresh on every rescheduleAll (launch, permission grant, any toggle) and
+    /// removed by `cancelEveningNudge()` the moment practice happens.
+    func scheduleEveningNudge(now: Date = Date()) async {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: [Self.eveningNudgeIdentifier])
+        guard authorized, eveningNudgeEnabled,
+              AppStore.shared.continueSuggestion(now: now) != nil else { return }
+
+        let hi = LanguageManager.shared.current == .hindi
+        let calendar = Calendar.current
+        var fire = calendar.date(bySettingHour: 20, minute: 30, second: 0, of: now) ?? now
+        if fire < now { fire = calendar.date(byAdding: .day, value: 1, to: fire) ?? fire }
+
+        let content = UNMutableNotificationContent()
+        content.title = hi ? "आज का पल अभी बाक़ी है" : "Today's moment is still open"
+        content.body = hi ? "दो शांत मिनट — बस इतना। दिन यहीं बदल जाता है।"
+                          : "Two quiet minutes — that's all. It changes the day."
+        content.sound = .default
+
+        var comps = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
+        comps.second = 0
+        let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
+        try? await center.add(UNNotificationRequest(identifier: Self.eveningNudgeIdentifier,
+                                                    content: content,
+                                                    trigger: trigger))
+    }
+
+    /// Practice happened today — the nudge's premise is gone, so is the nudge.
+    func cancelEveningNudge() {
+        UNUserNotificationCenter.current()
+            .removePendingNotificationRequests(withIdentifiers: [Self.eveningNudgeIdentifier])
     }
 }
 
@@ -284,6 +340,42 @@ struct NotificationsView: View {
                             set: { on in
                                 Haptics.tap()
                                 manager.setReentryEnabled(on)
+                            }))
+                            .labelsHidden()
+                            .tint(Color.adaptiveGold)
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 13)
+                }
+                .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.adaptiveCard))
+                .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
+                .padding(.horizontal, 18)
+
+                // The evening nudge. Its own card like "Gently returning": it is
+                // cancelled the moment anything is practised, so it can never
+                // arrive on a day the user already showed up.
+                VStack(spacing: 0) {
+                    HStack(spacing: 14) {
+                        Image(systemName: "moon.stars.fill")
+                            .font(.system(size: 16, weight: .medium))
+                            .foregroundColor(.adaptiveGold)
+                            .frame(width: 34, height: 34)
+                            .background(Circle().fill(Color.adaptiveGold.opacity(0.13)))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(isHi ? "शाम का स्मरण" : "Evening reminder")
+                                .font(.system(size: 15, weight: .medium))
+                                .foregroundColor(.adaptiveText)
+                            Text(isHi ? "अभ्यास हो जाए तो अपने आप रद्द"
+                                      : "Cancels itself once you've practised")
+                                .font(.system(size: 12))
+                                .foregroundColor(.adaptiveSecondary)
+                        }
+                        Spacer()
+                        Toggle("", isOn: Binding(
+                            get: { manager.eveningNudgeEnabled },
+                            set: { on in
+                                Haptics.tap()
+                                manager.setEveningNudgeEnabled(on)
                             }))
                             .labelsHidden()
                             .tint(Color.adaptiveGold)

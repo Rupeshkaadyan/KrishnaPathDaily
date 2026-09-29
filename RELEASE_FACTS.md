@@ -89,6 +89,13 @@ Audited: 2026-09-19, against commit 762d6d0 + the Sound & Polish wave.
 - **Fixed**: `testTodayIsAlwaysLast` was date-dependent (passed only when run on Sep 20). CI caught the class; the suite now pins every date assertion.
 - Tests: 132 unit green; all three schemes build; archive contract: widget + en/hi strings (927 Devanagari) + 57 audio + kpd:// + watch, all asserted.
 
+## Daily-Return Wave (Sep 2026)
+- **Wisdom Jar back button, root-caused and hardened**: all five entry points already passed correct closures — the real exposure was the ritual's three iOS 26 `glassEffect(.interactive())` controls (chevron, Save, Share; a documented tap-swallowing hazard inside full-screen covers) and closure-based dismissal that can go stale when SwiftUI re-creates a cover's body. The ritual now dismisses through the presenter's own binding (`WisdomJarView(isPresented:)`, preferred over `onClose`), the three controls use plain translucent fills, and two fail-safe exits (edge-swipe back / swipe down, header-strip tap) mean the ritual can never dead-end again.
+- **Continue where you left off**: every genuine ritual completion (mood check-in, Jar card, diya lit, breathing sit, verse saved, mala round) is recorded on the profile; when the next day opens without practice, Home offers yesterday's ritual back with one tap. The card exists only before today's practice — the loop closes itself and never asks a practised user to practise.
+- **Evening reminder** (20:30): scheduled only when the day is still open — decided by the same gate as the continue card — and cancelled the moment anything is practised. Own toggle in Settings → Notifications. Copy never mentions the streak.
+- **New-day streak acknowledgment**: once per day (and again if the count grows the same day), Home shows a quiet "N-day streak" chip — the daily open itself is seen. Stays silent below 2 days; milestone celebrations unchanged.
+- Tests: 147 unit green (9 new: jar deep-link routing, continue-suggestion rules incl. unknown-kind decode, ack once-per-day-per-value, ack quiet below day 2). All three schemes build; archive contract re-asserted.
+
 ## Cleanup & Optimization Wave
 - **Removed**: Guided Meditations section (no natural human voice available; system TTS harmed the calm). Deep link, paywall reason, More-menu row all removed. Restore path documented when licensed VO budget exists.
 - **Removed dead assets**: 9 unused imagesets + 5 orphan audio files + 9 duplicate asset children (unassigned 2k wallpapers, extra logos/icons) - smaller bundle, zero behavior change (verified by grep before deletion).

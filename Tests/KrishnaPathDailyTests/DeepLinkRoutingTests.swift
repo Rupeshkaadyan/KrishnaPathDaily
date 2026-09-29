@@ -73,6 +73,27 @@ final class DeepLinkRoutingTests: XCTestCase {
     }
 
     @MainActor
+    func testJarDeepLinksParseToTheJarRoute() {
+        // Both hosts the app documents for the Wisdom Jar. Siri's "draw a card"
+        // intent and (later) any Jar widget land on the ritual through these.
+        for urlString in ["kpd://jar", "kpd://wisdom"] {
+            XCTAssertEqual(DeepLink.Route.parse(URL(string: urlString)!), .jar,
+                           "\(urlString) must open the Wisdom Jar ritual")
+        }
+    }
+
+    @MainActor
+    func testJarRouteIsConsumedByPendingRoute() {
+        let link = DeepLink.shared
+        link.open(URL(string: "kpd://jar")!)
+        XCTAssertEqual(link.pendingRoute, .jar)
+        link.pendingRoute = nil
+        link.open(URL(string: "kpd://wisdom")!)
+        XCTAssertEqual(link.pendingRoute, .jar)
+        link.pendingRoute = nil
+    }
+
+    @MainActor
     func testWidgetControlURLsMatchParseableRoutes() {
         // The three Control Center controls + live activity + practice widgets
         // emit these exact strings (Sources/Widget/*.swift).

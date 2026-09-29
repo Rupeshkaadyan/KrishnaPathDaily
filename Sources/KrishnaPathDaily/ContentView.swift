@@ -403,7 +403,7 @@ struct MainShellView: View {
                 #endif
             }
             .fullScreenCover(isPresented: $debugJarCover) {
-                WisdomJarView { debugJarCover = false }
+                WisdomJarView(isPresented: $debugJarCover)
             }
             .onChange(of: deepLink.pendingRoute) { _, route in
                 guard let route else { return }
@@ -548,7 +548,7 @@ struct MainShellView: View {
             detail
         }
         .fullScreenCover(isPresented: $sidebarJarCover) {
-            WisdomJarView { sidebarJarCover = false }
+            WisdomJarView(isPresented: $sidebarJarCover)
         }
     }
 
@@ -706,6 +706,13 @@ struct HomeView: View {
     @State private var breatheIn = false   // slow Ken Burns + glow rhythm
     /// Gentle return after 3+ days away — no guilt, no streak talk.
     @State private var welcomeBack = false
+    /// The daily-return loop: yesterday's ritual offered back with one tap, and
+    /// the new-day streak acknowledgment. Both decided by AppStore on appear, so
+    /// the rules ("only before today's practice", "once per day per value") live
+    /// in one tested place instead of in view state.
+    @State private var continueRitual: RitualKind?
+    @State private var streakAck: (days: Int, isNew: Bool)?
+    @State private var showDiya = false
     /// Weekly insight — "Krishna notices" — shown at most once a week.
     @State private var weeklyInsight: AppStore.WeeklyReport?
     /// Infinite ambient animations keep XCUITest from reaching quiescence,
@@ -732,6 +739,8 @@ struct HomeView: View {
                 .onAppear {
                     if !isUITesting && !UIAccessibility.isReduceMotionEnabled { breatheIn = true }
                     weeklyInsight = weeklyInsightIfDue()
+                    continueRitual = store.continueSuggestion()
+                    streakAck = store.acknowledgeNewDay()
                     // Load the mood glyphs during Home's idle moment so the picker's
                     // first frame is layout only — this is what "instant" costs.
                     // CoverArt adds the 941×1672 sunrise + logo bitmaps.
@@ -806,6 +815,70 @@ struct HomeView: View {
                             }
                             .buttonStyle(SmoothPressStyle())
                             .accessibilityLabel(isHi ? "संकेत: नीचे कोई भाव छुएँ" : "Tip: tap any feeling below")
+                            .transition(.opacity)
+                        }
+
+                        // Continue where you left off — the one-tap resume of
+                        // yesterday's ritual. Exists only before today's practice;
+                        // once the day has its practice, the loop is closed and
+                        // the card is gone (see continueSuggestion).
+                        if let ritual = continueRitual {
+                            Button {
+                                Haptics.tap()
+                                continueRitual = nil
+                                switch ritual {
+                                case .mood: PerfProbe.mark("mood.present"); showMood = true
+                                case .jar: showJar = true
+                                case .diya: showDiya = true
+                                case .breathe: withAnimation(.easeInOut(duration: 0.25)) { tab = 1 }
+                                case .verse: showVerse = true
+                                case .mala: showMala = true
+                                }
+                            } label: {
+                                HStack(spacing: 12) {
+                                    Image(systemName: continueSymbol(ritual))
+                                        .font(.system(size: 17, weight: .semibold))
+                                        .foregroundColor(.adaptiveGold)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(isHi ? "वहीं से जारी रखें" : "Continue where you left off")
+                                            .font(.custom("Georgia", size: 15).bold())
+                                            .foregroundColor(.white)
+                                        Text(continueSubtitle(ritual))
+                                            .font(.system(size: 12))
+                                            .foregroundColor(.white.opacity(0.75))
+                                    }
+                                    Spacer()
+                                    Image(systemName: "chevron.right")
+                                        .font(.system(size: 12, weight: .semibold))
+                                        .foregroundColor(.adaptiveGold)
+                                }
+                                .padding(.horizontal, 16)
+                                .padding(.vertical, 13)
+                                .background(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                    .fill(Color(red: 12/255, green: 20/255, blue: 34/255).opacity(0.55)))
+                                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                    .stroke(Color.adaptiveGold.opacity(0.4), lineWidth: 1))
+                            }
+                            .buttonStyle(SmoothPressStyle())
+                            .accessibilityElement(children: .combine)
+                            .accessibilityLabel(isHi ? "कल का अभ्यास जारी रखें" : "Continue yesterday's practice")
+                            .transition(.opacity)
+                        }
+
+                        // New-day acknowledgment: the streak, seen once a day.
+                        // Deliberately quiet — milestones get the celebration.
+                        if let ack = streakAck, store.profile.streakDays >= 2 {
+                            HStack(spacing: 5) {
+                                Text("🔥").font(.system(size: 12))
+                                Text(isHi ? "\(ack.days) दिन की बढ़त" : "\(ack.days)-day streak")
+                                    .font(.system(size: 13, weight: .semibold))
+                                    .foregroundColor(Color(red: 0.984, green: 0.902, blue: 0.741))
+                            }
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 7)
+                            .background(Capsule().fill(Color.white.opacity(0.10)))
+                            .overlay(Capsule().stroke(Color.white.opacity(0.16), lineWidth: 1))
+                            .accessibilityLabel(isHi ? "\(ack.days) दिन की लगातार साधना" : "\(ack.days) day streak")
                             .transition(.opacity)
                         }
 
@@ -970,7 +1043,10 @@ struct HomeView: View {
         }
         .fullScreenCover(isPresented: $showVerse) { DailyVerseCover() }
         .fullScreenCover(isPresented: $showSleep) { SleepRitualView() }
-        .fullScreenCover(isPresented: $showJar) { WisdomJarView { showJar = false } }
+        .fullScreenCover(isPresented: $showDiya) {
+            DiyaRitualView { withAnimation(.easeInOut(duration: 0.4)) { showDiya = false } }
+        }
+        .fullScreenCover(isPresented: $showJar) { WisdomJarView(isPresented: $showJar) }
         .onReceive(deepLink.$pendingHomeNav) { route in
             guard let route else { return }
             withAnimation(.easeInOut(duration: 0.25)) {
@@ -1105,6 +1181,29 @@ struct HomeView: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel(isHi ? "आज का कर्म: \(karma.hindi)" : "Today's Karma: \(karma.text)")
         .accessibilityHint(done ? "Already completed" : "Double-tap to mark as done")
+    }
+
+    private func continueSymbol(_ ritual: RitualKind) -> String {
+        switch ritual {
+        case .mood: return "heart.text.square.fill"
+        case .jar: return "archivebox.fill"
+        case .diya: return "flame.fill"
+        case .breathe: return "wind"
+        case .verse: return "book.fill"
+        case .mala: return "circle.grid.cross"
+        }
+    }
+
+    private func continueSubtitle(_ ritual: RitualKind) -> String {
+        let hi = lang.current == .hindi
+        switch ritual {
+        case .mood: return hi ? "आपका भाव चेक-इन यहीं है" : "Your mood check-in is waiting"
+        case .jar: return hi ? "विस्डम जार यहीं है" : "The Wisdom Jar is waiting"
+        case .diya: return hi ? "दीया यहीं है" : "The diya is waiting"
+        case .breathe: return hi ? "दो धीमी साँसें यहीं हैं" : "Two quiet breaths are waiting"
+        case .verse: return hi ? "आज का श्लोक यहीं है" : "Today's verse is waiting"
+        case .mala: return hi ? "जप माला यहीं है" : "The japa mala is waiting"
+        }
     }
 
     /// The Wisdom Jar door: gold-framed jar art + the invitation, built natively

@@ -3,6 +3,22 @@ import WidgetKit
 
 // MARK: - Profile (lightweight, offline, no accounts)
 // Tolerant decoding: missing or extra fields never wipe a user's data.
+/// The ritual surfaces a user can return to with one tap from Home. Raw
+/// strings in the profile (not this enum) so old/unknown values decode.
+enum RitualKind: String, CaseIterable {
+    case mood, jar, diya, breathe, verse, mala
+    var route: DeepLink.Route {
+        switch self {
+        case .mood: return .mood("")
+        case .jar: return .jar
+        case .diya: return .todayStep
+        case .breathe: return .meditate
+        case .verse: return .verse
+        case .mala: return .mala
+        }
+    }
+}
+
 struct UserProfile: Codable, Equatable {
     enum CodingKeys: String, CodingKey {
         case name, streakDays, reflections, meditations, onboarded, lastOpenDay
@@ -13,6 +29,8 @@ struct UserProfile: Codable, Equatable {
         case coachMoodTipSeen
         case diyaLitDay, diyaLitDaysTotal, diyaRitualDoneDay
         case practiceMinutesLifetime, practiceMinutesByDay, practiceDays
+        case lastRitualKind, lastRitualDay
+        case streakAckDay, streakAckCount
     }
 
     init(name: String = "Seeker", streakDays: Int = 0, reflections: Int = 0, meditations: Int = 0,
@@ -29,7 +47,9 @@ struct UserProfile: Codable, Equatable {
          coachMoodTipSeen: Bool = false,
          diyaLitDay: String = "", diyaLitDaysTotal: Int = 0, diyaRitualDoneDay: String = "",
          practiceMinutesLifetime: Int = 0, practiceMinutesByDay: [String: Int] = [:],
-         practiceDays: [String] = []) {
+         practiceDays: [String] = [],
+         lastRitualKind: String = "", lastRitualDay: String = "",
+         streakAckDay: String = "", streakAckCount: Int = 0) {
         self.name = name; self.streakDays = streakDays; self.reflections = reflections
         self.meditations = meditations; self.onboarded = onboarded; self.lastOpenDay = lastOpenDay
         self.freezesAvailable = freezesAvailable; self.lastFreezeGrantDay = lastFreezeGrantDay
@@ -55,6 +75,10 @@ struct UserProfile: Codable, Equatable {
         self.practiceMinutesLifetime = practiceMinutesLifetime
         self.practiceMinutesByDay = practiceMinutesByDay
         self.practiceDays = practiceDays
+        self.lastRitualKind = lastRitualKind
+        self.lastRitualDay = lastRitualDay
+        self.streakAckDay = streakAckDay
+        self.streakAckCount = streakAckCount
     }
 
     init(from decoder: Decoder) throws {
@@ -91,6 +115,10 @@ struct UserProfile: Codable, Equatable {
         practiceMinutesLifetime = try c.decodeIfPresent(Int.self, forKey: .practiceMinutesLifetime) ?? 0
         practiceMinutesByDay = try c.decodeIfPresent([String: Int].self, forKey: .practiceMinutesByDay) ?? [:]
         practiceDays = try c.decodeIfPresent([String].self, forKey: .practiceDays) ?? []
+        lastRitualKind = try c.decodeIfPresent(String.self, forKey: .lastRitualKind) ?? ""
+        lastRitualDay = try c.decodeIfPresent(String.self, forKey: .lastRitualDay) ?? ""
+        streakAckDay = try c.decodeIfPresent(String.self, forKey: .streakAckDay) ?? ""
+        streakAckCount = try c.decodeIfPresent(Int.self, forKey: .streakAckCount) ?? 0
     }
     var name: String
     var streakDays: Int = 0
@@ -130,6 +158,15 @@ struct UserProfile: Codable, Equatable {
     /// rather than a count so "was today counted?" is answerable, and so a practice
     /// calendar becomes possible later without another migration.
     var practiceDays: [String] = []
+    /// The last ritual surface the user actually did (see `RitualKind`) and the day
+    /// they did it — powers Home's "continue where you left off" card.
+    var lastRitualKind: String = ""
+    var lastRitualDay: String = ""
+    /// The last day the new-day streak acknowledgment fired, and the count shown
+    /// then — so the same day never repeats, and a changed count can show again.
+    var streakAckDay: String = ""
+    var streakAckCount: Int = 0
+
 
     /// Effective text scale. 0.0 = Auto: follow the user's system Dynamic Type
     /// (xLarge body ≈ 1.15, accessibility sizes go higher). Custom picks pass through.
@@ -384,9 +421,48 @@ final class AppStore: ObservableObject {
     func notePractice(now: Date = Date()) {
         markPractisedToday(now: now)
         writeSharedSnapshot(now: now)
+        // Today now has its own practice in it, so tonight's "you haven't
+        // practised yet" nudge would be a lie. Cancel it.
+        NotificationCenterManager.shared.cancelEveningNudge()
         // Push the "gently returning" messages further out. Practising today is
         // exactly what should silence them, so this runs on every completion.
         NotificationCenterManager.shared.reentryAfterPractice(now: now)
+    }
+
+    // MARK: Daily-return loop
+    //
+    // The streak answers "did I show up?" but never "where do I resume?". These
+    // two pieces close that gap: remember the ritual the user last actually did,
+    // and let Home offer it back with one tap the next day.
+
+    /// Records the ritual surface the user just genuinely did. Called only on
+    /// completion moments — opening a screen is browsing, finishing one is practice.
+    func recordLastRitual(_ kind: RitualKind, now: Date = Date()) {
+        profile.lastRitualKind = kind.rawValue
+        profile.lastRitualDay = PracticeDay.key(now)
+    }
+
+    /// Today's one-tap resume, or nil when there is nothing honest to offer:
+    /// never on a practiced day (the loop already closed), never for a ritual
+    /// recorded today (they are already there), never before a first ritual.
+    func continueSuggestion(now: Date = Date()) -> RitualKind? {
+        guard let kind = RitualKind(rawValue: profile.lastRitualKind) else { return nil }
+        guard profile.lastRitualDay != PracticeDay.key(now) else { return nil }
+        guard !profile.practiceDays.contains(PracticeDay.key(now)) else { return nil }
+        return kind
+    }
+
+    /// The new-day acknowledgment for Home: the streak count itself, once per day
+    /// per value. Milestones get the full-screen celebration; this is the quiet
+    /// daily moment — showing up is seen, without a jackpot every morning.
+    func acknowledgeNewDay(now: Date = Date()) -> (days: Int, isNew: Bool)? {
+        let today = PracticeDay.key(now)
+        guard profile.streakDays >= 2 else { return nil }
+        if profile.streakAckDay == today, profile.streakAckCount == profile.streakDays { return nil }
+        let isNew = profile.streakAckDay != today
+        profile.streakAckDay = today
+        profile.streakAckCount = profile.streakDays
+        return (profile.streakDays, isNew)
     }
 
     /// Records today as a practised day, at most once. Every practice route funnels
@@ -477,6 +553,9 @@ final class AppStore: ObservableObject {
             savedVerses.remove(at: idx)
         } else {
             savedVerses.insert(SavedVerse(id: ref, date: Date(), text: text), at: 0)
+            // Keeping a verse is a deliberate act of practice — remember it for
+            // tomorrow's continue card. (Removing one records nothing.)
+            recordLastRitual(.verse)
         }
     }
 
@@ -553,6 +632,7 @@ final class AppStore: ObservableObject {
             profile.malaRoundsLifetime += 1
             profile.malaRoundsByDay[today, default: 0] += 1
             notePractice()
+            recordLastRitual(.mala)
             return true
         }
         return false
@@ -740,6 +820,7 @@ extension AppStore {
             // The ritual counts as practice only when it was actually performed;
             // skipping it is a valid choice, not a day of practice.
             notePractice()
+            recordLastRitual(.diya, now: now)
         }
         persist()
     }

@@ -192,6 +192,74 @@ final class JournalStorageTests: XCTestCase {
     }
 }
 
+// MARK: - Daily-return loop (continue card + evening nudge gate + ack)
+
+@MainActor
+final class DailyReturnLoopTests: XCTestCase {
+
+    private func freshStore() -> AppStore {
+        UserDefaults.standard.removeObject(forKey: "kpd.profile")
+        return AppStore()
+    }
+
+    func testNoSuggestionBeforeTheFirstRitual() {
+        let store = freshStore()
+        XCTAssertNil(store.continueSuggestion(), "nothing recorded yet — nothing to continue")
+    }
+
+    func testYesterdayRitualIsOfferedUntilTodayIsPractised() {
+        let store = freshStore()
+        let yesterday = PracticeDay.key(Calendar.current.date(byAdding: .day, value: -1, to: Date())!)
+        store.profile.lastRitualKind = RitualKind.jar.rawValue
+        store.profile.lastRitualDay = yesterday
+        XCTAssertEqual(store.continueSuggestion(), .jar, "yesterday's jar should be offered today")
+        // The moment today has practice, the loop is closed and the card is gone.
+        store.notePractice()
+        XCTAssertNil(store.continueSuggestion(),
+                     "a practised day must not also ask the user to continue")
+    }
+
+    func testTodayRitualIsNeverOfferedBackToday() {
+        let store = freshStore()
+        store.recordLastRitual(.mala)
+        XCTAssertNil(store.continueSuggestion(),
+                     "the user is already in the ritual; resuming it today is noise")
+    }
+
+    func testUnknownRitualKindDecodesToNothing() {
+        let store = freshStore()
+        store.profile.lastRitualKind = "meditation-cave" // a kind removed in a future version
+        XCTAssertNil(store.continueSuggestion(), "unknown kinds must degrade to no card")
+    }
+
+    func testEveryRitualKindMapsToARoute() {
+        for kind in RitualKind.allCases {
+            _ = kind.route // exhaustive: adding a case must update routing too
+        }
+        XCTAssertEqual(RitualKind.allCases.count, 6)
+    }
+
+    func testStreakAcknowledgmentFiresOncePerDayPerValue() {
+        let store = freshStore()
+        store.profile.streakDays = 5
+        let first = store.acknowledgeNewDay()
+        XCTAssertEqual(first?.days, 5)
+        XCTAssertEqual(first?.isNew, true)
+        XCTAssertNil(store.acknowledgeNewDay(), "same day + same count must not repeat")
+        // A changed count (practice completed today) may show again.
+        store.profile.streakDays = 6
+        let again = store.acknowledgeNewDay()
+        XCTAssertEqual(again?.days, 6)
+        XCTAssertEqual(again?.isNew, false, "same-day growth is an update, not a new day")
+    }
+
+    func testStreakAcknowledgmentStaysQuietBelowTwoDays() {
+        let store = freshStore()
+        store.profile.streakDays = 1
+        XCTAssertNil(store.acknowledgeNewDay(), "day 1 is the milestone system's territory")
+    }
+}
+
 // MARK: - Journal lock preference (v3.0: opt-in Face ID lock)
 
 @MainActor
