@@ -1,0 +1,42 @@
+# Regression for the reported Wisdom Jar bug: the back chevron on the jar cover
+# stopped closing the jar (iOS 26 interactive-glass taps swallowed inside the
+# full-screen cover, closure-based dismissal going stale). Dismissal now rides
+# the presenter's own binding — and this flow proves the exact reported gesture
+# with a real tap: open the jar, tap the chevron, the jar really closes.
+#
+# Run on a wiped container (xcrun simctl uninstall <sim-udid> <bundle-id> first):
+# the on-device `fresh` reinstalls the binary but keeps UserDefaults, so a warm
+# container can surface Home in Hindi and the English labels below won't match.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Fresh install: reach Get Started in one deterministic tap. (Skip jumps past
+# the three-page tour — the arrow taps race the page springs under automation.)
+assert_exists ~"Skip" timeout:25000
+tap ~"Skip"
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"A quiet moment" {
+  tap ~"Not now"
+}
+
+# Home, via the mood door (substring of its current label)
+assert_exists ~"What weighs on your heart" timeout:15000
+
+# Reach the jar through its own door on Home
+tap ~"Wisdom Jar. Close your eyes. Pick one or two cards."
+assert_exists ~"Sometimes the right message finds you" timeout:8000
+screenshot
+
+# THE BUG: the back chevron must close the jar. This is a real XCUITest tap on
+# the chevron's accessibility label — the exact gesture from the bug report.
+assert_exists ~"Close Wisdom Jar" timeout:5000
+tap ~"Close Wisdom Jar"
+
+# The jar is gone, not merely scrolled: cover and chevron both absent, Home back
+assert_not_exists ~"Sometimes the right message finds you" timeout:8000
+assert_not_exists ~"Close Wisdom Jar" timeout:5000
+assert_exists ~"What weighs on your heart" timeout:8000
+screenshot
