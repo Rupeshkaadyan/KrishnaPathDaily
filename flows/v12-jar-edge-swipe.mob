@@ -1,0 +1,66 @@
+# The Wisdom Jar's second exit: the edge-swipe fail-safe. The jar is a
+# full-screen cover whose only labelled control is the back chevron, so the jar
+# also installs a root DragGesture — start inside the left 44pt of the screen,
+# travel more than 60pt right, and the ritual closes. It exists so that a
+# swallowed tap can never trap someone in the jar.
+#
+# v11 proves the chevron. This proves the gesture beside it, with a real
+# XCUITest drag, and pins the *edge* rule: a rightward drag of the same kind
+# that starts mid-screen must leave the jar open, so the close below can only
+# be the edge-swipe doing its job.
+#
+# Frames are from the jar cover's accessibility tree on a 402x874pt iPhone 17
+# Pro: the chevron sits at (15,145 41x41) — its centre x=35 is inside the 44pt
+# edge band — and the "Wisdom Jar" title at (241,170 96x20) is 253pt to its
+# right. A drag that starts on a Button is not a tap on it: the finger lands
+# more than 200pt away, so the chevron's own action cannot fire here.
+#
+# NOTE ON SYNTAX: in this runner version a drag between bare coordinates
+# (`drag 8,430 to 320,430`) is delivered as a scroll, which a non-scrollable
+# cover ignores — it scrolls the Profile screen but never reaches a SwiftUI
+# DragGesture. Element-anchored drags are real touch drags, so both drags below
+# name their end points. Coordinate *taps* (v13) do work.
+#
+# Run on a wiped container (xcrun simctl uninstall <sim-udid> <bundle-id> first):
+# the on-device `fresh` reinstalls the binary but keeps UserDefaults, so a warm
+# container can surface Home in Hindi and the English labels below won't match.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Fresh install: reach Get Started in one deterministic tap. (Skip jumps past
+# the three-page tour — the arrow taps race the page springs under automation.)
+assert_exists ~"Skip" timeout:25000
+tap ~"Skip"
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"A quiet moment" {
+  tap ~"Not now"
+}
+
+# Home, via the mood door (substring of its current label)
+assert_exists ~"What weighs on your heart" timeout:15000
+
+# Reach the jar through its own door on Home
+tap ~"Wisdom Jar. Close your eyes. Pick one or two cards."
+assert_exists ~"Sometimes the right message finds you" timeout:8000
+screenshot
+
+# CONTROL: +116pt to the right, but starting at x=200 — mid-screen, far outside
+# the edge band. The jar must still be open after this one.
+drag "Sometimes the right message finds you." to "WisdomJarWarm"
+assert_exists ~"Sometimes the right message finds you" timeout:6000
+assert_exists ~"Close Wisdom Jar" timeout:4000
+
+# THE FAIL-SAFE: +253pt to the right from x=35, inside the left 44pt. Real drag,
+# real thresholds (35 < 44 and 253 > 60) — the jar must close.
+drag "Close Wisdom Jar" to "Wisdom Jar"
+screenshot
+
+# The jar is gone, not merely leaned on: cover copy and chevron both absent,
+# Home back where the gesture started from.
+assert_not_exists ~"Sometimes the right message finds you" timeout:8000
+assert_not_exists ~"Close Wisdom Jar" timeout:5000
+assert_exists ~"What weighs on your heart" timeout:8000
+screenshot

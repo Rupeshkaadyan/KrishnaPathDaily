@@ -1,0 +1,57 @@
+# The Wisdom Jar's third exit: the header-strip tap. The chevron is the only
+# labelled control on the cover, but the header also carries a wide, forgiving
+# invisible tap target beside it — cheap insurance against a dead chevron, and
+# the reason a jar that will not close with a tap still closes with a thumb.
+#
+# v11 proves the chevron and v12 the edge-swipe. This proves the strip, with a
+# real XCUITest coordinate tap, and pins that it is the *strip* and not "any
+# tap in the header": a tap on the title beside it must leave the jar open.
+#
+# Frames are from the jar cover's accessibility tree on a 402x874pt iPhone 17
+# Pro. The chevron occupies x 15...56, the "Wisdom Jar" title starts at x=241,
+# and the three flexible header children share the space between them equally —
+# so the strip's tappable band is x≈118...179, y≈141...190. 148,165 is its
+# centre: 27pt clear of the chevron, 31pt clear of the title.
+#
+# Run on a wiped container (xcrun simctl uninstall <sim-udid> <bundle-id> first):
+# the on-device `fresh` reinstalls the binary but keeps UserDefaults, so a warm
+# container can surface Home in Hindi and the English labels below won't match.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Fresh install: reach Get Started in one deterministic tap. (Skip jumps past
+# the three-page tour — the arrow taps race the page springs under automation.)
+assert_exists ~"Skip" timeout:25000
+tap ~"Skip"
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"A quiet moment" {
+  tap ~"Not now"
+}
+
+# Home, via the mood door (substring of its current label)
+assert_exists ~"What weighs on your heart" timeout:15000
+
+# Reach the jar through its own door on Home
+tap ~"Wisdom Jar. Close your eyes. Pick one or two cards."
+assert_exists ~"Sometimes the right message finds you" timeout:8000
+screenshot
+
+# CONTROL: tap the header title itself (289,180 — the centre of the "Wisdom Jar"
+# text). Nothing is bound there, so the jar must still be open.
+tap 289,180
+assert_exists ~"Sometimes the right message finds you" timeout:6000
+assert_exists ~"Close Wisdom Jar" timeout:4000
+
+# THE FAIL-SAFE: tap the strip beside the chevron (148,165).
+tap 148,165
+screenshot
+
+# The jar is gone, not merely tapped: cover copy and chevron both absent,
+# Home back where the tap started from.
+assert_not_exists ~"Sometimes the right message finds you" timeout:8000
+assert_not_exists ~"Close Wisdom Jar" timeout:5000
+assert_exists ~"What weighs on your heart" timeout:8000
+screenshot
