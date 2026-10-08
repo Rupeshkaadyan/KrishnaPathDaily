@@ -28,6 +28,9 @@ targets:
       # The String Catalog compiles into en.lproj/hi.lproj inside the bundle;
       # without this entry it is inert (listed resources are explicit here).
       - path: Resources/Localizable.xcstrings
+      # Apple privacy manifest. Every bundle that reads UserDefaults must carry
+      # its own copy, so the app, the widget and the watch each list it.
+      - path: Support/PrivacyInfo.xcprivacy
       - path: Resources/Audio
         type: folder
     dependencies:
@@ -46,6 +49,10 @@ targets:
       properties:
         CFBundleDisplayName: Krishna Path Daily
         LSApplicationCategoryType: public.app-category.health-fitness
+        # Export compliance: the app makes no network calls at all, so it uses
+        # no non-exempt encryption. App Store Connect's encryption question is
+        # answered by this key instead of being re-asked on every upload.
+        ITSAppUsesNonExemptEncryption: false
         CFBundleURLTypes:
           - CFBundleURLName: com.krishnapathensemble.krishnapathendaily
             CFBundleURLSchemes: [kpd]
@@ -128,6 +135,7 @@ targets:
     sources:
       - path: Sources/Watch
       - path: Sources/Shared
+      - path: Support/PrivacyInfo.xcprivacy
     info:
       path: Support/Watch-Info.plist
       properties:
@@ -164,6 +172,7 @@ targets:
     sources:
       - path: Sources/Widget
       - path: Sources/Shared
+      - path: Support/PrivacyInfo.xcprivacy
     info:
       path: Support/Widget-Info.plist
       properties:
