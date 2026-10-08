@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 #
-# Run everything CI runs, locally, in the same order, calling the same scripts.
+# Run CI's gates, builds and tests locally, in the same order, calling the same
+# scripts. The `flows` job is deliberately NOT mirrored here: it needs mobai-ci
+# plus a booted simulator, so run it with the loop from .github/workflows/ci.yml.
 #
 # Why: CI went red on its first run while this machine built cleanly. The cause
 # was a toolchain gap (CI pinned to Xcode 26.6, local Xcode 27.0) and it was
@@ -74,6 +76,7 @@ fi
 # --- content gates ----------------------------------------------------------
 run "Hindi coverage gate" Tools/check_strings.sh
 run "entitlement guard" Tools/check_entitlements.sh
+run "privacy manifest gate" Tools/check_privacy.sh
 run "audio gate" Tools/check_audio.sh
 
 if [ "$quick" = 1 ]; then

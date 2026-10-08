@@ -6,12 +6,19 @@ name: CI
 #                    generator version, or a file that never gets added to
 #                    project.yml fails here instead of shipping inert.
 #   build-and-test   all three schemes build and the whole test suite runs.
-#   content-gates    Hindi coverage, audio mastering, and the entitlement guard
-#                    that keeps the HealthKit signing wall from coming back.
+#   content-gates    Hindi coverage, audio mastering, the entitlement guard
+#                    that keeps the HealthKit signing wall from coming back, and
+#                    the privacy gate (manifest + export compliance) that keeps
+#                    App Store Connect's declarative rejections out of upload day.
 #   nightly-archive  archives unsigned and asserts what the bundle actually
 #                    contains — widget, Hindi strings, audio, the kpd:// scheme.
 #                    Runs nightly and on demand; not on every push because an
 #                    archive costs minutes and cannot break between commits.
+#   flows            runs every .mob UI flow against a real simulator via
+#                    mobai-ci. One invocation PER FLOW with a container wipe
+#                    between them — mobai-ci shares UserDefaults across tests
+#                    inside one run, and every fresh-onboarding flow would die
+#                    on the first flow's leftovers. A failing flow fails this job.
 #
 # The toolchain is PINNED (see env below and Tools/ci/select_xcode.sh). The first
 # CI run failed on a line that compiled cleanly on the developer's machine: CI
@@ -19,7 +26,10 @@ name: CI
 # a Void context. "Newest available" also changes under you whenever GitHub
 # refreshes an image, so a build could go red with no commit behind it.
 #
-# Run everything below locally with: Tools/ci_preflight.sh --archive
+# Run the deterministic half locally with: Tools/ci_preflight.sh --archive.
+# The flows job is the one CI-only step — it needs mobai-ci plus a booted
+# simulator; to run it by hand, copy the loop from that step below (one
+# invocation per flow, wipe in between) rather than batching.
 
 on:
   push:
@@ -127,7 +137,7 @@ jobs:
           if-no-files-found: ignore
 
   content-gates:
-    name: Hindi coverage, entitlements, audio
+    name: Hindi coverage, entitlements, privacy, audio
     runs-on: macos-26
     timeout-minutes: 30
     steps:
@@ -143,11 +153,99 @@ jobs:
       - name: Entitlement guard
         run: Tools/check_entitlements.sh
 
+      # Catches the declarative App Store surface: missing privacy manifest,
+      # unanswered encryption question, or a manifest never wired into a bundle.
+      # None of these fail a build, so they fail here instead.
+      - name: Privacy manifest gate
+        run: Tools/check_privacy.sh
+
       - name: Install ffmpeg
         run: brew install ffmpeg
 
       - name: Assert the mastering standard and that every referenced asset exists
         run: Tools/check_audio.sh
+
+  flows:
+    name: UI flow suite (mobai-ci, wiped container per flow)
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # Select the pinned Xcode BEFORE any simulator exists: the MobAI action
+      # boots the sim next, and a sim booted under a different Xcode than the
+      # one that builds the app is how a flow run quietly tests another stack.
+      - name: Select Xcode ${{ env.XCODE_VERSION }}
+        run: |
+          DEV=$(Tools/ci/select_xcode.sh --print)
+          echo "DEVELOPER_DIR=$DEV" >> "$GITHUB_ENV"
+          "$DEV/usr/bin/xcodebuild" -version
+
+      # Boots one iPhone simulator and exports MOBAI_SIM_UDID for the steps below.
+      - uses: MobAI-App/mobai-ci@v1
+        with:
+          boot-sim: true
+          sim-slim-only: widgets
+
+      - name: Install the pinned xcodegen
+        run: Tools/ci/install_xcodegen.sh
+
+      - name: Regenerate the project from project.yml
+        run: xcodegen generate
+
+      - name: Build the app for the simulator
+        run: |
+          xcodebuild -project "$PROJECT" -scheme "$SCHEME" \
+            -destination "platform=iOS Simulator,id=$MOBAI_SIM_UDID" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO -quiet build
+          echo "APP_PATH=$PWD/build/Build/Products/Debug-iphonesimulator/KrishnaPathDaily.app" >> "$GITHUB_ENV"
+
+      - name: Validate every flow against the DSL
+        run: mobai-ci validate flows/
+
+      # One invocation PER FLOW, wiping the container before each — deliberately
+      # NOT `mobai-ci test ./flows` in one batch. Inside a single invocation
+      # mobai-ci shares container state across tests, and the on-device `fresh`
+      # reinstalls the binary WITHOUT clearing UserDefaults: after the first
+      # flow completes onboarding, every later `assert ~"Skip"` dies on the
+      # first flow's leftovers (verified locally: v12 → v14 failed exactly
+      # there). The ~1s wipe per flow buys complete isolation instead.
+      - name: Run every flow
+        run: |
+          # Photos (add-only) is granted PER FLOW, right after the app is
+          # installed: an uninstall removes the app's TCC entries, so a single
+          # pre-loop grant does not survive the wipe — fix-wallpaper-save then
+          # raises a Photos alert, and an unanswered alert covers every later
+          # flow (locally that killed four flows in one pass; the same ordering
+          # bug lived here). The notifications service is NOT settable via
+          # simctl (Operation not permitted); v5 answers that alert in-flow
+          # with an exact selector instead.
+          status=0
+          for f in flows/*.mob; do
+            name=$(basename "$f" .mob)
+            echo "::group::${name}"
+            xcrun simctl uninstall "$MOBAI_SIM_UDID" com.krishnapathensemble.krishnapathendaily || true
+            xcrun simctl install "$MOBAI_SIM_UDID" "$APP_PATH"
+            xcrun simctl privacy "$MOBAI_SIM_UDID" grant photos com.krishnapathensemble.krishnapathendaily || true
+            if mobai-ci test "$f" --app "$APP_PATH" --device "$MOBAI_SIM_UDID" \
+                 --wait-device 4m --startup-timeout 10m --output mobai-ci-out; then
+              echo "PASS ${name}"
+            else
+              echo "FAIL ${name}"
+              status=1
+            fi
+            echo "::endgroup::"
+          done
+          exit $status
+
+      - name: Upload flow artifacts (uitrees + screenshots)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobai-ci-out
+          path: mobai-ci-out
+          if-no-files-found: ignore
 
   nightly-archive:
     name: Nightly unsigned archive
