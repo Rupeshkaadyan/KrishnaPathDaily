@@ -7,7 +7,7 @@ tap ~"Next page"
 tap ~"Next page"
 tap ~"Begin with Krishna"
 tap ~"Not now"
-assert_exists ~"Today's Guidance" timeout:8000
+assert_exists ~"What weighs on your heart" timeout:8000
 
 # Home shows the daily quote card (deterministic verse of the day)
 assert_exists ~"Bhagavad Gita" timeout:5000
@@ -27,6 +27,6 @@ assert_exists ~"Language" timeout:3000
 # Return Home via the Home tab
 tap ~"Home"
 
-assert_exists ~"Today's Guidance" timeout:5000
+assert_exists ~"What weighs on your heart" timeout:5000
 
 screenshot

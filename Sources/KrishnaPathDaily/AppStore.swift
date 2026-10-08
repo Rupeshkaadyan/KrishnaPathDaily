@@ -465,6 +465,44 @@ final class AppStore: ObservableObject {
         return (profile.streakDays, isNew)
     }
 
+    #if DEBUG
+    /// Dev only: pretend a calendar day has passed, so the daily-return loop
+    /// (Home's "continue yesterday's practice") can be exercised without
+    /// waiting for midnight. Shifts every yyyy-MM-dd day-key in the profile —
+    /// scalar day fields, dictionary keys, and the practice-day list — back by
+    /// exactly one day. Values that aren't day-keys (empty or otherwise
+    /// unparseable) are left untouched. `profile`'s didSet persists for us.
+    func debugShiftDay(now: Date = Date()) {
+        let calendar = Calendar.current
+        let fmt = DateFormatter()
+        fmt.locale = Locale(identifier: "en_US_POSIX")
+        fmt.calendar = Calendar(identifier: .gregorian)
+        fmt.dateFormat = "yyyy-MM-dd"
+        func backOne(_ key: String) -> String {
+            guard let day = fmt.date(from: key),
+                  let prev = calendar.date(byAdding: .day, value: -1, to: day) else { return key }
+            return fmt.string(from: prev)
+        }
+        profile.lastOpenDay = backOne(profile.lastOpenDay)
+        profile.lastFreezeGrantDay = backOne(profile.lastFreezeGrantDay)
+        profile.lastKarmaDoneDay = backOne(profile.lastKarmaDoneDay)
+        profile.malaLastCountDay = backOne(profile.malaLastCountDay)
+        profile.diyaLitDay = backOne(profile.diyaLitDay)
+        profile.diyaRitualDoneDay = backOne(profile.diyaRitualDoneDay)
+        profile.lastRitualDay = backOne(profile.lastRitualDay)
+        profile.streakAckDay = backOne(profile.streakAckDay)
+        profile.moodLogByDay = Dictionary(uniqueKeysWithValues:
+            profile.moodLogByDay.map { (backOne($0.key), $0.value) })
+        profile.meditationsByDay = Dictionary(uniqueKeysWithValues:
+            profile.meditationsByDay.map { (backOne($0.key), $0.value) })
+        profile.malaRoundsByDay = Dictionary(uniqueKeysWithValues:
+            profile.malaRoundsByDay.map { (backOne($0.key), $0.value) })
+        profile.practiceMinutesByDay = Dictionary(uniqueKeysWithValues:
+            profile.practiceMinutesByDay.map { (backOne($0.key), $0.value) })
+        profile.practiceDays = profile.practiceDays.map(backOne).sorted()
+    }
+    #endif
+
     /// Records today as a practised day, at most once. Every practice route funnels
     /// through here, so the tally counts distinct days rather than sessions — which
     /// is the honest denominator for "on how many days have I actually turned up?".

@@ -1,6 +1,8 @@
 # The diya ritual no longer interrupts launch. A first-time user must land on the
 # app itself, not a ceremony — the ritual now lives at More → Light Your Diya.
-# Under UI automation the ritual completes instantly (by design), so this flow
+# Under automation the ritual runs at its real pace: bell + breath play on
+# their own, then it WAITS for one deliberate tap at the diya (the XCTest
+# fast-path keys off XCTestCase, which the mobai runner is not). This flow
 # proves the deliberate path AND the handoff back to the directory.
 app "com.krishnapathensemble.krishnapathendaily" fresh
 
@@ -26,6 +28,12 @@ tap ~"More menu"
 assert_exists ~"Light Your Diya" timeout:8000
 tap ~"Light Your Diya"
 
-# It runs its own course and hands back to the menu — never trapping the user
-assert_exists ~"Mood Check" timeout:10000
+# Bell + breath run on their own (~8s), then the ritual waits at the diya —
+# one deliberate tap lights it; it never traps the user, but it also does not
+# light itself.
+assert_exists ~"Light the diya" timeout:45000
+tap ~"Light the diya"
+
+# light -> blessing (+2.2s) -> hands back to the menu (+2.4s)
+assert_exists ~"Mood Check" timeout:30000
 screenshot

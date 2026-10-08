@@ -215,7 +215,12 @@ struct DiyaRitualView: View {
         switch phase {
         case .bell: withAnimation(.easeInOut(duration: 0.6)) { phase = .breath }
         case .breath: withAnimation(.easeInOut(duration: 0.6)) { phase = .diya }
-        case .diya: break // advanced by lighting the diya (or the skip button)
+        // Only lightDiya() schedules an advance from .diya (and only after lit
+        // is true), so this is the hand-off to the blessing. It used to be a
+        // no-op "break": the blessing phase and its auto-dismiss were
+        // unreachable, and anyone who lit the diya sat on the lit screen until
+        // they tapped Not now. The flow suite found this (diya-lighting).
+        case .diya: withAnimation(.easeInOut(duration: 0.6)) { phase = .blessing }
         case .blessing: onFinish()
         }
     }

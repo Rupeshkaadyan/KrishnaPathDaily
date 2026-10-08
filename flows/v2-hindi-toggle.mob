@@ -7,13 +7,19 @@ assert_exists ~"Not Alone" timeout:8000
 tap ~"Next page"
 tap ~"Begin with Krishna"
 tap ~"Not now"
-assert_exists ~"Today's Guidance" timeout:10000
+assert_exists ~"What weighs on your heart" timeout:10000
 
 tap ~"Profile"
 swipe up
 assert_exists ~"Language" timeout:6000
 assert_exists ~"हिन्दी" timeout:4000
 tap ~"हिन्दी"
+# The segmented tap can be swallowed if the swipe-up scroll is still
+# settling (observed flake). If the row still reads English, tap again —
+# tapping the selected language again is a no-op, so this is always safe.
+if_exists ~"Language" {
+  tap ~"हिन्दी"
+}
 screenshot
 assert_exists ~"भाषा" timeout:8000
 assert_exists ~"सेटिंग्स" timeout:5000
@@ -21,5 +27,9 @@ screenshot
 
 tap ~"Home"
 assert_exists ~"होम" timeout:6000
-assert_exists ~"आज का मार्गदर्शन" timeout:6000
+# Home CONTENT (not just chrome) must be Hindi. The mood door is the landmark:
+# it is the same door the English flows pin ("What weighs on your heart") and it
+# never sits below the fold — unlike "Today's Guidance", which evening layouts
+# (night card, coach tip) push off-screen.
+assert_exists ~"मूड पिकर खोलें" timeout:6000
 screenshot

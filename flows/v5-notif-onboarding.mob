@@ -1,19 +1,31 @@
 # Notification onboarding: the ask sheet routes through "Allow Reminders"
 # (permission pre-granted via simctl privacy so no system dialog blocks the run)
 app "com.krishnapathensemble.krishnapathendaily" fresh
-assert_exists ~"More Peace" timeout:30000
-tap ~"Next page"
-assert_exists ~"Guidance" timeout:8000
-tap ~"Next page"
-assert_exists ~"Not Alone" timeout:8000
-tap ~"Next page"
+# Fresh install: reach Get Started in one deterministic tap. (Skip jumps past
+# the three-page tour — the arrow taps race the page springs under automation,
+# badly enough on a cold simulator that the tap can be lost entirely.)
+assert_exists ~"Skip" timeout:25000
+tap ~"Skip"
 assert_exists ~"Begin with Krishna" timeout:8000
 tap ~"Begin with Krishna"
+# Cold-simulator race: the tap can land while the page is still settling and
+# silently no-op (observed on a freshly erased device — the Get Started page
+# was still up 9s later). If the button is still there, it never fired.
+if_exists ~"Begin with Krishna" {
+  tap ~"Begin with Krishna"
+}
 
 # The gentle ask must appear — custom in-app sheet, then the grant
-assert_exists ~"gentle reminder" timeout:8000
+assert_exists ~"gentle reminder" timeout:15000
 tap ~"Allow Reminders"
-assert_exists ~"Today's Guidance" timeout:10000
+# When iOS's own authorization state is still undecided, the system alert lands
+# on top of the sheet (every fresh CI runner shows it; a locally granted sim
+# never does). Answer it when present. The exact selector (no ~) matters:
+# ~"Allow" is substring-based and "Don't Allow" contains it too.
+if_exists ~"Would Like to Send You Notifications" {
+  tap "Allow"
+}
+assert_exists ~"What weighs on your heart" timeout:10000
 
 # Reminder engine reachable from Home → More → Notifications (no scroll needed)
 tap ~"More menu"

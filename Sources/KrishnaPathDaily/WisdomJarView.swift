@@ -610,8 +610,16 @@ struct WisdomJarView: View {
                 }
         )
         .onChange(of: scenePhase) { _, phase in
-            // Coming back from the background must never show a half-drawn card.
-            if phase == .active { withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) { settle() } }
+            // Coming back from the background must never show a half-drawn card:
+            // reconcile HERE (real backgrounding only), not inside settle() —
+            // settle() also runs at the end of every pick, where converting
+            // .revealing -> .result would end a two-card hand after card one.
+            if phase == .active {
+                withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) {
+                    session.reconcileAfterBackground()
+                    settle()
+                }
+            }
         }
         .sheet(item: $shareCard) { card in
             shareSheet(for: card)
@@ -705,7 +713,11 @@ struct WisdomJarView: View {
             switch session.phase {
             case .entry: entry
             case .picking, .revealing: picking
-            case .result: result
+            // Fill the space under the header: the result is the only branch tall
+            // enough to matter, and a non-filling ScrollView here starts below the
+            // screen's midpoint, where automated scroll gestures (screen centre)
+            // cannot reach it.
+            case .result: result.frame(maxHeight: .infinity, alignment: .top)
             }
         }
     }
@@ -747,8 +759,8 @@ struct WisdomJarView: View {
             Haptics.success()
             settle()
             // A drawn card is the jar ritual, done — remember it for tomorrow's
-            // one-tap continue. (The background-reconcile path in settle() must
-            // not record: no genuine pick happened there.)
+            // one-tap continue. (The background-reconcile path via the scenePhase
+            // handler must not record: no genuine pick happened there.)
             AppStore.shared.recordLastRitual(.jar)
         }
     }
@@ -778,7 +790,13 @@ struct WisdomJarView: View {
 
             // The header strip is itself a way out: a wide, forgiving target
             // beside the 40pt chevron. Cheap insurance against a dead chevron.
+            // Height MUST be fixed: an unframed Color is greedily flexible in
+            // both axes, so inside the header HStack it stretched to absorb all
+            // leftover space (hundreds of points), pushing the message screen's
+            // ScrollView below the screen's midpoint — out of reach of any
+            // centre-anchored scroll gesture.
             Color.clear
+                .frame(height: 40)
                 .contentShape(Rectangle())
                 .onTapGesture { close() }
                 .accessibilityHidden(true)
@@ -1331,7 +1349,6 @@ struct WisdomJarView: View {
     /// Land on a stable state: message shown when the ritual is complete,
     /// otherwise back to the jar for the next card.
     private func settle() {
-        session.reconcileAfterBackground()
         if session.phase == .revealing {
             if session.isComplete {
                 withAnimation(.easeOut(duration: 0.35)) { session.revealFinished() }

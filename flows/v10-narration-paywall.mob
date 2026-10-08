@@ -17,7 +17,7 @@ if_exists ~"Not now" {
 if_exists ~"A quiet moment" {
   tap ~"Not now"
 }
-assert_exists ~"Today's Guidance" timeout:10000
+assert_exists ~"What weighs on your heart" timeout:10000
 
 tap ~"More menu"
 tap ~"Mood Check"

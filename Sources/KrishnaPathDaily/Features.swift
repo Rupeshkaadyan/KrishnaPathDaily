@@ -1326,6 +1326,24 @@ struct SettingsScreen: View {
                     .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.adaptiveCard))
                     .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
 
+                    #if DEBUG
+                    // Dev only: pretend a calendar day passed — exercises the
+                    // daily-return loop (Home's continue card) without waiting
+                    // for midnight. Debug builds only; never ships.
+                    settingsGroup(title: "DEV (DEBUG)") {
+                        Button {
+                            store.debugShiftDay()
+                            ToastCenter.shared.show(isHi ? "एक दिन बीत गया (डेव) 🛠" : "A day passed (dev) 🛠", seconds: 2)
+                        } label: {
+                            settingsRow(icon: "arrow.forward.circle.fill",
+                                        title: isHi ? "एक दिन बीत गया (डेव)" : "Pretend a day passed (dev)",
+                                        value: PracticeDay.key())
+                        }
+                        .buttonStyle(SmoothPressStyle())
+                        .accessibilityLabel(isHi ? "एक दिन बीत गया (डेव)" : "Pretend a day passed (dev)")
+                    }
+                    #endif
+
                     // Weekly reflection report — moods, meditations, journal this week
                     WeeklyReportCard()
                     MonthlyInsightCard()

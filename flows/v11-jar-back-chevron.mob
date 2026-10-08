@@ -35,8 +35,11 @@ screenshot
 assert_exists ~"Close Wisdom Jar" timeout:5000
 tap ~"Close Wisdom Jar"
 
-# The jar is gone, not merely scrolled: cover and chevron both absent, Home back
+# The jar is gone, not merely scrolled: cover and chevron both absent, Home back.
+# The chevron wait is generous (15s): the cover's content unmounts immediately
+# but the button's accessibility element can linger in the tree for several
+# seconds while the iOS 26 cover transition drains (observed ~11s worst case).
 assert_not_exists ~"Sometimes the right message finds you" timeout:8000
-assert_not_exists ~"Close Wisdom Jar" timeout:5000
+assert_not_exists ~"Close Wisdom Jar" timeout:15000
 assert_exists ~"What weighs on your heart" timeout:8000
 screenshot

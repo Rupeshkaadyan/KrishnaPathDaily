@@ -23,7 +23,7 @@ if_exists ~"A quiet moment" {
 }
 
 # Home should appear
-assert_exists ~"Today's Guidance" timeout:10000
+assert_exists ~"What weighs on your heart" timeout:10000
 
 # Open Mood Check via the More menu (stable list row; the tiny grid tile
 # occasionally lands the runner's tap on an adjacent tile during layout settle)
@@ -49,8 +49,10 @@ assert_exists ~"What weighs on your heart" timeout:5000
 
 # Closing the cover returns to the More menu (the entry point) — then back Home
 tap ~"Back to home"
+# The search row lives in the FOR YOU section, below the fold of the menu.
+scroll down to ~"Search Verses"
 assert_exists ~"Search Verses" timeout:5000
 tap ~"Back"
-assert_exists ~"Today's Guidance" timeout:5000
+assert_exists ~"What weighs on your heart" timeout:5000
 
 screenshot

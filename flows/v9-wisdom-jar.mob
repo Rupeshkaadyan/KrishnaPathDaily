@@ -13,7 +13,7 @@ tap ~"Begin with Krishna"
 if_exists ~"Not now" {
   tap ~"Not now"
 }
-assert_exists ~"Today's Guidance" timeout:10000
+assert_exists ~"What weighs on your heart" timeout:10000
 
 # The jar now has a door of its own, right under the mood door — no longer the
 # twelfth tile in a grid nobody scrolled to.
@@ -33,23 +33,26 @@ assert_exists ~"Close your eyes" timeout:15000
 
 # Second card — never the same card twice
 tap ~"Pick a card from the jar"
-assert_exists ~"Pick another card" timeout:15000
-screenshot
 
-# The message screen names its parts, so commentary is never mistaken for scripture
-assert_exists ~"A QUIET REFLECTION" timeout:6000
-assert_exists ~"SCRIPTURE" timeout:6000
-assert_exists ~"TODAY'S SMALL STEP" timeout:6000
-assert_exists ~"Two messages, one day" timeout:6000
-assert_exists ~"Save this verse" timeout:5000
+# The message screen names its parts, so commentary is never mistaken for
+# scripture. It is taller than the viewport: land on the top of it first, then
+# walk it downward — every later landmark sits below the one before it.
+assert_exists ~"A QUIET REFLECTION" timeout:15000
+screenshot
+scroll down to ~"SCRIPTURE"
+scroll down to ~"TODAY'S SMALL STEP"
+scroll down to ~"Two messages, one day"
+
+# One quiet tap — stored locally, never shown back as a score
+scroll down to ~"Yes, this landed"
+tap ~"Yes, this landed"
+assert_exists ~"Thank you" timeout:5000
+scroll down to ~"Save this verse"
 assert_exists ~"Share this verse" timeout:5000
 screenshot
 
-# One quiet tap — stored locally, never shown back as a score
-tap ~"Yes, this landed"
-assert_exists ~"Thank you" timeout:5000
-
 # Another reach actually gives another card (the hand empties)
+scroll down to ~"Pick another card"
 tap ~"Pick another card"
 assert_exists ~"Close your eyes" timeout:8000
 

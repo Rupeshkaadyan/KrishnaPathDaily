@@ -10,7 +10,7 @@ assert_exists ~"Begin with Krishna" timeout:8000
 tap ~"Begin with Krishna"
 tap ~"Not now"
 
-assert_exists ~"Today's Guidance" timeout:8000
+assert_exists ~"What weighs on your heart" timeout:8000
 
 # Profile tab is the full Settings screen
 tap ~"Profile"

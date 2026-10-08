@@ -13,12 +13,11 @@ tap ~"Not now"
 assert_exists ~"Bhagavad Gita" timeout:15000
 
 screenshot /tmp/kpd-home-top.png
-swipe up
-screenshot /tmp/kpd-home-scrolled.png
 
-# Open the mood picker from Home
-tap ~"Mood Check"
-assert_exists ~"What weighs on your heart" timeout:8000
+# Open the mood picker from Home. The mood card is the door now — the old
+# 12-tile grid whose "Mood Check" row this flow used to tap no longer exists.
+tap ~"What weighs on your heart today? Open the mood picker"
+assert_exists ~"Sad mood" timeout:8000
 
 screenshot /tmp/kpd-picker-12moods.png
 

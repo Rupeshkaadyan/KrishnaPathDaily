@@ -5,9 +5,11 @@ tap ~"Next page"
 tap ~"Next page"
 tap ~"Begin with Krishna"
 tap ~"Not now"
-assert_exists ~"Today's Guidance" timeout:10000
+assert_exists ~"What weighs on your heart" timeout:10000
 # Gratitude Jar: write a line, verify saved (entered from the More directory)
 tap ~"More menu"
+# Gratitude Jar sits just below the fold (y=821); off-screen taps are refused.
+scroll down to ~"Gratitude Jar"
 tap ~"Gratitude Jar"
 assert_exists ~"grateful for" timeout:8000
 tap ~"Write gratitude"

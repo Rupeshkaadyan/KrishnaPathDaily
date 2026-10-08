@@ -10,18 +10,26 @@ assert_exists ~"Begin with Krishna" timeout:8000
 tap ~"Begin with Krishna"
 tap ~"Not now"
 
-assert_exists ~"Today's Guidance" timeout:8000
+assert_exists ~"What weighs on your heart" timeout:8000
 
 tap ~"More menu"
 tap ~"Gita Library"
 assert_exists ~"Eighteen Chapters" timeout:8000
 tap ~"Arjuna's Dilemma"
 assert_exists ~"Ch. 1" timeout:8000
-tap ~"Back"
+# The chapter screen's back button carries the previous screen's title.
+tap ~"Gita Library"
 assert_exists ~"Eighteen Chapters" timeout:6000
+# The library's own back is the default one — its label is MoreView's title
+# ("More") on current iOS; older UIs called it "Back". Accept either.
+if_exists ~"More" {
+  tap ~"More"
+} else {
+  tap ~"Back"
+}
+# MoreView has a custom back button literally labelled "Back".
 tap ~"Back"
-tap ~"Back"
-assert_exists ~"Today's Guidance" timeout:6000
+assert_exists ~"What weighs on your heart" timeout:6000
 tap ~"Profile"
 assert_exists ~"GITA JOURNEY" timeout:8000
 assert_exists ~"1 / 18" timeout:5000

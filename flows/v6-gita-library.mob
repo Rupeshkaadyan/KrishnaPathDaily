@@ -6,7 +6,7 @@ tap ~"Next page"
 tap ~"Next page"
 tap ~"Begin with Krishna"
 tap ~"Not now"
-assert_exists ~"Today's Guidance" timeout:10000
+assert_exists ~"What weighs on your heart" timeout:10000
 
 # The Home tile grid is gone — the More menu is the directory now.
 tap ~"More menu"

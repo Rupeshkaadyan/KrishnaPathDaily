@@ -1,35 +1,64 @@
 app "com.krishnapathensemble.krishnapathendaily" fresh
 assert_exists ~"More Peace" timeout:30000
+# Every page tap is self-healing: a tap that lands mid-spring silently no-ops,
+# so when the page we just left is still on screen, tap again.
 tap ~"Next page"
+if_exists ~"More Peace" {
+  tap ~"Next page"
+}
 assert_exists ~"Guidance" timeout:8000
 tap ~"Next page"
+if_exists ~"Guidance" {
+  tap ~"Next page"
+}
 assert_exists ~"Not Alone" timeout:8000
 tap ~"Next page"
+if_exists ~"Not Alone" {
+  tap ~"Next page"
+}
 assert_exists ~"Begin with Krishna" timeout:8000
 tap ~"Begin with Krishna"
-# New: the gentle notification ask appears before Home
+if_exists ~"Begin with Krishna" {
+  tap ~"Begin with Krishna"
+}
+# The gentle notification ask appears before Home
 assert_exists ~"gentle reminder" timeout:8000
 tap ~"Not now"
-assert_exists ~"Today's Guidance" timeout:10000
+# Home landmark: the mood card sits above the fold even on a fresh
+# install (the coach tip pushes "Today's Guidance" below y=791).
+assert_exists ~"What weighs on your heart" timeout:10000
 
-# Route through the More menu — stable list rows, no grid-tile tap races
+# Route through the More menu — stable list rows, no grid-tile tap races.
+# The push occasionally drops the first tap, so retry once before asserting.
 tap ~"More menu"
+if_exists ~"Mood Check" {
+  assert_exists ~"Mood Check"
+} else {
+  tap ~"More menu"
+}
 assert_exists ~"Mood Check" timeout:6000
+
 tap ~"Mood Check"
 assert_exists ~"What weighs on your heart" timeout:8000
 tap ~"Sad"
 assert_exists ~"BHAGAVAD GITA" timeout:8000
 tap ~"Back to moods"
 assert_exists ~"Arjuna felt it too" timeout:6000
-tap ~"Close"
 
+# Exit the picker with its real control. Never tap ~"Close" here: it
+# substring-matches the brand line "One Step Closer" and silently no-ops.
+tap ~"Back to home"
+assert_not_exists ~"Back to home" timeout:6000
+assert_exists ~"Daily Verse" timeout:6000
 assert_exists ~"Back" timeout:4000
-tap ~"Back"
-assert_exists ~"Daily Verse" timeout:8000
-swipe up
-tap ~"Sounds"
+
+# The Ambient Sounds row sits above the fold in the menu — no blind swipes.
+# (An old "swipe up" used to fling the menu to the bottom and strand the tap.)
+assert_exists ~"Ambient Sounds" timeout:4000
+tap ~"Ambient Sounds"
 assert_exists ~"Temple Bells" timeout:8000
 assert_exists ~"Krishna Flute" timeout:4000
-assert_exists ~"Morning Birds" timeout:4000
+scroll down to ~"Tanpura"
 assert_exists ~"Tanpura" timeout:4000
+assert_exists ~"Morning Birds" timeout:4000
 screenshot

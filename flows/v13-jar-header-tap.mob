@@ -8,10 +8,11 @@
 # tap in the header": a tap on the title beside it must leave the jar open.
 #
 # Frames are from the jar cover's accessibility tree on a 402x874pt iPhone 17
-# Pro. The chevron occupies x 15...56, the "Wisdom Jar" title starts at x=241,
-# and the three flexible header children share the space between them equally —
-# so the strip's tappable band is x≈118...179, y≈141...190. 148,165 is its
-# centre: 27pt clear of the chevron, 31pt clear of the title.
+# Pro. The chevron occupies x 15...56, y 72...113; the "Wisdom Jar" title sits
+# at (241,97 96x20). The invisible strip fills the band between them at
+# y 73...113, so its centre is (148,93): 92pt right of the chevron, clear of
+# the title. (The header hugs the top of the cover — the strip's own height is
+# fixed at 40pt precisely so it cannot stretch the header.)
 #
 # Run on a wiped container (xcrun simctl uninstall <sim-udid> <bundle-id> first):
 # the on-device `fresh` reinstalls the binary but keeps UserDefaults, so a warm
@@ -39,14 +40,14 @@ tap ~"Wisdom Jar. Close your eyes. Pick one or two cards."
 assert_exists ~"Sometimes the right message finds you" timeout:8000
 screenshot
 
-# CONTROL: tap the header title itself (289,180 — the centre of the "Wisdom Jar"
+# CONTROL: tap the header title itself (289,107 — the centre of the "Wisdom Jar"
 # text). Nothing is bound there, so the jar must still be open.
-tap 289,180
+tap 289,107
 assert_exists ~"Sometimes the right message finds you" timeout:6000
 assert_exists ~"Close Wisdom Jar" timeout:4000
 
-# THE FAIL-SAFE: tap the strip beside the chevron (148,165).
-tap 148,165
+# THE FAIL-SAFE: tap the strip beside the chevron (148,93).
+tap 148,93
 screenshot
 
 # The jar is gone, not merely tapped: cover copy and chevron both absent,

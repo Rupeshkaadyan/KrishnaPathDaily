@@ -5,10 +5,12 @@ tap ~"Next page"
 tap ~"Next page"
 tap ~"Begin with Krishna"
 tap ~"Not now"
-assert_exists ~"Today's Guidance" timeout:10000
+assert_exists ~"What weighs on your heart" timeout:10000
 
 # Search: More → Search Verses → tap feeling chip → open result
 tap ~"More menu"
+# Search Verses lives under FOR YOU, below the fold of the menu.
+scroll down to ~"Search Verses"
 assert_exists ~"Search Verses" timeout:6000
 tap ~"Search Verses"
 assert_exists ~"Search verses" timeout:6000

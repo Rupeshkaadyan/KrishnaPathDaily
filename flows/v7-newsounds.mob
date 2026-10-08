@@ -10,12 +10,14 @@ assert_exists ~"Begin with Krishna" timeout:8000
 tap ~"Begin with Krishna"
 tap ~"Not now"
 
-assert_exists ~"Today's Guidance" timeout:8000
+assert_exists ~"What weighs on your heart" timeout:8000
 
 swipe up
 tap ~"Ambient Sounds"
 assert_exists ~"Temple Bells" timeout:8000
-swipe up
+# River Flute is card five — a blind swipe can fling past it; scroll until it
+# is actually in view.
+scroll down to ~"River Flute"
 assert_exists ~"River Flute" timeout:6000
 tap ~"River Flute"
 assert_exists ~"River Flute" timeout:4000

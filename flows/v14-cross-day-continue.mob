@@ -1,0 +1,55 @@
+# v14 — Cross-day continue: the daily-return loop, end to end.
+#
+# A genuine jar draw records today's ritual, so the continue card must be
+# ABSENT the same day (the loop is closed). The dev-only Profile row shifts
+# every yyyy-MM-dd day-key back one day; returning to Home must recompute the
+# suggestion so "Continue yesterday's practice" appears, and one tap on it
+# reopens the jar exactly where the practice left off.
+#
+# Run on a wiped container (simctl uninstall first): the on-device `fresh`
+# reinstalls the binary but keeps UserDefaults.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Fresh install → skip the tour, reach Home in one deterministic tap.
+assert_exists ~"Skip" timeout:25000
+tap ~"Skip"
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+assert_exists ~"gentle reminder" timeout:8000
+tap ~"Not now"
+assert_exists ~"What weighs on your heart" timeout:10000
+
+# Genuinely draw one card — the draw itself records the ritual.
+tap ~"Wisdom Jar. Close your eyes. Pick one or two cards."
+assert_exists ~"Sometimes the right message finds you" timeout:8000
+tap ~"I'm ready"
+assert_exists ~"Close your eyes" timeout:8000
+tap ~"One card"
+tap ~"Pick a card from the jar"
+assert_exists ~"A QUIET REFLECTION" timeout:20000
+
+# Back to Home (the header chevron rides along on every jar stage).
+assert_exists ~"Close Wisdom Jar" timeout:5000
+tap ~"Close Wisdom Jar"
+assert_exists ~"What weighs on your heart" timeout:8000
+
+# Same day: the loop is closed — no continue card exists.
+assert_not_exists ~"Continue yesterday's practice" timeout:3000
+
+# Dev: pretend a day passed (shifts every day-key back one day).
+tap ~"Profile"
+if_exists ~"Pretend a day passed (dev)" {
+  assert_exists ~"Pretend a day passed (dev)"
+} else {
+  scroll down to ~"Pretend a day passed (dev)"
+}
+tap ~"Pretend a day passed (dev)"
+
+# Back to Home — .onAppear recomputes continueSuggestion for the new "today".
+tap ~"Home"
+assert_exists ~"Continue yesterday's practice" timeout:8000
+tap ~"Continue yesterday's practice"
+
+# The recorded ritual was the jar — the cover reopens with it.
+assert_exists ~"Sometimes the right message finds you" timeout:8000
+screenshot
