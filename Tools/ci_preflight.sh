@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 #
 # Run CI's gates, builds and tests locally, in the same order, calling the same
-# scripts. The `flows` job is deliberately NOT mirrored here: it needs mobai-ci
-# plus a booted simulator, so run it with the loop from .github/workflows/ci.yml.
+# scripts. `--flows` also runs the CI `flows` job's own loop: every .mob flow
+# through mobai-ci, one invocation per flow, container wiped in between. That
+# half needs mobai-ci (on PATH, or via MOBAI_CI=...) and a booted simulator, so
+# it is opted into rather than part of every run.
 #
 # Why: CI went red on its first run while this machine built cleanly. The cause
 # was a toolchain gap (CI pinned to Xcode 26.6, local Xcode 27.0) and it was
@@ -12,21 +14,36 @@
 #
 # Usage:
 #   Tools/ci_preflight.sh             # gates + regenerate + build + tests
+#   Tools/ci_preflight.sh --flows     # also run every .mob UI flow (slow)
 #   Tools/ci_preflight.sh --archive   # also the nightly unsigned archive check
 #   Tools/ci_preflight.sh --quick     # gates only (seconds, no build)
+#
+# MOBAI_CI=/path/to/mobai-ci overrides the flow runner.
+# KPD_FLOWS_GLOB (space-separated globs or paths, e.g. 'flows/v9*.mob') runs a
+# subset while iterating on one behaviour; it defaults to every flow, the way
+# CI runs them.
 
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
 do_archive=0
+do_flows=0
 quick=0
 for arg in "$@"; do
     case "$arg" in
         --archive) do_archive=1 ;;
+        --flows) do_flows=1 ;;
         --quick) quick=1 ;;
         *) echo "unknown flag: $arg" >&2; exit 2 ;;
     esac
 done
+
+# --quick stops before the build the flow suite needs, so asking for both is a
+# typo rather than a request: say so instead of silently skipping the flows.
+if [ "$quick" = 1 ] && [ "$do_flows" = 1 ]; then
+    echo "--quick and --flows contradict each other: --quick exits before the build." >&2
+    exit 2
+fi
 
 failures=()
 
@@ -105,6 +122,80 @@ run "build: watch scheme" build KrishnaPathWatch "generic/platform=watchOS Simul
 run "tests" xcodebuild -project KrishnaPathDaily.xcodeproj -scheme KrishnaPathDaily \
     -destination "platform=iOS Simulator,id=$sim" \
     CODE_SIGNING_ALLOWED=NO -quiet test
+
+# --- UI flows (opt-in) ------------------------------------------------------
+# The CI `flows` job, mirrored locally. One mobai-ci invocation PER FLOW with the
+# container wiped in between — inside a single invocation mobai-ci shares
+# UserDefaults across tests, and the on-device `fresh` reinstalls the binary
+# WITHOUT clearing them, so a batched run dies on the first flow's onboarding
+# leftovers. The wipe also removes the app's TCC entries, which is why the Photos
+# grant happens after it rather than once before the loop: a grant that predates
+# the wipe leaves fix-wallpaper-save raising the system alert, and an unanswered
+# alert covers every flow after it (four flows died that way in one local pass).
+# The grant names `photos-add`, not `photos`: the app requests .addOnly, which is
+# its own TCC record (kTCCServicePhotosAdd), so a plain `photos` grant records
+# full-library access instead and the add-only prompt still appears — exactly how
+# this loop failed the first time it ran.
+# Notifications are not settable via simctl (Operation not permitted); v5 answers
+# that alert in-flow with an exact selector instead.
+flows_suite() {
+    local mobai=${MOBAI_CI:-}
+    if [ -z "$mobai" ] && command -v mobai-ci >/dev/null 2>&1; then mobai=mobai-ci; fi
+    if [ -z "$mobai" ] && [ -x "$HOME/.mobai/bin/mobai-ci" ]; then mobai="$HOME/.mobai/bin/mobai-ci"; fi
+    if [ -z "$mobai" ]; then
+        echo "  SKIP — mobai-ci not found. Install it, or set MOBAI_CI=/path/to/mobai-ci."
+        return 1
+    fi
+
+    local app
+    app=$(xcodebuild -project KrishnaPathDaily.xcodeproj -scheme KrishnaPathDaily \
+            -destination "platform=iOS Simulator,id=$sim" CODE_SIGNING_ALLOWED=NO \
+            -showBuildSettings 2>/dev/null \
+          | awk -F' = ' '/ BUILT_PRODUCTS_DIR /{gsub(/ $/,"",$2); print $2; exit}')
+    if [ -z "$app" ] || [ ! -d "$app/KrishnaPathDaily.app" ]; then
+        echo "  SKIP — no built app at ${app:-<unresolved BUILT_PRODUCTS_DIR>}; build first."
+        return 1
+    fi
+    app="$app/KrishnaPathDaily.app"
+
+    xcrun simctl boot "$sim" >/dev/null 2>&1 || true
+    xcrun simctl bootstatus "$sim" -b >/dev/null 2>&1 || true
+
+    local glob=${KPD_FLOWS_GLOB:-flows/*.mob}
+
+    # Parse before running: a DSL typo should read as a typo, not as a UI failure.
+    if ! "$mobai" validate $glob; then
+        return 1
+    fi
+
+    local out="$PWD/mobai-ci-out"   # gitignored — the same directory CI uploads
+    rm -rf "$out"
+    mkdir -p "$out"
+
+    local n=0 f name failed=0 grant_ok=1
+    for f in $glob; do
+        name=$(basename "$f" .mob)
+        n=$((n + 1))
+        printf '  [%2d] %-30s' "$n" "$name"
+        xcrun simctl uninstall "$sim" com.krishnapathensemble.krishnapathendaily >/dev/null 2>&1 || true
+        xcrun simctl install "$sim" "$app" >/dev/null 2>&1 || true
+        xcrun simctl privacy "$sim" grant photos-add com.krishnapathensemble.krishnapathendaily >/dev/null 2>&1 || grant_ok=0
+        if "$mobai" test "$f" --app "$app" --device "$sim" --output "$out/$name" \
+             >"$out/$name.log" 2>&1; then
+            printf 'PASS\n'
+        else
+            printf 'FAIL — %s\n' "$out/$name.log"
+            failed=$((failed + 1))
+        fi
+    done
+    [ "$grant_ok" = 1 ] || printf '  note: a Photos (add-only) pre-grant did not apply — a flow may answer the alert itself\n'
+    printf '  %d/%d flows passed · logs + screenshots: %s\n' "$((n - failed))" "$n" "$out"
+    [ "$failed" -eq 0 ]
+}
+
+if [ "$do_flows" = 1 ]; then
+    run "UI flows (mobai-ci, wiped container per flow)" flows_suite
+fi
 
 # --- nightly shape ----------------------------------------------------------
 if [ "$do_archive" = 1 ]; then

@@ -26,10 +26,10 @@ name: CI
 # a Void context. "Newest available" also changes under you whenever GitHub
 # refreshes an image, so a build could go red with no commit behind it.
 #
-# Run the deterministic half locally with: Tools/ci_preflight.sh --archive.
-# The flows job is the one CI-only step — it needs mobai-ci plus a booted
-# simulator; to run it by hand, copy the loop from that step below (one
-# invocation per flow, wipe in between) rather than batching.
+# Run the deterministic half locally with: Tools/ci_preflight.sh --archive;
+# add --flows to run this job's loop too (mobai-ci plus a booted simulator
+# required). Either way the loop keeps one invocation per flow with a wipe in
+# between — never batched; the ordering here is load-bearing.
 
 on:
   push:
@@ -220,14 +220,17 @@ jobs:
           # flow (locally that killed four flows in one pass; the same ordering
           # bug lived here). The notifications service is NOT settable via
           # simctl (Operation not permitted); v5 answers that alert in-flow
-          # with an exact selector instead.
+          # with an exact selector instead. The service is photos-add, not
+          # photos: the app asks for .addOnly, its own TCC record, so a plain
+          # `photos` grant records full-library access and the prompt still
+          # appears (that is how this loop first failed).
           status=0
           for f in flows/*.mob; do
             name=$(basename "$f" .mob)
             echo "::group::${name}"
             xcrun simctl uninstall "$MOBAI_SIM_UDID" com.krishnapathensemble.krishnapathendaily || true
             xcrun simctl install "$MOBAI_SIM_UDID" "$APP_PATH"
-            xcrun simctl privacy "$MOBAI_SIM_UDID" grant photos com.krishnapathensemble.krishnapathendaily || true
+            xcrun simctl privacy "$MOBAI_SIM_UDID" grant photos-add com.krishnapathensemble.krishnapathendaily || true
             if mobai-ci test "$f" --app "$APP_PATH" --device "$MOBAI_SIM_UDID" \
                  --wait-device 4m --startup-timeout 10m --output mobai-ci-out; then
               echo "PASS ${name}"
