@@ -47,6 +47,12 @@ tap ~"Wisdom Jar. Close your eyes. Pick one or two cards."
 assert_exists ~"Sometimes the right message finds you" timeout:8000
 screenshot
 
+# Let the cover finish presenting before the drags below: a touch that starts
+# while the cover is still sliding in is dropped by UIKit, and a loaded machine
+# stretches that transition to seconds — this is how the closing drag went
+# missing on one CI run while passing locally.
+delay 1500
+
 # CONTROL: +116pt to the right, but starting at x=200 — mid-screen, far outside
 # the edge band. The jar must still be open after this one.
 drag "Sometimes the right message finds you." to "WisdomJarWarm"
@@ -62,5 +68,5 @@ screenshot
 # Home back where the gesture started from.
 assert_not_exists ~"Sometimes the right message finds you" timeout:8000
 assert_not_exists ~"Close Wisdom Jar" timeout:5000
-assert_exists ~"What weighs on your heart" timeout:8000
+assert_exists ~"What weighs on your heart" timeout:20000
 screenshot

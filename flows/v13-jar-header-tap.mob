@@ -40,6 +40,11 @@ tap ~"Wisdom Jar. Close your eyes. Pick one or two cards."
 assert_exists ~"Sometimes the right message finds you" timeout:8000
 screenshot
 
+# Let the cover finish presenting before the coordinate taps below: a tap that
+# lands while the cover is still sliding in is dropped by UIKit, and a loaded
+# machine stretches that transition to seconds.
+delay 1500
+
 # CONTROL: tap the header title itself (289,107 — the centre of the "Wisdom Jar"
 # text). Nothing is bound there, so the jar must still be open.
 tap 289,107
@@ -47,6 +52,7 @@ assert_exists ~"Sometimes the right message finds you" timeout:6000
 assert_exists ~"Close Wisdom Jar" timeout:4000
 
 # THE FAIL-SAFE: tap the strip beside the chevron (148,93).
+delay 500
 tap 148,93
 screenshot
 
@@ -54,5 +60,5 @@ screenshot
 # Home back where the tap started from.
 assert_not_exists ~"Sometimes the right message finds you" timeout:8000
 assert_not_exists ~"Close Wisdom Jar" timeout:5000
-assert_exists ~"What weighs on your heart" timeout:8000
+assert_exists ~"What weighs on your heart" timeout:20000
 screenshot

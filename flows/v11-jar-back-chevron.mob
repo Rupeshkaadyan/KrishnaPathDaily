@@ -30,6 +30,12 @@ tap ~"Wisdom Jar. Close your eyes. Pick one or two cards."
 assert_exists ~"Sometimes the right message finds you" timeout:8000
 screenshot
 
+# Let the cover finish presenting before touching it. A tap delivered while the
+# full-screen cover is still sliding in is dropped by UIKit, and a busy machine
+# stretches that transition to seconds — this is the tap that went missing on a
+# loaded CI run.
+delay 1500
+
 # THE BUG: the back chevron must close the jar. This is a real XCUITest tap on
 # the chevron's accessibility label — the exact gesture from the bug report.
 assert_exists ~"Close Wisdom Jar" timeout:5000
@@ -39,7 +45,10 @@ tap ~"Close Wisdom Jar"
 # The chevron wait is generous (15s): the cover's content unmounts immediately
 # but the button's accessibility element can linger in the tree for several
 # seconds while the iOS 26 cover transition drains (observed ~11s worst case).
+# Home is held to the same budget: it only becomes exposed once that same
+# transition drains, so an 8s window fails on a loaded machine while the tree
+# already shows Home underneath.
 assert_not_exists ~"Sometimes the right message finds you" timeout:8000
 assert_not_exists ~"Close Wisdom Jar" timeout:15000
-assert_exists ~"What weighs on your heart" timeout:8000
+assert_exists ~"What weighs on your heart" timeout:20000
 screenshot
