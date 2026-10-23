@@ -1,0 +1,73 @@
+# The Learn & Grow filter chips, pressed for the first time.
+#
+# v3-lessons opens the screen and stops at the first card, so the five category
+# chips above the list — All / Gita / Life / Mind / Relations — have never been
+# tapped. A chip that renders but does not filter is exactly the class of dead
+# control this wave exists to catch, and v3 cannot see it: it only ever looks at
+# the default "All" list.
+#
+# Each phase asserts BOTH directions: the lessons in the chosen category are on
+# screen, and lessons from other categories are gone. Asserting only presence
+# would pass a chip that does nothing (the full list contains everything).
+#
+# NOTE ON SELECTORS: `~"Mind"` is substring matching and also matches the
+# "Mindful Living" card, which makes the tap ambiguous (the runner refuses a tap
+# that matches two elements). Chips therefore use the exact form `"Mind"`.
+#
+# Run on a wiped container (xcrun simctl uninstall <sim-udid> <bundle-id> first):
+# the on-device `fresh` reinstalls the binary but keeps UserDefaults, so a warm
+# container can surface Home in Hindi and the English labels below won't match.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Fresh install: reach Get Started in one deterministic tap. (Skip jumps past
+# the three-page tour — the arrow taps race the page springs under automation.)
+assert_exists ~"Skip" timeout:25000
+tap ~"Skip"
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"A quiet moment" {
+  tap ~"Not now"
+}
+
+# Home, via the mood door (substring of its current label)
+assert_exists ~"What weighs on your heart" timeout:15000
+
+# Learn & Grow lives under GROW in the More menu, below the fold.
+tap ~"More menu"
+scroll down to ~"Learn & Grow"
+assert_exists ~"Learn & Grow" timeout:6000
+tap ~"Learn & Grow"
+assert_exists ~"What is Bhagavad Gita?" timeout:8000
+screenshot
+
+# --- MIND: two lessons in, every other category out ------------------------
+tap "Mind"
+assert_exists ~"Overcoming Fear" timeout:6000
+assert_exists ~"Finding Inner Peace" timeout:4000
+# Out: a Gita lesson and a Life lesson.
+assert_not_exists ~"What is Bhagavad Gita?" timeout:3000
+assert_not_exists ~"Detachment in Daily Life" timeout:3000
+screenshot
+
+# --- LIFE: swaps the set instead of adding to it ---------------------------
+tap "Life"
+assert_exists ~"Detachment in Daily Life" timeout:6000
+assert_exists ~"Mindful Living" timeout:4000
+assert_not_exists ~"Overcoming Fear" timeout:3000
+screenshot
+
+# --- GITA: the seeded category, and the lesson v3 used ---------------------
+tap "Gita"
+assert_exists ~"What is Bhagavad Gita?" timeout:6000
+assert_exists ~"Dharma & Duty" timeout:4000
+assert_not_exists ~"Detachment in Daily Life" timeout:3000
+
+# --- ALL: the full list returns, first card included ----------------------
+tap "All"
+assert_exists ~"What is Bhagavad Gita?" timeout:6000
+assert_exists ~"Detachment in Daily Life" timeout:4000
+assert_exists ~"The Power of Faith" timeout:4000
+screenshot

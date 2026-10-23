@@ -1,0 +1,70 @@
+# A lesson's body renders, and its back button actually leaves.
+#
+# v3-lessons asserts the three section HEADERS ("The Story", "The Teaching",
+# "Reflect") on the first lesson and then the flow ends with a screenshot. Two
+# things it cannot see:
+#
+#   1. Whether the lesson BODY renders. Headers are static labels; the story,
+#      teaching and reflection are the data, and a lesson with an empty or
+#      mangled body would still show all three headers. This flow opens a
+#      DIFFERENT lesson (the second card) and asserts real sentences from all
+#      three sections, so "only the first lesson works" bugs cannot hide either.
+#
+#   2. Whether leaving the detail screen works. LessonDetailView hides the system
+#      back button and installs its own NavigationBackButton (accessibility
+#      label "Back"). No flow has ever pressed it.
+#
+# Run on a wiped container (xcrun simctl uninstall <sim-udid> <bundle-id> first):
+# the on-device `fresh` reinstalls the binary but keeps UserDefaults, so a warm
+# container can surface Home in Hindi and the English labels below won't match.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Fresh install: reach Get Started in one deterministic tap. (Skip jumps past
+# the three-page tour — the arrow taps race the page springs under automation.)
+assert_exists ~"Skip" timeout:25000
+tap ~"Skip"
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"A quiet moment" {
+  tap ~"Not now"
+}
+
+# Home, via the mood door (substring of its current label)
+assert_exists ~"What weighs on your heart" timeout:15000
+
+# Learn & Grow lives under GROW in the More menu, below the fold.
+tap ~"More menu"
+scroll down to ~"Learn & Grow"
+assert_exists ~"Learn & Grow" timeout:6000
+tap ~"Learn & Grow"
+assert_exists ~"What is Bhagavad Gita?" timeout:8000
+
+# The second card, not the one every lesson flow opens.
+tap ~"Detachment in Daily Life"
+
+# Section headers stay (v3's contract)...
+assert_exists ~"The Story" timeout:6000
+assert_exists ~"The Teaching" timeout:4000
+assert_exists ~"Reflect" timeout:4000
+
+# ...and this time the bodies behind them are real text from the lesson data:
+# one sentence from each section, each unique to this lesson — the story,
+# then the teaching, then the reflection question.
+assert_exists ~"anxious about payment" timeout:4000
+assert_exists ~"full effort, released result" timeout:4000
+assert_exists ~"gripping an outcome" timeout:4000
+
+# The closing line under the reflection card — part of the screen, not content.
+assert_exists ~"Carry this question with you today" timeout:4000
+screenshot
+
+# THE BACK BUTTON: the custom leading chevron, labelled "Back". It must return
+# to the list, not merely redraw the lesson.
+tap "Back"
+assert_exists ~"What is Bhagavad Gita?" timeout:6000
+assert_exists ~"Detachment in Daily Life" timeout:4000
+assert_not_exists ~"anxious about payment" timeout:3000
+screenshot
