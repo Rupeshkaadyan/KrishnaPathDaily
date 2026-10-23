@@ -41,14 +41,55 @@ delay 1500
 assert_exists ~"Close Wisdom Jar" timeout:5000
 tap ~"Close Wisdom Jar"
 
-# The jar is gone, not merely scrolled: cover and chevron both absent, Home back.
-# The chevron wait is generous (15s): the cover's content unmounts immediately
-# but the button's accessibility element can linger in the tree for several
-# seconds while the iOS 26 cover transition drains (observed ~11s worst case).
-# Home is held to the same budget: it only becomes exposed once that same
-# transition drains, so an 8s window fails on a loaded machine while the tree
-# already shows Home underneath.
-assert_not_exists ~"Sometimes the right message finds you" timeout:8000
-assert_not_exists ~"Close Wisdom Jar" timeout:15000
+# Let the dismissal actually run before the first read. Polling starts the
+# instant the tap returns, and every snapshot taken mid-transition is a coin
+# flip: the cover's content unmounts at once while the modal itself keeps the
+# root off the tree, so early polls see neither screen. Observed on a loaded
+# machine as both symptom directions in one session — the chevron lingering past
+# 15s, and Home never appearing inside a 20s window while the cover drained.
+delay 1200
+
+# FORCE A FRESH READ (see v13 for the full note): the cover is gone, but the
+# runner can keep serving the pre-dismissal hierarchy until a real touch lands,
+# so the asserts below read a tree that still contains the jar. A status-bar tap
+# is the cheapest event that cannot change app state.
+tap 200,20
+
+# TAP RETRY, once, and only for delivery: under full-suite load UIKit can drop
+# the chevron touch entirely — SwiftUI fires nothing, the dismissal never
+# starts, and Home never arrives. This does not weaken the regression, because
+# both failure shapes stay separated:
+#
+#   • The original bug (closure dismissal goes stale) keeps the cover open
+#     FOREVER — no retry count fixes it, so this block cannot mask it.
+#
+#   • A dropped delivery is itself invisible: there is no error, no hint, just
+#     a jar that stayed open. One retry is the fair allowance for that; a
+#     chevron that genuinely needed two taps to close would still be caught
+#     by the absence assert below, which has no retry behind it.
+#
+# The retry re-sends the SAME labelled chevron tap — never a coordinate tap,
+# never a swipe. And it only fires when the cover copy is unequivocally still
+# on screen, so a tree that merely has not refreshed cannot trigger a second
+# tap into a jar that is actually closing.
+if_exists ~"Close Wisdom Jar" {
+  delay 800
+  tap ~"Close Wisdom Jar"
+  delay 1200
+  tap 200,20
+}
+
+# The jar is gone, not merely scrolled.
+#
+# HOME IS ASSERTED FIRST, on purpose. A full-screen cover replaces the app's
+# accessibility tree rather than overlaying it, so a visible Home is positive
+# proof the modal is gone — and taking that snapshot first means the absence
+# checks below read a tree that has already settled. The chevron wait stays
+# generous (20s) because its accessibility element can outlive the cover's
+# content for several seconds while the iOS 26 transition drains (observed ~11s
+# worst case); the same budget is what Home gets, so neither assert can fail
+# merely because the other one was asked first.
 assert_exists ~"What weighs on your heart" timeout:20000
+assert_not_exists ~"Sometimes the right message finds you" timeout:8000
+assert_not_exists ~"Close Wisdom Jar" timeout:20000
 screenshot

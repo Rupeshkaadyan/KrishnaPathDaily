@@ -64,6 +64,13 @@ assert_exists ~"Close Wisdom Jar" timeout:4000
 drag "Close Wisdom Jar" to "Wisdom Jar"
 screenshot
 
+# FORCE A FRESH READ (see v13 for the full note): the cover is gone, but the
+# runner can keep serving the pre-dismissal hierarchy until a real touch lands,
+# so the asserts below read a tree that still contains the jar. A status-bar tap
+# is the cheapest event that cannot change app state.
+delay 1200
+tap 200,20
+
 # The jar is gone, not merely leaned on: cover copy and chevron both absent,
 # Home back where the gesture started from.
 assert_not_exists ~"Sometimes the right message finds you" timeout:8000

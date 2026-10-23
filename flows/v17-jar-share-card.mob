@@ -1,0 +1,74 @@
+# The jar's Share button must always answer — the same contract v10 holds the
+# verse speaker to.
+#
+# v9 asserts that "Share this verse" *exists* and stops there, so a button that
+# renders and does nothing would have read as green. This flow presses it and
+# proves three things:
+#
+# 1. A share sheet really opens (UIActivityViewController). It is a system sheet
+#    in a remote view, so it is found by its own controls, not the app's.
+# 2. "Save Image" is offered. The sheet is handed a *rendered* UIImage
+#    (VerseShareCard.render → 1080x1350), so an image action can only be present
+#    if the render produced a real image — this pins the card rendering, not just
+#    the sheet.
+# 3. Dismissing it returns to the ritual with the message still on screen. The
+#    jar must not be a one-way trip into the share sheet.
+#
+# The negative control is the jar's own chevron: while the sheet is up the app's
+# tree is gone from the screen, so "Close Wisdom Jar" must be absent. That is what
+# separates "the sheet opened" from "the tap did nothing and the jar is still
+# showing".
+#
+# Run on a wiped container (xcrun simctl uninstall <sim-udid> <bundle-id> first):
+# the on-device `fresh` reinstalls the binary but keeps UserDefaults, so a warm
+# container can surface Home in Hindi and the English labels below won't match.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Fresh install: reach Get Started in one deterministic tap. (Skip jumps past
+# the three-page tour — the arrow taps race the page springs under automation.)
+assert_exists ~"Skip" timeout:25000
+tap ~"Skip"
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"A quiet moment" {
+  tap ~"Not now"
+}
+
+# Home, via the mood door (substring of its current label)
+assert_exists ~"What weighs on your heart" timeout:15000
+
+# Reach the jar through its own door on Home
+tap ~"Wisdom Jar. Close your eyes. Pick one or two cards."
+assert_exists ~"Sometimes the right message finds you" timeout:8000
+
+# Let the cover finish presenting before touching it: a tap that lands while the
+# cover is still sliding in is dropped by UIKit.
+delay 1500
+
+tap ~"I'm ready"
+assert_exists ~"Close your eyes" timeout:8000
+tap ~"One card"
+tap ~"Pick a card from the jar"
+assert_exists ~"A QUIET REFLECTION" timeout:20000
+
+# The message is taller than the viewport; Share lives below the sections.
+scroll down to ~"Share this verse"
+
+# THE BUTTON: a real tap, then the system sheet's own controls.
+tap ~"Share this verse"
+assert_exists ~"Save Image" timeout:15000
+screenshot
+
+# CONTROL: the ritual is covered while the sheet is up — the chevron cannot be
+# reached, so its absence is what proves the sheet really took the screen.
+assert_not_exists ~"Close Wisdom Jar" timeout:3000
+
+# Dismiss with the sheet's own header button and confirm the ritual survived.
+tap ~"Close"
+assert_not_exists ~"Save Image" timeout:8000
+assert_exists ~"Close Wisdom Jar" timeout:8000
+assert_exists ~"Share this verse" timeout:5000
+screenshot

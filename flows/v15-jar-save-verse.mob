@@ -1,0 +1,144 @@
+# The jar's Save button writes a real bookmark — proved through the shelf, not a toast.
+#
+# v9 asserts that "Save this verse" *exists* and stops there, so nothing in the
+# suite ever pressed it; a silent no-op would have read as green. This flow
+# presses it and then goes to look at where a bookmark actually lands
+# (Profile → Saved verses). BookmarksView has two mutually exclusive branches:
+# an empty state with a "Browse the Gita" button, and a "Saved Verses" section.
+# The flow asserts one and then the other, in that order, so neither can pass by
+# accident.
+#
+# WHY NOT ASSERT THE TOAST: the save toast ("Verse saved 🔖") is drawn by
+# `ToastOverlay` on the root ContentView, and the jar arrives as a fullScreenCover
+# above it — so the confirmation is rendered *behind* the cover and never reaches
+# the screen. A screenshot taken 400 ms after a successful tap shows the shelf
+# button in its saved state with no toast anywhere in the pixels. The behaviour is
+# correct; only its confirmation is invisible. Until that is fixed the toast is
+# not a usable signal, so the bookmark is proved end-to-end instead.
+#
+# BOTH DIRECTIONS, because one hand cannot prove them: tapping Save twice must
+# leave nothing behind, and tapping it once (a second hand) must leave a verse on
+# the shelf. A no-op button fails the second phase; a button that cannot un-save
+# fails the first.
+#
+# Every draw can save: all twenty cards point at a verse that exists in the
+# library (Tests/…/WisdomJarTests.testEveryCardPointsAtAVerseThatExistsInTheLibrary),
+# so the Save control is never conditionally hidden by the draw.
+#
+# Run on a wiped container (xcrun simctl uninstall <sim-udid> <bundle-id> first):
+# the on-device `fresh` reinstalls the binary but keeps UserDefaults, so a warm
+# container can surface Home in Hindi and the English labels below won't match —
+# and a warm container also starts with a saved verse already on the shelf.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Fresh install: reach Get Started in one deterministic tap. (Skip jumps past
+# the three-page tour — the arrow taps race the page springs under automation.)
+assert_exists ~"Skip" timeout:25000
+tap ~"Skip"
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"A quiet moment" {
+  tap ~"Not now"
+}
+
+# Home, via the mood door (substring of its current label)
+assert_exists ~"What weighs on your heart" timeout:15000
+
+# --- PHASE 1: the shelf starts empty (the control) --------------------------
+# The "Saved verses" row lives under Preferences and can sit below the fold, so
+# scroll only when it is not already visible.
+tap ~"Profile"
+if_exists ~"Saved verses" {
+  assert_exists ~"Saved verses" timeout:4000
+} else {
+  scroll down to ~"Saved verses"
+}
+tap ~"Saved verses"
+
+# The empty branch, and the absence of the other one.
+assert_exists ~"Browse the Gita" timeout:8000
+assert_not_exists ~"Saved Verses" timeout:3000
+screenshot
+
+# The back button is labelled with the previous screen's title, not "Back"
+# (accessibility tree: Button "Settings" #BackButton).
+tap ~"Settings"
+tap ~"Home"
+assert_exists ~"What weighs on your heart" timeout:10000
+
+# --- PHASE 2: save, then un-save — the shelf must stay empty -----------------
+tap ~"Wisdom Jar. Close your eyes. Pick one or two cards."
+assert_exists ~"Sometimes the right message finds you" timeout:8000
+
+# Let the cover finish presenting before touching it: a tap that lands while the
+# cover is still sliding in is dropped by UIKit.
+delay 1500
+
+tap ~"I'm ready"
+assert_exists ~"Close your eyes" timeout:8000
+tap ~"One card"
+tap ~"Pick a card from the jar"
+assert_exists ~"A QUIET REFLECTION" timeout:20000
+
+# The message is taller than the viewport; Save lives below the sections.
+scroll down to ~"Save this verse"
+
+tap ~"Save this verse"
+delay 600
+tap ~"Save this verse"
+delay 600
+
+tap ~"Close Wisdom Jar"
+delay 1200
+tap 200,20
+assert_exists ~"What weighs on your heart" timeout:20000
+
+tap ~"Profile"
+if_exists ~"Saved verses" {
+  assert_exists ~"Saved verses" timeout:4000
+} else {
+  scroll down to ~"Saved verses"
+}
+tap ~"Saved verses"
+
+# Both writes landed as a net removal…
+assert_exists ~"Browse the Gita" timeout:8000
+assert_not_exists ~"Saved Verses" timeout:3000
+
+tap ~"Settings"
+tap ~"Home"
+assert_exists ~"What weighs on your heart" timeout:10000
+
+# --- PHASE 3: save once — the verse must be on the shelf --------------------
+tap ~"Wisdom Jar. Close your eyes. Pick one or two cards."
+assert_exists ~"Sometimes the right message finds you" timeout:8000
+delay 1500
+tap ~"I'm ready"
+assert_exists ~"Close your eyes" timeout:8000
+tap ~"One card"
+tap ~"Pick a card from the jar"
+assert_exists ~"A QUIET REFLECTION" timeout:20000
+scroll down to ~"Save this verse"
+tap ~"Save this verse"
+delay 600
+
+tap ~"Close Wisdom Jar"
+delay 1200
+tap 200,20
+assert_exists ~"What weighs on your heart" timeout:20000
+
+tap ~"Profile"
+if_exists ~"Saved verses" {
+  assert_exists ~"Saved verses" timeout:4000
+} else {
+  scroll down to ~"Saved verses"
+}
+tap ~"Saved verses"
+
+# …and this one held: the non-empty branch is on screen.
+assert_exists ~"Saved Verses" timeout:8000
+assert_not_exists ~"Browse the Gita" timeout:3000
+screenshot

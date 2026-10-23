@@ -1,0 +1,81 @@
+# The one-card hand, the negative answer, and the soft exit.
+#
+# Three things the suite never proved, all on one path:
+#
+# 1. A one-card hand must not show the two-card closing line ("Two messages, one
+#    day…"). v9 only ever draws two, and v14 taps "One card" without checking
+#    what that choice actually changed. The absence assertion below is the one
+#    that pins it.
+# 2. "Not really" is a real branch. v9 taps "Yes, this landed" and asserts the
+#    thank-you; the negative button writes the same local record with
+#    landed:false (AppStore.logJarCard) and was never pressed under automation.
+# 3. "Done for today" is the ritual's own way out. Every other jar flow leaves
+#    through the chevron (v11), the edge-swipe (v12) or the header strip (v13),
+#    so this fourth exit — the one a first-time user is most likely to take —
+#    had no coverage at all.
+#
+# Run on a wiped container (xcrun simctl uninstall <sim-udid> <bundle-id> first):
+# the on-device `fresh` reinstalls the binary but keeps UserDefaults, so a warm
+# container can surface Home in Hindi and the English labels below won't match.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Fresh install: reach Get Started in one deterministic tap. (Skip jumps past
+# the three-page tour — the arrow taps race the page springs under automation.)
+assert_exists ~"Skip" timeout:25000
+tap ~"Skip"
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"A quiet moment" {
+  tap ~"Not now"
+}
+
+# Home, via the mood door (substring of its current label)
+assert_exists ~"What weighs on your heart" timeout:15000
+
+# Reach the jar through its own door on Home
+tap ~"Wisdom Jar. Close your eyes. Pick one or two cards."
+assert_exists ~"Sometimes the right message finds you" timeout:8000
+
+# Let the cover finish presenting before touching it: a tap that lands while the
+# cover is still sliding in is dropped by UIKit, and a loaded machine stretches
+# that transition to seconds.
+delay 1500
+
+tap ~"I'm ready"
+assert_exists ~"Close your eyes" timeout:8000
+
+# THE ONE-CARD HAND
+tap ~"One card"
+tap ~"Pick a card from the jar"
+assert_exists ~"A QUIET REFLECTION" timeout:20000
+
+# Absence is the assertion: the two-card closing line belongs to a two-card hand
+# only (WisdomJarView renders it behind `pickedCards.count == 2`). If it shows up
+# here, the mode the user chose is not reaching the message screen.
+assert_not_exists ~"Two messages, one day" timeout:3000
+screenshot
+
+# THE NEGATIVE BRANCH: one tap, stored locally, never shown back as a score.
+scroll down to ~"Did this land?"
+tap ~"Not really"
+assert_exists ~"Thank you" timeout:5000
+
+# THE SOFT EXIT: the ritual's own "done", distinct from every dismissal path the
+# other jar flows cover. The cover must be gone and Home must be exposed again.
+scroll down to ~"Done for today"
+tap ~"Done for today"
+
+# FORCE A FRESH READ (see v13 for the full note): the cover is gone, but the
+# runner can keep serving the pre-dismissal hierarchy until a real touch lands,
+# so the asserts below read a tree that still contains the jar. A status-bar tap
+# is the cheapest event that cannot change app state.
+delay 1200
+tap 200,20
+
+assert_not_exists ~"Sometimes the right message finds you" timeout:8000
+assert_not_exists ~"Close Wisdom Jar" timeout:5000
+assert_exists ~"What weighs on your heart" timeout:20000
+screenshot

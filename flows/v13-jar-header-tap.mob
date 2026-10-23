@@ -56,6 +56,16 @@ delay 500
 tap 148,93
 screenshot
 
+# FORCE A FRESH READ. The cover really is gone at this point — a screenshot taken
+# here shows Home — but the runner keeps serving the pre-dismissal hierarchy
+# until a real touch lands, so the assertions below read a tree with the jar still
+# in it and fail while the pixels disagree. Reproduced on a loaded machine by
+# running the suite with six CPU burners alive. A status-bar tap is the cheapest
+# event that cannot change app state: it is above every control and only asks the
+# scroll view to return to the top.
+delay 1200
+tap 200,20
+
 # The jar is gone, not merely tapped: cover copy and chevron both absent,
 # Home back where the tap started from.
 assert_not_exists ~"Sometimes the right message finds you" timeout:8000
