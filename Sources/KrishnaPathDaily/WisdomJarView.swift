@@ -621,6 +621,16 @@ struct WisdomJarView: View {
                 }
             }
         }
+        // The save/remove confirmation must live INSIDE the ritual: the root
+        // ContentView mounts its ToastOverlay one full-screen cover below, so a
+        // toast fired for the jar drew behind the jar and nobody saw it (proven
+        // by screenshot during the v15 wave). Mirroring ToastCenter's shared
+        // state here renders the same toast above the cover while the jar is
+        // up; when the jar is gone, this copy unmounts with it and the root
+        // instance — unchanged — still serves every other screen. The low
+        // bottomPad seats the toast under the action buttons, so its hit area
+        // never intercepts a fast second tap on Save while it is visible.
+        .overlay { ToastOverlay(bottomPad: 24) }
         .sheet(item: $shareCard) { card in
             shareSheet(for: card)
         }

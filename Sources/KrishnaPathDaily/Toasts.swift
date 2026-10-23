@@ -44,6 +44,11 @@ final class ToastCenter: ObservableObject {
 struct ToastOverlay: View {
     @ObservedObject private var center = ToastCenter.shared
 
+    /// Clearance from the bottom safe edge. 76 clears the root tab bar; surfaces
+    /// without one — like the Wisdom Jar ritual — lower it so the toast stays
+    /// under the action buttons it must not intercept while visible.
+    var bottomPad: CGFloat = 76
+
     var body: some View {
         VStack {
             Spacer()
@@ -79,7 +84,7 @@ struct ToastOverlay: View {
                 .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .stroke(Color.adaptiveGold.opacity(0.25), lineWidth: 1))
                 .padding(.horizontal, 20)
-                .padding(.bottom, 76) // sits above the tab bar
+                .padding(.bottom, bottomPad) // sits above the tab bar
                 .transition(.move(edge: .bottom).combined(with: .opacity))
                 .accessibilityElement(children: .combine)
             }

@@ -8,13 +8,15 @@
 # The flow asserts one and then the other, in that order, so neither can pass by
 # accident.
 #
-# WHY NOT ASSERT THE TOAST: the save toast ("Verse saved 🔖") is drawn by
-# `ToastOverlay` on the root ContentView, and the jar arrives as a fullScreenCover
-# above it — so the confirmation is rendered *behind* the cover and never reaches
-# the screen. A screenshot taken 400 ms after a successful tap shows the shelf
-# button in its saved state with no toast anywhere in the pixels. The behaviour is
-# correct; only its confirmation is invisible. Until that is fixed the toast is
-# not a usable signal, so the bookmark is proved end-to-end instead.
+# AND THE TOAST NOW, because it was once the bug: the save toast ("Verse saved")
+# used to be drawn by `ToastOverlay` on the root ContentView — one full-screen
+# cover below the jar — so the confirmation rendered behind the cover and never
+# reached the screen (a screenshot 400 ms after a successful tap showed the saved
+# state with no toast anywhere in the pixels). ToastOverlay is now mounted inside
+# WisdomJarView too, mirroring the same ToastCenter state, so this flow ALSO
+# asserts the toast appears on screen after each tap, within its 2.2 s lifetime.
+# The shelf proof below stays as the deep end-to-end check: a toast proves the
+# message, the shelf proves the bookmark.
 #
 # BOTH DIRECTIONS, because one hand cannot prove them: tapping Save twice must
 # leave nothing behind, and tapping it once (a second hand) must leave a verse on
@@ -86,9 +88,13 @@ assert_exists ~"A QUIET REFLECTION" timeout:20000
 # The message is taller than the viewport; Save lives below the sections.
 scroll down to ~"Save this verse"
 
+# Save on, assert its confirmation lands on screen; save off, assert it flips
+# back. Both toasts auto-dismiss after 2.2 s, so each assert opens immediately
+# after its tap.
 tap ~"Save this verse"
-delay 600
+assert_exists ~"Verse saved" timeout:3000
 tap ~"Save this verse"
+assert_exists ~"Removed from saved" timeout:3000
 delay 600
 
 tap ~"Close Wisdom Jar"
@@ -122,7 +128,11 @@ tap ~"One card"
 tap ~"Pick a card from the jar"
 assert_exists ~"A QUIET REFLECTION" timeout:20000
 scroll down to ~"Save this verse"
+
+# The save, and its confirmation ON the screen behind it — the same tap, so a
+# bookmark without its toast (or a toast without the cover) fails here.
 tap ~"Save this verse"
+assert_exists ~"Verse saved" timeout:3000
 delay 600
 
 tap ~"Close Wisdom Jar"
