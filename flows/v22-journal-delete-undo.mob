@@ -1,0 +1,75 @@
+# The journal's delete is a data-loss path with a five-second safety net: a long
+# press on an entry offers "Delete entry", the entry disappears immediately, and
+# a toast carries an "Undo" button that puts it back. Until now nothing in the
+# suite had ever deleted a journal entry — the most destructive action in the
+# app's most private screen was untested in both directions.
+#
+# This flow pins the whole contract, with the undo window as the point:
+#
+# 1. A saved entry, deleted from its context menu, is really gone from the list
+#    (the card's text is asserted absent, not just "hidden behind a menu").
+# 2. The confirmation toast appears and offers "Undo" — the affordance itself, not
+#    only the message.
+# 3. Tapping "Undo" restores the entry, text intact. That is the only assertion
+#    that proves the closure kept the removed entry (`deleteWithUndo` re-inserts
+#    the captured value at its old index) rather than dropping it on the floor.
+#
+# The undo window is 5 seconds, so the steps between the delete and the tap are
+# kept to delays the runner already spends on settling — no screenshots or long
+# waits in between, which is exactly how the window gets missed.
+#
+# Run on a wiped container (xcrun simctl uninstall <sim-udid> <bundle-id> first):
+# the on-device `fresh` reinstalls the binary but keeps UserDefaults, so a warm
+# container can surface Home in Hindi and the English labels below won't match.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Fresh install: reach Get Started in one deterministic tap. (Skip jumps past
+# the three-page tour — the arrow taps race the page springs under automation.)
+assert_exists ~"Skip" timeout:25000
+tap ~"Skip"
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"A quiet moment" {
+  tap ~"Not now"
+}
+
+# Home, via the mood door (substring of its current label)
+assert_exists ~"What weighs on your heart" timeout:15000
+
+# Journal: leave Home first so "Journal" matches only the tab bar
+tap ~"Meditate"
+tap ~"Journal"
+assert_exists ~"What's on your mind today?" timeout:8000
+
+# An entry to lose.
+tap ~"Write your first line"
+delay 800
+type "A line I will delete again."
+hide_keyboard
+delay 400
+tap ~"Save Entry"
+assert_exists ~"Your words are kept" timeout:5000
+# Let the save toast retire before the context menu's own toast takes its place.
+delay 2600
+assert_exists "A line I will delete again." timeout:4000
+
+# THE DELETE: long press the card, then its context-menu action.
+long_press "A line I will delete again."
+delay 800
+assert_exists ~"Delete entry" timeout:5000
+tap ~"Delete entry"
+
+# Gone from the list, and announced with the undo affordance.
+assert_not_exists "A line I will delete again." timeout:5000
+assert_exists ~"Entry deleted" timeout:5000
+assert_exists ~"Undo" timeout:3000
+screenshot
+
+# THE SAFETY NET: five seconds to take it back.
+tap ~"Undo"
+assert_exists "A line I will delete again." timeout:5000
+assert_not_exists ~"Entry deleted" timeout:4000
+screenshot

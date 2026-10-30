@@ -1,0 +1,103 @@
+# The Journal tab is the app's private surface — and until this flow the suite
+# never wrote a single word in it. mood-variety and theme-toggle tap the Journal
+# tab and stop once "Save Entry" exists, so the entire write path was unverified:
+# the first-run door, the editor, the mood row, the gratitude field, the save
+# action, and the entry card that the save is supposed to produce.
+#
+# This flow walks the path once and pins every hop to an observable consequence
+# instead of to the control's existence:
+#
+# 1. "Save Entry" is *disabled* with an empty composer and *enabled* once the
+#    editor holds a sentence — that is JournalView's own `canSave` rule, and it
+#    is what proves the typed text reached the view's state.
+# 2. Tapping a mood chip and the gratitude field, then saving, must produce an
+#    entry card carrying all three pieces: the body text, "· felt Worried", and
+#    "Grateful: <line>". A save that dropped a field would fail here.
+# 3. The rhythm capsule ("1 day written this week") only renders once the store
+#    holds a dated entry, so it pins the write reaching the store — and hence
+#    `addJournal`, `notePractice` and the journal file — not just the view.
+# 4. Afterwards the first-run empty state is gone and the composer has cleared
+#    (Save Entry is disabled again), so a save that "worked" by leaving the text
+#    in place cannot pass.
+#
+# The gratitude line is below the fold once the card exists (the tab bar sits at
+# y=791), which is why it is reached with `scroll down to` rather than a plain
+# assert. The keyboard is dismissed with `hide_keyboard`, not by tapping "Done":
+# that toolbar item belongs to the editor, so it cannot close the keyboard
+# raised by the gratitude TextField.
+#
+# Labels are from the Journal tab's accessibility tree on a 402x874pt iPhone 17
+# Pro: "Write your first line" (107,236), the chips "Felt Sad/Angry/Worried/
+# Tired/Lost" (y=587), the "Add something…" field (y=671), "Save Entry" (y=725).
+#
+# Run on a wiped container (xcrun simctl uninstall <sim-udid> <bundle-id> first):
+# the on-device `fresh` reinstalls the binary but keeps UserDefaults, so a warm
+# container can surface Home in Hindi and the English labels below won't match.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Fresh install: reach Get Started in one deterministic tap. (Skip jumps past
+# the three-page tour — the arrow taps race the page springs under automation.)
+assert_exists ~"Skip" timeout:25000
+tap ~"Skip"
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"A quiet moment" {
+  tap ~"Not now"
+}
+
+# Home, via the mood door (substring of its current label)
+assert_exists ~"What weighs on your heart" timeout:15000
+
+# Journal: leave Home first so "Journal" matches only the tab bar
+tap ~"Meditate"
+tap ~"Journal"
+assert_exists ~"What's on your mind today?" timeout:8000
+
+# The first-run state, and the composer's closed door.
+assert_exists ~"Your words are safe here" timeout:5000
+assert_exists "Save Entry" enabled:false timeout:4000
+
+# The invitation focuses the editor, so `type` has somewhere to land.
+tap ~"Write your first line"
+delay 800
+type "Today I chose patience at the traffic light."
+hide_keyboard
+delay 500
+
+# ONE SENTENCE IN → the save action opens. This is the typed text arriving in
+# JournalView's state, not merely the keyboard having been up.
+assert_exists "Save Entry" enabled:true timeout:4000
+
+# The mood and the gratitude line the card must carry.
+tap ~"Felt Worried"
+tap ~"Add something"
+delay 500
+type "The neighbour who held the lift door."
+hide_keyboard
+delay 500
+screenshot
+
+tap ~"Save Entry"
+
+# The save answers with its toast ("Your words are kept 🪷", 2.5s).
+assert_exists ~"Your words are kept" timeout:5000
+screenshot
+
+# THE CARD: body text, mood and gratitude, all three from one entry.
+assert_exists ~"Past Reflections" timeout:4000
+assert_exists "Today I chose patience at the traffic light." timeout:4000
+assert_exists ~"· felt Worried" timeout:3000
+scroll down to ~"Grateful: The neighbour who held the lift door."
+assert_exists ~"Grateful: The neighbour who held the lift door." timeout:4000
+
+# THE STORE: a dated entry exists, so the week's rhythm capsule renders.
+assert_exists ~"1 day written this week" timeout:3000
+
+# THE COMPOSER CLEARED and the first-run state is gone — proof the entry was
+# taken from the composer rather than copied out of it.
+assert_not_exists ~"Write your first line" timeout:3000
+assert_exists "Save Entry" enabled:false timeout:3000
+screenshot

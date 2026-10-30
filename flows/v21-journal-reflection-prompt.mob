@@ -1,0 +1,75 @@
+# The journal's daily reflection prompt — "What would you tell yesterday's you?"
+# and its seven siblings — is the affordance that unsticks someone staring at an
+# empty page. Nothing in the suite has ever pressed it.
+#
+# It is also the one editor control with no label of its own: the prompt card is a
+# Button whose action appends the question into the TextEditor and focuses it, and
+# the editor itself is a bare TextView with no accessibility label to assert on.
+# So this flow pins the *effect* rather than the text:
+#
+# 1. CONTROL — with an empty composer "Save Entry" is disabled.
+# 2. Tap the prompt card. The question is now in the editor, so `canSave` flips
+#    and "Save Entry" becomes enabled. Nothing was typed: the only thing that can
+#    have turned the button on is the prompt being planted, which is exactly the
+#    behaviour the card promises ("Double-tap to start writing about this").
+# 3. Save, and the entry reaches the journal: past reflections, the toast, and the
+#    disabled composer again.
+#
+# The prompt text is day-dependent (day-of-year % 8), so it is never hardcoded:
+# the selector is the stable "Reflection prompt:" prefix, and the assertions are
+# about state transitions the question causes, not about which question it is.
+#
+# Run on a wiped container (xcrun simctl uninstall <sim-udid> <bundle-id> first):
+# the on-device `fresh` reinstalls the binary but keeps UserDefaults, so a warm
+# container can surface Home in Hindi and the English labels below won't match.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+# Fresh install: reach Get Started in one deterministic tap. (Skip jumps past
+# the three-page tour — the arrow taps race the page springs under automation.)
+assert_exists ~"Skip" timeout:25000
+tap ~"Skip"
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"A quiet moment" {
+  tap ~"Not now"
+}
+
+# Home, via the mood door (substring of its current label)
+assert_exists ~"What weighs on your heart" timeout:15000
+
+# Journal: leave Home first so "Journal" matches only the tab bar
+tap ~"Meditate"
+tap ~"Journal"
+assert_exists ~"What's on your mind today?" timeout:8000
+
+# CONTROL: an empty page cannot be saved.
+assert_exists "Save Entry" enabled:false timeout:4000
+
+# THE CARD: one tap plants the day's question in the editor and focuses it.
+tap ~"Reflection prompt:"
+delay 800
+
+# The card focuses the editor, so the keyboard is up and covers everything below
+# the prompt (the composer included). Lower it before reading the save button.
+hide_keyboard
+delay 600
+
+# THE EFFECT: a composer that was un-saveable a second ago now saves. The text
+# arrived from the prompt, since nothing was typed.
+assert_exists "Save Entry" enabled:true timeout:4000
+screenshot
+
+tap ~"Save Entry"
+
+assert_exists ~"Your words are kept" timeout:5000
+assert_exists ~"Past Reflections" timeout:4000
+# The first-run state retires only once the store holds an entry, so it is the
+# journal (not just the composer) that received the question.
+assert_not_exists ~"Write your first line" timeout:4000
+# The composer cleared, so the day's question was consumed by the entry rather
+# than left sitting in the editor.
+assert_exists "Save Entry" enabled:false timeout:4000
+screenshot
