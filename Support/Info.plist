@@ -66,6 +66,8 @@
 	<string>Krishna Path Daily saves your completed meditation, breathing, japa and morning-diya sessions to Apple Health as Mindful Minutes. It never reads anything back.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Krishna Path Daily saves your completed meditation, breathing, japa and morning-diya sessions to Apple Health as Mindful Minutes, so your practice counts toward your daily mindfulness.</string>
+	<key>NSAlarmKitUsageDescription</key>
+	<string>Krishna Path Daily can wake you with a scheduled Morning Gita alarm and open the day's verse.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Motion is used for a gentle parallax effect on wallpapers.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

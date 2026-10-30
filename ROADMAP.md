@@ -127,6 +127,16 @@ restart, because "don't break your streak" is the opposite of calm. So:
 | 22 | Liquid Glass | ✅ | The 9 surfaces the app painted itself now use real glass instead of `.ultraThinMaterial`, which read as a grey scrim beside it |
 | 23 | Modern Live Activity API | ✅ | The `contentState:` family was deprecated in 16.2; now uses `ActivityContent` with `staleDate` set to the session end |
 | 24 | Remove dead availability gates | ✅ | Five `@available(iOS 18.0, *)` checks that the new target made noise |
+| 25 | Morning Gita wake alarm | ✅ | An AlarmKit alarm whose own button opens the day's verse. Its authorisation is separate from reminders, so the reminder card's silence never implies a broken alarm. Ringing is device-only, so it cannot be simulator-verified |
+
+### Studied, not copied (Oct 2026)
+
+The wake alarm took its shape from two other apps in this category. Deliberately left
+out: their recorded verse video (authored content, not scripture), their translations
+and commentary, and their visual design. The guided-study half needs no new surface —
+`DailyVerseView` already walks shloka → meaning → why it matters → one small step, with
+the 701-verse library and the lessons behind it.
+
 ---
 ## v6 — Wake Up to Scripture (planned — researched and spec'd, not yet built)
 Borrowed by request from two real apps: *Rise in Grace: Bible Alarm* (the alarm experience) and the

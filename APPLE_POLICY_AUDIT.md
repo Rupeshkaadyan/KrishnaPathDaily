@@ -37,7 +37,7 @@ not from memory. Ongoing enforcement: `Tools/check_privacy.sh`, wired into the
    project's embedding drifts. The script itself is the regression test for
    this audit.
 
-## Usage-description strings (all five present, in project.yml → Info.plist)
+## Usage-description strings (all six present, in project.yml → Info.plist)
 
 | String | Used by | Active? |
 |---|---|---|
@@ -46,6 +46,7 @@ not from memory. Ongoing enforcement: `Tools/check_privacy.sh`, wired into the
 | `NSFaceIDUsageDescription` | `JournalLock` — optional Face ID/passcode lock | yes (opt-in setting) |
 | `NSHealthShareUsageDescription` | `HealthKitManager` — Mindful Minutes, save-only | **inert**: `HEALTHKIT_ENABLED` off, entitlement commented out; string ships in advance of the capability |
 | `NSHealthUpdateUsageDescription` | same as above | same |
+| `NSAlarmKitUsageDescription` | `GitaAlarmManager` — optional Morning Gita wake alarm that opens the day's verse | yes (opt-in setting, off until switched on) |
 
 ## Permission sweep (what was checked and found absent)
 
@@ -58,6 +59,11 @@ not from memory. Ongoing enforcement: `Tools/check_privacy.sh`, wired into the
 - **Health**: `HKHealthStore` exists but is compiled out behind
   `HEALTHKIT_ENABLED` (see HEALTHKIT.md); save-only by design when enabled —
   nothing is ever read back.
+- **Alarms**: `AlarmManager` (AlarmKit) is touched only when the user switches the
+  Morning Gita alarm on. Alarm access is its own system authorisation, not a
+  notification permission: the card requests it in place, reports a denial on the
+  same card, and offers a button into iPhone Settings. Nothing schedules an alarm
+  on a device where that authorisation was refused.
 - **App Group**: `PracticeSnapshotStore.isEnabled` is false without the
   capability; widgets degrade honestly rather than reading shared defaults.
 - **Microphone note**: `AVAudioSession` is used for *playback* only

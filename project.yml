@@ -66,6 +66,7 @@ targets:
           - UIApplicationShortcutItemType: com.krishnapathensemble.krishnapathdaily.breathe
             UIApplicationShortcutItemTitle: Breathe
             UIApplicationShortcutItemIconSymbolName: wind
+        NSAlarmKitUsageDescription: Krishna Path Daily can wake you with a scheduled Morning Gita alarm and open the day's verse.
         NSMotionUsageDescription: Motion is used for a gentle parallax effect on wallpapers.
         NSPhotoLibraryAddUsageDescription: Krishna Path Daily saves your verse wallpapers to Photos (add-only).
         NSFaceIDUsageDescription: Face ID protects your private journal.

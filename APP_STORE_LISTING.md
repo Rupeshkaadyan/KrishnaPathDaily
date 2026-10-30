@@ -50,6 +50,7 @@ Tap your mood — Sad, Angry, Worried, Tired, Lost, Peaceful, Grateful, Focus �
 • Daily sankalpa: one small intention every morning
 • Festival reminders: Janmashtami, Diwali, Ekādaśī & more
 • Sleep ritual: evening aarti + rain + a verse to end the day
+• Morning Gita: an alarm you set here, that opens the day's shloka when it rings
 
 **PRIVATE BY DESIGN**
 No account. No tracking. No ads. Everything stays on your phone and works fully offline. Your spiritual life is nobody's data.

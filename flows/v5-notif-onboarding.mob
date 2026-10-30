@@ -31,5 +31,7 @@ assert_exists ~"What weighs on your heart" timeout:10000
 tap ~"More menu"
 assert_exists ~"My Progress" timeout:8000
 tap ~"Notifications"
-assert_exists ~"Meditation Reminder" timeout:15000
+assert_exists ~"Morning Gita" timeout:15000
+assert_exists ~"Wake-up time" timeout:5000
+assert_exists ~"Meditation Reminder" timeout:5000
 screenshot

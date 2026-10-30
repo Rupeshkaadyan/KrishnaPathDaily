@@ -12,6 +12,7 @@ final class DeepLinkRoutingTests: XCTestCase {
     /// in `Route.parse`.
     private let emittedURLs = [
         "kpd://verse",
+        "kpd://daily-verse",
         "kpd://meditate",
         "kpd://breathe",
         "kpd://journal",
@@ -62,7 +63,7 @@ final class DeepLinkRoutingTests: XCTestCase {
     func testHandleSetsPendingStateForEveryRoute() {
         let link = DeepLink.shared
         // Routes that must set pendingHomeNav (HomeView consumes them).
-        for urlString in ["kpd://mala", "kpd://library", "kpd://gratitude", "kpd://progress"] {
+        for urlString in ["kpd://verse", "kpd://daily-verse", "kpd://mala", "kpd://library", "kpd://gratitude", "kpd://progress"] {
             link.open(URL(string: urlString)!)
             XCTAssertEqual(link.pendingHomeNav, DeepLink.Route.parse(URL(string: urlString)!),
                            "\(urlString) must land in pendingHomeNav — HomeView never sees it otherwise")
@@ -70,6 +71,18 @@ final class DeepLinkRoutingTests: XCTestCase {
         // Mood routes must set pendingMood for the picker.
         link.open(URL(string: "kpd://mood?name=Sad")!)
         XCTAssertEqual(link.pendingMood, "Sad")
+    }
+
+    @MainActor
+    func testAlarmDailyVerseRouteIsConsumedByHome() {
+        let link = DeepLink.shared
+        let url = URL(string: "kpd://daily-verse")!
+        XCTAssertEqual(DeepLink.Route.parse(url), .dailyVerse)
+        link.open(url)
+        XCTAssertEqual(link.pendingHomeNav, .dailyVerse)
+        XCTAssertEqual(link.pendingRoute, .dailyVerse)
+        link.pendingHomeNav = nil
+        link.pendingRoute = nil
     }
 
     @MainActor

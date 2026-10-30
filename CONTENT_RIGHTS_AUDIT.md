@@ -83,6 +83,21 @@ LUFS (a 40 dB spread, so some sounds were inaudible and others blared), and fell
 |---|---|
 | None. Zero SPM/CocoaPods dependencies (audited from project.yml + no Package.resolved) | Clean |
 
+## 6. Reference study (Oct 2026)
+Two competitor apps were looked at while choosing this wave's feature — **Rise in Grace: Bible Alarm** and **Bhagavad Gita For All | Video**. They were read for the *shape of a ritual*, not for content.
+
+| What was looked at | What was taken |
+|---|---|
+| The idea of a wake alarm that opens the day's verse | **The idea only.** Built on Apple's AlarmKit with this app's own verse text, its own authored strings and its own generated sound. No screen, layout, icon, animation or sentence was reproduced |
+| Their scripture translations, commentary, reflections, prompts | **Nothing.** Every word the alarm and the verse screen show is already listed in sections 1–2 |
+| Their audio and video | **Nothing.** The app still ships only the 57 assets `Tools/Audio/generate_audio.py` generates; no audio or video from either app is bundled |
+| Their names, logos, iconography, colour choices, type | **Nothing.** Neither name nor trade dress is used or imitated, and this app's palette predates this wave |
+| Video playback of verses | **Deliberately not built.** Recorded verse video is the other app's authored content, not scripture — exactly the kind of thing this audit exists to keep out |
+
+Notes:
+- The `Jakeschincariol/replica-skill` repository the owner pointed at is an *agent-side* method for studying how an app behaves. It was read as technique and **not vendored**: section 5's zero-third-party-code claim stays literally true, and no foreign source entered this repo.
+- The wake alarm adds reach, not content. Nothing in this wave widens the content surface the open items below already cover.
+
 ## Open items before submission (all NEEDS HUMAN)
 1. Confirm English translation wording is public-domain or original (spot-check 10 verses against copyrighted editions).
 2. Confirm Hindi mood-verse wording is original (the 80-verse pool). The 6 Wisdom Jar

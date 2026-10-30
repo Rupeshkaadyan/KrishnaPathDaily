@@ -413,7 +413,8 @@ struct MainShellView: View {
                 case .mood:
                     PerfProbe.mark("mood.present")   // same probe the Home button sets — the deep link IS a user tap for measurement
                     showMood = true                  // MoodPickerView consumes pendingMood
-                case .verse:    break             // Home quote card is the verse surface
+                case .verse, .dailyVerse:
+                    tab = 0                        // Open Home before its daily-verse cover is presented
                 case .mala, .library, .gratitude, .progress:
                     tab = 0                        // HomeView consumes pendingHomeNav
                 case .jar:
@@ -1050,6 +1051,7 @@ struct HomeView: View {
         .onReceive(deepLink.$pendingHomeNav) { route in
             guard let route else { return }
             withAnimation(.easeInOut(duration: 0.25)) {
+                if route == .verse || route == .dailyVerse { showVerse = true }
                 if route == .mala { showMala = true }
                 if route == .library { showLibrary = true }
                 if route == .gratitude { showGratitude = true }
