@@ -79,6 +79,21 @@ if_exists ~"Close Wisdom Jar" {
   tap 200,20
 }
 
+# ONE FORCED TOUCH IS NOT ALWAYS ENOUGH (see v12 for the measurement): the single
+# status-bar tap that flushes the stale hierarchy usually works and sometimes
+# does not. Repeat the same harmless touch, at most twice more, and only while
+# the tree still claims the cover is up — so a real "the chevron did nothing"
+# stays a failure (a status-bar tap cannot dismiss a cover), and a tree that has
+# already refreshed is left alone.
+if_exists ~"Close Wisdom Jar" {
+  delay 700
+  tap 200,20
+  if_exists ~"Close Wisdom Jar" {
+    delay 700
+    tap 200,20
+  }
+}
+
 # The jar is gone, not merely scrolled.
 #
 # HOME IS ASSERTED FIRST, on purpose. A full-screen cover replaces the app's

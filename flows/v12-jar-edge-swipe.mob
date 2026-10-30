@@ -68,8 +68,26 @@ screenshot
 # runner can keep serving the pre-dismissal hierarchy until a real touch lands,
 # so the asserts below read a tree that still contains the jar. A status-bar tap
 # is the cheapest event that cannot change app state.
+#
+# ONE TOUCH IS NOT ALWAYS ENOUGH. Measured on this machine: the single forced
+# tap cleared the cache in most runs but not all (v12 read a freshly-dismissed
+# jar while the screenshot showed Home, roughly one run in three). The loop below
+# repeats the same harmless touch, at most twice more, and only while the tree
+# still claims the cover is up — so a tree that has already refreshed costs
+# nothing, and a jar that is genuinely still open is not helped at all (a
+# status-bar tap cannot dismiss a full-screen cover). The regressions this flow
+# guards are unchanged: a swipe that never fires leaves the cover up forever,
+# and the absence asserts below have no retry behind them.
 delay 1200
 tap 200,20
+if_exists ~"Close Wisdom Jar" {
+  delay 700
+  tap 200,20
+  if_exists ~"Close Wisdom Jar" {
+    delay 700
+    tap 200,20
+  }
+}
 
 # The jar is gone, not merely leaned on: cover copy and chevron both absent,
 # Home back where the gesture started from.
