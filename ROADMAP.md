@@ -1,14 +1,9 @@
 # Krishna Path Daily — Roadmap
-
 **Status legend:** ☐ todo · 🔄 partial · ✅ done · ✖ dropped
-
 Facts live in `RELEASE_FACTS.md`, which is derived from the shipped code. Anything
 here that contradicts it is a bug in this file.
-
 ---
-
 ## v1 — Core product ✅ shipped
-
 | # | Item | Status | Notes |
 |---|------|--------|-------|
 | 1 | 80+ real Gita verses across 12 mood pools, zero repeats | ✅ | Sanskrit + Hindi + English, real chapter/verse refs |
@@ -17,14 +12,10 @@ here that contradicts it is a bug in this file.
 | 4 | Paywall + StoreKit 2 | ✅ | Free forever: scripture, moods, journal, library. Paid: ambience, narration, history |
 | 5 | Ambient audio + verse narration | ✅ | Re-authored in v4 — see the audio section below |
 | 6 | Accessibility pass (Dynamic Type, VoiceOver, Reduce Motion) | ✅ | Ongoing; revisited each wave |
-
 **Dropped from v1 (decided):** Krishna AI chat as a hosted feature — per-query API
 cost with no backend in v1. Partially addressed on-device in v4 (see below).
-
 ---
-
 ## v2 — Depth + retention
-
 | # | Item | Status | Notes |
 |---|------|--------|-------|
 | 1 | Journal — reflections + mood history | ✅ | Shipped, with a coalesced writer and complete file protection |
@@ -34,11 +25,8 @@ cost with no backend in v1. Partially addressed on-device in v4 (see below).
 | 5 | Paid widget themes | ☐ | Themes exist in code; not yet gated as a Pro unlock |
 | 6 | Krishna AI chat | ✖ | Deliberately not a hosted chat. The Guide is verse-grounded and on-device |
 | 7 | iCloud sync (opt-in) | ☐ | CloudKit, journal only. Needs an app group + CloudKit container |
-
 ---
-
 ## v3 — Reach + growth
-
 | # | Item | Status | Notes |
 |---|------|--------|-------|
 | 1 | Android version | ☐ | Kotlin/Compose, same design language |
@@ -47,17 +35,12 @@ cost with no backend in v1. Partially addressed on-device in v4 (see below).
 | 4 | Streaks + mood insights | ✅ | Milestones, weekly report, monthly insight, Sankalpa |
 | 5 | Share cards | ✅ | `VerseShareCard` + wallpaper maker |
 | 6 | Meditation timer with ambient sound | ✅ | Krishna Breathing, 3–30 min, Live Activity on the Lock Screen |
-
 ---
-
 ## v4 — Sound & Polish (this wave)
-
 The trigger was a straightforward complaint: the sound felt cheap. Investigating it
 turned up three features that had been **silently dead since they shipped**, plus a
 library that measured badly.
-
 ### Correctness first
-
 | # | Item | Status | Notes |
 |---|------|--------|-------|
 | 1 | Fix the `Audio/` folder-reference lookup in `SoundEffects` | ✅ | 11 call sites — every tap, mood select, save and milestone — had never made a sound. `guard … else { return }` swallowed it |
@@ -66,9 +49,7 @@ library that measured badly.
 | 4 | Observers for `kpd.resumeAmbient` | ✅ | Narration posted it, nothing listened, so ambient never resumed |
 | 5 | Replace the completion "chime" | ✅ | It played a 30-second ambience *loop* as a one-shot and was deallocated mid-phrase |
 | 6 | Regression tests | ✅ | `AudioAssetTests` asserts every declared asset resolves — this failure now breaks the build |
-
 ### The library, re-authored
-
 | # | Item | Status | Notes |
 |---|------|--------|-------|
 | 7 | Reproducible generator | ✅ | `Tools/Audio/generate_audio.py` authors all 57 assets from mathematical primitives — licence-clean by construction |
@@ -76,12 +57,9 @@ library that measured badly.
 | 9 | Genuinely seamless loops | ✅ | Equal-power crossfade of the post-loop material over the head; duration asserted exactly |
 | 10 | More sounds | ✅ | 19 ambiences, 12 beds, 26 effects (was 8 mono mp3s + 14 beds-worth of mixed files) |
 | 11 | CI gate | ✅ | `Tools/check_audio.sh` — levels, asset presence, and the bundle contract |
-
 **Before:** mono throughout, 7.5–45 kbps, loudness spanning −8.4 to −48.5 LUFS.
 **After:** stereo 48 kHz, 112–128 kbps, a 7.5 dB spread with every effect peak-matched.
-
 ### Polish
-
 | # | Item | Status | Notes |
 |---|------|--------|-------|
 | 12 | Crossfades everywhere | ✅ | Switching sounds no longer clicks; pause and stop fade |
@@ -96,25 +74,18 @@ library that measured badly.
 | 21 | Control Center controls | ✅ | Breathe and Today's Verse, iOS 18 |
 | 22 | Apple Health (save-only) | ✅ | Completing a practice writes Mindful Minutes; nothing is read back |
 | 23 | Zero build warnings | ✅ | Including 13 `onChange` deprecations |
-
 ### Honesty
-
 | # | Item | Status | Notes |
 |---|------|--------|-------|
 | 24 | Replace "Satsang Community" | ✅ | It was three posts attributed to invented people with no backend — fabricated social proof and a review risk. Now `ReflectionsView`, built only from the user's own journal, gratitude and saved verses |
 | 25 | Remove `NSSpeechRecognitionUsageDescription: Not used.` | ✅ | A review smell for a permission the app never uses |
 | 26 | Correct overstated docs | ✅ | "Guided meditations shipped" and "Hindi full UI" were both untrue |
-
 ---
-
 ## v5 — Hindi, Depth & iOS 26 (this wave)
-
 The trigger was three reports: no Hindi in the Wisdom Jar, a card that looked flat,
 and a widget whose text never changed after a day. Two of those turned out to be
 real defects rather than missing features.
-
 ### The Wisdom Jar × Hindi
-
 | # | Item | Status | Notes |
 |---|------|--------|-------|
 | 1 | Why there was no Hindi | ✅ | Two causes. The card's own text was simply switched off by the app language. The scripture block was the real defect: it renders a `GitaLibraryVerse`, and that type has no Hindi field at all |
@@ -123,17 +94,13 @@ real defects rather than missing features.
 | 4 | Show both, never either | ✅ | Hindi sits under the English in the card and in the Gita Library, so meaning is never missing whatever the app language is |
 | 5 | Library search | ✅ | Hindi is now searchable, so a Hindi speaker can find a verse by the words they actually know |
 | 6 | Fix a false claim in the code | ✅ | `GitaLibraryViews` labelled a Latin transliteration as "हिन्दी" on share cards. The comment claiming no licensed Hindi existed is corrected: this is our own wording, on the same footing as the English edition |
-
 ### The Wisdom Jar × depth
-
 | # | Item | Status | Notes |
 |---|------|--------|-------|
 | 7 | `PhysicalCard` treatment | ✅ | Extruded edge, rim light, tilt-tracked specular sheen — the card reads as an object, not a panel |
 | 8 | A real deck | ✅ | 3 staggered cards behind the top one, each moving a little more with the hand |
 | 9 | One tilt value | ✅ | Device motion blended with drag, routed through a single `cardTilt` — so Reduce Motion turns every depth effect off at once |
-
 ### Widgets that don't go stale
-
 | # | Item | Status | Notes |
 |---|------|--------|-------|
 | 10 | The stale-text bug | ✅ | `getTimeline` built **one** entry and used `policy: .after(midnight)`. `.after` is a request WidgetKit can ignore, so yesterday's verse could sit there for days |
@@ -141,13 +108,10 @@ real defects rather than missing features.
 | 12 | Your Practice widget | ✅ | Streak ring + time invested. Never a scold for a missed day |
 | 13 | Today's Small Step widget | ✅ | Works with no App Group at all — pure date + bundled content |
 | 14 | Progress control | ✅ | Third Control Center control |
-
 ### Retention, built from research
-
 Published work on this category is blunt: streak mechanics *backfire* on a wellness
 app. Headspace found users who missed a single day often quit outright rather than
 restart, because "don't break your streak" is the opposite of calm. So:
-
 | # | Item | Status | Notes |
 |---|------|--------|-------|
 | 15 | Lifetime narrative | ✅ | "You have spent 4h 12m sitting with your own mind. You have shown up on 62 days." Leads the Progress screen; the streak is demoted to one tile |
@@ -156,22 +120,33 @@ restart, because "don't break your streak" is the opposite of calm. So:
 | 18 | Re-entry flow | ✅ | 7/14/30 days of genuine absence, scheduled forward from the last practice so they can only fire after a real gap. Never day 1 |
 | 19 | No-shame copy | ✅ | Never mentions the streak, a missed number, or anything owed |
 | 20 | App Group (opt-in) | ✅ | Same flag-gated pattern as HealthKit, so it can never block a build. Without it the widgets show a start-here state, never a fake zero. See APPGROUP.md |
-
 ### iOS 26
-
 | # | Item | Status | Notes |
 |---|------|--------|-------|
 | 21 | Deployment target 26.0 | ✅ | Was 18.0. **Drops iOS 18/25 devices** — this is the lever to reverse if that matters |
 | 22 | Liquid Glass | ✅ | The 9 surfaces the app painted itself now use real glass instead of `.ultraThinMaterial`, which read as a grey scrim beside it |
 | 23 | Modern Live Activity API | ✅ | The `contentState:` family was deprecated in 16.2; now uses `ActivityContent` with `staleDate` set to the session end |
 | 24 | Remove dead availability gates | ✅ | Five `@available(iOS 18.0, *)` checks that the new target made noise |
-
 ---
-
+## v6 — Wake Up to Scripture (planned — researched and spec'd, not yet built)
+Borrowed by request from two real apps: *Rise in Grace: Bible Alarm* (the alarm experience) and the
+leading Gita apps (the verse layers). The full alarm design — AlarmKit facts, entitlements, the
+pre-rendered wake track, the Pro gating line and the on-device checklist — lives in **ALARMKIT.md**;
+the verse-gloss seed data and its fixed format live in `Docs/Reference/word-by-word-starter.json`.
+| # | Item | Status | Notes |
+|---|------|--------|-------|
+| 1 | Gita Sunrise Alarm (AlarmKit) | ☐ | Real alarms through Silent/Focus; wake tone is one pre-rendered narrator-over-bed file by `generate_audio.py` with the soft-start ramp inside the track; wake card (Sanskrit + Hindi + English) opens after stop; no-repeat rotation shared with the daily verse; 1 alarm free, unlimited alarms + recurrence Pro — verse text never gated |
+| 2 | Word-by-word Sanskrit glosses | ☐ | Devanagari + IAST + our own plain meaning, no licensed commentary text; 8 reference verses seeded; next the 80 mood-pool verses, then a chapter at a time |
+| 3 | Daily verse trivia | ☐ | Three quick questions on the current verse with a Wordle-style share row, in our card design language; offline, no backend |
+| 4 | Chapter recitation | ☐ | Chapter-wise Sanskrit recitation tracks from the same audio pipeline, offered like ambience — Pro audio layer, scripture text stays free |
+| 5 | Device-verify custom alarm sounds | ☐ | iOS 26.0 had custom-sound fallback-to-beep reports; verify `AlertSound.named` per point release on a physical device and record the outcome (and any duration cap) in RELEASE_FACTS.md |
+Order inside the wave: the alarm leads (it is the reason the wave exists), glosses second,
+trivia third, recitation last. Nothing here payswalls scripture, ever.
+---
 ## Next
-
 | # | Item | Why it matters |
 |---|------|----------------|
+| 0 | Ship the v6 wave above first | While it is in flight its items supersede the order below; ALARMKIT.md is the spec, the starter JSON is the data seed |
 | 1 | Finish Hindi body copy | The String Catalog now ships (`Resources/Localizable.xcstrings` → `en.lproj`/`hi.lproj`) and tests keep it complete. What remains is body copy in the secondary screens, which still uses inline bilingual ternaries rather than catalog keys |
 | 2 | Hindi for the other 681 verses | `GitaHindi` covers 20 of 701. The library can grow into it a chapter at a time |
 | 3 | ~~Ground the Krishna Guide in scripture~~ | **Done** — scored matching, Hindi keywords, and replies that cite the verse they drew (see KrishnaGuide.swift) |
@@ -181,14 +156,10 @@ restart, because "don't break your streak" is the opposite of calm. So:
 | 7 | On-device semantic verse search | `NaturalLanguage` over the 701-verse library so "how I feel" finds fitting verses — no backend, no API cost |
 | 8 | iCloud sync | CloudKit, journal only. Now needs only the CloudKit container on top of the App Group this wave added |
 | 9 | App Store submission | Needs the HealthKit and App Groups capabilities enabled on the App ID to match the entitlements that are currently commented out |
-
 ---
-
 ## Design decisions
-
 **Palette** (adaptive — these are the light-mode values; dark mode is a separate
 warm-navy set in `Theme.swift`):
-
 | Token | Light | Dark |
 |---|---|---|
 | Background | `#F2ECDD` deep cream | `#101218` |
@@ -197,19 +168,14 @@ warm-navy set in `Theme.swift`):
 | Secondary | `#6B6154` | `#A8A094` |
 | Gold | `#9E7329` (AA on cream) | `#E0B86E` |
 | Hairline | warm tint @ 55% | white @ 10% |
-
 **Theme:** Auto (follow the system) / Day / Night, chosen by the user. Earlier
 revisions forced light mode; that decision is superseded.
-
 **Type:** Georgia serif for headings and verse; SF Pro for body.
-
 **Audio:** every asset is authored by `Tools/Audio/generate_audio.py` to one
 standard. Never hand-place an audio file in `Resources/Audio` — add it to the
 catalogue in the script so it gets mastered and covered by the gate.
-
 **Navigation:** the More menu is the single directory. Anything not on a tab must
 be reachable from there.
-
 **Non-negotiables:**
 - Never paywall scripture. The wellness layer is the product.
 - No ads, ever. They break the calm.
