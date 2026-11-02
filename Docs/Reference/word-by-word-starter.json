@@ -1,5 +1,5 @@
 {
-  "_note": "Seed data for the word-by-word Sanskrit verse layer (feature borrowed from the leading Gita apps). Format is fixed here: per verse, ordered gloss tokens matching the shloka word order; each token carries the Devanagari word, a plain IAST transliteration, and a short plain-English meaning in our own wording (no licensed commentary text). This file intentionally covers the 8 verses already documented in verses-reference.json; the app-side task extends the same format to the 80 mood-pool verses, then chapter by chapter. Scripture text is never paywalled.",
+  "_note": "Seed data for the word-by-word Sanskrit verse layer (feature borrowed from the leading Gita apps). Format is fixed here: per verse, ordered gloss tokens matching the shloka word order; each token carries the Devanagari word, a plain IAST transliteration, and a short plain-English meaning in our own wording (no licensed commentary text). Coverage so far: the 8 verses documented in verses-reference.json plus the four additional mood-pool verses named in ROADMAP v5 (2.20, 3.19, 3.35, 6.40) whose glossing is unambiguous across editions. Deliberately postponed: 16.2 and 17.16 — their shlokas split differently across editions, so which tokens belong to each verse must be read off the app's own text before glossing. The app-side task extends this format to the 80 mood-pool verses, then chapter by chapter. Scripture text is never paywalled.",
   "verses": [
     {
       "id": "bg_18_66",
@@ -135,6 +135,88 @@
         { "word": "युक्त्वा", "iast": "yuktvā", "meaning": "having devoted, having joined yourself" },
         { "word": "आत्मानम्", "iast": "ātmānam", "meaning": "your self" },
         { "word": "मत्परायणः", "iast": "mat-parāyaṇaḥ", "meaning": "wholly turned to Me" }
+      ]
+    },
+    {
+      "id": "bg_2_20",
+      "chapterVerse": "2.20",
+      "tokens": [
+        { "word": "न", "iast": "na", "meaning": "never" },
+        { "word": "जायते", "iast": "jāyate", "meaning": "is born" },
+        { "word": "म्रियते", "iast": "mriyate", "meaning": "dies" },
+        { "word": "वा", "iast": "vā", "meaning": "or" },
+        { "word": "कदाचित्", "iast": "kadācit", "meaning": "at any time" },
+        { "word": "न", "iast": "na", "meaning": "not" },
+        { "word": "अयम्", "iast": "ayam", "meaning": "this" },
+        { "word": "भूत्वा", "iast": "bhūtvā", "meaning": "having been" },
+        { "word": "भविता", "iast": "bhavitā", "meaning": "will be" },
+        { "word": "वा", "iast": "vā", "meaning": "or" },
+        { "word": "न", "iast": "na", "meaning": "not" },
+        { "word": "भूयः", "iast": "bhūyaḥ", "meaning": "again" },
+        { "word": "अजः", "iast": "ajaḥ", "meaning": "unborn" },
+        { "word": "नित्यः", "iast": "nityaḥ", "meaning": "eternal" },
+        { "word": "शाश्वतः", "iast": "śāśvataḥ", "meaning": "everlasting" },
+        { "word": "पुराणः", "iast": "purāṇaḥ", "meaning": "the oldest" },
+        { "word": "न", "iast": "na", "meaning": "not" },
+        { "word": "हन्यते", "iast": "hanyate", "meaning": "is slain" },
+        { "word": "हन्यमाने", "iast": "hanyamāne", "meaning": "when it is slain" },
+        { "word": "शरीरे", "iast": "śarīre", "meaning": "in the body" }
+      ]
+    },
+    {
+      "id": "bg_3_19",
+      "chapterVerse": "3.19",
+      "tokens": [
+        { "word": "तस्मात्", "iast": "tasmāt", "meaning": "therefore" },
+        { "word": "असक्तः", "iast": "asaktaḥ", "meaning": "without attachment" },
+        { "word": "सततम्", "iast": "satatam", "meaning": "constantly" },
+        { "word": "कार्यं", "iast": "kāryam", "meaning": "the duty to be done" },
+        { "word": "कर्म", "iast": "karma", "meaning": "action" },
+        { "word": "समाचर", "iast": "samācara", "meaning": "perform diligently" },
+        { "word": "असक्तः", "iast": "asaktaḥ", "meaning": "unattached" },
+        { "word": "हि", "iast": "hi", "meaning": "indeed" },
+        { "word": "आचरन्", "iast": "ācaran", "meaning": "performing" },
+        { "word": "कर्म", "iast": "karma", "meaning": "action" },
+        { "word": "परम्", "iast": "param", "meaning": "the highest" },
+        { "word": "आप्नोति", "iast": "āpnoti", "meaning": "attains, reaches" },
+        { "word": "पुरुषः", "iast": "pūruṣaḥ", "meaning": "a person" }
+      ]
+    },
+    {
+      "id": "bg_3_35",
+      "chapterVerse": "3.35",
+      "tokens": [
+        { "word": "श्रेयान्", "iast": "śreyān", "meaning": "better" },
+        { "word": "स्वधर्मः", "iast": "sva-dharmaḥ", "meaning": "one's own duty" },
+        { "word": "विगुणाः", "iast": "viguṇāḥ", "meaning": "though imperfect in qualities" },
+        { "word": "परधर्मात्", "iast": "para-dharmāt", "meaning": "than another's duty" },
+        { "word": "स्वनुष्ठितात्", "iast": "svanuṣṭhitāt", "meaning": "though expertly performed" },
+        { "word": "स्वधर्मे", "iast": "sva-dharme", "meaning": "in one's own duty" },
+        { "word": "निधनं", "iast": "nidhanam", "meaning": "death" },
+        { "word": "श्रेयः", "iast": "śreyaḥ", "meaning": "is better" },
+        { "word": "परधर्मः", "iast": "para-dharmaḥ", "meaning": "another's duty" },
+        { "word": "भयावहः", "iast": "bhayāvahaḥ", "meaning": "fraught with fear" }
+      ]
+    },
+    {
+      "id": "bg_6_40",
+      "chapterVerse": "6.40",
+      "tokens": [
+        { "word": "पार्थ", "iast": "pārtha", "meaning": "O Pārtha, Arjuna" },
+        { "word": "न", "iast": "na", "meaning": "never" },
+        { "word": "एव", "iast": "eva", "meaning": "surely" },
+        { "word": "इह", "iast": "iha", "meaning": "here, in this life" },
+        { "word": "अमुत्र", "iast": "amutra", "meaning": "nor there, in the hereafter" },
+        { "word": "विनाशः", "iast": "vināśaḥ", "meaning": "destruction" },
+        { "word": "तस्य", "iast": "tasya", "meaning": "of his" },
+        { "word": "विद्यते", "iast": "vidyate", "meaning": "there is" },
+        { "word": "न", "iast": "na", "meaning": "not" },
+        { "word": "हि", "iast": "hi", "meaning": "indeed" },
+        { "word": "कल्याणकृत्", "iast": "kalyāṇa-kṛt", "meaning": "one who does good" },
+        { "word": "कश्चित्", "iast": "kaścit", "meaning": "anyone" },
+        { "word": "दुर्गतिम्", "iast": "durgatim", "meaning": "to a bad state, degradation" },
+        { "word": "तात", "iast": "tāta", "meaning": "O dear one" },
+        { "word": "गच्छति", "iast": "gacchati", "meaning": "goes, comes to" }
       ]
     }
   ]
