@@ -120,9 +120,14 @@ final class Wave6AlarmTests: XCTestCase {
     /// only if AlarmKit imports (the entitlement is the manual device step).
     func testPlatformStateIsHonest() {
         #if canImport(AlarmKit)
-        XCTAssertEqual(AppStore.alarmPlatformState, .alarmKit)
+        XCTAssertEqual(AppStore.alarmPlatformState(isDenied: false), .alarmKit)
+        XCTAssertEqual(AppStore.alarmPlatformState(isDenied: true), .notificationFallback)
         #else
-        XCTAssertEqual(AppStore.alarmPlatformState, .notificationFallback)
+        XCTAssertEqual(AppStore.alarmPlatformState(isDenied: false), .notificationFallback)
+        XCTAssertEqual(AppStore.alarmPlatformState(isDenied: true), .notificationFallback)
         #endif
+        // Whatever this device answered, the live value must be one of the two
+        // documented states — never something invented.
+        XCTAssertTrue([AlarmPlatformState.alarmKit, .notificationFallback].contains(AppStore.alarmPlatformState))
     }
 }

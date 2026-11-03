@@ -141,12 +141,20 @@ extension AppStore {
     /// This build's honest wake capability. AlarmKit is the real path on the
     /// iOS 26 target; when alarm access is denied by the user, the app can only
     /// fall back to a reminder and must say so. See ALARMKIT.md.
+    /// What the app may promise, given the system's answer. Split from the live
+    /// read below so the mapping can be tested on its own: a test that asserted
+    /// against the device's current permission was really testing the simulator.
+    static func alarmPlatformState(isDenied: Bool) -> AlarmPlatformState {
+        #if canImport(AlarmKit)
+        return isDenied ? .notificationFallback : .alarmKit
+        #else
+        return .notificationFallback
+        #endif
+    }
+
     static var alarmPlatformState: AlarmPlatformState {
         #if canImport(AlarmKit)
-        if GitaAlarmManager.shared.authorization == .denied {
-            return .notificationFallback
-        }
-        return .alarmKit
+        return alarmPlatformState(isDenied: GitaAlarmManager.shared.authorization == .denied)
         #else
         return .notificationFallback
         #endif
