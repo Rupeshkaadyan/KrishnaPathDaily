@@ -106,7 +106,7 @@ struct WordByWordSection: View {
             }
             .padding(.horizontal, 9)
             .padding(.vertical, 6)
-            .frame(maxWidth: 168)
+            .frame(maxWidth: token.isPhrase ? 224 : 168)
             .background(
                 RoundedRectangle(cornerRadius: 9, style: .continuous)
                     .fill(Color.adaptiveGold.opacity(hidden ? 0.05 : 0.10))

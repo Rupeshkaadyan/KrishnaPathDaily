@@ -5,313 +5,1471 @@
       "id": "bg_18_66",
       "chapterVerse": "18.66",
       "tokens": [
-        { "word": "सर्वधर्मान्", "iast": "sarva-dharmān", "meaning": "duties of every kind, all dharma" },
-        { "word": "परित्यज्य", "iast": "parityajya", "meaning": "completely abandoning" },
-        { "word": "माम्", "iast": "mām", "meaning": "to Me" },
-        { "word": "एकं", "iast": "ekam", "meaning": "solely, exclusively" },
-        { "word": "शरणं", "iast": "śaraṇam", "meaning": "refuge, shelter" },
-        { "word": "व्रज", "iast": "vraja", "meaning": "go, take" },
-        { "word": "अहम्", "iast": "aham", "meaning": "I" },
-        { "word": "त्वां", "iast": "tvām", "meaning": "you" },
-        { "word": "सर्वपापेभ्यः", "iast": "sarva-pāpebhyaḥ", "meaning": "from all sins" },
-        { "word": "मोक्षयिष्यामि", "iast": "mokṣayiṣyāmi", "meaning": "will liberate" },
-        { "word": "मा", "iast": "mā", "meaning": "do not" },
-        { "word": "शुचः", "iast": "śucaḥ", "meaning": "grieve" }
+        {
+          "word": "सर्वधर्मान्",
+          "iast": "sarva-dharmān",
+          "meaning": "duties of every kind, all dharma"
+        },
+        {
+          "word": "परित्यज्य",
+          "iast": "parityajya",
+          "meaning": "completely abandoning"
+        },
+        {
+          "word": "माम्",
+          "iast": "mām",
+          "meaning": "to Me"
+        },
+        {
+          "word": "एकं",
+          "iast": "ekam",
+          "meaning": "solely, exclusively"
+        },
+        {
+          "word": "शरणं",
+          "iast": "śaraṇam",
+          "meaning": "refuge, shelter"
+        },
+        {
+          "word": "व्रज",
+          "iast": "vraja",
+          "meaning": "go, take"
+        },
+        {
+          "word": "अहम्",
+          "iast": "aham",
+          "meaning": "I"
+        },
+        {
+          "word": "त्वां",
+          "iast": "tvām",
+          "meaning": "you"
+        },
+        {
+          "word": "सर्वपापेभ्यः",
+          "iast": "sarva-pāpebhyaḥ",
+          "meaning": "from all sins"
+        },
+        {
+          "word": "मोक्षयिष्यामि",
+          "iast": "mokṣayiṣyāmi",
+          "meaning": "will liberate"
+        },
+        {
+          "word": "मा",
+          "iast": "mā",
+          "meaning": "do not"
+        },
+        {
+          "word": "शुचः",
+          "iast": "śucaḥ",
+          "meaning": "grieve"
+        }
       ]
     },
     {
       "id": "bg_2_63",
       "chapterVerse": "2.63",
       "tokens": [
-        { "word": "क्रोधात्", "iast": "krodhāt", "meaning": "from anger" },
-        { "word": "भवति", "iast": "bhavati", "meaning": "comes, develops" },
-        { "word": "सम्मोहः", "iast": "sammohaḥ", "meaning": "delusion" },
-        { "word": "सम्मोहात्", "iast": "sammohāt", "meaning": "from delusion" },
-        { "word": "स्मृतिः", "iast": "smṛtiḥ", "meaning": "memory" },
-        { "word": "विभ्रमः", "iast": "vibhramaḥ", "meaning": "bewilderment, failure" },
-        { "word": "स्मृतिभ्रंशात्", "iast": "smṛti-bhraṁśāt", "meaning": "when memory is lost" },
-        { "word": "बुद्धिनाशः", "iast": "buddhi-nāśaḥ", "meaning": "destruction of intelligence" },
-        { "word": "बुद्धिनाशात्", "iast": "buddhi-nāśāt", "meaning": "when intelligence is destroyed" },
-        { "word": "प्रणश्यति", "iast": "praṇaśyati", "meaning": "one is lost, perishes" }
+        {
+          "word": "क्रोधात्",
+          "iast": "krodhāt",
+          "meaning": "from anger"
+        },
+        {
+          "word": "भवति",
+          "iast": "bhavati",
+          "meaning": "comes, develops"
+        },
+        {
+          "word": "सम्मोहः",
+          "iast": "sammohaḥ",
+          "meaning": "delusion"
+        },
+        {
+          "word": "सम्मोहात्",
+          "iast": "sammohāt",
+          "meaning": "from delusion"
+        },
+        {
+          "word": "स्मृतिः",
+          "iast": "smṛtiḥ",
+          "meaning": "memory"
+        },
+        {
+          "word": "विभ्रमः",
+          "iast": "vibhramaḥ",
+          "meaning": "bewilderment, failure"
+        },
+        {
+          "word": "स्मृतिभ्रंशात्",
+          "iast": "smṛti-bhraṁśāt",
+          "meaning": "when memory is lost"
+        },
+        {
+          "word": "बुद्धिनाशः",
+          "iast": "buddhi-nāśaḥ",
+          "meaning": "destruction of intelligence"
+        },
+        {
+          "word": "बुद्धिनाशात्",
+          "iast": "buddhi-nāśāt",
+          "meaning": "when intelligence is destroyed"
+        },
+        {
+          "word": "प्रणश्यति",
+          "iast": "praṇaśyati",
+          "meaning": "one is lost, perishes"
+        }
       ]
     },
     {
       "id": "bg_2_47",
       "chapterVerse": "2.47",
       "tokens": [
-        { "word": "कर्मणि", "iast": "karmaṇi", "meaning": "in your duty, in action" },
-        { "word": "एव", "iast": "eva", "meaning": "only" },
-        { "word": "अधिकारः", "iast": "adhikāraḥ", "meaning": "the claim, the right" },
-        { "word": "ते", "iast": "te", "meaning": "your" },
-        { "word": "मा", "iast": "mā", "meaning": "never" },
-        { "word": "फलेषु", "iast": "phaleṣu", "meaning": "in the results" },
-        { "word": "कदाचन", "iast": "kadācana", "meaning": "at any time" },
-        { "word": "कर्मफलहेतुः", "iast": "karma-phala-hetuḥ", "meaning": "the cause of the results of action" },
-        { "word": "भूः", "iast": "bhūḥ", "meaning": "be, become" },
-        { "word": "सङ्गः", "iast": "saṅgaḥ", "meaning": "attachment" },
-        { "word": "अस्तु", "iast": "astu", "meaning": "let there be" },
-        { "word": "अकर्मणि", "iast": "akarmaṇi", "meaning": "in inaction" }
+        {
+          "word": "कर्मणि",
+          "iast": "karmaṇi",
+          "meaning": "in your duty, in action"
+        },
+        {
+          "word": "एव",
+          "iast": "eva",
+          "meaning": "only"
+        },
+        {
+          "word": "अधिकारः",
+          "iast": "adhikāraḥ",
+          "meaning": "the claim, the right"
+        },
+        {
+          "word": "ते",
+          "iast": "te",
+          "meaning": "your"
+        },
+        {
+          "word": "मा",
+          "iast": "mā",
+          "meaning": "never"
+        },
+        {
+          "word": "फलेषु",
+          "iast": "phaleṣu",
+          "meaning": "in the results"
+        },
+        {
+          "word": "कदाचन",
+          "iast": "kadācana",
+          "meaning": "at any time"
+        },
+        {
+          "word": "कर्मफलहेतुः",
+          "iast": "karma-phala-hetuḥ",
+          "meaning": "the cause of the results of action"
+        },
+        {
+          "word": "भूः",
+          "iast": "bhūḥ",
+          "meaning": "be, become"
+        },
+        {
+          "word": "सङ्गः",
+          "iast": "saṅgaḥ",
+          "meaning": "attachment"
+        },
+        {
+          "word": "अस्तु",
+          "iast": "astu",
+          "meaning": "let there be"
+        },
+        {
+          "word": "अकर्मणि",
+          "iast": "akarmaṇi",
+          "meaning": "in inaction"
+        }
       ]
     },
     {
       "id": "bg_2_14",
       "chapterVerse": "2.14",
       "tokens": [
-        { "word": "मात्रास्पर्शाः", "iast": "mātrā-sparśāḥ", "meaning": "the contacts of the senses with their objects" },
-        { "word": "तु", "iast": "tu", "meaning": "indeed" },
-        { "word": "कौन्तेय", "iast": "kaunteya", "meaning": "O son of Kuntī" },
-        { "word": "शीतोष्ण", "iast": "śīta-uṣṇa", "meaning": "cold and heat" },
-        { "word": "सुखदुःखदाः", "iast": "sukha-duḥkha-dāḥ", "meaning": "giving pleasure and pain" },
-        { "word": "आगमापायिनः", "iast": "āgamāpāyinaḥ", "meaning": "coming and going, appearing and disappearing" },
-        { "word": "अनित्याः", "iast": "anityāḥ", "meaning": "impermanent, not lasting" },
-        { "word": "तान्", "iast": "tān", "meaning": "them" },
-        { "word": "तितिक्षस्व", "iast": "titikṣasva", "meaning": "tolerate, endure" },
-        { "word": "भारत", "iast": "bhārata", "meaning": "O descendant of Bharata" }
+        {
+          "word": "मात्रास्पर्शाः",
+          "iast": "mātrā-sparśāḥ",
+          "meaning": "the contacts of the senses with their objects"
+        },
+        {
+          "word": "तु",
+          "iast": "tu",
+          "meaning": "indeed"
+        },
+        {
+          "word": "कौन्तेय",
+          "iast": "kaunteya",
+          "meaning": "O son of Kuntī"
+        },
+        {
+          "word": "शीतोष्ण",
+          "iast": "śīta-uṣṇa",
+          "meaning": "cold and heat"
+        },
+        {
+          "word": "सुखदुःखदाः",
+          "iast": "sukha-duḥkha-dāḥ",
+          "meaning": "giving pleasure and pain"
+        },
+        {
+          "word": "आगमापायिनः",
+          "iast": "āgamāpāyinaḥ",
+          "meaning": "coming and going, appearing and disappearing"
+        },
+        {
+          "word": "अनित्याः",
+          "iast": "anityāḥ",
+          "meaning": "impermanent, not lasting"
+        },
+        {
+          "word": "तान्",
+          "iast": "tān",
+          "meaning": "them"
+        },
+        {
+          "word": "तितिक्षस्व",
+          "iast": "titikṣasva",
+          "meaning": "tolerate, endure"
+        },
+        {
+          "word": "भारत",
+          "iast": "bhārata",
+          "meaning": "O descendant of Bharata"
+        }
       ]
     },
     {
       "id": "bg_6_5",
       "chapterVerse": "6.5",
       "tokens": [
-        { "word": "उद्धरेत्", "iast": "uddharet", "meaning": "one must lift, deliver" },
-        { "word": "आत्मना", "iast": "ātmanā", "meaning": "by oneself, by the self" },
-        { "word": "आत्मानम्", "iast": "ātmānam", "meaning": "the self" },
-        { "word": "न", "iast": "na", "meaning": "not" },
-        { "word": "अवसादयेत्", "iast": "avasādayet", "meaning": "degrade, let sink down" },
-        { "word": "आत्मा", "iast": "ātmā", "meaning": "the self, the mind" },
-        { "word": "एव", "iast": "eva", "meaning": "alone, indeed" },
-        { "word": "हि", "iast": "hi", "meaning": "surely" },
-        { "word": "आत्मनः", "iast": "ātmanaḥ", "meaning": "of the self" },
-        { "word": "बन्धुः", "iast": "bandhuḥ", "meaning": "friend" },
-        { "word": "रिपुः", "iast": "ripuḥ", "meaning": "enemy" }
+        {
+          "word": "उद्धरेत्",
+          "iast": "uddharet",
+          "meaning": "one must lift, deliver"
+        },
+        {
+          "word": "आत्मना",
+          "iast": "ātmanā",
+          "meaning": "by oneself, by the self"
+        },
+        {
+          "word": "आत्मानम्",
+          "iast": "ātmānam",
+          "meaning": "the self"
+        },
+        {
+          "word": "न",
+          "iast": "na",
+          "meaning": "not"
+        },
+        {
+          "word": "अवसादयेत्",
+          "iast": "avasādayet",
+          "meaning": "degrade, let sink down"
+        },
+        {
+          "word": "आत्मा",
+          "iast": "ātmā",
+          "meaning": "the self, the mind"
+        },
+        {
+          "word": "एव",
+          "iast": "eva",
+          "meaning": "alone, indeed"
+        },
+        {
+          "word": "हि",
+          "iast": "hi",
+          "meaning": "surely"
+        },
+        {
+          "word": "आत्मनः",
+          "iast": "ātmanaḥ",
+          "meaning": "of the self"
+        },
+        {
+          "word": "बन्धुः",
+          "iast": "bandhuḥ",
+          "meaning": "friend"
+        },
+        {
+          "word": "रिपुः",
+          "iast": "ripuḥ",
+          "meaning": "enemy"
+        }
       ]
     },
     {
       "id": "bg_2_48",
       "chapterVerse": "2.48",
       "tokens": [
-        { "word": "योगस्थः", "iast": "yoga-sthaḥ", "meaning": "steadfast in equipoise" },
-        { "word": "कुरु", "iast": "kuru", "meaning": "perform" },
-        { "word": "कर्माणि", "iast": "karmāṇi", "meaning": "your duties, actions" },
-        { "word": "सङ्गम्", "iast": "saṅgam", "meaning": "attachment" },
-        { "word": "त्यक्त्वा", "iast": "tyaktvā", "meaning": "having abandoned" },
-        { "word": "धनञ्जय", "iast": "dhanañjaya", "meaning": "O winner of wealth, Arjuna" },
-        { "word": "सिद्ध्यसिद्ध्योः", "iast": "siddhy-asiddhyoḥ", "meaning": "in success and failure" },
-        { "word": "समः", "iast": "samaḥ", "meaning": "equal, even-minded" },
-        { "word": "भूत्वा", "iast": "bhūtvā", "meaning": "having become" },
-        { "word": "समत्वम्", "iast": "samatvam", "meaning": "evenness of mind" },
-        { "word": "योगः", "iast": "yogaḥ", "meaning": "yoga" },
-        { "word": "उच्यते", "iast": "ucyate", "meaning": "is called" }
+        {
+          "word": "योगस्थः",
+          "iast": "yoga-sthaḥ",
+          "meaning": "steadfast in equipoise"
+        },
+        {
+          "word": "कुरु",
+          "iast": "kuru",
+          "meaning": "perform"
+        },
+        {
+          "word": "कर्माणि",
+          "iast": "karmāṇi",
+          "meaning": "your duties, actions"
+        },
+        {
+          "word": "सङ्गम्",
+          "iast": "saṅgam",
+          "meaning": "attachment"
+        },
+        {
+          "word": "त्यक्त्वा",
+          "iast": "tyaktvā",
+          "meaning": "having abandoned"
+        },
+        {
+          "word": "धनञ्जय",
+          "iast": "dhanañjaya",
+          "meaning": "O winner of wealth, Arjuna"
+        },
+        {
+          "word": "सिद्ध्यसिद्ध्योः",
+          "iast": "siddhy-asiddhyoḥ",
+          "meaning": "in success and failure"
+        },
+        {
+          "word": "समः",
+          "iast": "samaḥ",
+          "meaning": "equal, even-minded"
+        },
+        {
+          "word": "भूत्वा",
+          "iast": "bhūtvā",
+          "meaning": "having become"
+        },
+        {
+          "word": "समत्वम्",
+          "iast": "samatvam",
+          "meaning": "evenness of mind"
+        },
+        {
+          "word": "योगः",
+          "iast": "yogaḥ",
+          "meaning": "yoga"
+        },
+        {
+          "word": "उच्यते",
+          "iast": "ucyate",
+          "meaning": "is called"
+        }
       ]
     },
     {
       "id": "bg_9_27",
       "chapterVerse": "9.27",
       "tokens": [
-        { "word": "यत्", "iast": "yat", "meaning": "whatever" },
-        { "word": "करोषि", "iast": "karoṣi", "meaning": "you do" },
-        { "word": "अश्नासि", "iast": "aśnāsi", "meaning": "you eat" },
-        { "word": "जुहोषि", "iast": "juhoṣi", "meaning": "you offer in ritual" },
-        { "word": "ददासि", "iast": "dadāsi", "meaning": "you give away" },
-        { "word": "तपस्यसि", "iast": "tapasyasi", "meaning": "you perform as austerity" },
-        { "word": "तत्", "iast": "tat", "meaning": "that" },
-        { "word": "कुरुष्व", "iast": "kuruṣva", "meaning": "do, perform" },
-        { "word": "मदार्पणम्", "iast": "mad-ārpaṇam", "meaning": "as an offering to Me" }
+        {
+          "word": "यत्",
+          "iast": "yat",
+          "meaning": "whatever"
+        },
+        {
+          "word": "करोषि",
+          "iast": "karoṣi",
+          "meaning": "you do"
+        },
+        {
+          "word": "अश्नासि",
+          "iast": "aśnāsi",
+          "meaning": "you eat"
+        },
+        {
+          "word": "जुहोषि",
+          "iast": "juhoṣi",
+          "meaning": "you offer in ritual"
+        },
+        {
+          "word": "ददासि",
+          "iast": "dadāsi",
+          "meaning": "you give away"
+        },
+        {
+          "word": "तपस्यसि",
+          "iast": "tapasyasi",
+          "meaning": "you perform as austerity"
+        },
+        {
+          "word": "तत्",
+          "iast": "tat",
+          "meaning": "that"
+        },
+        {
+          "word": "कुरुष्व",
+          "iast": "kuruṣva",
+          "meaning": "do, perform"
+        },
+        {
+          "word": "मदार्पणम्",
+          "iast": "mad-ārpaṇam",
+          "meaning": "as an offering to Me"
+        }
       ]
     },
     {
       "id": "bg_18_65",
       "chapterVerse": "18.65",
       "tokens": [
-        { "word": "मन्मना", "iast": "man-manā", "meaning": "with the mind on Me, always thinking of Me" },
-        { "word": "भव", "iast": "bhava", "meaning": "become" },
-        { "word": "मद्भक्तः", "iast": "mad-bhaktaḥ", "meaning": "My devotee" },
-        { "word": "मद्याजी", "iast": "mad-yājī", "meaning": "My worshipper" },
-        { "word": "माम्", "iast": "mām", "meaning": "to Me" },
-        { "word": "नमस्कुरु", "iast": "namaskuru", "meaning": "bow down, offer homage" },
-        { "word": "माम्", "iast": "mām", "meaning": "to Me" },
-        { "word": "एव", "iast": "eva", "meaning": "surely" },
-        { "word": "एष्यसि", "iast": "eṣyasi", "meaning": "you will come" },
-        { "word": "युक्त्वा", "iast": "yuktvā", "meaning": "having devoted, having joined yourself" },
-        { "word": "आत्मानम्", "iast": "ātmānam", "meaning": "your self" },
-        { "word": "मत्परायणः", "iast": "mat-parāyaṇaḥ", "meaning": "wholly turned to Me" }
+        {
+          "word": "मन्मना",
+          "iast": "man-manā",
+          "meaning": "with the mind on Me, always thinking of Me"
+        },
+        {
+          "word": "भव",
+          "iast": "bhava",
+          "meaning": "become"
+        },
+        {
+          "word": "मद्भक्तः",
+          "iast": "mad-bhaktaḥ",
+          "meaning": "My devotee"
+        },
+        {
+          "word": "मद्याजी",
+          "iast": "mad-yājī",
+          "meaning": "My worshipper"
+        },
+        {
+          "word": "माम्",
+          "iast": "mām",
+          "meaning": "to Me"
+        },
+        {
+          "word": "नमस्कुरु",
+          "iast": "namaskuru",
+          "meaning": "bow down, offer homage"
+        },
+        {
+          "word": "माम्",
+          "iast": "mām",
+          "meaning": "to Me"
+        },
+        {
+          "word": "एव",
+          "iast": "eva",
+          "meaning": "surely"
+        },
+        {
+          "word": "एष्यसि",
+          "iast": "eṣyasi",
+          "meaning": "you will come"
+        },
+        {
+          "word": "युक्त्वा",
+          "iast": "yuktvā",
+          "meaning": "having devoted, having joined yourself"
+        },
+        {
+          "word": "आत्मानम्",
+          "iast": "ātmānam",
+          "meaning": "your self"
+        },
+        {
+          "word": "मत्परायणः",
+          "iast": "mat-parāyaṇaḥ",
+          "meaning": "wholly turned to Me"
+        }
       ]
     },
     {
       "id": "bg_2_20",
       "chapterVerse": "2.20",
       "tokens": [
-        { "word": "न", "iast": "na", "meaning": "never" },
-        { "word": "जायते", "iast": "jāyate", "meaning": "is born" },
-        { "word": "म्रियते", "iast": "mriyate", "meaning": "dies" },
-        { "word": "वा", "iast": "vā", "meaning": "or" },
-        { "word": "कदाचित्", "iast": "kadācit", "meaning": "at any time" },
-        { "word": "न", "iast": "na", "meaning": "not" },
-        { "word": "अयम्", "iast": "ayam", "meaning": "this" },
-        { "word": "भूत्वा", "iast": "bhūtvā", "meaning": "having been" },
-        { "word": "भविता", "iast": "bhavitā", "meaning": "will be" },
-        { "word": "वा", "iast": "vā", "meaning": "or" },
-        { "word": "न", "iast": "na", "meaning": "not" },
-        { "word": "भूयः", "iast": "bhūyaḥ", "meaning": "again" },
-        { "word": "अजः", "iast": "ajaḥ", "meaning": "unborn" },
-        { "word": "नित्यः", "iast": "nityaḥ", "meaning": "eternal" },
-        { "word": "शाश्वतः", "iast": "śāśvataḥ", "meaning": "everlasting" },
-        { "word": "पुराणः", "iast": "purāṇaḥ", "meaning": "the oldest" },
-        { "word": "न", "iast": "na", "meaning": "not" },
-        { "word": "हन्यते", "iast": "hanyate", "meaning": "is slain" },
-        { "word": "हन्यमाने", "iast": "hanyamāne", "meaning": "when it is slain" },
-        { "word": "शरीरे", "iast": "śarīre", "meaning": "in the body" }
+        {
+          "word": "न",
+          "iast": "na",
+          "meaning": "never"
+        },
+        {
+          "word": "जायते",
+          "iast": "jāyate",
+          "meaning": "is born"
+        },
+        {
+          "word": "म्रियते",
+          "iast": "mriyate",
+          "meaning": "dies"
+        },
+        {
+          "word": "वा",
+          "iast": "vā",
+          "meaning": "or"
+        },
+        {
+          "word": "कदाचित्",
+          "iast": "kadācit",
+          "meaning": "at any time"
+        },
+        {
+          "word": "न",
+          "iast": "na",
+          "meaning": "not"
+        },
+        {
+          "word": "अयम्",
+          "iast": "ayam",
+          "meaning": "this"
+        },
+        {
+          "word": "भूत्वा",
+          "iast": "bhūtvā",
+          "meaning": "having been"
+        },
+        {
+          "word": "भविता",
+          "iast": "bhavitā",
+          "meaning": "will be"
+        },
+        {
+          "word": "वा",
+          "iast": "vā",
+          "meaning": "or"
+        },
+        {
+          "word": "न",
+          "iast": "na",
+          "meaning": "not"
+        },
+        {
+          "word": "भूयः",
+          "iast": "bhūyaḥ",
+          "meaning": "again"
+        },
+        {
+          "word": "अजः",
+          "iast": "ajaḥ",
+          "meaning": "unborn"
+        },
+        {
+          "word": "नित्यः",
+          "iast": "nityaḥ",
+          "meaning": "eternal"
+        },
+        {
+          "word": "शाश्वतः",
+          "iast": "śāśvataḥ",
+          "meaning": "everlasting"
+        },
+        {
+          "word": "पुराणः",
+          "iast": "purāṇaḥ",
+          "meaning": "the oldest"
+        },
+        {
+          "word": "न",
+          "iast": "na",
+          "meaning": "not"
+        },
+        {
+          "word": "हन्यते",
+          "iast": "hanyate",
+          "meaning": "is slain"
+        },
+        {
+          "word": "हन्यमाने",
+          "iast": "hanyamāne",
+          "meaning": "when it is slain"
+        },
+        {
+          "word": "शरीरे",
+          "iast": "śarīre",
+          "meaning": "in the body"
+        }
       ]
     },
     {
       "id": "bg_3_19",
       "chapterVerse": "3.19",
       "tokens": [
-        { "word": "तस्मात्", "iast": "tasmāt", "meaning": "therefore" },
-        { "word": "असक्तः", "iast": "asaktaḥ", "meaning": "without attachment" },
-        { "word": "सततम्", "iast": "satatam", "meaning": "constantly" },
-        { "word": "कार्यं", "iast": "kāryam", "meaning": "the duty to be done" },
-        { "word": "कर्म", "iast": "karma", "meaning": "action" },
-        { "word": "समाचर", "iast": "samācara", "meaning": "perform diligently" },
-        { "word": "असक्तः", "iast": "asaktaḥ", "meaning": "unattached" },
-        { "word": "हि", "iast": "hi", "meaning": "indeed" },
-        { "word": "आचरन्", "iast": "ācaran", "meaning": "performing" },
-        { "word": "कर्म", "iast": "karma", "meaning": "action" },
-        { "word": "परम्", "iast": "param", "meaning": "the highest" },
-        { "word": "आप्नोति", "iast": "āpnoti", "meaning": "attains, reaches" },
-        { "word": "पुरुषः", "iast": "pūruṣaḥ", "meaning": "a person" }
+        {
+          "word": "तस्मात्",
+          "iast": "tasmāt",
+          "meaning": "therefore"
+        },
+        {
+          "word": "असक्तः",
+          "iast": "asaktaḥ",
+          "meaning": "without attachment"
+        },
+        {
+          "word": "सततम्",
+          "iast": "satatam",
+          "meaning": "constantly"
+        },
+        {
+          "word": "कार्यं",
+          "iast": "kāryam",
+          "meaning": "the duty to be done"
+        },
+        {
+          "word": "कर्म",
+          "iast": "karma",
+          "meaning": "action"
+        },
+        {
+          "word": "समाचर",
+          "iast": "samācara",
+          "meaning": "perform diligently"
+        },
+        {
+          "word": "असक्तः",
+          "iast": "asaktaḥ",
+          "meaning": "unattached"
+        },
+        {
+          "word": "हि",
+          "iast": "hi",
+          "meaning": "indeed"
+        },
+        {
+          "word": "आचरन्",
+          "iast": "ācaran",
+          "meaning": "performing"
+        },
+        {
+          "word": "कर्म",
+          "iast": "karma",
+          "meaning": "action"
+        },
+        {
+          "word": "परम्",
+          "iast": "param",
+          "meaning": "the highest"
+        },
+        {
+          "word": "आप्नोति",
+          "iast": "āpnoti",
+          "meaning": "attains, reaches"
+        },
+        {
+          "word": "पुरुषः",
+          "iast": "pūruṣaḥ",
+          "meaning": "a person"
+        }
       ]
     },
     {
       "id": "bg_3_35",
       "chapterVerse": "3.35",
       "tokens": [
-        { "word": "श्रेयान्", "iast": "śreyān", "meaning": "better" },
-        { "word": "स्वधर्मः", "iast": "sva-dharmaḥ", "meaning": "one's own duty" },
-        { "word": "विगुणाः", "iast": "viguṇāḥ", "meaning": "though imperfect in qualities" },
-        { "word": "परधर्मात्", "iast": "para-dharmāt", "meaning": "than another's duty" },
-        { "word": "स्वनुष्ठितात्", "iast": "svanuṣṭhitāt", "meaning": "though expertly performed" },
-        { "word": "स्वधर्मे", "iast": "sva-dharme", "meaning": "in one's own duty" },
-        { "word": "निधनं", "iast": "nidhanam", "meaning": "death" },
-        { "word": "श्रेयः", "iast": "śreyaḥ", "meaning": "is better" },
-        { "word": "परधर्मः", "iast": "para-dharmaḥ", "meaning": "another's duty" },
-        { "word": "भयावहः", "iast": "bhayāvahaḥ", "meaning": "fraught with fear" }
+        {
+          "word": "श्रेयान्",
+          "iast": "śreyān",
+          "meaning": "better"
+        },
+        {
+          "word": "स्वधर्मः",
+          "iast": "sva-dharmaḥ",
+          "meaning": "one's own duty"
+        },
+        {
+          "word": "विगुणाः",
+          "iast": "viguṇāḥ",
+          "meaning": "though imperfect in qualities"
+        },
+        {
+          "word": "परधर्मात्",
+          "iast": "para-dharmāt",
+          "meaning": "than another's duty"
+        },
+        {
+          "word": "स्वनुष्ठितात्",
+          "iast": "svanuṣṭhitāt",
+          "meaning": "though expertly performed"
+        },
+        {
+          "word": "स्वधर्मे",
+          "iast": "sva-dharme",
+          "meaning": "in one's own duty"
+        },
+        {
+          "word": "निधनं",
+          "iast": "nidhanam",
+          "meaning": "death"
+        },
+        {
+          "word": "श्रेयः",
+          "iast": "śreyaḥ",
+          "meaning": "is better"
+        },
+        {
+          "word": "परधर्मः",
+          "iast": "para-dharmaḥ",
+          "meaning": "another's duty"
+        },
+        {
+          "word": "भयावहः",
+          "iast": "bhayāvahaḥ",
+          "meaning": "fraught with fear"
+        }
       ]
     },
     {
       "id": "bg_6_40",
       "chapterVerse": "6.40",
       "tokens": [
-        { "word": "पार्थ", "iast": "pārtha", "meaning": "O Pārtha, Arjuna" },
-        { "word": "न", "iast": "na", "meaning": "never" },
-        { "word": "एव", "iast": "eva", "meaning": "surely" },
-        { "word": "इह", "iast": "iha", "meaning": "here, in this life" },
-        { "word": "अमुत्र", "iast": "amutra", "meaning": "nor there, in the hereafter" },
-        { "word": "विनाशः", "iast": "vināśaḥ", "meaning": "destruction" },
-        { "word": "तस्य", "iast": "tasya", "meaning": "of his" },
-        { "word": "विद्यते", "iast": "vidyate", "meaning": "there is" },
-        { "word": "न", "iast": "na", "meaning": "not" },
-        { "word": "हि", "iast": "hi", "meaning": "indeed" },
-        { "word": "कल्याणकृत्", "iast": "kalyāṇa-kṛt", "meaning": "one who does good" },
-        { "word": "कश्चित्", "iast": "kaścit", "meaning": "anyone" },
-        { "word": "दुर्गतिम्", "iast": "durgatim", "meaning": "to a bad state, degradation" },
-        { "word": "तात", "iast": "tāta", "meaning": "O dear one" },
-        { "word": "गच्छति", "iast": "gacchati", "meaning": "goes, comes to" }
+        {
+          "word": "पार्थ",
+          "iast": "pārtha",
+          "meaning": "O Pārtha, Arjuna"
+        },
+        {
+          "word": "न",
+          "iast": "na",
+          "meaning": "never"
+        },
+        {
+          "word": "एव",
+          "iast": "eva",
+          "meaning": "surely"
+        },
+        {
+          "word": "इह",
+          "iast": "iha",
+          "meaning": "here, in this life"
+        },
+        {
+          "word": "अमुत्र",
+          "iast": "amutra",
+          "meaning": "nor there, in the hereafter"
+        },
+        {
+          "word": "विनाशः",
+          "iast": "vināśaḥ",
+          "meaning": "destruction"
+        },
+        {
+          "word": "तस्य",
+          "iast": "tasya",
+          "meaning": "of his"
+        },
+        {
+          "word": "विद्यते",
+          "iast": "vidyate",
+          "meaning": "there is"
+        },
+        {
+          "word": "न",
+          "iast": "na",
+          "meaning": "not"
+        },
+        {
+          "word": "हि",
+          "iast": "hi",
+          "meaning": "indeed"
+        },
+        {
+          "word": "कल्याणकृत्",
+          "iast": "kalyāṇa-kṛt",
+          "meaning": "one who does good"
+        },
+        {
+          "word": "कश्चित्",
+          "iast": "kaścit",
+          "meaning": "anyone"
+        },
+        {
+          "word": "दुर्गतिम्",
+          "iast": "durgatim",
+          "meaning": "to a bad state, degradation"
+        },
+        {
+          "word": "तात",
+          "iast": "tāta",
+          "meaning": "O dear one"
+        },
+        {
+          "word": "गच्छति",
+          "iast": "gacchati",
+          "meaning": "goes, comes to"
+        }
       ]
     },
     {
       "id": "bg_4_8",
       "chapterVerse": "4.8",
       "tokens": [
-        { "word": "परित्राणाय", "iast": "paritrāṇāya", "meaning": "for the protection" },
-        { "word": "साधूनां", "iast": "sādhūnāṃ", "meaning": "of the good" },
-        { "word": "विनाशाय", "iast": "vināśāya", "meaning": "for the destruction" },
-        { "word": "च", "iast": "ca", "meaning": "and" },
-        { "word": "दुष्कृताम्", "iast": "duṣkṛtām", "meaning": "of those who do wrong" },
-        { "word": "धर्मसंस्थापनार्थाय", "iast": "dharma-saṃsthāpanārthāya", "meaning": "for the establishing of dharma" },
-        { "word": "सम्भवामि", "iast": "sambhavāmi", "meaning": "I take birth" },
-        { "word": "युगे", "iast": "yuge", "meaning": "in age" },
-        { "word": "युगे", "iast": "yuge", "meaning": "after age" }
-      ]
+        {
+          "word": "परित्राणाय",
+          "iast": "paritrāṇāya",
+          "meaning": "for the protection"
+        },
+        {
+          "word": "साधूनां",
+          "iast": "sādhūnāṃ",
+          "meaning": "of the good"
+        },
+        {
+          "word": "विनाशाय",
+          "iast": "vināśāya",
+          "meaning": "for the destruction"
+        },
+        {
+          "word": "च",
+          "iast": "ca",
+          "meaning": "and"
+        },
+        {
+          "word": "दुष्कृताम्",
+          "iast": "duṣkṛtām",
+          "meaning": "of those who do wrong"
+        },
+        {
+          "word": "धर्मसंस्थापनार्थाय",
+          "iast": "dharma-saṃsthāpanārthāya",
+          "meaning": "for the establishing of dharma"
+        },
+        {
+          "word": "सम्भवामि",
+          "iast": "sambhavāmi",
+          "meaning": "I take birth"
+        },
+        {
+          "word": "युगे",
+          "iast": "yuge",
+          "meaning": "in age"
+        },
+        {
+          "word": "युगे",
+          "iast": "yuge",
+          "meaning": "after age"
+        }
+      ],
+      "shlokaVerified": true
     },
     {
       "id": "bg_9_26",
       "chapterVerse": "9.26",
       "tokens": [
-        { "word": "पत्रं", "iast": "patraṃ", "meaning": "a leaf" },
-        { "word": "पुष्पं", "iast": "puṣpaṃ", "meaning": "a flower" },
-        { "word": "फलं", "iast": "phalaṃ", "meaning": "a fruit" },
-        { "word": "तोयं", "iast": "toyaṃ", "meaning": "water" },
-        { "word": "यो", "iast": "yo", "meaning": "whoever" },
-        { "word": "मे", "iast": "me", "meaning": "to Me" },
-        { "word": "भक्त्या", "iast": "bhaktyā", "meaning": "with devotion" },
-        { "word": "प्रयच्छति", "iast": "prayacchati", "meaning": "offers" },
-        { "word": "तदहं", "iast": "tad ahaṃ", "meaning": "that I" },
-        { "word": "भक्त्युपहृतमश्नामि", "iast": "bhakty-upahṛtam aśnāmi", "meaning": "offered with devotion, I accept" },
-        { "word": "प्रयतात्मनः", "iast": "prayatātmanaḥ", "meaning": "from one of purified mind" }
-      ]
+        {
+          "word": "पत्रं",
+          "iast": "patraṃ",
+          "meaning": "a leaf"
+        },
+        {
+          "word": "पुष्पं",
+          "iast": "puṣpaṃ",
+          "meaning": "a flower"
+        },
+        {
+          "word": "फलं",
+          "iast": "phalaṃ",
+          "meaning": "a fruit"
+        },
+        {
+          "word": "तोयं",
+          "iast": "toyaṃ",
+          "meaning": "water"
+        },
+        {
+          "word": "यो",
+          "iast": "yo",
+          "meaning": "whoever"
+        },
+        {
+          "word": "मे",
+          "iast": "me",
+          "meaning": "to Me"
+        },
+        {
+          "word": "भक्त्या",
+          "iast": "bhaktyā",
+          "meaning": "with devotion"
+        },
+        {
+          "word": "प्रयच्छति",
+          "iast": "prayacchati",
+          "meaning": "offers"
+        },
+        {
+          "word": "तदहं",
+          "iast": "tad ahaṃ",
+          "meaning": "that I",
+          "phrase": true
+        },
+        {
+          "word": "भक्त्युपहृतमश्नामि",
+          "iast": "bhakty-upahṛtam aśnāmi",
+          "meaning": "offered with devotion, I accept",
+          "phrase": true
+        },
+        {
+          "word": "प्रयतात्मनः",
+          "iast": "prayatātmanaḥ",
+          "meaning": "from one of purified mind"
+        }
+      ],
+      "shlokaVerified": true
     },
     {
       "id": "bg_12_13",
       "chapterVerse": "12.13",
       "tokens": [
-        { "word": "अद्वेष्टा", "iast": "adveṣṭā", "meaning": "one who hates none" },
-        { "word": "सर्वभूतानां", "iast": "sarva-bhūtānāṃ", "meaning": "of all beings" },
-        { "word": "मैत्रः", "iast": "maitraḥ", "meaning": "friendly" },
-        { "word": "करुण", "iast": "karuṇa", "meaning": "compassionate" },
-        { "word": "एव", "iast": "eva", "meaning": "indeed" },
-        { "word": "च", "iast": "ca", "meaning": "and" },
-        { "word": "निर्ममो", "iast": "nirmamo", "meaning": "free of possessiveness" },
-        { "word": "निरहङ्कारः", "iast": "nirahaṅkāraḥ", "meaning": "free of ego" },
-        { "word": "समदुःखसुखः", "iast": "sama-duḥkha-sukhaḥ", "meaning": "equal in pain and pleasure" },
-        { "word": "क्षमी", "iast": "kṣamī", "meaning": "forgiving" }
-      ]
+        {
+          "word": "अद्वेष्टा",
+          "iast": "adveṣṭā",
+          "meaning": "one who hates none"
+        },
+        {
+          "word": "सर्वभूतानां",
+          "iast": "sarva-bhūtānāṃ",
+          "meaning": "of all beings"
+        },
+        {
+          "word": "मैत्रः",
+          "iast": "maitraḥ",
+          "meaning": "friendly"
+        },
+        {
+          "word": "करुण",
+          "iast": "karuṇa",
+          "meaning": "compassionate"
+        },
+        {
+          "word": "एव",
+          "iast": "eva",
+          "meaning": "indeed"
+        },
+        {
+          "word": "च",
+          "iast": "ca",
+          "meaning": "and"
+        },
+        {
+          "word": "निर्ममो",
+          "iast": "nirmamo",
+          "meaning": "free of possessiveness"
+        },
+        {
+          "word": "निरहङ्कारः",
+          "iast": "nirahaṅkāraḥ",
+          "meaning": "free of ego"
+        },
+        {
+          "word": "समदुःखसुखः",
+          "iast": "sama-duḥkha-sukhaḥ",
+          "meaning": "equal in pain and pleasure"
+        },
+        {
+          "word": "क्षमी",
+          "iast": "kṣamī",
+          "meaning": "forgiving"
+        }
+      ],
+      "shlokaVerified": true
     },
     {
       "id": "bg_2_62",
       "chapterVerse": "2.62",
       "tokens": [
-        { "word": "ध्यायतो", "iast": "dhyāyato", "meaning": "while dwelling on" },
-        { "word": "विषयान्पुंसः", "iast": "viṣayān puṃsaḥ", "meaning": "sense objects — of the person" },
-        { "word": "सङ्गस्तेषूपजायते", "iast": "saṅgas teṣūpajāyate", "meaning": "attachment to them is born" },
-        { "word": "सङ्गात्सञ्जायते", "iast": "saṅgāt sañjāyate", "meaning": "from attachment is born" },
-        { "word": "कामः", "iast": "kāmaḥ", "meaning": "desire" },
-        { "word": "कामात्क्रोधोऽभिजायते", "iast": "kāmāt krodho 'bhijāyate", "meaning": "from desire, anger arises" }
-      ]
+        {
+          "word": "ध्यायतो",
+          "iast": "dhyāyato",
+          "meaning": "while dwelling on"
+        },
+        {
+          "word": "विषयान्पुंसः",
+          "iast": "viṣayān puṃsaḥ",
+          "meaning": "sense objects — of the person",
+          "phrase": true
+        },
+        {
+          "word": "सङ्गस्तेषूपजायते",
+          "iast": "saṅgas teṣūpajāyate",
+          "meaning": "attachment to them is born",
+          "phrase": true
+        },
+        {
+          "word": "सङ्गात्सञ्जायते",
+          "iast": "saṅgāt sañjāyate",
+          "meaning": "from attachment is born",
+          "phrase": true
+        },
+        {
+          "word": "कामः",
+          "iast": "kāmaḥ",
+          "meaning": "desire"
+        },
+        {
+          "word": "कामात्क्रोधोऽभिजायते",
+          "iast": "kāmāt krodho 'bhijāyate",
+          "meaning": "from desire, anger arises",
+          "phrase": true
+        }
+      ],
+      "shlokaVerified": true
     },
     {
       "id": "bg_3_8",
       "chapterVerse": "3.8",
       "tokens": [
-        { "word": "नियतं", "iast": "niyataṃ", "meaning": "the prescribed" },
-        { "word": "कुरु", "iast": "kuru", "meaning": "do" },
-        { "word": "कर्म", "iast": "karma", "meaning": "action" },
-        { "word": "त्वं", "iast": "tvaṃ", "meaning": "you" },
-        { "word": "कर्म", "iast": "karma", "meaning": "action" },
-        { "word": "ज्यायो", "iast": "jyāyo", "meaning": "better" },
-        { "word": "ह्यकर्मणः", "iast": "hy akarmaṇaḥ", "meaning": "than no action, indeed" },
-        { "word": "शरीरयात्रापि", "iast": "śarīra-yātrāpi", "meaning": "even the journey of the body" },
-        { "word": "च", "iast": "ca", "meaning": "and" },
-        { "word": "ते", "iast": "te", "meaning": "your" },
-        { "word": "न", "iast": "na", "meaning": "not" },
-        { "word": "प्रसिद्ध्येदकर्मणः", "iast": "prasiddhyed akarmaṇaḥ", "meaning": "would succeed without action" }
-      ]
+        {
+          "word": "नियतं",
+          "iast": "niyataṃ",
+          "meaning": "the prescribed"
+        },
+        {
+          "word": "कुरु",
+          "iast": "kuru",
+          "meaning": "do"
+        },
+        {
+          "word": "कर्म",
+          "iast": "karma",
+          "meaning": "action"
+        },
+        {
+          "word": "त्वं",
+          "iast": "tvaṃ",
+          "meaning": "you"
+        },
+        {
+          "word": "कर्म",
+          "iast": "karma",
+          "meaning": "action"
+        },
+        {
+          "word": "ज्यायो",
+          "iast": "jyāyo",
+          "meaning": "better"
+        },
+        {
+          "word": "ह्यकर्मणः",
+          "iast": "hy akarmaṇaḥ",
+          "meaning": "than no action, indeed",
+          "phrase": true
+        },
+        {
+          "word": "शरीरयात्रापि",
+          "iast": "śarīra-yātrāpi",
+          "meaning": "even the journey of the body"
+        },
+        {
+          "word": "च",
+          "iast": "ca",
+          "meaning": "and"
+        },
+        {
+          "word": "ते",
+          "iast": "te",
+          "meaning": "your"
+        },
+        {
+          "word": "न",
+          "iast": "na",
+          "meaning": "not"
+        },
+        {
+          "word": "प्रसिद्ध्येदकर्मणः",
+          "iast": "prasiddhyed akarmaṇaḥ",
+          "meaning": "would succeed without action",
+          "phrase": true
+        }
+      ],
+      "shlokaVerified": true
     },
     {
       "id": "bg_12_15",
       "chapterVerse": "12.15",
       "tokens": [
-        { "word": "यस्मान्नोद्विजते", "iast": "yasmān nodvijate", "meaning": "at whom none is disturbed" },
-        { "word": "लोको", "iast": "loko", "meaning": "the world" },
-        { "word": "लोकान्नोद्विजते", "iast": "lokān nodvijate", "meaning": "who is not disturbed by the world" },
-        { "word": "च", "iast": "ca", "meaning": "and" },
-        { "word": "यः", "iast": "yaḥ", "meaning": "who" },
-        { "word": "हर्षामर्षभयोद्वेगैर्मुक्तो", "iast": "harṣāmarṣa-bhayodvegair mukto", "meaning": "freed from joy, envy, fear and agitation" },
-        { "word": "यः", "iast": "yaḥ", "meaning": "who" },
-        { "word": "स", "iast": "saḥ", "meaning": "that one" },
-        { "word": "च", "iast": "ca", "meaning": "and" },
-        { "word": "मे", "iast": "me", "meaning": "to Me" },
-        { "word": "प्रियः", "iast": "priyaḥ", "meaning": "dear" }
+        {
+          "word": "यस्मान्नोद्विजते",
+          "iast": "yasmān nodvijate",
+          "meaning": "at whom none is disturbed",
+          "phrase": true
+        },
+        {
+          "word": "लोको",
+          "iast": "loko",
+          "meaning": "the world"
+        },
+        {
+          "word": "लोकान्नोद्विजते",
+          "iast": "lokān nodvijate",
+          "meaning": "who is not disturbed by the world",
+          "phrase": true
+        },
+        {
+          "word": "च",
+          "iast": "ca",
+          "meaning": "and"
+        },
+        {
+          "word": "यः",
+          "iast": "yaḥ",
+          "meaning": "who"
+        },
+        {
+          "word": "हर्षामर्षभयोद्वेगैर्मुक्तो",
+          "iast": "harṣāmarṣa-bhayodvegair mukto",
+          "meaning": "freed from joy, envy, fear and agitation",
+          "phrase": true
+        },
+        {
+          "word": "यः",
+          "iast": "yaḥ",
+          "meaning": "who"
+        },
+        {
+          "word": "स",
+          "iast": "saḥ",
+          "meaning": "that one"
+        },
+        {
+          "word": "च",
+          "iast": "ca",
+          "meaning": "and"
+        },
+        {
+          "word": "मे",
+          "iast": "me",
+          "meaning": "to Me"
+        },
+        {
+          "word": "प्रियः",
+          "iast": "priyaḥ",
+          "meaning": "dear"
+        }
+      ],
+      "shlokaVerified": true
+    },
+    {
+      "id": "bg_10_10",
+      "chapterVerse": "10.10",
+      "shlokaVerified": true,
+      "tokens": [
+        {
+          "word": "तेषां",
+          "iast": "teṣāṃ",
+          "meaning": "of those"
+        },
+        {
+          "word": "सततयुक्तानां",
+          "iast": "satata-yuktānāṃ",
+          "meaning": "ever steadfast"
+        },
+        {
+          "word": "भजतां",
+          "iast": "bhajatāṃ",
+          "meaning": "who worship"
+        },
+        {
+          "word": "प्रीतिपूर्वकम्",
+          "iast": "prīti-pūrvakam",
+          "meaning": "with love"
+        },
+        {
+          "word": "ददामि",
+          "iast": "dadāmi",
+          "meaning": "I give"
+        },
+        {
+          "word": "बुद्धियोगं",
+          "iast": "buddhi-yogaṃ",
+          "meaning": "the yoga of understanding"
+        },
+        {
+          "word": "तं",
+          "iast": "taṃ",
+          "meaning": "that"
+        },
+        {
+          "word": "येन",
+          "iast": "yena",
+          "meaning": "by which"
+        },
+        {
+          "word": "मामुपयान्ति",
+          "iast": "mām upayānti",
+          "meaning": "they come to Me",
+          "phrase": true
+        },
+        {
+          "word": "ते",
+          "iast": "te",
+          "meaning": "they"
+        }
+      ]
+    },
+    {
+      "id": "bg_10_20",
+      "chapterVerse": "10.20",
+      "shlokaVerified": true,
+      "tokens": [
+        {
+          "word": "अहमात्मा",
+          "iast": "aham ātmā",
+          "meaning": "I am the Self",
+          "phrase": true
+        },
+        {
+          "word": "गुडाकेश",
+          "iast": "guḍākeśa",
+          "meaning": "O Arjuna"
+        },
+        {
+          "word": "सर्वभूताशयस्थितः",
+          "iast": "sarva-bhūtāśaya-sthitaḥ",
+          "meaning": "dwelling in the heart of all beings"
+        },
+        {
+          "word": "अहमादिश्च",
+          "iast": "aham ādiś ca",
+          "meaning": "I am the beginning and",
+          "phrase": true
+        },
+        {
+          "word": "मध्यं",
+          "iast": "madhyaṃ",
+          "meaning": "the middle"
+        },
+        {
+          "word": "च",
+          "iast": "ca",
+          "meaning": "and"
+        },
+        {
+          "word": "भूतानामन्त",
+          "iast": "bhūtānām anta",
+          "meaning": "the end of beings",
+          "phrase": true
+        },
+        {
+          "word": "एव",
+          "iast": "eva",
+          "meaning": "indeed"
+        },
+        {
+          "word": "च",
+          "iast": "ca",
+          "meaning": "and"
+        }
+      ]
+    },
+    {
+      "id": "bg_12_11",
+      "chapterVerse": "12.11",
+      "shlokaVerified": true,
+      "tokens": [
+        {
+          "word": "अथैतदप्यशक्तोऽसि",
+          "iast": "athaitad apy aśakto 'si",
+          "meaning": "if you cannot do even this",
+          "phrase": true
+        },
+        {
+          "word": "कर्तुं",
+          "iast": "kartuṃ",
+          "meaning": "to do"
+        },
+        {
+          "word": "मद्योगमाश्रितः",
+          "iast": "mad-yogam āśritaḥ",
+          "meaning": "taking refuge in union with Me",
+          "phrase": true
+        },
+        {
+          "word": "सर्वकर्मफलत्यागं",
+          "iast": "sarva-karma-phala-tyāgaṃ",
+          "meaning": "renouncing the fruit of all action"
+        },
+        {
+          "word": "ततः",
+          "iast": "tataḥ",
+          "meaning": "then"
+        },
+        {
+          "word": "कुरु",
+          "iast": "kuru",
+          "meaning": "do"
+        },
+        {
+          "word": "यतात्मवान्",
+          "iast": "yatātmavān",
+          "meaning": "self-controlled"
+        }
+      ]
+    },
+    {
+      "id": "bg_12_18",
+      "chapterVerse": "12.18",
+      "shlokaVerified": true,
+      "tokens": [
+        {
+          "word": "समः",
+          "iast": "samaḥ",
+          "meaning": "equal"
+        },
+        {
+          "word": "शत्रौ",
+          "iast": "śatrau",
+          "meaning": "to an enemy"
+        },
+        {
+          "word": "च",
+          "iast": "ca",
+          "meaning": "and"
+        },
+        {
+          "word": "मित्रे",
+          "iast": "mitre",
+          "meaning": "to a friend"
+        },
+        {
+          "word": "च",
+          "iast": "ca",
+          "meaning": "and"
+        },
+        {
+          "word": "तथा",
+          "iast": "tathā",
+          "meaning": "likewise"
+        },
+        {
+          "word": "मानापमानयोः",
+          "iast": "mānāpamānayoḥ",
+          "meaning": "in honour and dishonour"
+        },
+        {
+          "word": "शीतोष्णसुखदुःखेषु",
+          "iast": "śītoṣṇa-sukha-duḥkheṣu",
+          "meaning": "in cold and heat, pleasure and pain"
+        },
+        {
+          "word": "समः",
+          "iast": "samaḥ",
+          "meaning": "equal"
+        },
+        {
+          "word": "सङ्गविवर्जितः",
+          "iast": "saṅga-vivarjitaḥ",
+          "meaning": "free of attachment"
+        }
+      ]
+    },
+    {
+      "id": "bg_12_19",
+      "chapterVerse": "12.19",
+      "shlokaVerified": true,
+      "tokens": [
+        {
+          "word": "तुल्यनिन्दास्तुतिर्मौनी",
+          "iast": "tulya-nindā-stutir maunī",
+          "meaning": "equal in blame and praise, silent",
+          "phrase": true
+        },
+        {
+          "word": "सन्तुष्टो",
+          "iast": "santuṣṭo",
+          "meaning": "content"
+        },
+        {
+          "word": "येन",
+          "iast": "yena",
+          "meaning": "with whatever"
+        },
+        {
+          "word": "केनचित्",
+          "iast": "kenacit",
+          "meaning": "anything at all"
+        },
+        {
+          "word": "अनिकेतः",
+          "iast": "aniketaḥ",
+          "meaning": "without a fixed abode"
+        },
+        {
+          "word": "स्थिरमतिर्भक्तिमान्मे",
+          "iast": "sthira-matir bhaktimān me",
+          "meaning": "steady-minded and devoted to Me",
+          "phrase": true
+        },
+        {
+          "word": "प्रियो",
+          "iast": "priyo",
+          "meaning": "dear"
+        },
+        {
+          "word": "नरः",
+          "iast": "naraḥ",
+          "meaning": "person"
+        }
+      ]
+    },
+    {
+      "id": "bg_13_28",
+      "chapterVerse": "13.28",
+      "shlokaVerified": true,
+      "tokens": [
+        {
+          "word": "समं",
+          "iast": "samaṃ",
+          "meaning": "equally"
+        },
+        {
+          "word": "सर्वेषु",
+          "iast": "sarveṣu",
+          "meaning": "in all"
+        },
+        {
+          "word": "भूतेषु",
+          "iast": "bhūteṣu",
+          "meaning": "beings"
+        },
+        {
+          "word": "तिष्ठन्तं",
+          "iast": "tiṣṭhantaṃ",
+          "meaning": "present"
+        },
+        {
+          "word": "परमेश्वरम्",
+          "iast": "parameśvaram",
+          "meaning": "the Supreme Lord"
+        },
+        {
+          "word": "विनश्यत्स्वविनश्यन्तं",
+          "iast": "vinaśyatsv avinaśyantaṃ",
+          "meaning": "among the perishing, the imperishable",
+          "phrase": true
+        },
+        {
+          "word": "यः",
+          "iast": "yaḥ",
+          "meaning": "who"
+        },
+        {
+          "word": "पश्यति",
+          "iast": "paśyati",
+          "meaning": "sees"
+        },
+        {
+          "word": "स",
+          "iast": "sa",
+          "meaning": "that one"
+        },
+        {
+          "word": "पश्यति",
+          "iast": "paśyati",
+          "meaning": "truly sees"
+        }
       ]
     }
   ]

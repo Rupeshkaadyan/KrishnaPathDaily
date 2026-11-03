@@ -5,6 +5,11 @@ Releases are recorded here by version. Dates are the date the work landed on `ma
 ## Unreleased
 
 ### Added
+- **Chunked word-by-word glosses** — sandhi-joined shlokas are glossed chunk by chunk
+  rather than with an invented word split; 24 verses now carry glosses (20 of the 80
+  reachable mood-pool verses), and every chunked entry is re-checked against the shloka.
+- **Save a situation path to the journal** — the circumstance, the step and the verse
+  references become a private on-device entry.
 - **Life Situation Finder** — choose what you are actually in the middle of (fear of
   failing, anger, grief, comparison, work, discipline, purpose) and read a short curated
   path of real verses with one practical step. Every verse is resolved from the shipped

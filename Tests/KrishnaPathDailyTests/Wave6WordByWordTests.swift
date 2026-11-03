@@ -8,7 +8,7 @@ final class Wave6WordByWordTests: XCTestCase {
     func testStoreLoads() {
         let store = WordByWordStore.shared
         XCTAssertFalse(store.isEmpty, "the app bundle must ship the gloss dataset")
-        XCTAssertEqual(store.verses.count, 18, "seed: 8 reference + 4 mood-pool + 6 verified from the shloka")
+        XCTAssertEqual(store.verses.count, 24, "seed + verified glosses")
     }
 
     /// Every documented seed verse is reachable by its seed id and carries
@@ -50,28 +50,36 @@ final class Wave6WordByWordTests: XCTestCase {
         }
     }
 
-    /// The three verses added in November 2026 are checked against the shloka
-    /// itself: their tokens, concatenated, must rebuild that verse's Devanagari
-    /// exactly. A word that is not in the shloka cannot pass, so this test is
-    /// what backs the claim that no gloss was invented.
-    func testNewGlossesRebuildTheirShloka() {
+    /// Every gloss that claims to be checked against the shloka must rebuild it
+    /// exactly — the chunk format exists precisely so sandhi-joined verses can be
+    /// glossed without inventing a word split.
+    func testEveryVerifiedGlossRebuildsItsShloka() {
         func normalize(_ text: String) -> String {
             text.filter { !$0.isWhitespace && $0 != "\u{0964}" && $0 != "\u{0965}" && $0 != "|" && $0 != "-" }
         }
-        let checked: [(id: String, chapter: Int, verse: Int)] = [
-            ("bg_4_8", 4, 8), ("bg_9_26", 9, 26), ("bg_12_13", 12, 13),
-            ("bg_2_62", 2, 62), ("bg_3_8", 3, 8), ("bg_12_15", 12, 15)
-        ]
-        for item in checked {
-            guard let gloss = WordByWordStore.shared.verse(id: item.id) else {
-                XCTFail("missing gloss \(item.id)"); continue
-            }
-            guard let shloka = GitaLibrary.verse(chapter: item.chapter, verse: item.verse) else {
-                XCTFail("missing library verse \(item.chapter).\(item.verse)"); continue
+        var verified = 0
+        for gloss in WordByWordStore.shared.verses where gloss.isShlokaVerified {
+            let parts = gloss.chapterVerse.split(separator: ".")
+            guard parts.count == 2, let chapter = Int(parts[0]), let verse = Int(parts[1]),
+                  let shloka = GitaLibrary.verse(chapter: chapter, verse: verse) else {
+                XCTFail("cannot resolve \(gloss.chapterVerse)"); continue
             }
             XCTAssertEqual(normalize(gloss.tokens.map(\.word).joined()),
                            normalize(shloka.sanskrit),
-                           "\(item.id) tokens must rebuild the shloka")
+                           "\(gloss.id) tokens must rebuild the shloka")
+            verified += 1
+        }
+        XCTAssertGreaterThanOrEqual(verified, 12, "verified coverage regressed")
+    }
+
+    /// A chunk is a token whose transliteration carries more than one word; it
+    /// must say so, because the UI sizes it differently and the reader deserves
+    /// to know the gloss covers a phrase rather than a word.
+    func testChunksAreDeclaredAsPhrases() {
+        for gloss in WordByWordStore.shared.verses {
+            for token in gloss.tokens where token.iast.contains(" ") {
+                XCTAssertTrue(token.isPhrase, "\(gloss.id): '\(token.word)' spans words but is not marked a phrase")
+            }
         }
     }
 
@@ -90,9 +98,9 @@ final class Wave6WordByWordTests: XCTestCase {
     /// Progress has to be real, not aspirational: at least a fifth of the verses
     /// a reader can reach must actually read word by word.
     func testCoverageHasReachedAShowableFraction() {
-        XCTAssertGreaterThanOrEqual(WordByWordCoverage.coveredMoodPoolRefs.count, 14,
+        XCTAssertGreaterThanOrEqual(WordByWordCoverage.coveredMoodPoolRefs.count, 20,
                                     "coverage regressed below the shipped set")
-        XCTAssertGreaterThanOrEqual(WordByWordCoverage.ratio, 0.17)
+        XCTAssertGreaterThanOrEqual(WordByWordCoverage.ratio, 0.24)
     }
 
     /// Known token counts guard against silent seed drift.

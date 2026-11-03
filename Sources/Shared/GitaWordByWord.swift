@@ -22,6 +22,13 @@ struct WordByWordToken: Sendable, Equatable, Codable {
     let word: String       // Devanagari, as it appears in the shloka
     let iast: String       // plain IAST transliteration
     let meaning: String    // one-line plain-English gloss, own wording
+    /// True when this token is a printed chunk rather than one word. Sandhi
+    /// joins several words into the form the shloka actually prints, and
+    /// inventing a split would put words in the verse that are not there, so the
+    /// chunk is glossed as a phrase instead.
+    let phrase: Bool?
+
+    var isPhrase: Bool { phrase ?? false }
 }
 
 // One glossed verse.
@@ -32,6 +39,11 @@ struct WordByWordVerse: Sendable, Equatable, Codable {
     let chapterVerse: String
     /// Ordered gloss tokens matching shloka word order.
     let tokens: [WordByWordToken]
+    /// True when `tokens` were taken from the shloka itself and rejoin to it
+    /// exactly. Only these may claim machine-checked Devanagari.
+    let shlokaVerified: Bool?
+
+    var isShlokaVerified: Bool { shlokaVerified ?? false }
 
     /// The reference style the app uses elsewhere ("Chapter 2 · Verse 47").
     var ref: String {
