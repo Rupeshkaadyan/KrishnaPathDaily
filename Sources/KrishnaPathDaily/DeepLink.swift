@@ -21,6 +21,7 @@ final class DeepLink: ObservableObject {
         case path           // the 21-day Sadhana Path ritual
         case reset          // a short reset practice (breath + verse)
         case challenge      // today's Gita challenge (Phase D gives it a screen)
+        case situation      // "what are you facing?" — curated verse paths
 
         static func parse(_ url: URL) -> Route? {
             guard url.scheme == "kpd" else { return nil }
@@ -38,6 +39,7 @@ final class DeepLink: ObservableObject {
             case "path", "today": return .path
             case "reset", "sixty": return .reset
             case "challenge": return .challenge
+            case "situation", "facing": return .situation
             case "mood":
                 let comps = URLComponents(url: url, resolvingAgainstBaseURL: false)
                 let name = comps?.queryItems?.first(where: { $0.name == "name" })?.value ?? ""

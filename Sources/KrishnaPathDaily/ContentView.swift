@@ -371,6 +371,7 @@ struct MainShellView: View {
     /// The daily challenge is a cover at the shell, like the mood picker: a deep
     /// link can land on it from any tab, and it must not depend on Home's stack.
     @State private var showChallenge = false
+    @State private var showSituation = false
     @State private var milestone: Int?
     @State private var showSoundPlayer = false
     /// iPad sidebar: the Jar is a full-screen cover, never a push — the ritual
@@ -430,6 +431,9 @@ struct MainShellView: View {
                 case .challenge:
                     tab = 0                        // Open Home behind the cover, then present it
                     showChallenge = true
+                case .situation:
+                    tab = 0
+                    showSituation = true
                 }
                 deepLink.pendingRoute = nil
             }
@@ -440,6 +444,9 @@ struct MainShellView: View {
             }
             .fullScreenCover(isPresented: $showChallenge) {
                 DailyChallengeView()
+            }
+            .fullScreenCover(isPresented: $showSituation) {
+                SituationFinderView()
             }
             // The paywall is a layer inside the shell, not a sheet — a nested sheet
             // could be suppressed (dead speaker button) or tear down the screen that

@@ -80,7 +80,9 @@
 		A4AE8A07D567BDAB00470FF7 /* Audio in Resources */ = {isa = PBXBuildFile; fileRef = F29836EFF97D86E75CF2A1B1 /* Audio */; };
 		A57B1FB31DA484A24797B556 /* SadhanaPathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0E051F39B5A00C5464A387 /* SadhanaPathTests.swift */; };
 		A787AE7737C2A4929936544D /* SharedDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A350A194BE2BB1D2026A7F4 /* SharedDefaults.swift */; };
+		A922425C07C7A85B9A14108C /* SituationFinderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 795CB5D51A3C2F63D8072DB8 /* SituationFinderTests.swift */; };
 		A9AAE7C306CF119D53D9A555 /* KrishnaPathWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AC96FD285941B3C4CAA0A55 /* KrishnaPathWidget.swift */; };
+		AAB01347928DFC9E99E98A2F /* SituationFinderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 726F99635899C4AFCDB430CE /* SituationFinderView.swift */; };
 		AB62ADBFB800B984843C9225 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9C3B40833DA64B1B6BEFFFE /* AppStore.swift */; };
 		AC8BC65F60638AA4EFBEE12B /* GitaHindi.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91C19BFED5C6B7DDE25D9696 /* GitaHindi.swift */; };
 		AE6AACA7BE34EBF3272F59F5 /* GitaWordByWord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52FD54AAFB87D17F8BE66EE9 /* GitaWordByWord.swift */; };
@@ -117,6 +119,7 @@
 		EC272AA65A3D41E55EDFAE48 /* DeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B35ABB3EE2DB361F01BC628 /* DeepLink.swift */; };
 		ED0F93F5EF886DF2052A4FCC /* VerseShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C83F2FC66EBD5230F26C10 /* VerseShareSheet.swift */; };
 		ED15812B1FCBD2013B6AB8DE /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71537D699E2647B9A9603EE6 /* Store.swift */; };
+		EF2F8FA8E0ED91BD00DB66FD /* SituationFinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86DC3AAD315AD6A65E99DCC7 /* SituationFinder.swift */; };
 		EFBB7BF397B142F72AEE0E94 /* StringCatalogCompletenessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A23CE1C152E1EF50473E6138 /* StringCatalogCompletenessTests.swift */; };
 		F12DD82AB4B6E93E6C41AA02 /* GitaVerses.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD91F100A15B236A642CE895 /* GitaVerses.swift */; };
 		F23D1E1733A1DDA12811492C /* GitaDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D07B1D28ADCBADA699481BB1 /* GitaDataTests.swift */; };
@@ -224,11 +227,14 @@
 		71D771D2C1A7A4B0573ADAB2 /* Wave6AlarmScheduling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wave6AlarmScheduling.swift; sourceTree = "<group>"; };
 		71F96240CE465D50147D2BAA /* DailyBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyBackground.swift; sourceTree = "<group>"; };
 		721F57EE41B7BC8DE4527F8B /* Wave6Types.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wave6Types.swift; sourceTree = "<group>"; };
+		726F99635899C4AFCDB430CE /* SituationFinderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SituationFinderView.swift; sourceTree = "<group>"; };
 		72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaPathDailyApp.swift; sourceTree = "<group>"; };
 		746C54F6F1004C1B2AEB85F6 /* AudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngine.swift; sourceTree = "<group>"; };
 		746F58C43C91F80F32ABDC51 /* GitaLibraryViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitaLibraryViews.swift; sourceTree = "<group>"; };
+		795CB5D51A3C2F63D8072DB8 /* SituationFinderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SituationFinderTests.swift; sourceTree = "<group>"; };
 		8020F99B95FB905C34AC0ADE /* JarParticles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JarParticles.swift; sourceTree = "<group>"; };
 		805276D61124A055598F19CC /* Glass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glass.swift; sourceTree = "<group>"; };
+		86DC3AAD315AD6A65E99DCC7 /* SituationFinder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SituationFinder.swift; sourceTree = "<group>"; };
 		87B5358E5DB357A0FA6C1B58 /* KrishnaPathDailyTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = KrishnaPathDailyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8B35ABB3EE2DB361F01BC628 /* DeepLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepLink.swift; sourceTree = "<group>"; };
 		8C6DA6C483448CAEC65BD802 /* ChallengeShare.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChallengeShare.swift; sourceTree = "<group>"; };
@@ -356,6 +362,7 @@
 				04270B7460743D4077B38E4F /* MalaTests.swift */,
 				B526DF7DED58EC645C47F88A /* PracticeHeatmapTests.swift */,
 				BB0E051F39B5A00C5464A387 /* SadhanaPathTests.swift */,
+				795CB5D51A3C2F63D8072DB8 /* SituationFinderTests.swift */,
 				F30D22E8D75DEC62EFFA5B05 /* StreakAndProfileTests.swift */,
 				A23CE1C152E1EF50473E6138 /* StringCatalogCompletenessTests.swift */,
 				E127F20A02E876B22A00DD9B /* Wave6AlarmTests.swift */,
@@ -413,6 +420,8 @@
 				0A7779EF42F0AB477D508533 /* RecitationView.swift */,
 				5B33DA6C420C42ED0A2AEDED /* ResetPracticeView.swift */,
 				1E402CFD8401FD348B1CFAF9 /* SadhanaPath.swift */,
+				86DC3AAD315AD6A65E99DCC7 /* SituationFinder.swift */,
+				726F99635899C4AFCDB430CE /* SituationFinderView.swift */,
 				F0CB1EBF33D567BFDB93DF93 /* SoundEffects.swift */,
 				71537D699E2647B9A9603EE6 /* Store.swift */,
 				17434CBAEE9A0D2BFF0FF4DA /* SunriseAlarmSection.swift */,
@@ -632,6 +641,7 @@
 				C86E5838FDC98E830DE51D70 /* MalaTests.swift in Sources */,
 				BAAE079F7AF54B29EDFE37CA /* PracticeHeatmapTests.swift in Sources */,
 				A57B1FB31DA484A24797B556 /* SadhanaPathTests.swift in Sources */,
+				A922425C07C7A85B9A14108C /* SituationFinderTests.swift in Sources */,
 				B71E6EFE45B64A22D28239DC /* StreakAndProfileTests.swift in Sources */,
 				EFBB7BF397B142F72AEE0E94 /* StringCatalogCompletenessTests.swift in Sources */,
 				99EB8C29AFCA7550F6184C67 /* Wave6AlarmTests.swift in Sources */,
@@ -735,6 +745,8 @@
 				787B27E7AC584AB06BEBCDE7 /* ResetPracticeView.swift in Sources */,
 				35762272AEED4DBCADE591CF /* SadhanaPath.swift in Sources */,
 				33C0F157747346CF47022BA6 /* SharedDefaults.swift in Sources */,
+				EF2F8FA8E0ED91BD00DB66FD /* SituationFinder.swift in Sources */,
+				AAB01347928DFC9E99E98A2F /* SituationFinderView.swift in Sources */,
 				2263A6040E07897D5AFE5932 /* SoundEffects.swift in Sources */,
 				ED15812B1FCBD2013B6AB8DE /* Store.swift in Sources */,
 				2A45EC4DB29ED0D2288DCF5C /* SunriseAlarmSection.swift in Sources */,
