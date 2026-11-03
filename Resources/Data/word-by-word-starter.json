@@ -1,5 +1,5 @@
 {
-  "_note": "Seed data for the word-by-word Sanskrit verse layer (feature borrowed from the leading Gita apps). Format is fixed here: per verse, ordered gloss tokens matching the shloka word order; each token carries the Devanagari word, a plain IAST transliteration, and a short plain-English meaning in our own wording (no licensed commentary text). Coverage so far: the 8 verses documented in verses-reference.json plus the four additional mood-pool verses named in ROADMAP v5 (2.20, 3.19, 3.35, 6.40) whose glossing is unambiguous across editions. Deliberately postponed: 16.2 and 17.16 — their shlokas split differently across editions, so which tokens belong to each verse must be read off the app's own text before glossing. The app-side task extends this format to the 80 mood-pool verses, then chapter by chapter. Scripture text is never paywalled.",
+  "_note": "Seed data for the word-by-word Sanskrit verse layer (feature borrowed from the leading Gita apps). Format is fixed here: per verse, ordered gloss tokens matching the shloka word order; each token carries the Devanagari word, a plain IAST transliteration, and a short plain-English meaning in our own wording (no licensed commentary text). Coverage so far: the 8 verses documented in verses-reference.json plus the four additional mood-pool verses named in ROADMAP v5 (2.20, 3.19, 3.35, 6.40) whose glossing is unambiguous across editions. Deliberately postponed: 16.2 and 17.16 — their shlokas split differently across editions, so which tokens belong to each verse must be read off the app's own text before glossing. Three further verses (4.8, 9.26, 12.13) were glossed word by word from the app's own shloka text; Wave6WordByWordTests rebuilds each of their Devanagari tokens and requires it to equal that verse exactly, so a token that is not in the shloka cannot ship. The app-side task extends this format to the 80 mood-pool verses, then chapter by chapter. Scripture text is never paywalled.",
   "verses": [
     {
       "id": "bg_18_66",
@@ -217,6 +217,54 @@
         { "word": "दुर्गतिम्", "iast": "durgatim", "meaning": "to a bad state, degradation" },
         { "word": "तात", "iast": "tāta", "meaning": "O dear one" },
         { "word": "गच्छति", "iast": "gacchati", "meaning": "goes, comes to" }
+      ]
+    },
+    {
+      "id": "bg_4_8",
+      "chapterVerse": "4.8",
+      "tokens": [
+        { "word": "परित्राणाय", "iast": "paritrāṇāya", "meaning": "for the protection" },
+        { "word": "साधूनां", "iast": "sādhūnāṃ", "meaning": "of the good" },
+        { "word": "विनाशाय", "iast": "vināśāya", "meaning": "for the destruction" },
+        { "word": "च", "iast": "ca", "meaning": "and" },
+        { "word": "दुष्कृताम्", "iast": "duṣkṛtām", "meaning": "of those who do wrong" },
+        { "word": "धर्मसंस्थापनार्थाय", "iast": "dharma-saṃsthāpanārthāya", "meaning": "for the establishing of dharma" },
+        { "word": "सम्भवामि", "iast": "sambhavāmi", "meaning": "I take birth" },
+        { "word": "युगे", "iast": "yuge", "meaning": "in age" },
+        { "word": "युगे", "iast": "yuge", "meaning": "after age" }
+      ]
+    },
+    {
+      "id": "bg_9_26",
+      "chapterVerse": "9.26",
+      "tokens": [
+        { "word": "पत्रं", "iast": "patraṃ", "meaning": "a leaf" },
+        { "word": "पुष्पं", "iast": "puṣpaṃ", "meaning": "a flower" },
+        { "word": "फलं", "iast": "phalaṃ", "meaning": "a fruit" },
+        { "word": "तोयं", "iast": "toyaṃ", "meaning": "water" },
+        { "word": "यो", "iast": "yo", "meaning": "whoever" },
+        { "word": "मे", "iast": "me", "meaning": "to Me" },
+        { "word": "भक्त्या", "iast": "bhaktyā", "meaning": "with devotion" },
+        { "word": "प्रयच्छति", "iast": "prayacchati", "meaning": "offers" },
+        { "word": "तदहं", "iast": "tad ahaṃ", "meaning": "that I" },
+        { "word": "भक्त्युपहृतमश्नामि", "iast": "bhakty-upahṛtam aśnāmi", "meaning": "offered with devotion, I accept" },
+        { "word": "प्रयतात्मनः", "iast": "prayatātmanaḥ", "meaning": "from one of purified mind" }
+      ]
+    },
+    {
+      "id": "bg_12_13",
+      "chapterVerse": "12.13",
+      "tokens": [
+        { "word": "अद्वेष्टा", "iast": "adveṣṭā", "meaning": "one who hates none" },
+        { "word": "सर्वभूतानां", "iast": "sarva-bhūtānāṃ", "meaning": "of all beings" },
+        { "word": "मैत्रः", "iast": "maitraḥ", "meaning": "friendly" },
+        { "word": "करुण", "iast": "karuṇa", "meaning": "compassionate" },
+        { "word": "एव", "iast": "eva", "meaning": "indeed" },
+        { "word": "च", "iast": "ca", "meaning": "and" },
+        { "word": "निर्ममो", "iast": "nirmamo", "meaning": "free of possessiveness" },
+        { "word": "निरहङ्कारः", "iast": "nirahaṅkāraḥ", "meaning": "free of ego" },
+        { "word": "समदुःखसुखः", "iast": "sama-duḥkha-sukhaḥ", "meaning": "equal in pain and pleasure" },
+        { "word": "क्षमी", "iast": "kṣamī", "meaning": "forgiving" }
       ]
     }
   ]

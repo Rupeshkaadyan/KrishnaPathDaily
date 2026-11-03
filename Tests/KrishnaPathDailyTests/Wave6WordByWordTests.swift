@@ -8,7 +8,7 @@ final class Wave6WordByWordTests: XCTestCase {
     func testStoreLoads() {
         let store = WordByWordStore.shared
         XCTAssertFalse(store.isEmpty, "the app bundle must ship the gloss dataset")
-        XCTAssertEqual(store.verses.count, 12, "seed: 8 reference + 4 mood-pool verses")
+        XCTAssertEqual(store.verses.count, 15, "seed: 8 reference + 4 mood-pool + 3 verified from the shloka")
     }
 
     /// Every documented seed verse is reachable by its seed id and carries
@@ -47,6 +47,30 @@ final class Wave6WordByWordTests: XCTestCase {
                 XCTAssertFalse(token.iast.isEmpty, "\(verse.id): empty iast")
                 XCTAssertFalse(token.meaning.isEmpty, "\(verse.id): empty meaning")
             }
+        }
+    }
+
+    /// The three verses added in November 2026 are checked against the shloka
+    /// itself: their tokens, concatenated, must rebuild that verse's Devanagari
+    /// exactly. A word that is not in the shloka cannot pass, so this test is
+    /// what backs the claim that no gloss was invented.
+    func testNewGlossesRebuildTheirShloka() {
+        func normalize(_ text: String) -> String {
+            text.filter { !$0.isWhitespace && $0 != "\u{0964}" && $0 != "\u{0965}" && $0 != "|" && $0 != "-" }
+        }
+        let checked: [(id: String, chapter: Int, verse: Int)] = [
+            ("bg_4_8", 4, 8), ("bg_9_26", 9, 26), ("bg_12_13", 12, 13)
+        ]
+        for item in checked {
+            guard let gloss = WordByWordStore.shared.verse(id: item.id) else {
+                XCTFail("missing gloss \(item.id)"); continue
+            }
+            guard let shloka = GitaLibrary.verse(chapter: item.chapter, verse: item.verse) else {
+                XCTFail("missing library verse \(item.chapter).\(item.verse)"); continue
+            }
+            XCTAssertEqual(normalize(gloss.tokens.map(\.word).joined()),
+                           normalize(shloka.sanskrit),
+                           "\(item.id) tokens must rebuild the shloka")
         }
     }
 

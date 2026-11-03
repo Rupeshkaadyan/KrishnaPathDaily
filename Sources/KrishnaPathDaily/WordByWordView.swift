@@ -24,7 +24,9 @@ struct WordByWordSection: View {
     /// Pro: meanings start hidden so each word can be recalled first.
     @State private var studyMode = false
     /// Words the reader has revealed (or tapped) in study mode.
-    @State private var revealed: Set<String> = []
+    /// Keyed by position, not by word: shlokas repeat words ("yuge yuge"),
+    /// and two identical words must still reveal independently.
+    @State private var revealed: Set<Int> = []
 
     private var isHi: Bool { lang.current == .hindi }
     private var gloss: WordByWordVerse? { WordByWordStore.shared.verse(for: verseRef) }
@@ -35,8 +37,8 @@ struct WordByWordSection: View {
 
             if let gloss {
                 WrapLayout(spacing: 8, lineSpacing: 8) {
-                    ForEach(gloss.tokens, id: \.word) { token in
-                        chip(token)
+                    ForEach(Array(gloss.tokens.enumerated()), id: \.offset) { index, token in
+                        chip(token, index: index)
                     }
                 }
                 footer
@@ -81,11 +83,11 @@ struct WordByWordSection: View {
 
     // MARK: chips
 
-    private func chip(_ token: WordByWordToken) -> some View {
-        let hidden = studyMode && !revealed.contains(token.word)
+    private func chip(_ token: WordByWordToken, index: Int) -> some View {
+        let hidden = studyMode && !revealed.contains(index)
         return Button {
             guard hidden else { return }
-            withAnimation(.easeOut(duration: 0.15)) { _ = revealed.insert(token.word) }
+            withAnimation(.easeOut(duration: 0.15)) { _ = revealed.insert(index) }
             Haptics.tap()
         } label: {
             VStack(spacing: 2) {
