@@ -1858,6 +1858,7 @@ struct MoreView: View {
                 moreSection(hi ? "अभ्यास" : "PRACTICE LIBRARY", rows: [
                     AnyView(moreRow(hi ? "जप माला" : "Japa Mala · Prayer Counter", icon: "circle.grid.cross") { JapaMalaView() }),
                     AnyView(moreRow(hi ? "गीता पुस्तकालय" : "Gita Library", icon: "books.vertical.fill") { GitaLibraryView() }),
+                    AnyView(moreRow(hi ? "अध्याय पाठ" : "Chapter Recitation", icon: "waveform", id: "more_recitation") { RecitationView() }),
                     AnyView(moreRow(hi ? "कृतज्ञता जार" : "Gratitude Jar", icon: "hands.and.sparkles.fill") { GratitudeJarView() }),
                 ])
                 moreSection(hi ? "सीखें" : "GROW", rows: [

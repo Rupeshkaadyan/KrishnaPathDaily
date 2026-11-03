@@ -14,6 +14,7 @@
 		121117F2B4F1CF47EC86BFD4 /* Wave6Types.swift in Sources */ = {isa = PBXBuildFile; fileRef = 721F57EE41B7BC8DE4527F8B /* Wave6Types.swift */; };
 		1218BFB5D4B8C75BF1EDBA59 /* Wave6WordByWordTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4920FD3B60CE63E0CCF45515 /* Wave6WordByWordTests.swift */; };
 		138FFC630F7D46FA46855FE9 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDDD4C22768614598D399917 /* Haptics.swift */; };
+		1567D24DC5AB3418B74D228D /* RecitationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A7779EF42F0AB477D508533 /* RecitationView.swift */; };
 		15F6A097B31CBA4646120671 /* JapaMalaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF42340274EE4FAB1A8446FF /* JapaMalaView.swift */; };
 		1951D49FCA66F9D4CE894A75 /* HelpFAQView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADCF8AFB8B92FD6CEDE429B9 /* HelpFAQView.swift */; };
 		1A42C6EF017D95E1F4A9E85D /* GitaLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDDB325B76D6A9CED95E034 /* GitaLibrary.swift */; };
@@ -177,6 +178,7 @@
 		052F0350C5F6A8BE16AF7E76 /* Features.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features.swift; sourceTree = "<group>"; };
 		05A03940D6E87D94DA2FFC73 /* Karma.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Karma.swift; sourceTree = "<group>"; };
 		05FAECDE31EBCE474D4CFF26 /* MeditationLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationLiveActivity.swift; sourceTree = "<group>"; };
+		0A7779EF42F0AB477D508533 /* RecitationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecitationView.swift; sourceTree = "<group>"; };
 		0C519997292A2D5B713604C4 /* Content.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Content.swift; sourceTree = "<group>"; };
 		0C7025CCDC5C572CEB9B382F /* WisdomJarHindiTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WisdomJarHindiTests.swift; sourceTree = "<group>"; };
 		0CD774C733CFF16F2864C950 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -402,6 +404,7 @@
 				3311B128FEC4F8392A0E9A6C /* PetalFall.swift */,
 				0F18188C8991CAF1629ECC59 /* PrivacyPolicyView.swift */,
 				1D47E8D164EB072CC0E1CAA0 /* Progress.swift */,
+				0A7779EF42F0AB477D508533 /* RecitationView.swift */,
 				5B33DA6C420C42ED0A2AEDED /* ResetPracticeView.swift */,
 				1E402CFD8401FD348B1CFAF9 /* SadhanaPath.swift */,
 				F0CB1EBF33D567BFDB93DF93 /* SoundEffects.swift */,
@@ -720,6 +723,7 @@
 				4BBFC3000AD2180A12EE5CA0 /* PetalFall.swift in Sources */,
 				6D9334C9AAEAA90B87CFE010 /* PrivacyPolicyView.swift in Sources */,
 				DA6E88F6558621EBF05A27E6 /* Progress.swift in Sources */,
+				1567D24DC5AB3418B74D228D /* RecitationView.swift in Sources */,
 				787B27E7AC584AB06BEBCDE7 /* ResetPracticeView.swift in Sources */,
 				35762272AEED4DBCADE591CF /* SadhanaPath.swift in Sources */,
 				33C0F157747346CF47022BA6 /* SharedDefaults.swift in Sources */,
