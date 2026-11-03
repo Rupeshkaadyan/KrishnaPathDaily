@@ -40,6 +40,7 @@ struct DailyChallengeView: View {
     @State private var selections: [String: Int] = [:]          // question id -> chosen position
     @State private var finished = false
     @State private var earnedCorrect = 0
+    @State private var showingShare = false
 
     // Practice round (Pro)
     @State private var practiceQuestions: [ChallengeQuestion] = []
@@ -76,6 +77,41 @@ struct DailyChallengeView: View {
             }
         }
         .onAppear(perform: load)
+        .sheet(isPresented: $showingShare) {
+            ShareCardActivityView(items: [shareText])
+        }
+    }
+
+    /// Today's score, from the stored result when there is one.
+    private var todayScore: Int {
+        store.challengeState.results.first { $0.day == dayKey }?.correctCount ?? earnedCorrect
+    }
+
+    private var shareText: String {
+        ChallengeShare.text(dayKey: dayKey,
+                            correct: todayScore,
+                            total: questions.isEmpty ? 3 : questions.count,
+                            streak: store.challengeState.streak)
+    }
+
+    private var shareButton: some View {
+        Button {
+            Haptics.tap()
+            showingShare = true
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "square.and.arrow.up")
+                    .font(.system(size: 13, weight: .semibold))
+                Text(isHi ? "परिणाम साझा करें" : "Share result")
+                    .font(.system(size: 14, weight: .semibold))
+            }
+            .foregroundColor(.adaptiveGold)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 12)
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.adaptiveGold.opacity(0.10)))
+        }
+        .buttonStyle(SmoothPressStyle())
+        .accessibilityIdentifier("challenge-share")
     }
 
     // MARK: Header
@@ -197,7 +233,7 @@ struct DailyChallengeView: View {
             .accessibilityIdentifier("challenge-summary")
 
             progressCard(state)
-
+            shareButton
             practiceSection
 
             Button {
