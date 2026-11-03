@@ -721,6 +721,9 @@ struct NotificationsView: View {
                     .foregroundColor(.adaptiveSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
+
+            // Pro: more than one wake alarm, each a real AlarmKit alarm.
+            SunriseAlarmSection()
         }
         .padding(16)
         .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.adaptiveCard))

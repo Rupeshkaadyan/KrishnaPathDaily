@@ -23,11 +23,13 @@
 		2263A6040E07897D5AFE5932 /* SoundEffects.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0CB1EBF33D567BFDB93DF93 /* SoundEffects.swift */; };
 		23B7BDA5F89074F9CAB0978D /* WisdomJarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4C8B91CEEB166880650C7B6 /* WisdomJarView.swift */; };
 		29C3CD286C6AC076BDAE7E1F /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22699C80C981A7488F2BBECA /* AppLanguage.swift */; };
+		2A45EC4DB29ED0D2288DCF5C /* SunriseAlarmSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17434CBAEE9A0D2BFF0FF4DA /* SunriseAlarmSection.swift */; };
 		2BCA78D51468CDAA58C6D0EC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0CD774C733CFF16F2864C950 /* PrivacyInfo.xcprivacy */; };
 		2D01D22BE0A0AC855DAE9B03 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 510BDD3216FB88674368952D /* Notifications.swift */; };
 		2EDAF64C36C779F822CCEEF4 /* JournalMemory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C6B601ACFF2918BA1E145D /* JournalMemory.swift */; };
 		2FF71B3D508879C02198EBB3 /* Features.swift in Sources */ = {isa = PBXBuildFile; fileRef = 052F0350C5F6A8BE16AF7E76 /* Features.swift */; };
 		33C0F157747346CF47022BA6 /* SharedDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A350A194BE2BB1D2026A7F4 /* SharedDefaults.swift */; };
+		34AE6192154B01CF7605DE5F /* Wave6AlarmScheduling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71D771D2C1A7A4B0573ADAB2 /* Wave6AlarmScheduling.swift */; };
 		35762272AEED4DBCADE591CF /* SadhanaPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E402CFD8401FD348B1CFAF9 /* SadhanaPath.swift */; };
 		358976FA9479034FF8D4BEF8 /* GitaLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDDB325B76D6A9CED95E034 /* GitaLibrary.swift */; };
 		35F0C6CEA9224FD119BA433F /* Karma.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05A03940D6E87D94DA2FFC73 /* Karma.swift */; };
@@ -180,6 +182,7 @@
 		0F18188C8991CAF1629ECC59 /* PrivacyPolicyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyPolicyView.swift; sourceTree = "<group>"; };
 		11761D8EFCF5FDC440CA6B41 /* AppShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShortcuts.swift; sourceTree = "<group>"; };
 		146E20F1E2B1442EEF872F1A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		17434CBAEE9A0D2BFF0FF4DA /* SunriseAlarmSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunriseAlarmSection.swift; sourceTree = "<group>"; };
 		17BF103036203F404C2EE8F4 /* AudioAssets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioAssets.swift; sourceTree = "<group>"; };
 		181D71EE252F895DCAE10765 /* PerfProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerfProbe.swift; sourceTree = "<group>"; };
 		1A350A194BE2BB1D2026A7F4 /* SharedDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedDefaults.swift; sourceTree = "<group>"; };
@@ -210,6 +213,7 @@
 		6FEA09683C12D2F1E4F29A7F /* DiyaRitualView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiyaRitualView.swift; sourceTree = "<group>"; };
 		70F220CA7696BB01CE657828 /* TodayPathView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayPathView.swift; sourceTree = "<group>"; };
 		71537D699E2647B9A9603EE6 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		71D771D2C1A7A4B0573ADAB2 /* Wave6AlarmScheduling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wave6AlarmScheduling.swift; sourceTree = "<group>"; };
 		71F96240CE465D50147D2BAA /* DailyBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyBackground.swift; sourceTree = "<group>"; };
 		721F57EE41B7BC8DE4527F8B /* Wave6Types.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wave6Types.swift; sourceTree = "<group>"; };
 		72D0DA14E7C2988DC0BBDD26 /* KrishnaPathDailyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KrishnaPathDailyApp.swift; sourceTree = "<group>"; };
@@ -396,6 +400,7 @@
 				1E402CFD8401FD348B1CFAF9 /* SadhanaPath.swift */,
 				F0CB1EBF33D567BFDB93DF93 /* SoundEffects.swift */,
 				71537D699E2647B9A9603EE6 /* Store.swift */,
+				17434CBAEE9A0D2BFF0FF4DA /* SunriseAlarmSection.swift */,
 				AE4AD2A18C207A41714EFCEC /* Theme.swift */,
 				A5D38034805C322D7E49CCB3 /* Toasts.swift */,
 				70F220CA7696BB01CE657828 /* TodayPathView.swift */,
@@ -403,6 +408,7 @@
 				BCAAF512EF27812F8BBF65B4 /* VerseView.swift */,
 				C260DD9F0DB5AFDEF525ACEE /* WallpaperMaker.swift */,
 				EFC2EC20C97BB304BFC790A4 /* Wave6Alarms.swift */,
+				71D771D2C1A7A4B0573ADAB2 /* Wave6AlarmScheduling.swift */,
 				6C855F59A6937E16CDCF482E /* Wave6AppIntentAdapters.swift */,
 				AAA4F5E6379664BFA57EE30C /* Wave6Challenge.swift */,
 				D064C1A7A6514D69BA748C60 /* Wave6Recitation.swift */,
@@ -711,12 +717,14 @@
 				33C0F157747346CF47022BA6 /* SharedDefaults.swift in Sources */,
 				2263A6040E07897D5AFE5932 /* SoundEffects.swift in Sources */,
 				ED15812B1FCBD2013B6AB8DE /* Store.swift in Sources */,
+				2A45EC4DB29ED0D2288DCF5C /* SunriseAlarmSection.swift in Sources */,
 				7190FAD59A205E86D0152177 /* Theme.swift in Sources */,
 				D75B4F26450A94B0DBDCDF3A /* Toasts.swift in Sources */,
 				3E87F8F5764A7BC8C1540372 /* TodayPathView.swift in Sources */,
 				ED0F93F5EF886DF2052A4FCC /* VerseShareSheet.swift in Sources */,
 				47B864A1E38C37D1160AE5D2 /* VerseView.swift in Sources */,
 				1BBB667DDD8EE9DE5D30547A /* WallpaperMaker.swift in Sources */,
+				34AE6192154B01CF7605DE5F /* Wave6AlarmScheduling.swift in Sources */,
 				B3A35ED65A6CD126B0316369 /* Wave6Alarms.swift in Sources */,
 				BBA63ABC31CB5787E84DACA0 /* Wave6AppIntentAdapters.swift in Sources */,
 				E3C09BE6F7A4AEA5328477CA /* Wave6Challenge.swift in Sources */,

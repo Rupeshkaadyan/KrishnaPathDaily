@@ -23,6 +23,13 @@ final class Wave6AlarmTests: XCTestCase {
                        "a fresh alarm defaults to today 06:00 — not yet scheduled until the user enables it")
     }
 
+    /// Mirroring the platform manager never fabricates a scheduled alarm.
+    func testSyncFromPlatformLeavesUnsetAlarmUnset() {
+        let store = freshStore()
+        store.syncPrimaryAlarmFromPlatform()
+        XCTAssertEqual(store.hasEnabledPrimaryAlarm, GitaAlarmManager.shared.scheduled)
+    }
+
     /// The free tier can be enabled and reports its fire date honestly.
     func testEnableFreeAlarm() throws {
         let store = freshStore()
@@ -42,6 +49,15 @@ final class Wave6AlarmTests: XCTestCase {
         XCTAssertEqual(calendar.component(.second, from: fired), 0)
     }
 
+    /// An alarm with no wake time is not added: nothing should claim to ring
+    /// at a time the user never picked.
+    func testAdditionalAlarmRequiresAWakeTime() {
+        let store = freshStore()
+        PaywallStore.shared.isPro = true
+        XCTAssertNil(store.addAdditionalAlarm(WakeAlarm(title: "Evening")))
+        XCTAssertTrue(store.alarmConfig.additional.isEmpty)
+    }
+
     /// Additional alarms are refused for non-Pro users at the data path.
     func testAdditionalAlarmRefusedForNonPro() throws {
         try XCTSkipIf(PaywallStore.shared.isPro, "this test requires a non-Pro host")
@@ -55,7 +71,7 @@ final class Wave6AlarmTests: XCTestCase {
     func testAdditionalAlarmWithPro() {
         let store = freshStore()
         PaywallStore.shared.isPro = true
-        let id = store.addAdditionalAlarm(WakeAlarm(title: "Evening"))
+        let id = store.addAdditionalAlarm(WakeAlarm(title: "Evening", wakeTime: WakeAlarm.defaultWakeTime))
         XCTAssertNotNil(id)
         XCTAssertEqual(store.alarmConfig.additional.count, 1)
         if let id {
