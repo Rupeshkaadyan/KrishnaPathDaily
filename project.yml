@@ -33,6 +33,10 @@ targets:
       - path: Support/PrivacyInfo.xcprivacy
       - path: Resources/Audio
         type: folder
+      # Word-by-word seed JSON (Wave 6) — folder reference, so adding
+      # glosses is a data drop with no project regen.
+      - path: Resources/Data
+        type: folder
     dependencies:
       - target: KrishnaPathWidgets
         embed: true
@@ -127,7 +131,7 @@ targets:
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: YES
         ENABLE_PREVIEWS: YES
         CODE_SIGN_STYLE: Automatic
-        DEVELOPMENT_TEAM: ""
+        DEVELOPMENT_TEAM: SBAS4A63RR
         GENERATE_INFOPLIST_FILE: YES
 
   KrishnaPathWatch:

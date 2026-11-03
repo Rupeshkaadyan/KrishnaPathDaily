@@ -18,6 +18,7 @@ final class DeepLink: ObservableObject {
         case jar            // the Wisdom Jar ritual
         case todayStep      // today's small step (lives on Home)
         case dailyVerse     // Morning Gita AlarmKit action
+        case challenge      // today's Gita challenge (Phase D gives it a screen)
 
         static func parse(_ url: URL) -> Route? {
             guard url.scheme == "kpd" else { return nil }
@@ -32,6 +33,7 @@ final class DeepLink: ObservableObject {
             case "jar", "wisdom": return .jar
             case "karma", "step": return .todayStep
             case "daily-verse": return .dailyVerse
+            case "challenge": return .challenge
             case "mood":
                 let comps = URLComponents(url: url, resolvingAgainstBaseURL: false)
                 let name = comps?.queryItems?.first(where: { $0.name == "name" })?.value ?? ""

@@ -241,6 +241,10 @@ final class AppStore: ObservableObject {
     @Published var profile: UserProfile { didSet { persist() } }
     @Published var journal: [JournalEntry] { didSet { journalChanged() } }
     @Published var savedVerses: [SavedVerse] { didSet { persist() } }
+    // Wave 6 persistent state: sunrise alarm, daily challenge, recitation.
+    @Published var alarmConfig: AlarmConfiguration { didSet { persistAlarmConfig() } }
+    @Published var challengeState: ChallengeState { didSet { persistChallengeState() } }
+    @Published var recitationState: RecitationState { didSet { persistRecitationState() } }
 
     // MARK: Journal write coalescing
     /// The journal is by far the most expensive thing to write: atomic write with
@@ -288,6 +292,18 @@ final class AppStore: ObservableObject {
            let s = try? JSONDecoder().decode([SavedVerse].self, from: data) {
             savedVerses = s
         } else { savedVerses = [] }
+        if let data = d.data(forKey: "kpd.alarmConfig"),
+           let a = try? JSONDecoder().decode(AlarmConfiguration.self, from: data) {
+            alarmConfig = a
+        } else { alarmConfig = AlarmConfiguration() }
+        if let data = d.data(forKey: "kpd.challengeState"),
+           let c = try? JSONDecoder().decode(ChallengeState.self, from: data) {
+            challengeState = c
+        } else { challengeState = ChallengeState() }
+        if let data = d.data(forKey: "kpd.recitationState"),
+           let r = try? JSONDecoder().decode(RecitationState.self, from: data) {
+            recitationState = r
+        } else { recitationState = RecitationState() }
         touchStreak()
     }
 

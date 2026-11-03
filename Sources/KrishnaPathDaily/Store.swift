@@ -24,6 +24,11 @@ final class PaywallStore: ObservableObject {
         case narration
         case longMeditation
         case collections
+        // Wave 6 reasons — added in the phase that first gates each one.
+        case wordByWordExpanded
+        case alarmAdvanced
+        case challengePacks
+        case recitation
 
         var headline: String {
             switch self {
@@ -31,6 +36,10 @@ final class PaywallStore: ObservableObject {
             case .narration: return "Listen to the Gita"
             case .longMeditation: return "Go deeper"
             case .collections: return "Keep every collection"
+            case .wordByWordExpanded: return "Learn every word"
+            case .alarmAdvanced: return "Wake to the Gita, your way"
+            case .challengePacks: return "Deepen the daily challenge"
+            case .recitation: return "Listen to the chapters"
             }
         }
         var detail: String {
@@ -39,6 +48,10 @@ final class PaywallStore: ObservableObject {
             case .narration: return "Soft spoken narration of every shloka is part of Pro. Verses stay free to read — forever."
             case .longMeditation: return "20 and 30 minute sessions are part of Pro. 3–15 minutes stay free — forever."
             case .collections: return "Unlimited saved collections are part of Pro. Your first three stay free — forever."
+            case .wordByWordExpanded: return "Every seeded word is free to read — scripture and basic word meanings stay free, forever. Pro adds the expanded learning layer on top."
+            case .alarmAdvanced: return "One daily wake alarm stays free. Extra alarms and wake customization are part of Pro."
+            case .challengePacks: return "Today's challenge, streaks and progress stay free. Extra practice packs and deep analytics are part of Pro."
+            case .recitation: return "Chapter recitation playback arrives with licensed recordings. Pro will carry the extended recitation experience — scripture itself is never paywalled."
             }
         }
     }

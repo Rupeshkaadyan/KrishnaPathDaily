@@ -424,6 +424,8 @@ struct MainShellView: View {
                     sidebarJarCover = true
                 case .todayStep:
                     tab = 0                        // today's step lives on Home
+                case .challenge:
+                    tab = 0                        // Phase D gives the real screen; Home hosts it meanwhile
                 }
                 deepLink.pendingRoute = nil
             }
