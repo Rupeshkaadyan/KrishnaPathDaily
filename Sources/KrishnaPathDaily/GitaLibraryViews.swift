@@ -284,6 +284,9 @@ struct LibraryVerseDetail: View {
                             .padding(.horizontal, 4)
                     }
 
+                    WordByWordSection(verseRef: verse.ref)
+                        .padding(.top, 4)
+
                     actionRow
                 }
                 .padding(22)

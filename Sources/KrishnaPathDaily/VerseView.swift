@@ -281,6 +281,11 @@ struct VerseView: View {
                 .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.adaptiveGold.opacity(0.2), lineWidth: 1))
                 .padding(.top, 2)
             }
+
+            // Word by word: free meanings, Pro study mode. Sits inside the card
+            // so a word's meaning is always next to the shloka it comes from.
+            WordByWordSection(verseRef: verse.ref)
+                .padding(.top, 4)
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 22)

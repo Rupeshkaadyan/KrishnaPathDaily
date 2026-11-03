@@ -54,6 +54,7 @@
 		7190FAD59A205E86D0152177 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE4AD2A18C207A41714EFCEC /* Theme.swift */; };
 		72885B16F7E9F4D7B6FA220A /* Karma.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05A03940D6E87D94DA2FFC73 /* Karma.swift */; };
 		72E7DF4170F1ABA34F108874 /* GitaVerses.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD91F100A15B236A642CE895 /* GitaVerses.swift */; };
+		738879FC36CB1B85290ED162 /* WordByWordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E070590B241F6B4023340BE /* WordByWordView.swift */; };
 		787B27E7AC584AB06BEBCDE7 /* ResetPracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B33DA6C420C42ED0A2AEDED /* ResetPracticeView.swift */; };
 		787D72047B018D334D192DB2 /* DailyBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71F96240CE465D50147D2BAA /* DailyBackground.swift */; };
 		8049FD1B44723ACE1C6413EF /* KrishnaPathPracticeWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FDE784A9B0CF1677A34A1DE /* KrishnaPathPracticeWidgets.swift */; };
@@ -205,6 +206,7 @@
 		64CC50DFE1A81A4BD54A6586 /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
 		6BDDB325B76D6A9CED95E034 /* GitaLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitaLibrary.swift; sourceTree = "<group>"; };
 		6C855F59A6937E16CDCF482E /* Wave6AppIntentAdapters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wave6AppIntentAdapters.swift; sourceTree = "<group>"; };
+		6E070590B241F6B4023340BE /* WordByWordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordByWordView.swift; sourceTree = "<group>"; };
 		6FEA09683C12D2F1E4F29A7F /* DiyaRitualView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiyaRitualView.swift; sourceTree = "<group>"; };
 		70F220CA7696BB01CE657828 /* TodayPathView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayPathView.swift; sourceTree = "<group>"; };
 		71537D699E2647B9A9603EE6 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
@@ -406,6 +408,7 @@
 				D064C1A7A6514D69BA748C60 /* Wave6Recitation.swift */,
 				721F57EE41B7BC8DE4527F8B /* Wave6Types.swift */,
 				C4C8B91CEEB166880650C7B6 /* WisdomJarView.swift */,
+				6E070590B241F6B4023340BE /* WordByWordView.swift */,
 				1E999E31CFE8FD07EF9AD9FA /* Models */,
 			);
 			name = KrishnaPathDaily;
@@ -721,6 +724,7 @@
 				121117F2B4F1CF47EC86BFD4 /* Wave6Types.swift in Sources */,
 				87E188096AC210771CDC5136 /* WidgetVerseLanguage.swift in Sources */,
 				23B7BDA5F89074F9CAB0978D /* WisdomJarView.swift in Sources */,
+				738879FC36CB1B85290ED162 /* WordByWordView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
