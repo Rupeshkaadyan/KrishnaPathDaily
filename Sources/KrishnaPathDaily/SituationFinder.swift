@@ -205,6 +205,17 @@ enum SituationFinder {
         situation.refs.compactMap { GitaLibrary.verse(chapter: $0.chapter, verse: $0.verse) }
     }
 
+    /// What a saved path becomes in the journal: the reader's own note, the step
+    /// and the references — never a paraphrase of the verse dressed up as one.
+    static func journalEntry(for situation: Situation, isHi: Bool, date: Date = Date()) -> JournalEntry {
+        let title = isHi ? situation.titleHi : situation.titleEn
+        let prompt = isHi ? situation.promptHi : situation.promptEn
+        let step = isHi ? situation.stepHi : situation.stepEn
+        let refs = situation.refs.map(\.ref).joined(separator: " · ")
+        let body = "\(title)\n\(prompt)\n\n\(isHi ? "कदम" : "Step"): \(step)\n\(refs)"
+        return JournalEntry(date: date, text: body)
+    }
+
     /// Lightweight local matching so the list can be filtered by a word the
     /// reader types. Deliberately not fuzzy: it searches the copy we wrote.
     static func matching(_ query: String) -> [Situation] {

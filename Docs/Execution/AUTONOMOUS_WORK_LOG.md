@@ -28,6 +28,13 @@ item marked **open**.
 - Gloss coverage: 18 glossed verses, 14 of the 80 mood-pool refs (17.5%), measured by
   `WordByWordCoverage` and enforced by a floor test.
 
+## Follow-up cycle (same session)
+
+| # | Item | State | Commit |
+|---|---|---|---|
+| 6 | Chunk gloss format + 6 more verified verses (24 total, 20/80 reachable) | done | see `git log` |
+| 7 | Save a situation path into the journal | done | see `git log` |
+
 ## Notes for the next cycle
 
 1. Gloss expansion is blocked by the data format, not by effort: sandhi-joined shlokas

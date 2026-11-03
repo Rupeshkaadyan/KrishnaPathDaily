@@ -72,4 +72,28 @@ final class SituationFinderTests: XCTestCase {
         XCTAssertEqual(DeepLink.Route.parse(URL(string: "kpd://facing")!), .situation)
         XCTAssertNil(DeepLink.Route.parse(URL(string: "kpd://situations")!))
     }
+
+    /// A saved path is the reader's own record plus references — it must not
+    /// smuggle our framing in as if it were the verse.
+    func testJournalEntryCarriesThePathAndTheReferences() {
+        guard let situation = SituationFinder.all.first(where: { $0.id == "anger" }) else {
+            return XCTFail("missing anger situation")
+        }
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+        let entry = SituationFinder.journalEntry(for: situation, isHi: false, date: date)
+
+        XCTAssertEqual(entry.date, date)
+        XCTAssertTrue(entry.text.contains(situation.titleEn))
+        XCTAssertTrue(entry.text.contains(situation.stepEn))
+        XCTAssertTrue(entry.text.contains(situation.refs[0].ref))
+        XCTAssertNil(entry.mood)
+        XCTAssertTrue(entry.gratitude.isEmpty)
+
+        let again = SituationFinder.journalEntry(for: situation, isHi: false, date: date)
+        XCTAssertEqual(entry.text, again.text, "same situation must produce the same note")
+
+        let hindi = SituationFinder.journalEntry(for: situation, isHi: true, date: date)
+        XCTAssertTrue(hindi.text.contains(situation.titleHi))
+        XCTAssertNotEqual(entry.text, hindi.text)
+    }
 }

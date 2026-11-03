@@ -152,8 +152,10 @@ struct SituationDetailView: View {
     let situation: Situation
 
     @ObservedObject private var lang = LanguageManager.shared
+    @ObservedObject private var store = AppStore.shared
     private var isHi: Bool { lang.current == .hindi }
     private var verses: [GitaLibraryVerse] { SituationFinder.verses(for: situation) }
+    @State private var saved = false
 
     var body: some View {
         ScrollView {
@@ -176,6 +178,7 @@ struct SituationDetailView: View {
                 }
 
                 step
+                saveButton
             }
             .padding(.horizontal, 18)
             .padding(.top, 8)
@@ -230,6 +233,32 @@ struct SituationDetailView: View {
         .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Color.adaptiveCard))
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Color.adaptiveHairline, lineWidth: 1))
         .accessibilityIdentifier("situation-verse-\(verse.id)")
+    }
+
+    /// Saving is local and private: the entry lands in the on-device journal,
+    /// with the verses' references, not their text reworded.
+    private var saveButton: some View {
+        Button {
+            store.addJournal(SituationFinder.journalEntry(for: situation, isHi: isHi))
+            Haptics.success()
+            withAnimation(.easeOut(duration: 0.2)) { saved = true }
+            ToastCenter.shared.show(isHi ? "जर्नल में सहेजा गया" : "Saved to your journal")
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: saved ? "checkmark.circle.fill" : "book.closed")
+                    .font(.system(size: 14, weight: .semibold))
+                Text(saved ? (isHi ? "सहेजा गया" : "Saved to journal") : (isHi ? "जर्नल में सहेजें" : "Save to journal"))
+                    .font(.system(size: 14, weight: .semibold))
+            }
+            .foregroundColor(saved ? .adaptiveSecondary : .adaptiveGold)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 12)
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Color.adaptiveGold.opacity(saved ? 0.05 : 0.10)))
+        }
+        .buttonStyle(SmoothPressStyle())
+        .disabled(saved)
+        .accessibilityIdentifier("situation-save")
     }
 
     private var step: some View {
