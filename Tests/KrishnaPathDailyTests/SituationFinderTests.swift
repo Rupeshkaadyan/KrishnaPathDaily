@@ -64,4 +64,12 @@ final class SituationFinderTests: XCTestCase {
             XCTAssertLessThan(situation.noteEn.count, 260, situation.id)
         }
     }
+
+    /// The deep link is the only way in from outside the app, so it is parsed
+    /// explicitly rather than assumed.
+    func testSituationDeepLinkParses() {
+        XCTAssertEqual(DeepLink.Route.parse(URL(string: "kpd://situation")!), .situation)
+        XCTAssertEqual(DeepLink.Route.parse(URL(string: "kpd://facing")!), .situation)
+        XCTAssertNil(DeepLink.Route.parse(URL(string: "kpd://situations")!))
+    }
 }
