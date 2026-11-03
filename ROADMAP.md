@@ -138,17 +138,17 @@ and commentary, and their visual design. The guided-study half needs no new surf
 the 701-verse library and the lessons behind it.
 
 ---
-## v6 — Wake Up to Scripture (planned — researched and spec'd, not yet built)
+## v6 — Wake Up to Scripture (in progress — screens shipped, assets pending)
 Borrowed by request from two real apps: *Rise in Grace: Bible Alarm* (the alarm experience) and the
 leading Gita apps (the verse layers). The full alarm design — AlarmKit facts, entitlements, the
 pre-rendered wake track, the Pro gating line and the on-device checklist — lives in **ALARMKIT.md**;
 the verse-gloss seed data and its fixed format live in `Docs/Reference/word-by-word-starter.json`.
 | # | Item | Status | Notes |
 |---|------|--------|-------|
-| 1 | Gita Sunrise Alarm (AlarmKit) | ☐ | Real alarms through Silent/Focus; wake tone is one pre-rendered narrator-over-bed file by `generate_audio.py` with the soft-start ramp inside the track; wake card (Sanskrit + Hindi + English) opens after stop; no-repeat rotation shared with the daily verse; 1 alarm free, unlimited alarms + recurrence Pro — verse text never gated |
-| 2 | Word-by-word Sanskrit glosses | ☐ | Devanagari + IAST + our own plain meaning, no licensed commentary text; 8 reference verses seeded; next the 80 mood-pool verses, then a chapter at a time |
-| 3 | Daily verse trivia | ☐ | Three quick questions on the current verse with a Wordle-style share row, in our card design language; offline, no backend |
-| 4 | Chapter recitation | ☐ | Chapter-wise Sanskrit recitation tracks from the same audio pipeline, offered like ambience — Pro audio layer, scripture text stays free |
+| 1 | Gita Sunrise Alarm (AlarmKit) | ◐ | The free Morning Gita alarm is a real AlarmKit alarm whose own button opens the day's verse; Pro adds further alarms, each scheduled as its own system alarm (`GitaAlarmScheduler`), and a denied permission is shown as reminder-fallback, never as an alarm. Still missing: the pre-rendered wake track, and the entitlement + `NSAlarmKitUsageDescription` remain manual device steps (ALARMKIT.md) |
+| 2 | Word-by-word Sanskrit glosses | ◐ | Devanagari + IAST + our own plain meaning, no licensed commentary text. 12 reference verses seeded; `WordByWordSection` shows the basic meanings free everywhere and a Pro study mode (meanings hidden for recall) built from the same checked data. A verse with no gloss shows nothing rather than an invented one. Next: the 80 mood-pool verses, then a chapter at a time |
+| 3 | Daily verse trivia | ◐ | `DailyChallengeView`: three of twelve documented verses chosen by day key, options shuffled per day, streak + XP free, Pro practice pack drawn from the questions the daily set left out. Still missing: the Wordle-style share row |
+| 4 | Chapter recitation | ◐ | `RecitationView` plays only what `RecitationAvailability` can find (`Resources/Audio/Recitation/recitation_ch<N>.m4a`). No recording is licensed in yet, so the screen shows an honest empty state and nothing plays — ambient audio is never relabelled as recitation |
 | 5 | Device-verify custom alarm sounds | ☐ | iOS 26.0 had custom-sound fallback-to-beep reports; verify `AlertSound.named` per point release on a physical device and record the outcome (and any duration cap) in RELEASE_FACTS.md |
 Order inside the wave: the alarm leads (it is the reason the wave exists), glosses second,
 trivia third, recitation last. Nothing here payswalls scripture, ever.

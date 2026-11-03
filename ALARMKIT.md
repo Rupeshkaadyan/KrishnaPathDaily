@@ -1,8 +1,23 @@
-# ALARMKIT.md — the Gita Sunrise Alarm (spec, not yet implemented)
+# ALARMKIT.md — the Gita Sunrise Alarm (spec + build status)
 Source of the wave: *Rise in Grace: Bible Alarm* (Fireflow / thesunrise.org) researched via its App
 Store listing, plus the verse-layer model of the leading Gita apps. Facts about the platform below
 come from Apple's WWDC25-230 session, the AlarmKit reference pages and Apple dev forums — verified
 November 2026. When this ships, anything contradicting `RELEASE_FACTS.md` is a bug in this file.
+
+## Status (November 2026)
+
+Built: the free Morning Gita alarm (`GitaAlarmManager`) is a real AlarmKit alarm whose button opens
+the day's verse. Pro adds further alarms, each scheduled as its own AlarmKit alarm with its own id
+(`GitaAlarmScheduler`); the app-side model mirrors the platform instead of inventing state, and a
+denied permission is reported as "reminders, not an alarm" rather than as an alarm that will ring.
+`AppStore.alarmPlatformState(isDenied:)` is the one place that decision is made, and it is tested.
+
+Manual, still required on a device build: add the `com.apple.developer.alarmkit` entitlement and
+`NSAlarmKitUsageDescription` (an empty string blocks scheduling entirely), then walk the device
+checklist below. No code change can grant either of these.
+
+Not built: the pre-rendered wake track (narrator over a bed, soft-start envelope inside the file).
+Until `Tools/Audio/generate_audio.py` produces it, the alarm rings the system tone.
 
 ---
 ## The feature
