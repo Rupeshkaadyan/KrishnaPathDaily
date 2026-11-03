@@ -368,6 +368,9 @@ struct MainShellView: View {
     @State private var tab = UserDefaults.standard.integer(forKey: "kpd.lastTab")
     @ObservedObject private var journalLock = JournalLockManager.shared
     @State private var showMood = false
+    /// The daily challenge is a cover at the shell, like the mood picker: a deep
+    /// link can land on it from any tab, and it must not depend on Home's stack.
+    @State private var showChallenge = false
     @State private var milestone: Int?
     @State private var showSoundPlayer = false
     /// iPad sidebar: the Jar is a full-screen cover, never a push — the ritual
@@ -425,7 +428,8 @@ struct MainShellView: View {
                 case .todayStep:
                     tab = 0                        // today's step lives on Home
                 case .challenge:
-                    tab = 0                        // Phase D gives the real screen; Home hosts it meanwhile
+                    tab = 0                        // Open Home behind the cover, then present it
+                    showChallenge = true
                 }
                 deepLink.pendingRoute = nil
             }
@@ -433,6 +437,9 @@ struct MainShellView: View {
 
             .fullScreenCover(isPresented: $showMood) {
                 MoodCoverView()
+            }
+            .fullScreenCover(isPresented: $showChallenge) {
+                DailyChallengeView()
             }
             // The paywall is a layer inside the shell, not a sheet — a nested sheet
             // could be suppressed (dead speaker button) or tear down the screen that

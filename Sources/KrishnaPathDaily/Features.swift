@@ -1837,6 +1837,7 @@ struct MoreView: View {
     @State private var showJar = false
     @State private var showMoodCover = false
     @State private var showDiya = false
+    @State private var showChallenge = false
 
     var body: some View {
         ScrollView {
@@ -1845,6 +1846,7 @@ struct MoreView: View {
                     AnyView(moreButton("Mood Check", icon: "heart.text.square.fill", id: "more_mood") { showMoodCover = true }),
                     AnyView(moreButton(hi ? "विस्डम जार" : "Wisdom Jar", icon: "archivebox.fill", id: "more_wisdom_jar") { showJar = true }),
                     AnyView(moreButton(hi ? "अपना दीया जलाएँ" : "Light Your Diya", icon: "flame.fill", id: "more_diya") { showDiya = true }),
+                    AnyView(moreButton(hi ? "दैनिक गीता चुनौती" : "Daily Gita Challenge", icon: "checkmark.seal.fill", id: "more_challenge") { showChallenge = true }),
                     AnyView(moreRow("Daily Verse", icon: "book.fill", id: "more_daily_verse") { DailyVerseCover() }),
                     AnyView(moreRow(hi ? "प्रकृति की ध्वनियाँ" : "Ambient Sounds", icon: "speaker.wave.2.fill") { AmbientSoundsView() }),
                     AnyView(moreRow(hi ? "कृष्ण मार्गदर्शक" : "Krishna Guide", icon: "sparkles") { KrishnaGuideView() }),
@@ -1882,6 +1884,9 @@ struct MoreView: View {
         .fullScreenCover(isPresented: $showDiya) {
             DiyaRitualView { withAnimation(.easeInOut(duration: 0.4)) { showDiya = false } }
         }
+        // One challenge a day, free, reachable from the directory as well as the
+        // `krishnapath://challenge` deep link.
+        .fullScreenCover(isPresented: $showChallenge) { DailyChallengeView() }
     }
 
     // MARK: card menu pieces
