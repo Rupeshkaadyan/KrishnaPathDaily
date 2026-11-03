@@ -1,0 +1,91 @@
+# v23 — the path, end to end from Home.
+#
+# What this flow is for: the app used to open on a library. It now opens on a
+# practice, and this is the proof that the practice is reachable, that day 1
+# renders its own verse, that the step button actually flips the day's state,
+# and — the part that matters most — that the evening line a user types lands in
+# their journal rather than only disappearing into the session screen.
+#
+# Three separate surfaces are checked, so a green run means the chain is joined:
+#   Home card → path session → day 1 state → Journal entry.
+#
+# Labels are English. Run on a wiped container: the on-device `fresh` reinstalls
+# the binary but keeps UserDefaults, so a warm container can come back in Hindi
+# and none of the English labels match.
+#
+#   xcrun simctl uninstall <sim-udid> com.krishnapathensemble.krishnapathendaily
+#
+# Scrolling here is one direction only (down). `scroll up to` is not available,
+# so every assertion is ordered the way the eye meets it on the way down.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+assert_exists ~"Skip" timeout:25000
+tap ~"Skip"
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"A quiet moment" {
+  tap ~"Not now"
+}
+
+# Home, and the front door. The card's accessibility label is
+# "<headline>. <subline>", so the headline alone is enough to find it.
+assert_exists ~"What weighs on your heart" timeout:15000
+assert_exists ~"The 21-day practice" timeout:6000
+screenshot
+tap ~"The 21-day practice"
+
+# FIRST RUN: the path explains what it asks for before it asks for anything.
+assert_exists ~"Twenty-one days, one verse a day" timeout:8000
+assert_exists "Begin day 1" timeout:4000
+tap ~"Begin day 1"
+
+# DAY 1: the day number, its own title, and its own verse reference. All three
+# come from SadhanaPath, so a wrong day model would fail here rather than pass
+# silently.
+assert_exists ~"Day 1 of 21" timeout:8000
+assert_exists ~"Start where you are" timeout:4000
+assert_exists ~"Chapter 2 · Verse 11" timeout:4000
+assert_exists ~"Why this matters" timeout:4000
+screenshot
+
+# The step sits under the verse card, below the fold on an iPhone 17 Pro.
+scroll down to ~"I did this today"
+assert_exists ~"I did this today" timeout:5000
+assert_exists ~"Finish today's session first." timeout:4000
+tap ~"I did this today"
+
+# THE STATE FLIP: the button is gone, the day counts as finished, and — the part
+# that used to break — the screen stays on day 1 instead of advancing underfoot.
+assert_not_exists ~"I did this today" timeout:4000
+assert_exists ~"1 of 21 days finished" timeout:4000
+assert_exists ~"Day 1 of 21" timeout:3000
+
+# The evening half, locked a moment ago, now takes a line for day 1.
+scroll down to ~"One line…"
+assert_exists ~"One line…" timeout:5000
+tap ~"One line…"
+delay 800
+type "Sat with the anger instead of sending the message."
+hide_keyboard
+delay 500
+assert_exists "Save the line" enabled:true timeout:4000
+screenshot
+tap ~"Save the line"
+
+# The card's own confirmation, and the composer emptied back to a promise.
+assert_exists ~"Tonight's line is saved in your journal." timeout:5000
+
+# Close the session with the toolbar's Done, and land back on Home.
+tap ~"Done"
+assert_exists ~"What weighs on your heart" timeout:8000
+
+# THE JOIN: the line written in the session is a journal entry. Leave Home first
+# so "Journal" matches only the tab bar item.
+tap ~"Meditate"
+tap ~"Journal"
+assert_exists ~"What's on your mind today?" timeout:8000
+assert_exists "Sat with the anger instead of sending the message." timeout:6000
+screenshot

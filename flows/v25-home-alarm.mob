@@ -1,0 +1,39 @@
+# v25 — the wake alarm, as Home shows it.
+#
+# Krishna Path Daily has had notification reminders for a while; the wake alarm
+# is a different thing (a system alarm that opens the day's verse), and the way
+# it fails is silence: a row on Home that says "on" while nothing is scheduled,
+# or a settings gear that goes nowhere. This flow checks the honest defaults and
+# the join between the Home row and the card that actually sets the alarm.
+#
+# Toggling the alarm is deliberately NOT tested here: a fresh container raises
+# the system alarm-authorization prompt, which is a different screen than this
+# flow is about. The row's own state text is the contract that is checked.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+assert_exists ~"Skip" timeout:25000
+tap ~"Skip"
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"A quiet moment" {
+  tap ~"Not now"
+}
+
+assert_exists ~"What weighs on your heart" timeout:15000
+
+# THE DEFAULT: off, and it says so. A row that reads like an active alarm on a
+# fresh install would be the app promising something it has not scheduled.
+scroll down to ~"Morning Gita"
+assert_exists ~"Morning Gita" timeout:6000
+assert_exists ~"Off · wake with the day's verse" timeout:4000
+screenshot
+
+# THE JOIN: the gear opens the same alarm card the reminder engine owns, so the
+# time set there is the time Home reports.
+tap ~"Open alarm settings"
+assert_exists ~"Wake-up time" timeout:8000
+assert_exists ~"Morning Gita" timeout:5000
+screenshot

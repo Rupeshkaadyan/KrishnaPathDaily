@@ -1,0 +1,51 @@
+# v24 — sixty seconds, when something is heavy.
+#
+# The mood wheel asks "how do you feel?" and answers with a verse. This door is
+# for the other moment: the day is already too much to choose anything in. The
+# flow proves the door exists on Home, that picking a feeling produces a real
+# verse and a real step (not an empty card), and that "Done" closes back onto
+# Home instead of leaving the user somewhere new.
+#
+# The breath label cycles in/out on a timer, so it is asserted as "one of the
+# three phases" by asserting the breathing card's static line instead of a
+# phase that may have flipped between assert and screenshot.
+app "com.krishnapathensemble.krishnapathendaily" fresh
+
+assert_exists ~"Skip" timeout:25000
+tap ~"Skip"
+assert_exists ~"Begin with Krishna" timeout:8000
+tap ~"Begin with Krishna"
+if_exists ~"Not now" {
+  tap ~"Not now"
+}
+if_exists ~"A quiet moment" {
+  tap ~"Not now"
+}
+
+assert_exists ~"What weighs on your heart" timeout:15000
+
+# The chip under the mood wheel. It is deliberately the smallest thing on the
+# screen — the door for someone who has no attention left to spend.
+assert_exists ~"Too heavy to choose? Sixty seconds" timeout:6000
+tap ~"Too heavy to choose? Sixty seconds"
+
+# PICK: the six feelings that actually stop a day. "Angry" is stable across
+# pools; the assertion on the next screen is what proves a verse was found.
+assert_exists ~"What's heavy right now?" timeout:8000
+screenshot
+tap ~"Angry"
+
+# PRACTICE: the verse reference, the verse itself, the breath instruction and
+# the step all render from that feeling's authored pool.
+assert_exists ~"Chapter 2 · Verse 62" timeout:6000
+assert_exists ~"Three slow breaths. That's all." timeout:4000
+assert_exists ~"One step" timeout:4000
+screenshot
+
+# DONE: the toast confirms the sixty seconds were taken, and the sheet closes
+# onto Home rather than a dead end.
+tap ~"Done"
+assert_exists ~"Sixty seconds, done." timeout:5000
+assert_exists ~"What weighs on your heart" timeout:8000
+assert_not_exists ~"What's heavy right now?" timeout:3000
+screenshot
