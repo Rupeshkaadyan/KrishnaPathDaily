@@ -351,6 +351,16 @@ struct MeditationView: View {
 
     // Flexible durations: 3/5/10/15 free — 20/30 Pro
     private let durations = [3, 5, 10, 15, 20, 30]
+
+    // Embedded start (Today's Practice / Sadhana Path): open meditation with a
+    // pre-set duration and completion hook. Nil keeps the normal behavior.
+    private let embeddedStartMinutes: Int?
+    private let embeddedOnComplete: (() -> Void)?
+
+    init(startMinutes: Int? = nil, onComplete: (() -> Void)? = nil) {
+        embeddedStartMinutes = startMinutes
+        embeddedOnComplete = onComplete
+    }
     @ObservedObject private var paywallGate = PaywallStore.shared
     private var progress: Double {
         guard sessionTotal > 0 else { return 0 }
@@ -501,7 +511,10 @@ struct MeditationView: View {
                 completionOverlay
             }
         }
-        .onAppear { configureTimer() }
+        .onAppear {
+            if let m = embeddedStartMinutes { minutes = m }
+            configureTimer()
+        }
         .onDisappear {
             timer?.invalidate()
             if audio.current != nil && running { audio.pause() }
@@ -664,6 +677,7 @@ struct MeditationView: View {
         Haptics.success()
         AudioEngine.playCompletionChime()
         withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) { showComplete = true }
+        embeddedOnComplete?()
     }
 
     private func timeString(_ s: Int) -> String {

@@ -415,7 +415,7 @@ struct MainShellView: View {
                     showMood = true                  // MoodPickerView consumes pendingMood
                 case .verse, .dailyVerse:
                     tab = 0                        // Open Home before its daily-verse cover is presented
-                case .mala, .library, .gratitude, .progress:
+                case .mala, .library, .gratitude, .progress, .path, .reset:
                     tab = 0                        // HomeView consumes pendingHomeNav
                 case .jar:
                     // Same cover the iPad sidebar presents — the ritual is
@@ -704,6 +704,8 @@ struct HomeView: View {
     @State private var showLibrary = false
     @State private var showGratitude = false
     @State private var showProgress = false
+    @State private var showTodayPath = false
+    @State private var showReset = false
     @State private var showJar = false
     @State private var showSleep = false
     @State private var breatheIn = false   // slow Ken Burns + glow rhythm
@@ -1043,6 +1045,8 @@ struct HomeView: View {
             .navigationDestination(isPresented: $showLibrary) { GitaLibraryView() }
             .navigationDestination(isPresented: $showGratitude) { GratitudeJarView() }
             .navigationDestination(isPresented: $showProgress) { ProgressView2() }
+            .navigationDestination(isPresented: $showTodayPath) { TodayPathView() }
+            .navigationDestination(isPresented: $showReset) { ResetPracticeView() }
         }
         .fullScreenCover(isPresented: $showVerse) { DailyVerseCover() }
         .fullScreenCover(isPresented: $showSleep) { SleepRitualView() }
@@ -1058,6 +1062,8 @@ struct HomeView: View {
                 if route == .library { showLibrary = true }
                 if route == .gratitude { showGratitude = true }
                 if route == .progress { showProgress = true }
+                if route == .path { showTodayPath = true }
+                if route == .reset { showReset = true }
             }
             deepLink.pendingHomeNav = nil
         }

@@ -18,6 +18,8 @@ final class DeepLink: ObservableObject {
         case jar            // the Wisdom Jar ritual
         case todayStep      // today's small step (lives on Home)
         case dailyVerse     // Morning Gita AlarmKit action
+        case path           // the 21-day Sadhana Path ritual
+        case reset          // a short reset practice (breath + verse)
         case challenge      // today's Gita challenge (Phase D gives it a screen)
 
         static func parse(_ url: URL) -> Route? {
@@ -33,6 +35,8 @@ final class DeepLink: ObservableObject {
             case "jar", "wisdom": return .jar
             case "karma", "step": return .todayStep
             case "daily-verse": return .dailyVerse
+            case "path", "today": return .path
+            case "reset", "sixty": return .reset
             case "challenge": return .challenge
             case "mood":
                 let comps = URLComponents(url: url, resolvingAgainstBaseURL: false)
@@ -53,7 +57,7 @@ final class DeepLink: ObservableObject {
         switch route {
         case .mood(let name):
             pendingMood = name
-        case .verse, .dailyVerse, .mala, .library, .gratitude, .progress:
+        case .verse, .dailyVerse, .mala, .library, .gratitude, .progress, .path, .reset:
             pendingHomeNav = route
         case .todayStep:
             // Today's step already lives on Home, so there is nothing to push.
