@@ -13,10 +13,33 @@ item marked **open**.
 
 | # | Item | State | Commit |
 |---|---|---|---|
-| 1 | Competitive research documented with sources | done | see below |
-| 2 | Life Situation Finder (data + screen + deep link + tests) | done | see below |
-| 3 | Word-by-word coverage tooling + verified glosses | done | see below |
-| 4 | Docs: ROADMAP, CHANGELOG, this log | done | see below |
+| 1 | Competitive research documented with sources | done | `1fe6916` |
+| 2 | Life Situation Finder (data + screen + deep link + tests) | done | `9cd712c` |
+| 3 | Word-by-word coverage tooling + verified glosses | done | `5d6c831` |
+| 4 | Docs: ROADMAP v7, CHANGELOG, this log | done | `1fe6916`, `5d6c831` |
+| 5 | Situation deep-link routing test | done | `897e4bf` |
+
+## End state of this cycle
+
+- `main` at `897e4bf`, `origin/main` in sync, working tree clean.
+- 223 tests, 0 failures (`xcodebuild test`, full rebuild).
+- Products built: `KrishnaPathDaily.app`, `KrishnaPathWidgets.appex`,
+  `KrishnaPathWatch.app` (watchOS 26.5 simulator).
+- Gloss coverage: 18 glossed verses, 14 of the 80 mood-pool refs (17.5%), measured by
+  `WordByWordCoverage` and enforced by a floor test.
+
+## Notes for the next cycle
+
+1. Gloss expansion is blocked by the data format, not by effort: sandhi-joined shlokas
+   need a chunk-level token (printed word → phrase gloss) before they can ship without
+   inventing a word split. Design that, then batch the remaining 66 mood-pool verses.
+2. Situation Finder could take a second pass: a "save this path" action into the journal
+   and a Home affordance, once we know which situations people choose first. No analytics
+   exist, so that decision needs either a neutral in-app counter the user can see, or a
+   local-only tally shown in Progress.
+3. Do not add an LLM guide without the owner's approval of per-query cost and an explicit
+   citation guarantee; the research shows generic AI answers are the category's reputational
+   weakness.
 
 ## Blockers (human-only)
 
