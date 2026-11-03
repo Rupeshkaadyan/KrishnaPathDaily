@@ -8,7 +8,7 @@ final class Wave6WordByWordTests: XCTestCase {
     func testStoreLoads() {
         let store = WordByWordStore.shared
         XCTAssertFalse(store.isEmpty, "the app bundle must ship the gloss dataset")
-        XCTAssertEqual(store.verses.count, 15, "seed: 8 reference + 4 mood-pool + 3 verified from the shloka")
+        XCTAssertEqual(store.verses.count, 18, "seed: 8 reference + 4 mood-pool + 6 verified from the shloka")
     }
 
     /// Every documented seed verse is reachable by its seed id and carries
@@ -59,7 +59,8 @@ final class Wave6WordByWordTests: XCTestCase {
             text.filter { !$0.isWhitespace && $0 != "\u{0964}" && $0 != "\u{0965}" && $0 != "|" && $0 != "-" }
         }
         let checked: [(id: String, chapter: Int, verse: Int)] = [
-            ("bg_4_8", 4, 8), ("bg_9_26", 9, 26), ("bg_12_13", 12, 13)
+            ("bg_4_8", 4, 8), ("bg_9_26", 9, 26), ("bg_12_13", 12, 13),
+            ("bg_2_62", 2, 62), ("bg_3_8", 3, 8), ("bg_12_15", 12, 15)
         ]
         for item in checked {
             guard let gloss = WordByWordStore.shared.verse(id: item.id) else {
@@ -72,6 +73,26 @@ final class Wave6WordByWordTests: XCTestCase {
                            normalize(shloka.sanskrit),
                            "\(item.id) tokens must rebuild the shloka")
         }
+    }
+
+    /// Coverage is a measurement, not a claim: the three sets must agree.
+    func testCoverageAddsUp() {
+        let pool = WordByWordCoverage.moodPoolRefs
+        let covered = WordByWordCoverage.coveredMoodPoolRefs
+        let missing = WordByWordCoverage.missingMoodPoolRefs
+        XCTAssertEqual(pool.count, Set(pool).count, "mood pool refs must be unique")
+        XCTAssertEqual(covered.count + missing.count, pool.count)
+        XCTAssertTrue(missing.allSatisfy { !covered.contains($0) })
+        XCTAssertEqual(WordByWordCoverage.ratio, Double(covered.count) / Double(pool.count), accuracy: 0.0001)
+        XCTAssertTrue((0...1).contains(WordByWordCoverage.ratio))
+    }
+
+    /// Progress has to be real, not aspirational: at least a fifth of the verses
+    /// a reader can reach must actually read word by word.
+    func testCoverageHasReachedAShowableFraction() {
+        XCTAssertGreaterThanOrEqual(WordByWordCoverage.coveredMoodPoolRefs.count, 14,
+                                    "coverage regressed below the shipped set")
+        XCTAssertGreaterThanOrEqual(WordByWordCoverage.ratio, 0.17)
     }
 
     /// Known token counts guard against silent seed drift.

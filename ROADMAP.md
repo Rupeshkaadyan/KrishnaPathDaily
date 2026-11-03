@@ -190,3 +190,16 @@ be reachable from there.
 - Never paywall scripture. The wellness layer is the product.
 - No ads, ever. They break the calm.
 - No networking in the core app. Privacy claims must stay literally true.
+
+---
+## v7 — Guidance, coverage, honesty (in progress, Nov 2026)
+Next cycle's work, chosen from `Docs/Research/COMPETITIVE_RESEARCH.md` rather than from a
+feature list. The research finding that decided the order: the category's best-reviewed
+scripture apps are the lean, sourced, offline ones, and its worst reviews are about invented
+or drifted content — so coverage and citation beat new content types.
+| # | Item | Status | Notes |
+|---|------|--------|-------|
+| 1 | Life Situation Finder | ✅ | `SituationFinderView` — 13 circumstances (direction, failure, anger, attachment, focus, duty, grief, comparison, work, relationships, discipline, purpose, change), each a curated path through 2–3 verses drawn from the shipped 701-verse library plus one step. Our framing is labelled "Our reading" and no verse text is authored here. Free; deep link `krishnapath://situation` |
+| 2 | Word-by-word coverage, measured | ◐ | `WordByWordCoverage` reports glossed vs the 80 mood-pool refs; a test fails if coverage regresses. 18 verses ship with glosses, 6 of them rebuilt token-by-token against the shloka in tests. Sandhi-joined shlokas cannot be split into single-word chips without a chunk format — that is the real blocker, not effort |
+| 3 | Device-verify the alarm | ☐ | Unchanged from v6 row 5; needs a physical device and the AlarmKit entitlement |
+| 4 | Licensed recitation | ☐ | Blocked on licensed recordings; the screen stays honest until then |

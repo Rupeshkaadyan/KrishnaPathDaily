@@ -83,3 +83,35 @@ final class WordByWordStore: Sendable {
     /// True when the current bundle carries no gloss data at all.
     var isEmpty: Bool { verses.isEmpty }
 }
+
+// MARK: - Coverage against the verses a reader can actually reach
+
+/// The gloss layer's gap, measured rather than assumed. The mood picker can
+/// surface 80 distinct verses; every one of them should eventually read word by
+/// word. This reports the real numbers so the remaining work is a list, not a
+/// guess — and so no one can claim coverage the bundle does not have.
+enum WordByWordCoverage {
+    /// The distinct verses behind the nine mood pools, in a stable order.
+    static var moodPoolRefs: [String] {
+        Array(Set(allGitaVerses.map(\.ref))).sorted()
+    }
+
+    static var glossedRefs: Set<String> {
+        Set(WordByWordStore.shared.verses.map(\.ref))
+    }
+
+    static var coveredMoodPoolRefs: [String] {
+        moodPoolRefs.filter { glossedRefs.contains($0) }
+    }
+
+    static var missingMoodPoolRefs: [String] {
+        moodPoolRefs.filter { !glossedRefs.contains($0) }
+    }
+
+    /// 0...1. Zero when the dataset did not load at all, never NaN.
+    static var ratio: Double {
+        let total = moodPoolRefs.count
+        guard total > 0 else { return 0 }
+        return Double(coveredMoodPoolRefs.count) / Double(total)
+    }
+}

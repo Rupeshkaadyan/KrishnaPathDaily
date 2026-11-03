@@ -266,6 +266,53 @@
         { "word": "समदुःखसुखः", "iast": "sama-duḥkha-sukhaḥ", "meaning": "equal in pain and pleasure" },
         { "word": "क्षमी", "iast": "kṣamī", "meaning": "forgiving" }
       ]
+    },
+    {
+      "id": "bg_2_62",
+      "chapterVerse": "2.62",
+      "tokens": [
+        { "word": "ध्यायतो", "iast": "dhyāyato", "meaning": "while dwelling on" },
+        { "word": "विषयान्पुंसः", "iast": "viṣayān puṃsaḥ", "meaning": "sense objects — of the person" },
+        { "word": "सङ्गस्तेषूपजायते", "iast": "saṅgas teṣūpajāyate", "meaning": "attachment to them is born" },
+        { "word": "सङ्गात्सञ्जायते", "iast": "saṅgāt sañjāyate", "meaning": "from attachment is born" },
+        { "word": "कामः", "iast": "kāmaḥ", "meaning": "desire" },
+        { "word": "कामात्क्रोधोऽभिजायते", "iast": "kāmāt krodho 'bhijāyate", "meaning": "from desire, anger arises" }
+      ]
+    },
+    {
+      "id": "bg_3_8",
+      "chapterVerse": "3.8",
+      "tokens": [
+        { "word": "नियतं", "iast": "niyataṃ", "meaning": "the prescribed" },
+        { "word": "कुरु", "iast": "kuru", "meaning": "do" },
+        { "word": "कर्म", "iast": "karma", "meaning": "action" },
+        { "word": "त्वं", "iast": "tvaṃ", "meaning": "you" },
+        { "word": "कर्म", "iast": "karma", "meaning": "action" },
+        { "word": "ज्यायो", "iast": "jyāyo", "meaning": "better" },
+        { "word": "ह्यकर्मणः", "iast": "hy akarmaṇaḥ", "meaning": "than no action, indeed" },
+        { "word": "शरीरयात्रापि", "iast": "śarīra-yātrāpi", "meaning": "even the journey of the body" },
+        { "word": "च", "iast": "ca", "meaning": "and" },
+        { "word": "ते", "iast": "te", "meaning": "your" },
+        { "word": "न", "iast": "na", "meaning": "not" },
+        { "word": "प्रसिद्ध्येदकर्मणः", "iast": "prasiddhyed akarmaṇaḥ", "meaning": "would succeed without action" }
+      ]
+    },
+    {
+      "id": "bg_12_15",
+      "chapterVerse": "12.15",
+      "tokens": [
+        { "word": "यस्मान्नोद्विजते", "iast": "yasmān nodvijate", "meaning": "at whom none is disturbed" },
+        { "word": "लोको", "iast": "loko", "meaning": "the world" },
+        { "word": "लोकान्नोद्विजते", "iast": "lokān nodvijate", "meaning": "who is not disturbed by the world" },
+        { "word": "च", "iast": "ca", "meaning": "and" },
+        { "word": "यः", "iast": "yaḥ", "meaning": "who" },
+        { "word": "हर्षामर्षभयोद्वेगैर्मुक्तो", "iast": "harṣāmarṣa-bhayodvegair mukto", "meaning": "freed from joy, envy, fear and agitation" },
+        { "word": "यः", "iast": "yaḥ", "meaning": "who" },
+        { "word": "स", "iast": "saḥ", "meaning": "that one" },
+        { "word": "च", "iast": "ca", "meaning": "and" },
+        { "word": "मे", "iast": "me", "meaning": "to Me" },
+        { "word": "प्रियः", "iast": "priyaḥ", "meaning": "dear" }
+      ]
     }
   ]
 }
