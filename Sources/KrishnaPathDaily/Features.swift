@@ -157,6 +157,12 @@ struct DailyVerseView: View {
                 .padding(.horizontal, 4)
                 .padding(.bottom, 14)
 
+            // Word by word — the same section the library uses, so the verse the
+            // app shows first is no longer the one place without a gloss.
+            WordByWordSection(verseRef: verse.ref)
+                .padding(.horizontal, 4)
+                .padding(.bottom, 14)
+
             // "Why this matters" — expandable commentary + practical action
             Button {
                 withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { showWhy.toggle() }
