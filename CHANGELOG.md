@@ -16,8 +16,9 @@ Releases are recorded here by version. Dates are the date the work landed on `ma
   shows its transliteration and full meaning on one line, with a note when the chunk
   covers more than a single word. Free.
 - **Chunked word-by-word glosses** — sandhi-joined shlokas are glossed chunk by chunk
-  rather than with an invented word split; 24 verses now carry glosses (20 of the 80
-  reachable mood-pool verses), and every chunked entry is re-checked against the shloka.
+  rather than with an invented word split. The format now carries the whole corpus
+  (84 verses, every reachable mood-pool verse), and each entry is re-checked against
+  the shloka.
 - **Save a situation path to the journal** — the circumstance, the step and the verse
   references become a private on-device entry.
 - **Life Situation Finder** — choose what you are actually in the middle of (fear of
