@@ -216,3 +216,14 @@ or drifted content — so coverage and citation beat new content types.
       clipping.
 - [ ] Landscape check for the verse reader and the wallpaper canvas.
 
+### Corpus verification (build 6)
+
+- [x] 80 of 80 mood-pool verses glossed, 84 verses total, every entry
+      `shlokaVerified`.
+- [x] Exact reconstruction enforced over the whole set, not a sample.
+- [x] Corpus reproducible from `GitaLibrary.swift` + `Tools/gloss/pool.tsv`
+      (`Tools/check_gloss.sh`, wired into preflight; byte-identical today).
+- [x] Phrase chunks exact in both directions (22 phrases, none mislabelled), all
+      tokens pure Devanagari, English and Hindi present for all 80 refs.
+- [ ] Gloss chapters beyond the mood pool (the remaining ~620 verses).
+

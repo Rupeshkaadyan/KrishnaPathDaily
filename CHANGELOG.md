@@ -2,6 +2,19 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## Corpus verification (3.0.0, build 6)
+
+- The 80-verse learning corpus is proven reproducible, not just present.
+  `Tools/check_gloss.sh` regenerates `Resources/Data/word-by-word-starter.json`
+  from `GitaLibrary.swift` and `Tools/gloss/pool.tsv` and fails if a single byte
+  differs, so a hand-edited gloss or a changed shloka cannot ship unverified.
+  It runs in `Tools/ci_preflight.sh`. The shipped file regenerates byte-for-byte.
+- Three new tests close the gaps in the corpus claims: the phrase flag is exact
+  in both directions (22 phrase chunks, nothing else claims to be one), every
+  token is pure Devanagari with no stray whitespace and a meaning that is not the
+  word or its transliteration, and all 80 mood-pool refs carry non-empty English
+  and Devanagari Hindi for every chunk.
+
 ## 3.0.0 — build 6 (accessibility and Dynamic Type)
 
 - Text honours the reader's text size. `Sources/Shared/ScaledFont.swift` scales

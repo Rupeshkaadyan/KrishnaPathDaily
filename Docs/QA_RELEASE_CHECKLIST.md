@@ -77,3 +77,15 @@ document exists so that gap is visible rather than assumed.
 | AX5 pass on a small iPhone, EN + HI | manual | **owed** |
 | Landscape layout | manual | **owed** |
 
+## Learning corpus (build 6)
+
+| Check | Proof | State |
+| --- | --- | --- |
+| 80/80 mood-pool refs glossed | `testEveryMoodPoolVerseIsGlossed` | pass |
+| Every gloss rebuilds its shloka | `testEveryGlossRebuildsItsShloka` (all 84) | pass |
+| Every ref resolves to a real verse | `testEveryMoodPoolRefResolves` | pass |
+| Phrase flag exact both ways (22) | `testPhraseFlagIsExact` | pass |
+| Tokens pure Devanagari, clean | `testWordTokensAreDevanagariAndClean` | pass |
+| English + Devanagari Hindi for all 80 | `testEveryMoodPoolVerseReadsInBothLanguages` | pass |
+| Corpus reproducible from source | `Tools/check_gloss.sh` | pass — byte-identical |
+
