@@ -68,7 +68,7 @@ struct WordByWordSection: View {
     private var header: some View {
         HStack(spacing: 6) {
             Text(isHi ? "शब्दार्थ" : "WORD BY WORD")
-                .font(.system(size: 9.5, weight: .semibold))
+                .scaledFont(9.5, weight: .semibold)
                 .tracking(1.6)
                 .foregroundColor(.adaptiveGold)
             Spacer(minLength: 0)
@@ -83,7 +83,7 @@ struct WordByWordSection: View {
                     Text(studyMode
                          ? (isHi ? "अर्थ दिखाएँ" : "Show meanings")
                          : (isHi ? "अभ्यास करें" : "Study mode"))
-                        .font(.system(size: 10.5, weight: .semibold))
+                        .scaledFont(10.5, weight: .semibold)
                         .foregroundColor(.adaptiveGold)
                 }
                 .buttonStyle(.plain)
@@ -178,7 +178,7 @@ struct WordByWordSection: View {
                 Text(isHi
                      ? "अर्थ छुपे हैं — हर शब्द याद करके टैप करें।"
                      : "Meanings hidden — recall each word, then tap to check.")
-                    .font(.system(size: 10.5))
+                    .scaledFont(10.5)
                     .foregroundColor(.adaptiveSecondary)
             }
         } else {
@@ -186,11 +186,11 @@ struct WordByWordSection: View {
                 paywall.requestPaywall(reason: .wordByWordExpanded)
             } label: {
                 HStack(spacing: 7) {
-                    Image(systemName: "lock.fill").font(.system(size: 9, weight: .semibold))
+                    Image(systemName: "lock.fill").scaledFont(9, weight: .semibold)
                     Text(isHi ? "अभ्यास मोड · प्रो" : "Study mode · Pro")
-                        .font(.system(size: 10.5, weight: .semibold))
+                        .scaledFont(10.5, weight: .semibold)
                     Spacer(minLength: 0)
-                    Image(systemName: "chevron.right").font(.system(size: 9, weight: .semibold))
+                    Image(systemName: "chevron.right").scaledFont(9, weight: .semibold)
                 }
                 .foregroundColor(.adaptiveGold.opacity(0.9))
                 .padding(.horizontal, 10)
@@ -209,12 +209,12 @@ struct WordByWordSection: View {
     private var emptyState: some View {
         VStack(alignment: .leading, spacing: 5) {
             Text(isHi ? "इस श्लोक का शब्दार्थ अभी तैयार नहीं है।" : "Word by word isn't ready for this verse yet.")
-                .font(.system(size: 12))
+                .scaledFont(12)
                 .foregroundColor(.adaptiveText.opacity(0.9))
             Text(isHi
                  ? "हम हर शब्द का अर्थ अनुमान से नहीं लिखते — जो श्लोक तैयार हैं, वही यहाँ दिखते हैं।"
                  : "We don't guess meanings — only verses with a checked gloss appear here.")
-                .font(.system(size: 10.5))
+                .scaledFont(10.5)
                 .foregroundColor(.adaptiveSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }

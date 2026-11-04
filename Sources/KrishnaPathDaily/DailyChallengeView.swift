@@ -102,9 +102,9 @@ struct DailyChallengeView: View {
             HStack(spacing: 8) {
                 Image(systemName: "square.and.arrow.up")
                     .accessibilityLabel(isHi ? "परिणाम साझा करें" : "Share your result")
-                    .font(.system(size: 13, weight: .semibold))
+                    .scaledFont(13, weight: .semibold)
                 Text(isHi ? "परिणाम साझा करें" : "Share result")
-                    .font(.system(size: 14, weight: .semibold))
+                    .scaledFont(14, weight: .semibold)
             }
             .foregroundColor(.adaptiveGold)
             .frame(maxWidth: .infinity)
@@ -120,7 +120,7 @@ struct DailyChallengeView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(isHi ? "चुनौती" : "DAILY GITA CHALLENGE")
-                .font(.system(size: 11, weight: .semibold))
+                .scaledFont(11, weight: .semibold)
                 .tracking(1.4)
                 .foregroundColor(.adaptiveGold)
             HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -132,9 +132,9 @@ struct DailyChallengeView: View {
                 if store.challengeState.streak > 0 {
                     HStack(spacing: 4) {
                         Image(systemName: "flame.fill")
-                            .font(.system(size: 11, weight: .semibold))
+                            .scaledFont(11, weight: .semibold)
                         Text("\(store.challengeState.streak)")
-                            .font(.system(size: 12, weight: .semibold))
+                            .scaledFont(12, weight: .semibold)
                     }
                     .foregroundColor(.adaptiveGold)
                     .padding(.horizontal, 9)
@@ -145,7 +145,7 @@ struct DailyChallengeView: View {
             }
             Text(isHi ? "हर दिन एक ही प्रश्न-समूह, सबके लिए एक जैसा।"
                       : "One set a day, the same for everyone. Answers you can check against the verse.")
-                .font(.system(size: 13))
+                .scaledFont(13)
                 .foregroundColor(.adaptiveSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -188,7 +188,7 @@ struct DailyChallengeView: View {
                 Text(answeredCount == questions.count
                      ? (isHi ? "आज की चुनौती पूरी करें" : "Finish today's challenge")
                      : (isHi ? "\(questions.count - answeredCount) बाकी" : "\(questions.count - answeredCount) left"))
-                    .font(.system(size: 15, weight: .semibold))
+                    .scaledFont(15, weight: .semibold)
                     .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 13)
@@ -198,7 +198,7 @@ struct DailyChallengeView: View {
             .disabled(answeredCount != questions.count)
             .accessibilityIdentifier("challenge-finish")
             Text(isHi ? "उत्तर देने पर सही विकल्प दिख जाएगा।" : "The right option is shown as you answer.")
-                .font(.system(size: 11))
+                .scaledFont(11)
                 .foregroundColor(.adaptiveSecondary)
         }
         .padding(.top, 4)
@@ -219,11 +219,11 @@ struct DailyChallengeView: View {
                         .font(.custom("Georgia", size: 40).bold())
                         .foregroundColor(.adaptiveGold)
                     Text(isHi ? "/ ३ सही" : "of \(questions.isEmpty ? 3 : questions.count) correct")
-                        .font(.system(size: 13))
+                        .scaledFont(13)
                         .foregroundColor(.adaptiveSecondary)
                 }
                 Text(isHi ? "कल नया सेट आएगा।" : "A new set arrives tomorrow — one challenge a day, always free.")
-                    .font(.system(size: 13))
+                    .scaledFont(13)
                     .foregroundColor(.adaptiveSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -241,7 +241,7 @@ struct DailyChallengeView: View {
                 dismiss()
             } label: {
                 Text(isHi ? "ठीक है" : "Done")
-                    .font(.system(size: 15, weight: .semibold))
+                    .scaledFont(15, weight: .semibold)
                     .foregroundColor(.adaptiveText)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 13)
@@ -255,7 +255,7 @@ struct DailyChallengeView: View {
     private func progressCard(_ state: ChallengeState) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(isHi ? "अब तक" : "So far")
-                .font(.system(size: 11, weight: .semibold))
+                .scaledFont(11, weight: .semibold)
                 .foregroundColor(.adaptiveGold)
             HStack(spacing: 22) {
                 stat(value: "\(state.streak)", label: isHi ? "दिन की लय" : "day streak")
@@ -264,7 +264,7 @@ struct DailyChallengeView: View {
             }
             if let best = state.bestDay {
                 Text(isHi ? "सबसे अच्छा दिन: \(best.correctCount) सही" : "Best day: \(best.correctCount) correct")
-                    .font(.system(size: 12))
+                    .scaledFont(12)
                     .foregroundColor(.adaptiveSecondary)
             }
         }
@@ -280,7 +280,7 @@ struct DailyChallengeView: View {
                 .font(.custom("Georgia", size: 20).bold())
                 .foregroundColor(.adaptiveText)
             Text(label)
-                .font(.system(size: 11))
+                .scaledFont(11)
                 .foregroundColor(.adaptiveSecondary)
         }
     }
@@ -297,22 +297,22 @@ struct DailyChallengeView: View {
         } label: {
             HStack(spacing: 12) {
                 Image(systemName: isPro ? "square.stack.3d.up.fill" : "lock.fill")
-                    .font(.system(size: 14, weight: .medium))
+                    .scaledFont(14, weight: .medium)
                     .foregroundColor(.adaptiveGold)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(isHi ? "अभ्यास पैक" : "Practice pack")
-                        .font(.system(size: 14, weight: .semibold))
+                        .scaledFont(14, weight: .semibold)
                         .foregroundColor(.adaptiveText)
                     Text(isHi ? "आज छूटे प्रश्न — अंक में नहीं गिने जाते।"
                               : "The questions today's set left out. Practice is never scored.")
-                        .font(.system(size: 12))
+                        .scaledFont(12)
                         .foregroundColor(.adaptiveSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
                 if !isPro {
                     Text(isHi ? "प्रो" : "Pro")
-                        .font(.system(size: 11, weight: .semibold))
+                        .scaledFont(11, weight: .semibold)
                         .foregroundColor(.adaptiveGold)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
@@ -332,19 +332,19 @@ struct DailyChallengeView: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
                 Text(isHi ? "अभ्यास · अंक नहीं" : "Practice · not scored")
-                    .font(.system(size: 11, weight: .semibold))
+                    .scaledFont(11, weight: .semibold)
                     .foregroundColor(.adaptiveGold)
                 Spacer(minLength: 0)
                 Button(isHi ? "वापस" : "Back") {
                     withAnimation(.easeOut(duration: 0.2)) { practiceOpen = false }
                 }
-                .font(.system(size: 12, weight: .semibold))
+                .scaledFont(12, weight: .semibold)
                 .foregroundColor(.adaptiveSecondary)
             }
             if practiceQuestions.isEmpty {
                 Text(isHi ? "आज के लिए कोई अतिरिक्त प्रश्न नहीं बचा।"
                           : "No extra questions are left in today's pool.")
-                    .font(.system(size: 13))
+                    .scaledFont(13)
                     .foregroundColor(.adaptiveSecondary)
             } else {
                 ForEach(Array(practiceQuestions.enumerated()), id: \.element.id) { index, question in
@@ -380,12 +380,12 @@ struct DailyChallengeView: View {
         return VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
                 Text("\(index + 1)")
-                    .font(.system(size: 11, weight: .semibold))
+                    .scaledFont(11, weight: .semibold)
                     .foregroundColor(.adaptiveGold)
                     .frame(width: 18, height: 18)
                     .background(Circle().fill(Color.adaptiveGold.opacity(0.12)))
                 Text(question.verseRef)
-                    .font(.system(size: 11, weight: .semibold))
+                    .scaledFont(11, weight: .semibold)
                     .foregroundColor(.adaptiveGold)
                 Spacer(minLength: 0)
             }
@@ -436,14 +436,14 @@ struct DailyChallengeView: View {
         } label: {
             HStack(alignment: .top, spacing: 8) {
                 Text(option)
-                    .font(.system(size: 13))
+                    .scaledFont(13)
                     .foregroundColor(.adaptiveText)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
                 if answered && (isCorrect || chosen) {
                     Image(systemName: isCorrect ? "checkmark.circle.fill" : "xmark.circle.fill")
-                        .font(.system(size: 13, weight: .semibold))
+                        .scaledFont(13, weight: .semibold)
                         .foregroundColor(tint)
                 }
             }

@@ -83,7 +83,7 @@ struct BreathLotus: View {
 
             // Phase label
             Text(phaseLabel)
-                .font(.system(size: 14, weight: .medium))
+                .scaledFont(14, weight: .medium)
                 .tracking(1.2)
                 .foregroundColor(.white.opacity(0.9))
                 .contentTransition(.opacity)

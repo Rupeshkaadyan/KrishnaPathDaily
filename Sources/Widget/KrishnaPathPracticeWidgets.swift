@@ -79,12 +79,12 @@ private struct StreakRing: View {
                 .rotationEffect(.degrees(-90))
             VStack(spacing: -1) {
                 Text("\(streak)")
-                    .font(.system(size: 22, weight: .bold, design: .rounded))
+                    .scaledFont(22, weight: .bold, design: .rounded)
                     .foregroundColor(color)
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
                 Text(streak == 1 ? "day" : "days")
-                    .font(.system(size: 8, weight: .semibold))
+                    .scaledFont(8, weight: .semibold)
                     .foregroundColor(color.opacity(0.75))
             }
         }
@@ -133,11 +133,11 @@ struct PracticeWidgetView: View {
                     .frame(width: 74, height: 74)
                 if !snap.timeInvestedText.isEmpty {
                     Text(snap.timeInvestedText)
-                        .font(.system(size: 11, weight: .semibold))
+                        .scaledFont(11, weight: .semibold)
                         .foregroundColor(chrome.text)
                 }
                 Text("Krishna Path")
-                    .font(.system(size: 9, weight: .semibold))
+                    .scaledFont(9, weight: .semibold)
                     .foregroundColor(chrome.secondary)
             }
             .padding(2)
@@ -150,7 +150,7 @@ struct PracticeWidgetView: View {
                     HStack(spacing: 5) {
                         MiniLotus().fill(chrome.lotus).frame(width: 12, height: 11)
                         Text("YOUR PRACTICE")
-                            .font(.system(size: 9, weight: .bold))
+                            .scaledFont(9, weight: .bold)
                             .tracking(1.1)
                             .foregroundColor(chrome.secondary)
                     }
@@ -160,17 +160,17 @@ struct PracticeWidgetView: View {
                             .foregroundColor(chrome.text)
                     }
                     Text("\(snap.practiceDays) \(snap.practiceDays == 1 ? "day" : "days") of practice")
-                        .font(.system(size: 11.5))
+                        .scaledFont(11.5)
                         .foregroundColor(chrome.secondary)
                     if snap.japaRoundsLifetime > 0 {
                         Text("\(snap.japaRoundsLifetime) mala rounds")
-                            .font(.system(size: 11.5))
+                            .scaledFont(11.5)
                             .foregroundColor(chrome.secondary)
                     }
                     Spacer(minLength: 0)
                     // Deliberately framed as what exists, never as what is owed.
                     Text(snap.todayStepDone ? "Today's step is done ✓" : "Today's step is waiting")
-                        .font(.system(size: 10.5, weight: .medium))
+                        .scaledFont(10.5, weight: .medium)
                         .foregroundColor(chrome.lotus)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -182,17 +182,17 @@ struct PracticeWidgetView: View {
                 HStack(spacing: 4) {
                     MiniLotus().fill(chrome.lotus).frame(width: 11, height: 10)
                     Text("\(snap.streakDays) day streak")
-                        .font(.system(size: 11, weight: .bold))
+                        .scaledFont(11, weight: .bold)
                         .foregroundColor(chrome.lotus)
                 }
                 if !snap.timeInvestedText.isEmpty {
                     Text("\(snap.timeInvestedText) invested")
-                        .font(.system(size: 11))
+                        .scaledFont(11)
                         .foregroundColor(chrome.text)
                 }
                 if !snap.todayStepDone {
                     Text(entry.step.text)
-                        .font(.system(size: 10.5))
+                        .scaledFont(10.5)
                         .foregroundColor(chrome.secondary)
                         .lineLimit(2)
                 }
@@ -209,7 +209,7 @@ struct PracticeWidgetView: View {
             HStack(spacing: 5) {
                 MiniLotus().fill(chrome.lotus).frame(width: 13, height: 12)
                 Text("BEGIN")
-                    .font(.system(size: 9, weight: .bold))
+                    .scaledFont(9, weight: .bold)
                     .tracking(1.2)
                     .foregroundColor(chrome.secondary)
             }
@@ -221,7 +221,7 @@ struct PracticeWidgetView: View {
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
             Text(entry.step.text)
-                .font(.system(size: 10.5))
+                .scaledFont(10.5)
                 .foregroundColor(chrome.secondary)
                 .lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true)
@@ -258,10 +258,10 @@ struct TodayStepWidgetView: View {
         VStack(alignment: .leading, spacing: 7) {
             HStack(spacing: 5) {
                 Image(systemName: doneToday ? "checkmark.circle.fill" : "hands.sparkles.fill")
-                    .font(.system(size: 11))
+                    .scaledFont(11)
                     .foregroundColor(chrome.lotus)
                 Text(doneToday ? "DONE TODAY" : "TODAY'S SMALL STEP")
-                    .font(.system(size: 9, weight: .bold))
+                    .scaledFont(9, weight: .bold)
                     .tracking(1.1)
                     .foregroundColor(chrome.secondary)
                 Spacer(minLength: 0)
@@ -276,14 +276,14 @@ struct TodayStepWidgetView: View {
                 .fixedSize(horizontal: false, vertical: true)
             if family != .systemSmall {
                 Text(entry.step.hindi)
-                    .font(.system(size: 12))
+                    .scaledFont(12)
                     .foregroundColor(chrome.secondary)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
             Text(doneToday ? "Come back tomorrow." : "One small thing. That is the whole practice.")
-                .font(.system(size: 10))
+                .scaledFont(10)
                 .foregroundColor(chrome.secondary.opacity(0.85))
                 .lineLimit(2)
         }

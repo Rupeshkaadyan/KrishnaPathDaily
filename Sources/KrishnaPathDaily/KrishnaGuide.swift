@@ -371,7 +371,7 @@ struct KrishnaGuideView: View {
                     .font(.custom("Georgia", size: 16).bold())
                     .foregroundColor(.adaptiveText)
                 Text(loc(.guideHeaderSub))
-                    .font(.system(size: 11))
+                    .scaledFont(11)
                     .foregroundColor(.adaptiveSecondary)
             }
             Spacer()
@@ -390,7 +390,7 @@ struct KrishnaGuideView: View {
                 .font(.custom("Georgia", size: 19).bold())
                 .foregroundColor(.adaptiveText)
             Text(loc(.guideWelcomeSub))
-                .font(.system(size: 13))
+                .scaledFont(13)
                 .multilineTextAlignment(.center)
                 .foregroundColor(.adaptiveSecondary)
         }
@@ -407,7 +407,7 @@ struct KrishnaGuideView: View {
     private var starterChips: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(loc(.guideTryAsking))
-                .font(.system(size: 11, weight: .semibold))
+                .scaledFont(11, weight: .semibold)
                 .tracking(1)
                 .foregroundColor(.adaptiveSecondary)
                 .padding(.horizontal, 4)
@@ -419,7 +419,7 @@ struct KrishnaGuideView: View {
                             send()
                         } label: {
                             Text(chip.label)
-                                .font(.system(size: 13, weight: .medium))
+                                .scaledFont(13, weight: .medium)
                                 .foregroundColor(.adaptiveText)
                                 .padding(.horizontal, 14)
                                 .padding(.vertical, 9)
@@ -443,7 +443,7 @@ struct KrishnaGuideView: View {
 
             VStack(alignment: m.isUser ? .trailing : .leading, spacing: 8) {
                 Text(m.text)
-                    .font(.system(size: 15))
+                    .scaledFont(15)
                     .foregroundColor(m.isUser ? Color(red: 30/255, green: 24/255, blue: 14/255) : .adaptiveText)
                     .padding(.horizontal, 15)
                     .padding(.vertical, 11)
@@ -461,7 +461,7 @@ struct KrishnaGuideView: View {
                 if let v = m.verse {
                     VStack(spacing: 8) {
                         Text(v.sanskrit)
-                            .font(.system(size: 15))
+                            .scaledFont(15)
                             .multilineTextAlignment(.center)
                             .lineSpacing(6)
                             .foregroundColor(.adaptiveText)
@@ -472,7 +472,7 @@ struct KrishnaGuideView: View {
                             .lineSpacing(3)
                             .foregroundColor(.adaptiveSecondary)
                         Text(isHi ? "— भगवद् गीता · \(v.ref)" : "— Bhagavad Gita · \(v.ref)")
-                            .font(.system(size: 10, weight: .semibold))
+                            .scaledFont(10, weight: .semibold)
                             .tracking(0.5)
                             .foregroundColor(.adaptiveGold)
                     }
@@ -498,7 +498,7 @@ struct KrishnaGuideView: View {
                                         send()
                                     } label: {
                                         Text(chip.label)
-                                            .font(.system(size: 12, weight: .medium))
+                                            .scaledFont(12, weight: .medium)
                                             .foregroundColor(.adaptiveText)
                                             .padding(.horizontal, 12)
                                             .padding(.vertical, 7)
@@ -539,7 +539,7 @@ struct KrishnaGuideView: View {
     private var inputBar: some View {
         HStack(spacing: 10) {
             TextField(loc(.guideInputPlaceholder), text: $input, axis: .vertical)
-                .font(.system(size: 15))
+                .scaledFont(15)
                 .foregroundColor(.adaptiveText)
                 .lineLimit(1...4)
                 .padding(.horizontal, 16)
@@ -552,7 +552,7 @@ struct KrishnaGuideView: View {
 
             Button(action: send) {
                 Image(systemName: "arrow.up")
-                    .font(.system(size: 15, weight: .bold))
+                    .scaledFont(15, weight: .bold)
                     .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                     .frame(width: 42, height: 42)
                     .background(Circle().fill(Color.adaptiveGold))
@@ -560,6 +560,7 @@ struct KrishnaGuideView: View {
             .buttonStyle(SmoothPressStyle())
             .disabled(input.trimmingCharacters(in: .whitespaces).isEmpty)
             .opacity(input.trimmingCharacters(in: .whitespaces).isEmpty ? 0.5 : 1)
+            .accessibilityLabel(loc(.guideSend))
             .accessibilityLabel(loc(.guideSend))
         }
         .padding(.horizontal, 14)

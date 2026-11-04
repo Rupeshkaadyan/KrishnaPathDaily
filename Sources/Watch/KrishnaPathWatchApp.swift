@@ -38,10 +38,10 @@ struct WatchHomeView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         HStack(spacing: 4) {
                             Image(systemName: "rosette")
-                                .font(.system(size: 11))
+                                .scaledFont(11)
                                 .foregroundStyle(Color.adaptiveGoldW)
                             Text("GITA · \(shortRef(verse.ref))")
-                                .font(.system(size: 10, weight: .bold))
+                                .scaledFont(10, weight: .bold)
                                 .foregroundStyle(Color.adaptiveGoldW)
                         }
                         Text(isHi ? verse.hindi : verse.english)
@@ -64,7 +64,7 @@ struct WatchHomeView: View {
                     showingBreath = true
                 } label: {
                     Label(isHi ? "साँस लें" : "Breathe", systemImage: "wind")
-                        .font(.system(size: 14, weight: .semibold))
+                        .scaledFont(14, weight: .semibold)
                         .foregroundStyle(Color(red: 0.12, green: 0.09, blue: 0.05))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 8)
@@ -79,10 +79,10 @@ struct WatchHomeView: View {
 
                 HStack(spacing: 6) {
                     Image(systemName: "sunrise.fill")
-                        .font(.system(size: 11))
+                        .scaledFont(11)
                         .foregroundStyle(Color.adaptiveGoldW)
                     Text(isHi ? "आज एक छोटा कदम" : "One small step today")
-                        .font(.system(size: 11))
+                        .scaledFont(11)
                         .foregroundStyle(.secondary)
                 }
                 .padding(.top, 2)
@@ -111,10 +111,10 @@ struct WatchVerseView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 8) {
                 Text("BHAGAVAD GITA")
-                    .font(.system(size: 9, weight: .bold))
+                    .scaledFont(9, weight: .bold)
                     .foregroundStyle(Color.adaptiveGoldW)
                 Text(verse.ref)
-                    .font(.system(size: 11, weight: .semibold))
+                    .scaledFont(11, weight: .semibold)
                     .foregroundStyle(.secondary)
                 Text(isHi ? verse.hindi : verse.english)
                     .font(isHi ? .system(size: 13) : .system(size: 12, design: .serif).italic())
@@ -122,10 +122,10 @@ struct WatchVerseView: View {
                 Divider()
                     .overlay(Color.adaptiveGoldW.opacity(0.4))
                 Text(isHi ? verse.whyHi : verse.why)
-                    .font(.system(size: 11))
+                    .scaledFont(11)
                     .foregroundStyle(.secondary)
                 Text(isHi ? "कदम: \(verse.actionHi)" : "Try: \(verse.action)")
-                    .font(.system(size: 11, weight: .medium))
+                    .scaledFont(11, weight: .medium)
                     .foregroundStyle(Color.adaptiveGoldW)
             }
             .padding(.horizontal, 4)
@@ -159,19 +159,19 @@ struct WatchBreathView: View {
                     .frame(width: 88, height: 88)
                     .rotationEffect(.degrees(-90))
                 Image(systemName: "rosette")
-                    .font(.system(size: 30))
+                    .scaledFont(30)
                     .foregroundStyle(Color.adaptiveGoldW)
                     .scaleEffect(scale)
                     .animation(running ? .easeInOut(duration: 4) : .easeOut(duration: 0.3), value: scale)
             }
 
             Text(label)
-                .font(.system(size: 13, weight: .medium))
+                .scaledFont(13, weight: .medium)
                 .foregroundStyle(.secondary)
 
             if finished {
                 Text("Done 🪷")
-                    .font(.system(size: 13, weight: .bold))
+                    .scaledFont(13, weight: .bold)
                     .foregroundStyle(Color.adaptiveGoldW)
                 Button("Close") { dismiss() }
                     .buttonStyle(.bordered)

@@ -40,7 +40,7 @@ struct GratitudeJarView: View {
                     Text(isHi
                          ? todaysLines.isEmpty ? "आज कोई एक छोटी चीज़ — जिसके लिए आभारी हो?" : "आज के लिए सहेज लिया 🌙"
                          : todaysLines.isEmpty ? "One small thing today — what are you grateful for?" : "Saved for today 🌙")
-                        .font(.system(size: 13, weight: .medium))
+                        .scaledFont(13, weight: .medium)
                         .foregroundColor(.adaptiveSecondary)
                         .multilineTextAlignment(.center)
 
@@ -61,7 +61,7 @@ struct GratitudeJarView: View {
 
                     HStack(spacing: 10) {
                         TextField(isHi ? "कृतज्ञता लिखें…" : "I'm grateful for…", text: $newLine)
-                            .font(.system(size: 14))
+                            .scaledFont(14)
                             .focused($inputFocused)
                             .submitLabel(.done)
                             .onSubmit {
@@ -85,7 +85,7 @@ struct GratitudeJarView: View {
                             _ = line
                         } label: {
                             Image(systemName: "plus")
-                                .font(.system(size: 16, weight: .semibold))
+                                .scaledFont(16, weight: .semibold)
                                 .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                                 .frame(width: 46, height: 46)
                                 .background(Circle().fill(Color.adaptiveGold))
@@ -93,6 +93,7 @@ struct GratitudeJarView: View {
                         .buttonStyle(SmoothPressStyle())
                         .disabled(newLine.trimmingCharacters(in: .whitespaces).isEmpty)
                         .accessibilityLabel(isHi ? "कृतज्ञता पंक्ति जोड़ें" : "Add gratitude line")
+                        .accessibilityLabel(isHi ? "कृतज्ञता जार में डालें" : "Add to gratitude jar")
                     }
                     .padding(.horizontal, 20)
 
@@ -109,7 +110,7 @@ struct GratitudeJarView: View {
                                 Image(systemName: "hand.raised.fill")
                                 Text(isHi ? "जार से एक नोट निकालो" : "Lift a note from the jar")
                             }
-                            .font(.system(size: 13, weight: .semibold))
+                            .scaledFont(13, weight: .semibold)
                             .foregroundColor(.adaptiveGold)
                             .padding(.horizontal, 18)
                             .padding(.vertical, 11)
@@ -122,7 +123,7 @@ struct GratitudeJarView: View {
                         if let note = revealed {
                             VStack(spacing: 8) {
                                 Image(systemName: "heart.fill")
-                                    .font(.system(size: 11))
+                                    .scaledFont(11)
                                     .foregroundColor(.adaptiveGold)
                                 Text(note.text)
                                     .font(.custom("Georgia", size: 16))
@@ -132,7 +133,7 @@ struct GratitudeJarView: View {
                                 Text(isHi
                                      ? "— \(note.date.formatted(date: .abbreviated, time: .omitted)) को लिखा — तुमने"
                                      : "— written \(note.date.formatted(date: .abbreviated, time: .omitted)) — by you")
-                                    .font(.system(size: 11))
+                                    .scaledFont(11)
                                     .foregroundColor(.adaptiveSecondary)
                             }
                             .padding(18)
@@ -151,7 +152,7 @@ struct GratitudeJarView: View {
                                 Image(systemName: showPast ? "chevron.up" : "chevron.down")
                                 Text(isHi ? "सभी पुराने नोट" : "All past notes")
                             }
-                            .font(.system(size: 12))
+                            .scaledFont(12)
                             .foregroundColor(.adaptiveSecondary)
                         }
                         .buttonStyle(SmoothPressStyle())
@@ -160,7 +161,7 @@ struct GratitudeJarView: View {
                         Text(isHi
                              ? "तीन नोट हो जाएँ, फिर जार से एक निकाल सकोगे।"
                              : "Three notes in, and the jar starts giving one back.")
-                            .font(.system(size: 11.5))
+                            .scaledFont(11.5)
                             .foregroundColor(.adaptiveSecondary)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 30)
@@ -179,7 +180,7 @@ struct GratitudeJarView: View {
                                         .font(.custom("Georgia", size: 14))
                                         .foregroundColor(.adaptiveText)
                                     Text(e.date.formatted(date: .abbreviated, time: .omitted))
-                                        .font(.system(size: 10))
+                                        .scaledFont(10)
                                         .foregroundColor(.adaptiveSecondary)
                                 }
                                 .padding(14)
@@ -292,7 +293,7 @@ struct GratitudeJarView: View {
                     VStack {
                         Spacer()
                         Text(isHi ? "\(monthEntries) दिन इस महीने" : "\(monthEntries) days this month")
-                            .font(.system(size: 12, weight: .semibold))
+                            .scaledFont(12, weight: .semibold)
                             .foregroundColor(.adaptiveText.opacity(0.8))
                             .padding(.bottom, 16)
                     }
@@ -326,22 +327,22 @@ struct MonthlyInsightCard: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
                 Image(systemName: "calendar.badge.clock")
-                    .font(.system(size: 13))
+                    .scaledFont(13)
                     .foregroundColor(.adaptiveGold)
                 Text(isHi ? "इस महीने" : "This Month")
-                    .font(.system(size: 11, weight: .semibold))
+                    .scaledFont(11, weight: .semibold)
                     .tracking(1.5)
                     .foregroundColor(.adaptiveSecondary)
                 Spacer()
                 Text(Date.now.formatted(.dateTime.month(.wide)))
-                    .font(.system(size: 10))
+                    .scaledFont(10)
                     .foregroundColor(.adaptiveSecondary)
             }
 
             if r.moodCheckins == 0 && r.meditations == 0 && r.reflections == 0 && r.malaRounds == 0 {
                 Text(isHi ? "महीने की कहानी अभी शुरू है — पहला कदम लगाओ।"
                           : "Your month's story starts here — take the first step.")
-                    .font(.system(size: 12))
+                    .scaledFont(12)
                     .foregroundColor(.adaptiveSecondary)
             } else {
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
@@ -352,7 +353,7 @@ struct MonthlyInsightCard: View {
                 }
                 if let top = r.topMood {
                     Text(isHi ? "सबसे ज़्यादा महसूस हुआ: \(top)" : "Most felt: \(top)")
-                        .font(.system(size: 12, weight: .medium))
+                        .scaledFont(12, weight: .medium)
                         .foregroundColor(.adaptiveGold)
                 }
             }
@@ -366,13 +367,13 @@ struct MonthlyInsightCard: View {
     private func insightTile(value: String, label: String, icon: String) -> some View {
         HStack(spacing: 10) {
             Image(systemName: icon)
-                .font(.system(size: 14))
+                .scaledFont(14)
                 .foregroundColor(.adaptiveGold)
                 .frame(width: 30, height: 30)
                 .background(Circle().fill(Color.adaptiveGold.opacity(0.10)))
             VStack(alignment: .leading, spacing: 1) {
-                Text(value).font(.system(size: 17, weight: .semibold, design: .serif)).foregroundColor(.adaptiveText)
-                Text(label).font(.system(size: 10)).foregroundColor(.adaptiveSecondary)
+                Text(value).scaledFont(17, weight: .semibold, design: .serif).foregroundColor(.adaptiveText)
+                Text(label).scaledFont(10).foregroundColor(.adaptiveSecondary)
             }
             Spacer(minLength: 0)
         }

@@ -85,7 +85,7 @@ private struct BeadRing: View {
                 .stroke(color, style: StrokeStyle(lineWidth: 5, lineCap: .round))
                 .rotationEffect(.degrees(-90))
             Text("\(beads % 108 == 0 && beads > 0 ? 108 : beads % 108)")
-                .font(.system(size: 20, weight: .bold, design: .rounded))
+                .scaledFont(20, weight: .bold, design: .rounded)
                 .foregroundColor(color)
                 .minimumScaleFactor(0.6)
         }
@@ -124,10 +124,10 @@ struct JapaWidgetView: View {
         VStack(spacing: 6) {
             HStack(spacing: 5) {
                 Image(systemName: "circle.circle.fill")
-                    .font(.system(size: 10))
+                    .scaledFont(10)
                     .foregroundColor(accent)
                 Text(loc(.japaWidgetHeader))
-                    .font(.system(size: 9, weight: .bold))
+                    .scaledFont(9, weight: .bold)
                     .tracking(1.1)
                     .foregroundColor(.secondary)
                 Spacer(minLength: 0)
@@ -140,7 +140,7 @@ struct JapaWidgetView: View {
             .buttonStyle(.plain)
             Spacer(minLength: 0)
             Text(loc(.japaWidgetTapToCount))
-                .font(.system(size: 10, weight: .medium))
+                .scaledFont(10, weight: .medium)
                 .foregroundColor(.secondary)
         }
         .padding(2)
@@ -152,10 +152,10 @@ struct JapaWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 5) {
                 Image(systemName: "circle.circle.fill")
-                    .font(.system(size: 10))
+                    .scaledFont(10)
                     .foregroundColor(accent)
                 Text(loc(.japaWidgetHeader))
-                    .font(.system(size: 9, weight: .bold))
+                    .scaledFont(9, weight: .bold)
                     .tracking(1.1)
                     .foregroundColor(.secondary)
                 Spacer(minLength: 0)
@@ -167,7 +167,7 @@ struct JapaWidgetView: View {
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
             Text(loc(.japaWidgetOpenMala))
-                .font(.system(size: 10, weight: .medium))
+                .scaledFont(10, weight: .medium)
                 .foregroundColor(.secondary)
         }
     }
@@ -181,12 +181,12 @@ struct JapaWidgetView: View {
                     Image(systemName: "circle.circle.fill")
                 } currentValueLabel: {
                     Text("\(min(beads % 108 == 0 ? 108 : beads % 108, 108))")
-                        .font(.system(size: 14, weight: .bold, design: .rounded))
+                        .scaledFont(14, weight: .bold, design: .rounded)
                 }
                 .gaugeStyle(.accessoryCircular)
             } else {
                 Image(systemName: "circle.circle")
-                    .font(.system(size: 20, weight: .medium))
+                    .scaledFont(20, weight: .medium)
             }
         }
     }

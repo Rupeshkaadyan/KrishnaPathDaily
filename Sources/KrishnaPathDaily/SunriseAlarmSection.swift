@@ -47,12 +47,12 @@ struct SunriseAlarmSection: View {
     private var header: some View {
         HStack(spacing: 6) {
             Text(isHi ? "अतिरिक्त अलार्म" : "EXTRA ALARMS")
-                .font(.system(size: 9.5, weight: .semibold))
+                .scaledFont(9.5, weight: .semibold)
                 .tracking(1.6)
                 .foregroundColor(.adaptiveGold)
             Spacer(minLength: 0)
             Text(isHi ? "प्रो" : "PRO")
-                .font(.system(size: 9, weight: .bold))
+                .scaledFont(9, weight: .bold)
                 .foregroundColor(.adaptiveGold)
                 .padding(.horizontal, 6)
                 .padding(.vertical, 2)
@@ -71,7 +71,7 @@ struct SunriseAlarmSection: View {
                 .tint(Color.adaptiveGold)
 
             Text(alarm.title)
-                .font(.system(size: 13, weight: .medium))
+                .scaledFont(13, weight: .medium)
                 .foregroundColor(.adaptiveText)
                 .lineLimit(1)
 
@@ -82,7 +82,7 @@ struct SunriseAlarmSection: View {
                 store.removeAdditionalAlarm(id: alarm.id)
             } label: {
                 Image(systemName: "minus.circle.fill")
-                    .font(.system(size: 16))
+                    .scaledFont(16)
                     .foregroundColor(.adaptiveSecondary)
             }
             .buttonStyle(.plain)
@@ -103,12 +103,12 @@ struct SunriseAlarmSection: View {
             store.addAdditionalAlarm(next)
         } label: {
             HStack(spacing: 7) {
-                Image(systemName: "plus.circle.fill").font(.system(size: 12, weight: .semibold))
+                Image(systemName: "plus.circle.fill").scaledFont(12, weight: .semibold)
                 Text(isHi ? "अलार्म जोड़ें" : "Add an alarm")
-                    .font(.system(size: 12, weight: .semibold))
+                    .scaledFont(12, weight: .semibold)
                 Spacer(minLength: 0)
                 Text("\(store.alarmConfig.additional.count)/9")
-                    .font(.system(size: 11))
+                    .scaledFont(11)
                     .foregroundColor(.adaptiveSecondary)
             }
             .foregroundColor(.adaptiveGold)
@@ -126,13 +126,13 @@ struct SunriseAlarmSection: View {
             paywall.requestPaywall(reason: .alarmAdvanced)
         } label: {
             HStack(spacing: 7) {
-                Image(systemName: "lock.fill").font(.system(size: 9, weight: .semibold))
+                Image(systemName: "lock.fill").scaledFont(9, weight: .semibold)
                 Text(isHi ? "एक अलार्म मुफ़्त · और जोड़ें प्रो में"
                           : "One alarm is free — add more with Pro")
-                    .font(.system(size: 11.5, weight: .medium))
+                    .scaledFont(11.5, weight: .medium)
                     .multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.system(size: 9, weight: .semibold))
+                Image(systemName: "chevron.right").scaledFont(9, weight: .semibold)
             }
             .foregroundColor(.adaptiveGold.opacity(0.92))
             .padding(.horizontal, 10)
@@ -152,7 +152,7 @@ struct SunriseAlarmSection: View {
         Text(isHi
              ? "अलार्म की अनुमति बंद है, इसलिए जगाने वाला संकेत केवल सूचना के रूप में आएगा — बजने वाला सिस्टम अलार्म नहीं।"
              : "Alarm access is off, so wake-ups arrive as a reminder — not a ringing system alarm.")
-            .font(.system(size: 10.5))
+            .scaledFont(10.5)
             .foregroundColor(.adaptiveSecondary)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("sunrise-alarm-fallback")

@@ -60,7 +60,7 @@ struct JapaMalaView: View {
                                 .monospacedDigit()
                                 .foregroundColor(.adaptiveText)
                             Text(isHi ? "मनके आज" : "beads today")
-                                .font(.system(size: 11, weight: .medium))
+                                .scaledFont(11, weight: .medium)
                                 .tracking(1)
                                 .foregroundColor(.adaptiveSecondary)
                         }
@@ -89,7 +89,7 @@ struct JapaMalaView: View {
                                 .font(.custom("Georgia", size: 20))
                                 .foregroundColor(.adaptiveText)
                             Text(isHi ? "108 जप — अद्भुत।" : "108 chants — beautiful.")
-                                .font(.system(size: 12))
+                                .scaledFont(12)
                                 .foregroundColor(.adaptiveSecondary)
                         }
                         .padding(24)
@@ -113,7 +113,7 @@ struct JapaMalaView: View {
                 .padding(.horizontal, 40)
 
                 Text(isHi ? "हरे कृष्ण हरे कृष्ण · कृष्ण कृष्ण हरे हरे" : "Hare Krishna · tap each bead as you chant")
-                    .font(.system(size: 12, weight: .medium))
+                    .scaledFont(12, weight: .medium)
                     .tracking(0.8)
                     .foregroundColor(.adaptiveSecondary)
                     .multilineTextAlignment(.center)
@@ -133,10 +133,10 @@ struct JapaMalaView: View {
     private func malaStat(value: String, label: String) -> some View {
         VStack(spacing: 3) {
             Text(value)
-                .font(.system(size: 20, weight: .semibold, design: .serif))
+                .scaledFont(20, weight: .semibold, design: .serif)
                 .foregroundColor(.adaptiveText)
             Text(label)
-                .font(.system(size: 10, weight: .medium))
+                .scaledFont(10, weight: .medium)
                 .tracking(1)
                 .foregroundColor(.adaptiveSecondary)
         }

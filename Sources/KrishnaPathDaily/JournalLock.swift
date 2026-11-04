@@ -120,7 +120,7 @@ struct JournalLockView: View {
                 .multilineTextAlignment(.center)
             Text(isHi ? "बिना पासकोड के लॉक सुरक्षा नहीं दे सकता। पासकोड सेट करें (सेटिंग्स) या लॉक बंद करें।"
                       : "Without a passcode this lock cannot protect your journal. Set a passcode in Settings, or turn the lock off.")
-                .font(.system(size: 13))
+                .scaledFont(13)
                 .foregroundColor(.adaptiveSecondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 8)
@@ -130,7 +130,7 @@ struct JournalLockView: View {
                 }
             } label: {
                 Text(isHi ? "लॉक बंद करें" : "Turn off journal lock")
-                    .font(.system(size: 14, weight: .semibold))
+                    .scaledFont(14, weight: .semibold)
                     .foregroundColor(.adaptiveText)
                     .padding(.horizontal, 22)
                     .padding(.vertical, 11)
@@ -158,7 +158,7 @@ struct JournalLockView: View {
                     .foregroundColor(.adaptiveText)
                 Text(isHi ? "प्राइवेसी के लिए लॉक किया गया। केवल आपके लिए।"
                           : "Locked for your privacy. For your eyes only.")
-                    .font(.system(size: 13))
+                    .scaledFont(13)
                     .foregroundColor(.adaptiveSecondary)
                     .multilineTextAlignment(.center)
                 Button {
@@ -167,7 +167,7 @@ struct JournalLockView: View {
                     HStack(spacing: 8) {
                         Image(systemName: "faceid")
                         Text(isHi ? "अनलॉक करें" : "Unlock")
-                            .font(.system(size: 15, weight: .semibold))
+                            .scaledFont(15, weight: .semibold)
                     }
                     .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                     .frame(width: 160, height: 46)

@@ -20,7 +20,7 @@ struct VerseWallpaperCard: View {
             VStack(spacing: 0) {
                 Spacer(minLength: 90)
                 Text("KRISHNA PATH DAILY")
-                    .font(.system(size: 17, weight: .semibold))
+                    .scaledFont(17, weight: .semibold)
                     .tracking(5)
                     .foregroundColor(VerseShareCard.paleGold.opacity(0.85))
                 Rectangle()
@@ -57,7 +57,7 @@ struct VerseWallpaperCard: View {
                 Spacer()
 
                 Text("— \(ref) —")
-                    .font(.system(size: 16, weight: .medium))
+                    .scaledFont(16, weight: .medium)
                     .foregroundColor(VerseShareCard.paleGold)
                 Spacer(minLength: 130) // clears the clock area at top when set as wallpaper
             }
@@ -156,7 +156,7 @@ struct WallpaperMakerSheet: View {
                     Text(state == .saved
                          ? (LanguageManager.shared.current == .hindi ? "फ़ोटो में सेव हो गया 🪷\nसेटिंग्स → वॉलपेपर से लगाएँ" : "Saved to Photos 🪷\nSet it from Settings → Wallpaper")
                          : (LanguageManager.shared.current == .hindi ? "अपना दैनिक वॉलपेपर बनाएँ" : "Make it your daily wallpaper"))
-                        .font(.system(size: 13, weight: .medium))
+                        .scaledFont(13, weight: .medium)
                         .multilineTextAlignment(.center)
                         .foregroundColor(state == .saved ? .adaptiveGold : .adaptiveSecondary)
 
@@ -168,7 +168,7 @@ struct WallpaperMakerSheet: View {
                             Text(state == .saved
                                  ? (LanguageManager.shared.current == .hindi ? "सेव हो गया" : "Saved")
                                  : (LanguageManager.shared.current == .hindi ? "फ़ोटो में सेव करें" : "Save to Photos"))
-                                .font(.system(size: 15, weight: .semibold))
+                                .scaledFont(15, weight: .semibold)
                         }
                         .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                         .frame(maxWidth: .infinity)

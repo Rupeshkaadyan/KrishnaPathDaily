@@ -308,7 +308,7 @@ struct WisdomCardBack: View {
                     .minimumScaleFactor(0.5)
                     .foregroundColor(Color(red: 1.0, green: 0.97, blue: 0.90))
                 Text(isHi ? "विस्डम जार" : "WISDOM JAR")
-                    .font(.system(size: 9, weight: .semibold))
+                    .scaledFont(9, weight: .semibold)
                     .tracking(3)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
@@ -364,7 +364,7 @@ struct WisdomCardFace: View {
                     .fill(Color(red: 0.91, green: 0.73, blue: 0.40).opacity(0.8))
                     .frame(width: 54, height: 1)
                 Text(card.message(isHi))
-                    .font(.system(size: 12.5))
+                    .scaledFont(12.5)
                     .lineSpacing(4)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.white.opacity(0.94))
@@ -784,7 +784,7 @@ struct WisdomJarView: View {
                 close()
             } label: {
                 Image(systemName: "chevron.left")
-                    .font(.system(size: 16, weight: .semibold))
+                    .scaledFont(16, weight: .semibold)
                     .foregroundColor(.white)
                     .frame(width: 40, height: 40)
                     // Plain fill, not `.glassEffect(.interactive())`: the iOS 26
@@ -795,6 +795,9 @@ struct WisdomJarView: View {
             }
             .buttonStyle(SmoothPressStyle())
             .accessibilityLabel(isHi ? "विस्डम जार बंद करें" : "Close Wisdom Jar")
+            .accessibilityLabel(isHi ? "बंद करें" : "Close")
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
 
             Spacer()
 
@@ -839,7 +842,7 @@ struct WisdomJarView: View {
             Spacer(minLength: 10)
             VStack(spacing: 8) {
                 Text(isHi ? "कभी-कभी सही संदेश स्वयं तुम तक आ जाता है।" : "Sometimes the right message finds you.")
-                    .font(.system(size: 13))
+                    .scaledFont(13)
                     .foregroundColor(.white.opacity(0.78))
                     .multilineTextAlignment(.center)
                 Text(isHi ? "आँखें बंद करो। 1 या 2 कार्ड चुनो।" : "Close your eyes. Pick 1 or 2 cards.")
@@ -870,7 +873,7 @@ struct WisdomJarView: View {
             .padding(.top, 12)
 
             Text(isHi ? "जार को छूकर खींचो — वह झुकेगा" : "Drag the jar — it leans with your hand")
-                .font(.system(size: 10))
+                .scaledFont(10)
                 .foregroundColor(.white.opacity(0.45))
                 .padding(.top, 8)
 
@@ -914,7 +917,7 @@ struct WisdomJarView: View {
                 Text(session.drawn.isEmpty
                      ? (isHi ? "टैप करो और छोड़ दो — जो आए, उसे स्वीकार करो।" : "Tap, and accept whatever comes.")
                      : (isHi ? "दूसरा कार्ड चुनो — पहले वाला दोबारा नहीं आएगा।" : "Pick your second card — never the same one twice."))
-                    .font(.system(size: 11))
+                    .scaledFont(11)
                     .foregroundColor(.white.opacity(0.6))
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 30)
@@ -934,7 +937,7 @@ struct WisdomJarView: View {
             }
         } label: {
             Text(label)
-                .font(.system(size: 12, weight: .semibold))
+                .scaledFont(12, weight: .semibold)
                 .foregroundColor(selected ? Color(red: 0.13, green: 0.10, blue: 0.05) : .white)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 9)
@@ -1084,7 +1087,7 @@ struct WisdomJarView: View {
                         if landedAnswer == nil {
                             HStack(spacing: 10) {
                                 Text(isHi ? "क्या यह काम आया?" : "Did this land?")
-                                    .font(.system(size: 12.5))
+                                    .scaledFont(12.5)
                                     .foregroundColor(.white.opacity(0.7))
                                 Spacer(minLength: 0)
                                 Button {
@@ -1093,7 +1096,7 @@ struct WisdomJarView: View {
                                     withAnimation(.easeOut(duration: 0.25)) { landedAnswer = true }
                                 } label: {
                                     Text(isHi ? "हाँ" : "Yes")
-                                        .font(.system(size: 12.5, weight: .semibold))
+                                        .scaledFont(12.5, weight: .semibold)
                                         .foregroundColor(.white)
                                         .padding(.horizontal, 14)
                                         .padding(.vertical, 8)
@@ -1109,7 +1112,7 @@ struct WisdomJarView: View {
                                     withAnimation(.easeOut(duration: 0.25)) { landedAnswer = false }
                                 } label: {
                                     Text(isHi ? "ठीक-ठीक नहीं" : "Not really")
-                                        .font(.system(size: 12.5, weight: .semibold))
+                                        .scaledFont(12.5, weight: .semibold)
                                         .foregroundColor(.white.opacity(0.85))
                                         .padding(.horizontal, 14)
                                         .padding(.vertical, 8)
@@ -1123,7 +1126,7 @@ struct WisdomJarView: View {
                         } else {
                             Text(isHi ? "धन्यवाद — यह तुम्हारे पास ही रहता है।"
                                       : "Thank you — this stays on your device.")
-                                .font(.system(size: 12))
+                                .scaledFont(12)
                                 .foregroundColor(.white.opacity(0.6))
                                 .padding(.horizontal, 20)
                         }
@@ -1149,7 +1152,7 @@ struct WisdomJarView: View {
                                     seconds: 2.2)
                             } label: {
                                 Label(isHi ? "सेव" : "Save", systemImage: savedIcon(for: first))
-                                    .font(.system(size: 13, weight: .semibold))
+                                    .scaledFont(13, weight: .semibold)
                                     .foregroundColor(.white)
                                     .frame(maxWidth: .infinity)
                                     .frame(height: 46)
@@ -1166,7 +1169,7 @@ struct WisdomJarView: View {
                             shareCard = first
                         } label: {
                             Label(isHi ? "शेयर" : "Share", systemImage: "square.and.arrow.up")
-                                .font(.system(size: 13, weight: .semibold))
+                                .scaledFont(13, weight: .semibold)
                                 .foregroundColor(.white)
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 46)
@@ -1199,7 +1202,7 @@ struct WisdomJarView: View {
                     close()
                 } label: {
                     Text(isHi ? "आज के लिए बस इतना" : "I'm done for today")
-                        .font(.system(size: 14, weight: .semibold))
+                        .scaledFont(14, weight: .semibold)
                         .foregroundColor(.white.opacity(0.85))
                         .padding(.vertical, 10)
                 }
@@ -1234,7 +1237,7 @@ struct WisdomJarView: View {
             // the literal words of Krishna. The scripture block below is separate.
             sectionLabel(isHi ? "एक शांत चिंतन" : "A QUIET REFLECTION")
             Text(card.teaching(isHi))
-                .font(.system(size: 13.5))
+                .scaledFont(13.5)
                 .lineSpacing(4)
                 .multilineTextAlignment(.center)
                 .foregroundColor(.white.opacity(0.85))
@@ -1244,7 +1247,7 @@ struct WisdomJarView: View {
                 rule(card.accent.opacity(0.65))
                 sectionLabel(isHi ? "श्लोक" : "SCRIPTURE")
                 Text(v.sanskrit)
-                    .font(.system(size: 15, weight: .medium))
+                    .scaledFont(15, weight: .medium)
                     .lineSpacing(7)
                     .multilineTextAlignment(.center)
                     .foregroundColor(Color(red: 0.99, green: 0.93, blue: 0.78))
@@ -1269,7 +1272,7 @@ struct WisdomJarView: View {
                 // licensed translation.
                 if let hi = v.hindi {
                     Text(hi)
-                        .font(.system(size: 14))
+                        .scaledFont(14)
                         .lineSpacing(7)
                         .multilineTextAlignment(.center)
                         .foregroundColor(Color(red: 0.96, green: 0.90, blue: 0.76))
@@ -1278,7 +1281,7 @@ struct WisdomJarView: View {
                 }
 
                 Text("— \(card.ref) —")
-                    .font(.system(size: 11.5, weight: .medium))
+                    .scaledFont(11.5, weight: .medium)
                     .foregroundColor(.white.opacity(0.55))
                     .padding(.top, 2)
             }
@@ -1287,7 +1290,7 @@ struct WisdomJarView: View {
                 VStack(spacing: 7) {
                     sectionLabel(isHi ? "आज का छोटा कदम" : "TODAY'S SMALL STEP")
                     Text(card.step(isHi))
-                        .font(.system(size: 13.5, weight: .medium))
+                        .scaledFont(13.5, weight: .medium)
                         .multilineTextAlignment(.center)
                         .foregroundColor(.white)
                 }
@@ -1315,7 +1318,7 @@ struct WisdomJarView: View {
 
     private func sectionLabel(_ text: String) -> some View {
         Text(text)
-            .font(.system(size: 10.5, weight: .semibold))
+            .scaledFont(10.5, weight: .semibold)
             .tracking(1.6)
             .foregroundColor(.white.opacity(0.62))
     }
@@ -1380,7 +1383,7 @@ struct WisdomJarView: View {
     private func goldButton(_ title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 15, weight: .semibold))
+                .scaledFont(15, weight: .semibold)
                 .foregroundColor(Color(red: 0.13, green: 0.10, blue: 0.05))
                 .frame(maxWidth: .infinity)
                 .frame(height: 52)
@@ -1431,7 +1434,7 @@ struct WisdomShareCard: View {
             VStack(spacing: 0) {
                 Spacer(minLength: 50)
                 Text(isHi ? "कृष्ण पथ डेली" : "KRISHNA PATH DAILY")
-                    .font(.system(size: 20, weight: .semibold))
+                    .scaledFont(20, weight: .semibold)
                     .tracking(6)
                     .foregroundColor(paleGold)
                 Rectangle()
@@ -1460,21 +1463,21 @@ struct WisdomShareCard: View {
 
                 if let v = card.libraryVerse {
                     Text(v.english)
-                        .font(.system(size: 19))
+                        .scaledFont(19)
                         .lineSpacing(7)
                         .multilineTextAlignment(.center)
                         .foregroundColor(.white.opacity(0.72))
                         .padding(.horizontal, 48)
                         .padding(.top, 22)
                     Text("— \(card.ref) —")
-                        .font(.system(size: 17, weight: .medium))
+                        .scaledFont(17, weight: .medium)
                         .foregroundColor(paleGold)
                         .padding(.top, 14)
                 }
 
                 Spacer(minLength: 40)
                 Text(isHi ? "एक श्लोक, रोज़।" : "One verse, every day.")
-                    .font(.system(size: 15))
+                    .scaledFont(15)
                     .foregroundColor(.white.opacity(0.55))
                 Spacer(minLength: 38)
             }

@@ -19,12 +19,12 @@ struct GitaJourneyCard: View {
                     .frame(width: 16, height: 16)
                     .foregroundColor(.adaptiveGold)
                 Text(isHi ? "गीता यात्रा" : "GITA JOURNEY")
-                    .font(.system(size: 11, weight: .semibold))
+                    .scaledFont(11, weight: .semibold)
                     .tracking(1.5)
                     .foregroundColor(.adaptiveSecondary)
                 Spacer()
                 Text("\(visited.count) / 18")
-                    .font(.system(size: 12, weight: .semibold, design: .serif))
+                    .scaledFont(12, weight: .semibold, design: .serif)
                     .foregroundColor(.adaptiveGold)
             }
 
@@ -37,7 +37,7 @@ struct GitaJourneyCard: View {
             }
 
             Text(pathCaption)
-                .font(.system(size: 11))
+                .scaledFont(11)
                 .foregroundColor(.adaptiveSecondary)
                 .frame(maxWidth: .infinity, alignment: .center)
         }
@@ -117,7 +117,7 @@ struct GitaJourneyCard: View {
                     .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
             } else {
                 Text("\(ch)")
-                    .font(.system(size: 10, weight: .semibold, design: .serif))
+                    .scaledFont(10, weight: .semibold, design: .serif)
                     .foregroundColor(.adaptiveSecondary)
             }
         }

@@ -58,7 +58,7 @@ struct SituationFinderView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(isHi ? "जीवन की स्थितियाँ" : "LIFE SITUATIONS")
-                .font(.system(size: 11, weight: .semibold))
+                .scaledFont(11, weight: .semibold)
                 .tracking(1.4)
                 .foregroundColor(.adaptiveGold)
             Text(isHi ? "जो सचमुच चल रहा है" : "Start from what is actually happening")
@@ -68,7 +68,7 @@ struct SituationFinderView: View {
             Text(isHi
                  ? "हर स्थिति में असली श्लोक और एक छोटा कदम। कोई अनुमानित उद्धरण नहीं।"
                  : "Two or three real verses and one step for each. No invented quotations.")
-                .font(.system(size: 13))
+                .scaledFont(13)
                 .foregroundColor(.adaptiveSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -77,10 +77,10 @@ struct SituationFinderView: View {
     private var searchField: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
-                .font(.system(size: 13, weight: .medium))
+                .scaledFont(13, weight: .medium)
                 .foregroundColor(.adaptiveSecondary)
             TextField(isHi ? "जैसे: क्रोध, डर, काम" : "e.g. anger, fear, work", text: $query)
-                .font(.system(size: 14))
+                .scaledFont(14)
                 .foregroundColor(.adaptiveText)
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
@@ -89,10 +89,13 @@ struct SituationFinderView: View {
                     query = ""
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 13))
+                        .scaledFont(13)
                         .foregroundColor(.adaptiveSecondary)
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(isHi ? "खोज साफ़ करें" : "Clear search")
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
             }
         }
         .padding(.horizontal, 12)
@@ -105,12 +108,12 @@ struct SituationFinderView: View {
     private var emptyState: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(isHi ? "इस शब्द से कुछ नहीं मिला।" : "Nothing matches that word yet.")
-                .font(.system(size: 13, weight: .semibold))
+                .scaledFont(13, weight: .semibold)
                 .foregroundColor(.adaptiveText)
             Text(isHi
                  ? "पूरी सूची देखने के लिए खोज हटाइए, या कृष्ण मार्गदर्शक में सीधे पूछिए।"
                  : "Clear the search for the full list, or ask the Krishna Guide directly.")
-                .font(.system(size: 12))
+                .scaledFont(12)
                 .foregroundColor(.adaptiveSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -123,22 +126,22 @@ struct SituationFinderView: View {
     private func card(_ situation: Situation) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Image(systemName: situation.icon)
-                .font(.system(size: 16, weight: .medium))
+                .scaledFont(16, weight: .medium)
                 .foregroundColor(.adaptiveGold)
             Text(isHi ? situation.titleHi : situation.titleEn)
-                .font(.system(size: 13.5, weight: .semibold))
+                .scaledFont(13.5, weight: .semibold)
                 .foregroundColor(.adaptiveText)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
             Text(isHi ? situation.promptHi : situation.promptEn)
-                .font(.system(size: 11.5))
+                .scaledFont(11.5)
                 .foregroundColor(.adaptiveSecondary)
                 .multilineTextAlignment(.leading)
                 .lineLimit(3)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
             Text(isHi ? "\(situation.refs.count) श्लोक" : "\(situation.refs.count) verses")
-                .font(.system(size: 10, weight: .semibold))
+                .scaledFont(10, weight: .semibold)
                 .foregroundColor(.adaptiveGold.opacity(0.85))
         }
         .padding(13)
@@ -166,7 +169,7 @@ struct SituationDetailView: View {
                         .foregroundColor(.adaptiveText)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(isHi ? situation.promptHi : situation.promptEn)
-                        .font(.system(size: 14))
+                        .scaledFont(14)
                         .foregroundColor(.adaptiveSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -193,11 +196,11 @@ struct SituationDetailView: View {
     private var ourReading: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(isHi ? "हमारा पाठ" : "OUR READING")
-                .font(.system(size: 9.5, weight: .semibold))
+                .scaledFont(9.5, weight: .semibold)
                 .tracking(1.4)
                 .foregroundColor(.adaptiveGold)
             Text(isHi ? situation.noteHi : situation.noteEn)
-                .font(.system(size: 13))
+                .scaledFont(13)
                 .foregroundColor(.adaptiveText.opacity(0.92))
                 .lineSpacing(3)
                 .fixedSize(horizontal: false, vertical: true)
@@ -212,7 +215,7 @@ struct SituationDetailView: View {
     private func verseCard(_ verse: GitaLibraryVerse) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(verse.ref)
-                .font(.system(size: 10.5, weight: .semibold))
+                .scaledFont(10.5, weight: .semibold)
                 .tracking(1.2)
                 .foregroundColor(.adaptiveGold)
             Text(verse.sanskrit)
@@ -221,7 +224,7 @@ struct SituationDetailView: View {
                 .lineSpacing(5)
                 .fixedSize(horizontal: false, vertical: true)
             Text(isHi ? (verse.hindi ?? verse.english) : verse.english)
-                .font(.system(size: 13))
+                .scaledFont(13)
                 .foregroundColor(.adaptiveText.opacity(0.92))
                 .lineSpacing(4)
                 .fixedSize(horizontal: false, vertical: true)
@@ -246,9 +249,9 @@ struct SituationDetailView: View {
         } label: {
             HStack(spacing: 8) {
                 Image(systemName: saved ? "checkmark.circle.fill" : "book.closed")
-                    .font(.system(size: 14, weight: .semibold))
+                    .scaledFont(14, weight: .semibold)
                 Text(saved ? (isHi ? "सहेजा गया" : "Saved to journal") : (isHi ? "जर्नल में सहेजें" : "Save to journal"))
-                    .font(.system(size: 14, weight: .semibold))
+                    .scaledFont(14, weight: .semibold)
             }
             .foregroundColor(saved ? .adaptiveSecondary : .adaptiveGold)
             .frame(maxWidth: .infinity)
@@ -265,14 +268,14 @@ struct SituationDetailView: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Image(systemName: "arrow.right.circle.fill")
-                    .font(.system(size: 14))
+                    .scaledFont(14)
                     .foregroundColor(.adaptiveGold)
                 Text(isHi ? "एक कदम" : "One step")
-                    .font(.system(size: 11, weight: .semibold))
+                    .scaledFont(11, weight: .semibold)
                     .foregroundColor(.adaptiveGold)
             }
             Text(isHi ? situation.stepHi : situation.stepEn)
-                .font(.system(size: 13.5, weight: .medium))
+                .scaledFont(13.5, weight: .medium)
                 .foregroundColor(.adaptiveText)
                 .lineSpacing(3)
                 .fixedSize(horizontal: false, vertical: true)

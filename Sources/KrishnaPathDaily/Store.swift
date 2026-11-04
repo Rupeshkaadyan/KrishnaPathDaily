@@ -227,7 +227,7 @@ struct PaywallView: View {
                         .font(.custom("Georgia", size: 24).bold())
                         .foregroundColor(.adaptiveText)
                     Text(store.paywallReason.detail)
-                        .font(.system(size: 13))
+                        .scaledFont(13)
                         .foregroundColor(.adaptiveSecondary)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 30)
@@ -250,11 +250,11 @@ struct PaywallView: View {
                 if store.isPro {
                     VStack(spacing: 10) {
                         Text(loc(.proOwned))
-                            .font(.system(size: 16, weight: .semibold))
+                            .scaledFont(16, weight: .semibold)
                             .foregroundColor(.adaptiveGold)
                         Button { close() } label: {
                             Text(loc(.close))
-                                .font(.system(size: 15, weight: .semibold))
+                                .scaledFont(15, weight: .semibold)
                                 .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 50)
@@ -280,7 +280,7 @@ struct PaywallView: View {
                         Task { await store.restore(); purchasing = false; message = store.isPro ? loc(.proOwned) : nil }
                     } label: {
                         Text(loc(.restore))
-                            .font(.system(size: 13))
+                            .scaledFont(13)
                             .foregroundColor(.adaptiveSecondary)
                     }
                     .padding(.top, 4)
@@ -288,12 +288,12 @@ struct PaywallView: View {
 
                 if let message {
                     Text(message)
-                        .font(.system(size: 13, weight: .medium))
+                        .scaledFont(13, weight: .medium)
                         .foregroundColor(.adaptiveGold)
                 }
 
                 Text(loc(.scriptureFree))
-                    .font(.system(size: 11, weight: .medium))
+                    .scaledFont(11, weight: .medium)
                     .tracking(0.6)
                     .foregroundColor(.adaptiveSecondary)
 
@@ -301,7 +301,7 @@ struct PaywallView: View {
                     Link("Terms of Use", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
                     Link("Privacy Policy", destination: URL(string: "https://www.apple.com/privacy/")!)
                 }
-                .font(.system(size: 11))
+                .scaledFont(11)
                 .tint(.adaptiveSecondary)
                 .padding(.top, 6)
                 .padding(.bottom, 26)
@@ -314,7 +314,7 @@ struct PaywallView: View {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button { close() } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 20))
+                        .scaledFont(20)
                         .foregroundColor(.adaptiveSecondary)
                         .accessibilityLabel(LanguageManager.shared.current == .hindi ? "पेवॉल बंद करें" : "Close paywall")
                 }
@@ -326,11 +326,11 @@ struct PaywallView: View {
     private func perk(icon: String, text: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: icon)
-                .font(.system(size: 13, weight: .semibold))
+                .scaledFont(13, weight: .semibold)
                 .foregroundColor(.adaptiveGold)
                 .frame(width: 22)
             Text(text)
-                .font(.system(size: 13))
+                .scaledFont(13)
                 .foregroundColor(.adaptiveText)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -356,10 +356,10 @@ struct PaywallView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
-                        .font(.system(size: 15, weight: .semibold))
+                        .scaledFont(15, weight: .semibold)
                         .foregroundColor(.adaptiveText)
                     Text(note)
-                        .font(.system(size: 11))
+                        .scaledFont(11)
                         .foregroundColor(.adaptiveSecondary)
                 }
                 Spacer()
@@ -367,7 +367,7 @@ struct PaywallView: View {
                     ProgressView().tint(.adaptiveGold)
                 } else {
                     Text(price)
-                        .font(.system(size: 15, weight: .bold))
+                        .scaledFont(15, weight: .bold)
                         .foregroundColor(.adaptiveGold)
                 }
             }

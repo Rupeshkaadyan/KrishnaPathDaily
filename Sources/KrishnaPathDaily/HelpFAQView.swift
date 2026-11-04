@@ -62,14 +62,14 @@ struct HelpFAQView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack(spacing: 8) {
                             Image(systemName: "question.circle.fill")
-                                .font(.system(size: 14))
+                                .scaledFont(14)
                                 .foregroundColor(.adaptiveGold)
                             Text(item.q)
                                 .font(.custom("Georgia", size: 15).bold())
                                 .foregroundColor(.adaptiveText)
                         }
                         Text(item.a)
-                            .font(.system(size: 13))
+                            .scaledFont(13)
                             .lineSpacing(3)
                             .foregroundColor(.adaptiveSecondary)
                     }
@@ -83,10 +83,10 @@ struct HelpFAQView: View {
                 // Still stuck? Email us — human replies.
                 HStack(spacing: 8) {
                     Image(systemName: "envelope.fill")
-                        .font(.system(size: 13))
+                        .scaledFont(13)
                         .foregroundColor(.adaptiveGold)
                     Text(isHi ? "और मदद चाहिए? rupeshjat5@gmail.com पर लिखें।" : "Still need help? Email rupeshjat5@gmail.com — a human replies.")
-                        .font(.system(size: 12))
+                        .scaledFont(12)
                         .foregroundColor(.adaptiveSecondary)
                 }
                 .frame(maxWidth: .infinity)

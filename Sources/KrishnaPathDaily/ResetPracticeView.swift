@@ -70,7 +70,7 @@ struct ResetPracticeView: View {
                 .accessibilityIdentifier("reset-question")
             Text(isHi ? "कोई सलाह नहीं, कोई फॉर्म नहीं — एक श्लोक, तीन साँसें, एक कदम।"
                       : "No advice, no form — one verse, three breaths, one step.")
-                .font(.system(size: 13))
+                .scaledFont(13)
                 .foregroundColor(.adaptiveSecondary)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -82,10 +82,10 @@ struct ResetPracticeView: View {
                     } label: {
                         HStack(spacing: 10) {
                             Image(systemName: item.iconName)
-                                .font(.system(size: 15, weight: .medium))
+                                .scaledFont(15, weight: .medium)
                                 .foregroundColor(item.tint)
                             Text(isHi ? item.titleHi : item.titleEn)
-                                .font(.system(size: 14, weight: .semibold))
+                                .scaledFont(14, weight: .semibold)
                                 .foregroundColor(.adaptiveText)
                             Spacer(minLength: 0)
                         }
@@ -109,14 +109,14 @@ struct ResetPracticeView: View {
             if let verse {
                 VStack(alignment: .leading, spacing: 10) {
                     Text(verse.ref)
-                        .font(.system(size: 11, weight: .semibold))
+                        .scaledFont(11, weight: .semibold)
                         .foregroundColor(.adaptiveGold)
                     Text(verse.sanskrit)
                         .font(.custom("Georgia", size: 17))
                         .foregroundColor(.adaptiveText)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(isHi ? verse.hindi : verse.english)
-                        .font(.system(size: 14))
+                        .scaledFont(14)
                         .foregroundColor(.adaptiveText.opacity(0.9))
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("reset-verse")
@@ -134,13 +134,13 @@ struct ResetPracticeView: View {
                         .frame(width: 120, height: 120)
                         .scaleEffect(breathScale)
                     Text(breathLabel)
-                        .font(.system(size: 13, weight: .semibold))
+                        .scaledFont(13, weight: .semibold)
                         .foregroundColor(.adaptiveGold)
                         .accessibilityIdentifier("reset-breath")
                 }
                 .frame(height: 130)
                 Text(isHi ? "तीन धीमी साँसें। बस इतना।" : "Three slow breaths. That's all.")
-                    .font(.system(size: 12))
+                    .scaledFont(12)
                     .foregroundColor(.adaptiveSecondary)
             }
             .frame(maxWidth: .infinity)
@@ -151,10 +151,10 @@ struct ResetPracticeView: View {
                 if !step.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(isHi ? "एक कदम" : "One step")
-                            .font(.system(size: 11, weight: .semibold))
+                            .scaledFont(11, weight: .semibold)
                             .foregroundColor(.adaptiveGold)
                         Text(step)
-                            .font(.system(size: 13))
+                            .scaledFont(13)
                             .foregroundColor(.adaptiveText)
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("reset-step")
@@ -173,7 +173,7 @@ struct ResetPracticeView: View {
                 dismiss()
             } label: {
                 Text(isHi ? "पूरा हुआ" : "Done")
-                    .font(.system(size: 15, weight: .semibold))
+                    .scaledFont(15, weight: .semibold)
                     .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 13)

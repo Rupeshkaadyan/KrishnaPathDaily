@@ -23,16 +23,16 @@ struct MeditationLiveActivity: Widget {
                 DynamicIslandExpandedRegion(.center) {
                     VStack(spacing: 2) {
                         Text(context.state.isPaused ? "Paused" : context.state.phase)
-                            .font(.system(size: 15, weight: .semibold))
+                            .scaledFont(15, weight: .semibold)
                             .foregroundColor(.white)
                         Text("\(context.attributes.totalMinutes) min · Krishna Breathing")
-                            .font(.system(size: 10))
+                            .scaledFont(10)
                             .foregroundColor(.white.opacity(0.65))
                     }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     Text(context.state.endDate, style: .timer)
-                        .font(.system(size: 15, weight: .semibold).monospacedDigit())
+                        .scaledFont(15, weight: .semibold).monospacedDigit()
                         .foregroundColor(Color(red: 224/255, green: 184/255, blue: 110/255))
                         .frame(maxWidth: 52)
                 }
@@ -42,7 +42,7 @@ struct MeditationLiveActivity: Widget {
                     .foregroundColor(Color(red: 224/255, green: 184/255, blue: 110/255))
             } compactTrailing: {
                 Text(context.state.endDate, style: .timer)
-                    .font(.system(size: 12, weight: .semibold).monospacedDigit())
+                    .scaledFont(12, weight: .semibold).monospacedDigit()
                     .foregroundColor(.white)
                     .frame(maxWidth: 44)
             } minimal: {
@@ -66,15 +66,15 @@ struct LockScreenMeditationView: View {
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(context.state.isPaused ? "Paused" : context.state.phase)
-                    .font(.system(size: 16, weight: .semibold))
+                    .scaledFont(16, weight: .semibold)
                     .foregroundColor(.white)
                 Text("\(context.attributes.totalMinutes) min · \(context.attributes.soundName)")
-                    .font(.system(size: 11))
+                    .scaledFont(11)
                     .foregroundColor(.white.opacity(0.65))
             }
             Spacer()
             Text(context.state.endDate, style: .timer)
-                .font(.system(size: 22, weight: .light, design: .serif).monospacedDigit())
+                .scaledFont(22, weight: .light, design: .serif).monospacedDigit()
                 .foregroundColor(Color(red: 224/255, green: 184/255, blue: 110/255))
                 .frame(maxWidth: 74)
         }

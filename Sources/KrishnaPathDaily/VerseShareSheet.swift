@@ -26,7 +26,7 @@ struct VerseShareCard: View {
             VStack(spacing: 0) {
                 Spacer(minLength: 60)
                 Text("KRISHNA PATH DAILY")
-                    .font(.system(size: 22, weight: .semibold))
+                    .scaledFont(22, weight: .semibold)
                     .tracking(6)
                     .foregroundColor(Self.paleGold)
                 Rectangle()
@@ -50,7 +50,7 @@ struct VerseShareCard: View {
                     .padding(.vertical, 26)
 
                 Text(hindi)
-                    .font(.system(size: 27))
+                    .scaledFont(27)
                     .lineSpacing(9)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.white.opacity(0.92))
@@ -67,7 +67,7 @@ struct VerseShareCard: View {
                 Spacer(minLength: 40)
 
                 Text("— Bhagavad Gita, \(ref) —")
-                    .font(.system(size: 22, weight: .medium))
+                    .scaledFont(22, weight: .medium)
                     .foregroundColor(Self.paleGold)
                 Spacer(minLength: 56)
             }

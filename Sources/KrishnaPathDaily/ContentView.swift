@@ -75,7 +75,7 @@ struct SplashView: View {
                     .foregroundColor(.white)
                     .shadow(color: .black.opacity(0.45), radius: 3, y: 1)
                 Text("A  C A L M E R  Y O U")
-                    .font(.system(size: 10, weight: .semibold))
+                    .scaledFont(10, weight: .semibold)
                     .tracking(3)
                     .foregroundColor(.white.opacity(0.9))
                     .shadow(color: .black.opacity(0.45), radius: 3, y: 1)
@@ -131,7 +131,7 @@ struct OnboardingFlowView: View {
                             .foregroundColor(.white)
                             .shadow(color: .black.opacity(0.55), radius: 5, x: 0, y: 2)
                         Text(pages[page].sub)
-                            .font(.system(size: 14))
+                            .scaledFont(14)
                             .multilineTextAlignment(.center)
                             .foregroundColor(.white.opacity(0.92))
                             .shadow(color: .black.opacity(0.55), radius: 4, x: 0, y: 1)
@@ -149,7 +149,7 @@ struct OnboardingFlowView: View {
 
                     HStack {
                         Button(isHi ? "छोड़ें" : "Skip") { withAnimation { page = 3 } }
-                            .font(.system(size: 14, weight: .medium))
+                            .scaledFont(14, weight: .medium)
                             .foregroundColor(.white)
                             .shadow(color: .black.opacity(0.5), radius: 3, y: 1)
                         Spacer()
@@ -158,7 +158,7 @@ struct OnboardingFlowView: View {
                             withAnimation(.spring(response: 0.5, dampingFraction: 0.9)) { page += 1 }
                         } label: {
                             Image(systemName: "arrow.right")
-                                .font(.system(size: 17, weight: .bold))
+                                .scaledFont(17, weight: .bold)
                                 .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                                 .frame(width: 52, height: 52)
                                 .background(Circle().fill(Color(red: 0.976, green: 0.905, blue: 0.686)))
@@ -233,14 +233,14 @@ struct OnboardingFlowView: View {
                     .foregroundColor(Color(red: 0.30, green: 0.20, blue: 0.08))
                     .shadow(color: .white.opacity(0.5), radius: 3, x: 0, y: 1)
                 Text(isHi ? "एक शांत मन। एक उज्जवल आप।" : "A calmer mind. A brighter you.")
-                    .font(.system(size: 14))
+                    .scaledFont(14)
                     .foregroundColor(Color(red: 0.35, green: 0.26, blue: 0.14))
                     .shadow(color: .white.opacity(0.45), radius: 2, x: 0, y: 1)
 
                 TextField(isHi ? "आपका नाम (वैकल्पिक)" : "Your name (optional)", text: $nameInput)
                     .textFieldStyle(.plain)
                     .multilineTextAlignment(.center)
-                    .font(.system(size: 15))
+                    .scaledFont(15)
                     .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.10))
                     .padding(.vertical, 12)
                     .padding(.horizontal, 20)
@@ -255,7 +255,7 @@ struct OnboardingFlowView: View {
                     finishOnboarding()
                 } label: {
                     Text(isHi ? "कृष्ण के साथ शुरू करें" : "Begin with Krishna")
-                        .font(.system(size: 16, weight: .semibold))
+                        .scaledFont(16, weight: .semibold)
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
                         .frame(height: 52)
@@ -269,7 +269,7 @@ struct OnboardingFlowView: View {
                     finishOnboarding()
                 } label: {
                     Text(isHi ? "मेरा खाता पहले से है" : "I already have an account")
-                        .font(.system(size: 13))
+                        .scaledFont(13)
                         .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.10))
                         .underline()
                 }
@@ -314,7 +314,7 @@ struct NotifAskView: View {
                     .foregroundColor(.adaptiveText)
                 Text(isHi ? "एक शांत श्लोक, हर सुबह। कभी स्पैम नहीं — कभी भी बंद कर सकते हैं।"
                           : "One quiet verse at sunrise. No spam, ever — turn it off anytime.")
-                    .font(.system(size: 14))
+                    .scaledFont(14)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.adaptiveSecondary)
                     .padding(.horizontal, 30)
@@ -331,7 +331,7 @@ struct NotifAskView: View {
                     HStack(spacing: 8) {
                         if asking { ProgressView().tint(Color(red: 30/255, green: 24/255, blue: 14/255)) }
                         Text(isHi ? "स्मरण चालू करें" : "Allow Reminders")
-                            .font(.system(size: 16, weight: .semibold))
+                            .scaledFont(16, weight: .semibold)
                     }
                     .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                     .frame(maxWidth: .infinity)
@@ -346,7 +346,7 @@ struct NotifAskView: View {
                     AppStore.shared.completeOnboarding(name: name)
                 } label: {
                     Text(isHi ? "अभी नहीं" : "Not now")
-                        .font(.system(size: 14))
+                        .scaledFont(14)
                         .foregroundColor(.adaptiveSecondary)
                         .padding(.vertical, 10)
                 }
@@ -354,7 +354,7 @@ struct NotifAskView: View {
 
                 Text(isHi ? "सेटिंग्स → सूचनाएँ से कभी भी बदलें।"
                           : "Change anytime in Settings → Notifications.")
-                    .font(.system(size: 11))
+                    .scaledFont(11)
                     .foregroundColor(.adaptiveSecondary.opacity(0.7))
                     .padding(.bottom, 16)
             }
@@ -644,7 +644,7 @@ struct MilestoneView: View {
                     .foregroundColor(.adaptiveGold)
                     .scaleEffect(appeared ? 1.0 : 0.5)
                 Text(lang.current == .hindi ? "दिन की बढ़त" : "day streak")
-                    .font(.system(size: 13, weight: .semibold))
+                    .scaledFont(13, weight: .semibold)
                     .tracking(2)
                     .foregroundColor(.white.opacity(0.7))
                 Text(lang.current == .hindi ? message.1 : message.0)
@@ -656,7 +656,7 @@ struct MilestoneView: View {
                     onDismiss()
                 } label: {
                     Text(lang.current == .hindi ? "आगे बढ़ें 🪷" : "Keep going 🪷")
-                        .font(.system(size: 15, weight: .semibold))
+                        .scaledFont(15, weight: .semibold)
                         .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                         .padding(.horizontal, 30)
                         .padding(.vertical, 12)
@@ -772,7 +772,7 @@ struct HomeView: View {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(greeting)
-                                    .font(.system(size: 14))
+                                    .scaledFont(14)
                                     .foregroundColor(.white.opacity(0.85))
                                 Text(store.profile.name)
                                     .font(.custom("Georgia", size: 26).bold())
@@ -782,9 +782,9 @@ struct HomeView: View {
                             // Diya flame-days — quiet devotion, no fire emoji, no shame
                             if store.diyaDaysLabel >= 2 {
                                 HStack(spacing: 5) {
-                                    Text("🪔").font(.system(size: 12))
+                                    Text("🪔").scaledFont(12)
                                     Text("\(store.diyaDaysLabel)")
-                                        .font(.system(size: 13, weight: .semibold))
+                                        .scaledFont(13, weight: .semibold)
                                         .foregroundColor(Color(red: 0.984, green: 0.902, blue: 0.741))
                                 }
                                 .padding(.horizontal, 10)
@@ -794,7 +794,7 @@ struct HomeView: View {
                             }
                             NavigationLink { MoreView() } label: {
                                 Image(systemName: "line.3.horizontal")
-                                    .font(.system(size: 16, weight: .semibold))
+                                    .scaledFont(16, weight: .semibold)
                                     .foregroundColor(.adaptiveGold)
                                     .frame(width: 38, height: 38)
                                     .glassCircle()
@@ -812,17 +812,17 @@ struct HomeView: View {
                             } label: {
                                 HStack(spacing: 10) {
                                     Image(systemName: "hand.tap.fill")
-                                        .font(.system(size: 14))
+                                        .scaledFont(14)
                                         .foregroundColor(.adaptiveGold)
                                     Text(lang.current == .hindi
                                          ? "नीचे कोई भी भावना दबाएं — कृष्ण उत्तर देंगे 🪷"
                                          : "Tap any feeling below — Krishna answers with a verse 🪷")
-                                        .font(.system(size: 12, weight: .medium))
+                                        .scaledFont(12, weight: .medium)
                                         .foregroundColor(.white)
                                         .multilineTextAlignment(.leading)
                                     Spacer(minLength: 0)
                                     Image(systemName: "chevron.down")
-                                        .font(.system(size: 11, weight: .semibold))
+                                        .scaledFont(11, weight: .semibold)
                                         .foregroundColor(.adaptiveGold)
                                 }
                                 .padding(.horizontal, 14)
@@ -856,19 +856,19 @@ struct HomeView: View {
                             } label: {
                                 HStack(spacing: 12) {
                                     Image(systemName: continueSymbol(ritual))
-                                        .font(.system(size: 17, weight: .semibold))
+                                        .scaledFont(17, weight: .semibold)
                                         .foregroundColor(.adaptiveGold)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(isHi ? "वहीं से जारी रखें" : "Continue where you left off")
                                             .font(.custom("Georgia", size: 15).bold())
                                             .foregroundColor(.white)
                                         Text(continueSubtitle(ritual))
-                                            .font(.system(size: 12))
+                                            .scaledFont(12)
                                             .foregroundColor(.white.opacity(0.75))
                                     }
                                     Spacer()
                                     Image(systemName: "chevron.right")
-                                        .font(.system(size: 12, weight: .semibold))
+                                        .scaledFont(12, weight: .semibold)
                                         .foregroundColor(.adaptiveGold)
                                 }
                                 .padding(.horizontal, 16)
@@ -888,9 +888,9 @@ struct HomeView: View {
                         // Deliberately quiet — milestones get the celebration.
                         if let ack = streakAck, store.profile.streakDays >= 2 {
                             HStack(spacing: 5) {
-                                Text("🔥").font(.system(size: 12))
+                                Text("🔥").scaledFont(12)
                                 Text(isHi ? "\(ack.days) दिन की बढ़त" : "\(ack.days)-day streak")
-                                    .font(.system(size: 13, weight: .semibold))
+                                    .scaledFont(13, weight: .semibold)
                                     .foregroundColor(Color(red: 0.984, green: 0.902, blue: 0.741))
                             }
                             .padding(.horizontal, 10)
@@ -908,19 +908,19 @@ struct HomeView: View {
                         } label: {
                             HStack(spacing: 14) {
                                 Image(systemName: "heart.text.square.fill")
-                                    .font(.system(size: 26))
+                                    .scaledFont(26)
                                     .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.08))
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(lang.current == .hindi ? "आज आपके मन पर क्या है?" : "What weighs on your heart today?")
                                         .font(.custom("Georgia", size: 17).bold())
                                         .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.08))
                                     Text(lang.current == .hindi ? "अर्जुन भी यहीं खड़ा था — उत्तर सुनिए" : "Arjuna stood here too — hear the answer")
-                                        .font(.system(size: 12.5))
+                                        .scaledFont(12.5)
                                         .foregroundColor(Color(red: 0.32, green: 0.24, blue: 0.11))
                                 }
                                 Spacer()
                                 Image(systemName: "chevron.right")
-                                    .font(.system(size: 15, weight: .bold))
+                                    .scaledFont(15, weight: .bold)
                                     .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.08))
                             }
                             .padding(16)
@@ -966,16 +966,16 @@ struct HomeView: View {
                                         .foregroundColor(VerseShareCard.paleGold)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(sleep.title)
-                                            .font(.system(size: 14, weight: .semibold))
+                                            .scaledFont(14, weight: .semibold)
                                             .foregroundColor(.white)
                                         Text(sleep.subtitle)
-                                            .font(.system(size: 11))
+                                            .scaledFont(11)
                                             .foregroundColor(.white.opacity(0.7))
                                             .lineLimit(2)
                                     }
                                     Spacer()
                                     Text(sleep.cta)
-                                        .font(.system(size: 11, weight: .semibold))
+                                        .scaledFont(11, weight: .semibold)
                                         .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                                         .padding(.horizontal, 12)
                                         .padding(.vertical, 7)
@@ -997,19 +997,19 @@ struct HomeView: View {
                         NavigationLink { DailyVerseView() } label: {
                             HStack(spacing: 14) {
                                 Image(systemName: "sun.max.fill")
-                                    .font(.system(size: 24))
+                                    .scaledFont(24)
                                     .foregroundColor(Color(red: 0.42, green: 0.30, blue: 0.08))
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(loc(.guidance))
-                                        .font(.system(size: 16, weight: .bold))
+                                        .scaledFont(16, weight: .bold)
                                         .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.08))
                                     Text(isHi ? "वर्तमान में रहो। तुम्हारा प्रयास कभी व्यर्थ नहीं।" : "Stay in the present. Your effort is never wasted.")
-                                        .font(.system(size: 13))
+                                        .scaledFont(13)
                                         .foregroundColor(Color(red: 0.32, green: 0.24, blue: 0.11))
                                 }
                                 Spacer()
                                 Image(systemName: "play.circle.fill")
-                                    .font(.system(size: 24))
+                                    .scaledFont(24)
                                     .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.08).opacity(0.85))
                             }
                             .padding(16)
@@ -1030,12 +1030,12 @@ struct HomeView: View {
                         NavigationLink { MoreView() } label: {
                             HStack(spacing: 8) {
                                 Image(systemName: "square.grid.2x2.fill")
-                                    .font(.system(size: 13, weight: .semibold))
+                                    .scaledFont(13, weight: .semibold)
                                 Text(lang.current == .hindi ? "सभी सुविधाएँ देखें" : "Explore all features")
-                                    .font(.system(size: 13, weight: .semibold))
+                                    .scaledFont(13, weight: .semibold)
                                 Spacer()
                                 Image(systemName: "chevron.right")
-                                    .font(.system(size: 11, weight: .semibold))
+                                    .scaledFont(11, weight: .semibold)
                             }
                             .foregroundColor(.adaptiveGold)
                             .padding(.horizontal, 14)
@@ -1100,7 +1100,7 @@ struct HomeView: View {
                 .lineSpacing(4)
                 .lineLimit(4)
             Text(isHi ? "— भगवद् गीता · \(v.ref)" : "— Bhagavad Gita · \(v.ref)")
-                .font(.system(size: 12))
+                .scaledFont(12)
                 .foregroundColor(Color(red: 0.976, green: 0.905, blue: 0.686))
         }
         .padding(18)
@@ -1117,12 +1117,12 @@ struct HomeView: View {
         let sankalpa = store.todaysSankalpa()
         return HStack(alignment: .top, spacing: 12) {
             Image(systemName: "sunrise.fill")
-                .font(.system(size: 18))
+                .scaledFont(18)
                 .foregroundColor(Color.adaptiveGold)
                 .padding(.top, 2)
             VStack(alignment: .leading, spacing: 4) {
                 Text(isHi ? "आज का संकल्प" : "TODAY'S INTENTION · SANKALPA")
-                    .font(.system(size: 11, weight: .semibold))
+                    .scaledFont(11, weight: .semibold)
                     .tracking(1.2)
                     .foregroundColor(Color(red: 0.976, green: 0.905, blue: 0.686))
                 Text(isHi ? sankalpa.hindi : sankalpa.text)
@@ -1166,12 +1166,12 @@ struct HomeView: View {
         } label: {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: done ? "checkmark.circle.fill" : "hands.sparkles.fill")
-                    .font(.system(size: 18))
+                    .scaledFont(18)
                     .foregroundColor(done ? Color.green.opacity(0.9) : Color.adaptiveGold)
                     .padding(.top, 2)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(isHi ? "आज का कर्म" : "Today's Karma")
-                        .font(.system(size: 11, weight: .semibold))
+                        .scaledFont(11, weight: .semibold)
                         .tracking(1.2)
                         .foregroundColor(Color(red: 0.976, green: 0.905, blue: 0.686))
                     Text(isHi ? karma.hindi : karma.text)
@@ -1181,13 +1181,13 @@ struct HomeView: View {
                         .fixedSize(horizontal: false, vertical: true)
                     if done {
                         Text(isHi ? "आज के लिए पूर्ण 🪷" : "Done for today 🪷")
-                            .font(.system(size: 11, weight: .medium))
+                            .scaledFont(11, weight: .medium)
                             .foregroundColor(.green.opacity(0.9))
                             .padding(.top, 2)
                             .transition(.opacity)
                     } else {
                         Text(isHi ? "पूरा करने के लिए टैप करें" : "Tap when done")
-                            .font(.system(size: 11))
+                            .scaledFont(11)
                             .foregroundColor(.white.opacity(0.55))
                             .padding(.top, 2)
                     }
@@ -1251,14 +1251,14 @@ struct HomeView: View {
                         .font(.custom("Georgia", size: 22).bold())
                         .foregroundColor(Color(red: 0.98, green: 0.88, blue: 0.62))
                     Text(isHi ? "आँखें बंद करो। 1 या 2 कार्ड चुनो।" : "Close your eyes. Pick 1 or 2.")
-                        .font(.system(size: 12.5))
+                        .scaledFont(12.5)
                         .foregroundColor(.white.opacity(0.88))
                         .lineLimit(2)
                         .minimumScaleFactor(0.85)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 15, weight: .bold))
+                    .scaledFont(15, weight: .bold)
                     .foregroundColor(Color(red: 0.98, green: 0.88, blue: 0.62))
             }
             .padding(12)
@@ -1304,10 +1304,10 @@ struct HomeView: View {
                 } label: {
                     VStack(spacing: 8) {
                         Image(systemName: tile.0)
-                            .font(.system(size: 20, weight: .medium))
+                            .scaledFont(20, weight: .medium)
                             .foregroundColor(.adaptiveGold)
                         Text(tile.1)
-                            .font(.system(size: 11, weight: .semibold))
+                            .scaledFont(11, weight: .semibold)
                             .foregroundColor(.white)
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
@@ -1341,7 +1341,7 @@ struct WeeklyInsightCard: View {
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: "sparkle")
-                .font(.system(size: 15))
+                .scaledFont(15)
                 .foregroundColor(.adaptiveGold)
             VStack(alignment: .leading, spacing: 3) {
                 Text(hi ? "कृष्ण देखते हैं" : "Krishna notices")
@@ -1349,7 +1349,7 @@ struct WeeklyInsightCard: View {
                     .foregroundColor(.adaptiveText)
                 Text(hi ? "इस हफ़्ते आप सबसे ज़्यादा \(moodHi) की ओर आए।"
                         : "This week you reached for \(topMood.lowercased()) most.")
-                    .font(.system(size: 12.5))
+                    .scaledFont(12.5)
                     .foregroundColor(.adaptiveSecondary)
             }
             Spacer()
@@ -1358,12 +1358,14 @@ struct WeeklyInsightCard: View {
                 onDismiss()
             } label: {
                 Image(systemName: "xmark")
-                    .font(.system(size: 11, weight: .semibold))
+                    .scaledFont(11, weight: .semibold)
                     .foregroundColor(.adaptiveSecondary)
                     .frame(width: 28, height: 28)
                     .background(Circle().fill(Color.adaptiveSecondary.opacity(0.12)))
             }
             .accessibilityLabel(hi ? "साप्ताहिक विचार बंद करें" : "Dismiss weekly insight")
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
         }
         .padding(14)
         .background(RoundedRectangle(cornerRadius: 18, style: .continuous)

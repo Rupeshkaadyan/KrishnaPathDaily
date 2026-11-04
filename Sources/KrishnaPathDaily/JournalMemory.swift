@@ -66,14 +66,14 @@ struct JournalMemoryCard: View {
                 VStack(alignment: .leading, spacing: 7) {
                     HStack(spacing: 7) {
                         Image(systemName: "book.closed.fill")
-                            .font(.system(size: 11))
+                            .scaledFont(11)
                             .foregroundColor(.adaptiveGold)
                         Text(JournalMemory.label(for: age, isHindi: isHi))
-                            .font(.system(size: 11, weight: .semibold))
+                            .scaledFont(11, weight: .semibold)
                             .foregroundColor(.adaptiveGold)
                         Spacer(minLength: 0)
                         Image(systemName: "chevron.right")
-                            .font(.system(size: 10, weight: .bold))
+                            .scaledFont(10, weight: .bold)
                             .foregroundColor(.adaptiveGold.opacity(0.7))
                     }
                     Text("“\(entry.text.trimmingCharacters(in: .whitespacesAndNewlines))”")
@@ -103,11 +103,11 @@ struct JournalMemoryCard: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(entry.date.formatted(date: .long, time: .omitted))
-                        .font(.system(size: 12, weight: .semibold))
+                        .scaledFont(12, weight: .semibold)
                         .foregroundColor(.adaptiveGold)
                     if let mood = entry.mood, !mood.isEmpty {
                         Text(isHi ? "उस दिन: \(mood)" : "That day: \(mood)")
-                            .font(.system(size: 12))
+                            .scaledFont(12)
                             .foregroundColor(.adaptiveSecondary)
                     }
                     Text(entry.text)
@@ -116,7 +116,7 @@ struct JournalMemoryCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                     if !entry.gratitude.isEmpty {
                         Text(isHi ? "कृतज्ञता: \(entry.gratitude)" : "Grateful: \(entry.gratitude)")
-                            .font(.system(size: 13))
+                            .scaledFont(13)
                             .foregroundColor(.adaptiveSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }

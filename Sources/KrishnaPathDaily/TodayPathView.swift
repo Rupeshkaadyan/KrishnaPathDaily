@@ -74,7 +74,7 @@ struct TodayPathView: View {
         return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 10) {
                 Text(isHi ? "दिन \(model.day) / 21" : "Day \(model.day) of 21")
-                    .font(.system(size: 12, weight: .semibold))
+                    .scaledFont(12, weight: .semibold)
                     .foregroundColor(.adaptiveGold)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
@@ -83,7 +83,7 @@ struct TodayPathView: View {
                 Spacer()
                 if path.showWelcomeBack {
                     Text(isHi ? "फिर से स्वागत है" : "Welcome back")
-                        .font(.system(size: 11, weight: .medium))
+                        .scaledFont(11, weight: .medium)
                         .foregroundColor(.adaptiveSecondary)
                 }
             }
@@ -93,7 +93,7 @@ struct TodayPathView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("today-path-title")
             Text(isHi ? model.promiseHi : model.promiseEn)
-                .font(.system(size: 14))
+                .scaledFont(14)
                 .foregroundColor(.adaptiveSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             progressLine
@@ -113,7 +113,7 @@ struct TodayPathView: View {
             }
             .frame(height: 5)
             Text(isHi ? "\(path.finishedDays) दिन पूरे" : "\(path.finishedDays) of 21 days finished")
-                .font(.system(size: 11))
+                .scaledFont(11)
                 .foregroundColor(.adaptiveSecondary)
         }
     }
@@ -124,7 +124,7 @@ struct TodayPathView: View {
         let verse = SadhanaPath.verse(for: SadhanaPath.day(day))
         return VStack(alignment: .leading, spacing: 12) {
             Text(verse.ref)
-                .font(.system(size: 11, weight: .semibold))
+                .scaledFont(11, weight: .semibold)
                 .foregroundColor(.adaptiveGold)
             Text(verse.sanskrit)
                 .font(.custom("Georgia", size: 17))
@@ -132,17 +132,17 @@ struct TodayPathView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("today-path-sanskrit")
             Text(isHi ? verse.hindi : verse.english)
-                .font(.system(size: 14))
+                .scaledFont(14)
                 .foregroundColor(.adaptiveText.opacity(0.9))
                 .fixedSize(horizontal: false, vertical: true)
             let why = isHi ? verse.whyHi : verse.why
             if !why.isEmpty {
                 Divider().background(Color.adaptiveHairline)
                 Text(isHi ? "क्यों मायने रखता है" : "Why this matters")
-                    .font(.system(size: 11, weight: .semibold))
+                    .scaledFont(11, weight: .semibold)
                     .foregroundColor(.adaptiveGold)
                 Text(why)
-                    .font(.system(size: 13))
+                    .scaledFont(13)
                     .foregroundColor(.adaptiveSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -162,7 +162,7 @@ struct TodayPathView: View {
         return VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
                 Image(systemName: "wind")
-                    .font(.system(size: 14, weight: .semibold))
+                    .scaledFont(14, weight: .semibold)
                     .foregroundColor(.adaptiveGold)
                 Text(isHi ? "तीन मिनट की साँस" : "Three quiet minutes")
                     .font(.custom("Georgia", size: 16).bold())
@@ -178,7 +178,7 @@ struct TodayPathView: View {
                 showBreath = true
             } label: {
                 Text(done ? (isHi ? "फिर से बैठें" : "Sit again") : (isHi ? "बैठना शुरू करें" : "Begin the three minutes"))
-                    .font(.system(size: 14, weight: .semibold))
+                    .scaledFont(14, weight: .semibold)
                     .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
@@ -190,10 +190,10 @@ struct TodayPathView: View {
             if !action.isEmpty {
                 Divider().background(Color.adaptiveHairline)
                 Text(isHi ? "आज का एक छोटा कदम" : "One small step today")
-                    .font(.system(size: 11, weight: .semibold))
+                    .scaledFont(11, weight: .semibold)
                     .foregroundColor(.adaptiveGold)
                 Text(action)
-                    .font(.system(size: 13))
+                    .scaledFont(13)
                     .foregroundColor(.adaptiveText)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("today-path-step")
@@ -203,7 +203,7 @@ struct TodayPathView: View {
                         withAnimation(.easeOut(duration: 0.3)) { path.markMorningDone(day: day) }
                     } label: {
                         Text(isHi ? "यह मैंने किया" : "I did this today")
-                            .font(.system(size: 13, weight: .semibold))
+                            .scaledFont(13, weight: .semibold)
                             .foregroundColor(.adaptiveGold)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 10)
@@ -215,7 +215,7 @@ struct TodayPathView: View {
             }
             if done {
                 Text(isHi ? "आज का अभ्यास पूरा। शाम को एक पंक्ति लिखें।" : "Today's session is done. One line tonight closes the day.")
-                    .font(.system(size: 11))
+                    .scaledFont(11)
                     .foregroundColor(.adaptiveSecondary)
             }
         }
@@ -252,7 +252,7 @@ struct TodayPathView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
                 Image(systemName: "moon.stars")
-                    .font(.system(size: 14, weight: .semibold))
+                    .scaledFont(14, weight: .semibold)
                     .foregroundColor(.adaptiveGold)
                 Text(isHi ? "शाम की एक पंक्ति" : "One line tonight")
                     .font(.custom("Georgia", size: 16).bold())
@@ -260,7 +260,7 @@ struct TodayPathView: View {
                 Spacer()
             }
             Text(isHi ? "पहले आज का अभ्यास पूरा करें।" : "Finish today's session first.")
-                .font(.system(size: 12))
+                .scaledFont(12)
                 .foregroundColor(.adaptiveSecondary)
         }
         .padding(16)
@@ -278,7 +278,7 @@ struct TodayPathView: View {
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
                 Image(systemName: done ? "moon.stars.fill" : "moon.stars")
-                    .font(.system(size: 14, weight: .semibold))
+                    .scaledFont(14, weight: .semibold)
                     .foregroundColor(.adaptiveGold)
                 Text(title)
                     .font(.custom("Georgia", size: 16).bold())
@@ -290,14 +290,14 @@ struct TodayPathView: View {
             }
             if done {
                 Text(isHi ? "आज की पंक्ति सुरक्षित है।" : "Tonight's line is saved in your journal.")
-                    .font(.system(size: 12))
+                    .scaledFont(12)
                     .foregroundColor(.adaptiveSecondary)
             } else {
                 Text(isHi ? "आज क्या भला हुआ — एक पंक्ति।" : "What was good today — one line.")
-                    .font(.system(size: 12))
+                    .scaledFont(12)
                     .foregroundColor(.adaptiveSecondary)
                 TextField(isHi ? "एक पंक्ति…" : "One line…", text: $eveningLine)
-                    .font(.system(size: 14))
+                    .scaledFont(14)
                     .foregroundColor(.adaptiveText)
                     .padding(11)
                     .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.adaptiveBackground))
@@ -310,7 +310,7 @@ struct TodayPathView: View {
                     saveEvening(for: target)
                 } label: {
                     Text(isHi ? "सहेजें" : "Save the line")
-                        .font(.system(size: 13, weight: .semibold))
+                        .scaledFont(13, weight: .semibold)
                         .foregroundColor(eveningLine.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? .adaptiveSecondary : .adaptiveGold)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 10)
@@ -324,7 +324,7 @@ struct TodayPathView: View {
                 Text(isHi
                      ? "दिन \(target) पूरा। अगले दिन का रास्ता कल खुलता है।"
                      : "Day \(target) is complete. The next day opens tomorrow — or now, if you'd rather.")
-                    .font(.system(size: 11))
+                    .scaledFont(11)
                     .foregroundColor(.adaptiveSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -353,7 +353,7 @@ struct TodayPathView: View {
     private var introCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             Image(systemName: "sunrise.fill")
-                .font(.system(size: 28))
+                .scaledFont(28)
                 .foregroundColor(.adaptiveGold)
             Text(isHi ? "इक्कीस दिन, रोज़ एक श्लोक" : "Twenty-one days, one verse a day")
                 .font(.custom("Georgia", size: 26).bold())
@@ -362,7 +362,7 @@ struct TodayPathView: View {
             Text(isHi
                  ? "हर दिन: एक श्लोक, तीन मिनट की साँस, और एक छोटा कदम। दिन बीत जाएँ तो कोई हर्ज नहीं — रास्ता तुम्हारा इंतज़ार करता है।"
                  : "Each day: one verse, three quiet minutes, and one small step. Miss a day and nothing breaks — the path simply waits for you.")
-                .font(.system(size: 13))
+                .scaledFont(13)
                 .foregroundColor(.adaptiveSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             Button {
@@ -370,7 +370,7 @@ struct TodayPathView: View {
                 path.start()
             } label: {
                 Text(isHi ? "दिन १ शुरू करें" : "Begin day 1")
-                    .font(.system(size: 15, weight: .semibold))
+                    .scaledFont(15, weight: .semibold)
                     .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 13)
@@ -387,14 +387,14 @@ struct TodayPathView: View {
 
     private var finishedCard: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("🪷").font(.system(size: 30))
+            Text("🪷").scaledFont(30)
             Text(isHi ? "इक्कीस दिन पूरे" : "Twenty-one days, finished")
                 .font(.custom("Georgia", size: 26).bold())
                 .foregroundColor(.adaptiveText)
             Text(isHi
                  ? "यह पूरा रास्ता तुम्हारे पास है — \(store.journal.count) पंक्तियाँ तुम्हारे अपने शब्दों में। फिर से चलना चाहें तो रास्ता तैयार है।"
                  : "The whole road is behind you — \(store.journal.count) lines in your own words. Walk it again whenever you like.")
-                .font(.system(size: 13))
+                .scaledFont(13)
                 .foregroundColor(.adaptiveSecondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("today-path-complete")
@@ -403,7 +403,7 @@ struct TodayPathView: View {
                 path.restart()
             } label: {
                 Text(isHi ? "फिर से शुरू करें" : "Walk it again")
-                    .font(.system(size: 14, weight: .semibold))
+                    .scaledFont(14, weight: .semibold)
                     .foregroundColor(.adaptiveGold)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
@@ -437,7 +437,7 @@ struct PathHomeCard: View {
                 ZStack {
                     Circle().fill(Color(red: 0.99, green: 0.87, blue: 0.58).opacity(0.16))
                     Image(systemName: path.isCompleted ? "checkmark.seal.fill" : "sunrise.fill")
-                        .font(.system(size: 20, weight: .medium))
+                        .scaledFont(20, weight: .medium)
                         .foregroundColor(Color(red: 0.99, green: 0.87, blue: 0.58))
                 }
                 .frame(width: 46, height: 46)
@@ -450,14 +450,14 @@ struct PathHomeCard: View {
                         .minimumScaleFactor(0.8)
                         .accessibilityIdentifier("home-path-title")
                     Text(subline)
-                        .font(.system(size: 12))
+                        .scaledFont(12)
                         .foregroundColor(.white.opacity(0.85))
                         .lineLimit(2)
                         .minimumScaleFactor(0.85)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 14, weight: .bold))
+                    .scaledFont(14, weight: .bold)
                     .foregroundColor(Color(red: 0.98, green: 0.88, blue: 0.62))
             }
             .padding(13)

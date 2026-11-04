@@ -42,7 +42,7 @@ struct DiyaRitualView: View {
                         onFinish()
                     } label: {
                         Text(hi ? "अभी नहीं" : "Not now")
-                            .font(.system(size: 13, weight: .medium))
+                            .scaledFont(13, weight: .medium)
                             .foregroundColor(.white.opacity(0.75))
                             .padding(.horizontal, 14)
                             .padding(.vertical, 8)
@@ -95,7 +95,7 @@ struct DiyaRitualView: View {
                 .foregroundColor(.white)
                 .shadow(color: .black.opacity(0.5), radius: 4, y: 1)
             Text(hi ? "दिन शुरू होने से पहले" : "Before the day begins")
-                .font(.system(size: 13))
+                .scaledFont(13)
                 .tracking(1.5)
                 .foregroundColor(.white.opacity(0.8))
         }
@@ -144,7 +144,7 @@ struct DiyaRitualView: View {
                 .foregroundColor(.white)
                 .shadow(color: .black.opacity(0.5), radius: 4, y: 1)
             Text(hi ? "एक छोटा संकल्प — ज्योति को देखें" : "One small intention — watch the flame")
-                .font(.system(size: 13))
+                .scaledFont(13)
                 .foregroundColor(.white.opacity(0.9))
                 .shadow(color: .black.opacity(0.55), radius: 3, y: 1)
 
@@ -158,7 +158,7 @@ struct DiyaRitualView: View {
             if !lit {
                 Button(action: lightDiya) {
                     Text(hi ? "जलाएँ 🪔" : "Light it 🪔")
-                        .font(.system(size: 15, weight: .semibold))
+                        .scaledFont(15, weight: .semibold)
                         .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.08))
                         .padding(.horizontal, 26)
                         .padding(.vertical, 12)
@@ -201,7 +201,7 @@ struct DiyaRitualView: View {
             if store.diyaDaysLabel >= 2 {
                 Text(hi ? "\(store.diyaDaysLabel) दिनों से जल रहा है · यह हमेशा यहीं है"
                         : "Lit for \(store.diyaDaysLabel) days · it's always here when you return")
-                    .font(.system(size: 12.5))
+                    .scaledFont(12.5)
                     .foregroundColor(.white.opacity(0.75))
             }
         }

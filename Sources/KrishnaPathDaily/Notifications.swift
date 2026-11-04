@@ -471,13 +471,13 @@ struct NotificationsView: View {
                     // Permission nudge card — the gentle onboarding moment.
                     VStack(spacing: 10) {
                         Image(systemName: "bell.badge.fill")
-                            .font(.system(size: 30))
+                            .scaledFont(30)
                             .foregroundColor(.adaptiveGold)
                         Text(isHi ? "सूचनाएँ की अनुमति" : "Allow notifications")
                             .font(.custom("Georgia", size: 17).bold())
                             .foregroundColor(.adaptiveText)
                         Text(isHi ? "एक कोमल दैनिक स्मरण आपकी साधना को जीवंत रखता है। स्पैम कभी नहीं।" : "A gentle daily reminder keeps your practice alive. No spam, ever.")
-                            .font(.system(size: 13))
+                            .scaledFont(13)
                             .multilineTextAlignment(.center)
                             .foregroundColor(.adaptiveSecondary)
                         Button {
@@ -488,7 +488,7 @@ struct NotificationsView: View {
                             }
                         } label: {
                             Text(isHi ? "अनुमति दें" : "Allow")
-                                .font(.system(size: 15, weight: .semibold))
+                                .scaledFont(15, weight: .semibold)
                                 .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 46)
@@ -509,16 +509,16 @@ struct NotificationsView: View {
                     ForEach(Array(NotificationCenterManager.reminders.enumerated()), id: \.element.id) { idx, r in
                         HStack(spacing: 14) {
                             Image(systemName: iconFor(r.id))
-                                .font(.system(size: 16, weight: .medium))
+                                .scaledFont(16, weight: .medium)
                                 .foregroundColor(.adaptiveGold)
                                 .frame(width: 34, height: 34)
                                 .background(Circle().fill(Color.adaptiveGold.opacity(0.13)))
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(r.title)
-                                    .font(.system(size: 15, weight: .medium))
+                                    .scaledFont(15, weight: .medium)
                                     .foregroundColor(.adaptiveText)
                                 Text(timeLabel(r))
-                                    .font(.system(size: 12))
+                                    .scaledFont(12)
                                     .foregroundColor(.adaptiveSecondary)
                             }
                             Spacer()
@@ -553,17 +553,17 @@ struct NotificationsView: View {
                 VStack(spacing: 0) {
                     HStack(spacing: 14) {
                         Image(systemName: "arrow.uturn.backward.circle.fill")
-                            .font(.system(size: 16, weight: .medium))
+                            .scaledFont(16, weight: .medium)
                             .foregroundColor(.adaptiveGold)
                             .frame(width: 34, height: 34)
                             .background(Circle().fill(Color.adaptiveGold.opacity(0.13)))
                         VStack(alignment: .leading, spacing: 2) {
                             Text(isHi ? "कोमल वापसी" : "Gently returning")
-                                .font(.system(size: 15, weight: .medium))
+                                .scaledFont(15, weight: .medium)
                                 .foregroundColor(.adaptiveText)
                             Text(isHi ? "ड्यों के बाद एक बार — कोई डाँट नहीं"
                                       : "Once if you drift away — never a scold")
-                                .font(.system(size: 12))
+                                .scaledFont(12)
                                 .foregroundColor(.adaptiveSecondary)
                         }
                         Spacer()
@@ -589,17 +589,17 @@ struct NotificationsView: View {
                 VStack(spacing: 0) {
                     HStack(spacing: 14) {
                         Image(systemName: "moon.stars.fill")
-                            .font(.system(size: 16, weight: .medium))
+                            .scaledFont(16, weight: .medium)
                             .foregroundColor(.adaptiveGold)
                             .frame(width: 34, height: 34)
                             .background(Circle().fill(Color.adaptiveGold.opacity(0.13)))
                         VStack(alignment: .leading, spacing: 2) {
                             Text(isHi ? "शाम का स्मरण" : "Evening reminder")
-                                .font(.system(size: 15, weight: .medium))
+                                .scaledFont(15, weight: .medium)
                                 .foregroundColor(.adaptiveText)
                             Text(isHi ? "अभ्यास हो जाए तो अपने आप रद्द"
                                       : "Cancels itself once you've practised")
-                                .font(.system(size: 12))
+                                .scaledFont(12)
                                 .foregroundColor(.adaptiveSecondary)
                         }
                         Spacer()
@@ -620,7 +620,7 @@ struct NotificationsView: View {
                 .padding(.horizontal, 18)
 
                 Text(isHi ? "स्मरण रोज़ दोहराए जाते हैं। चाहें तो समय iOS सेटिंग्स में बदलें।" : "Reminders repeat daily. Adjust the times in iOS Settings if you wish.")
-                    .font(.system(size: 11))
+                    .scaledFont(11)
                     .foregroundColor(.adaptiveSecondary)
                     .padding(.bottom, 24)
             }
@@ -639,7 +639,7 @@ struct NotificationsView: View {
         VStack(alignment: .leading, spacing: 15) {
             HStack(spacing: 12) {
                 Image(systemName: "sunrise.fill")
-                    .font(.system(size: 20, weight: .medium))
+                    .scaledFont(20, weight: .medium)
                     .foregroundColor(.adaptiveGold)
                     .frame(width: 42, height: 42)
                     .background(Circle().fill(Color.adaptiveGold.opacity(0.13)))
@@ -648,7 +648,7 @@ struct NotificationsView: View {
                         .font(.custom("Georgia", size: 18).bold())
                         .foregroundColor(.adaptiveText)
                     Text(isHi ? "अलार्म · रोज़ का श्लोक" : "Alarm · a verse to begin your day")
-                        .font(.system(size: 12))
+                        .scaledFont(12)
                         .foregroundColor(.adaptiveSecondary)
                 }
                 Spacer(minLength: 4)
@@ -665,11 +665,11 @@ struct NotificationsView: View {
                 HStack(spacing: 8) {
                     Text(isHi ? "अलार्म की अनुमति iPhone सेटिंग्स में बंद है।"
                               : "Alarm access is turned off in iPhone Settings.")
-                        .font(.system(size: 12))
+                        .scaledFont(12)
                         .foregroundColor(.adaptiveSecondary)
                     Spacer(minLength: 0)
                     Button(isHi ? "सेटिंग्स" : "Settings") { alarm.openAlarmSettings() }
-                        .font(.system(size: 12, weight: .semibold))
+                        .scaledFont(12, weight: .semibold)
                         .foregroundColor(.adaptiveGold)
                 }
                 .accessibilityIdentifier("gita-alarm-denied")
@@ -677,7 +677,7 @@ struct NotificationsView: View {
 
             HStack {
                 Label(isHi ? "जागने का समय" : "Wake-up time", systemImage: "clock")
-                    .font(.system(size: 13, weight: .medium))
+                    .scaledFont(13, weight: .medium)
                     .foregroundColor(.adaptiveText)
                 Spacer()
                 DatePicker(isHi ? "जागने का समय" : "Wake-up time", selection: alarmTime, displayedComponents: .hourAndMinute)
@@ -695,7 +695,7 @@ struct NotificationsView: View {
                         Task { await alarm.toggleWeekday(weekday) }
                     } label: {
                         Text(isHi ? weekdayHindi[index] : weekdayLabels[index])
-                            .font(.system(size: isHi ? 10 : 12, weight: .semibold))
+                            .scaledFont(isHi ? 10 : 12, weight: .semibold)
                             .foregroundColor(selected ? Color(red: 30/255, green: 24/255, blue: 14/255) : .adaptiveSecondary)
                             .frame(maxWidth: .infinity)
                             .frame(height: 38)
@@ -710,14 +710,14 @@ struct NotificationsView: View {
 
             if let error = alarm.errorMessage {
                 Text(error)
-                    .font(.system(size: 12))
+                    .scaledFont(12)
                     .foregroundColor(.red)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("gita-alarm-error")
             } else {
                 Text(isHi ? "यह अलार्म सूचनाओं की अनुमति से अलग, iPhone की अलार्म अनुमति का उपयोग करता है।"
                           : "This alarm uses iPhone alarm access separately from notification permission.")
-                    .font(.system(size: 11))
+                    .scaledFont(11)
                     .foregroundColor(.adaptiveSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

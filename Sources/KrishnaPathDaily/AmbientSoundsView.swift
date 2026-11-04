@@ -35,7 +35,7 @@ struct AmbientSoundsView: View {
                                 withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { category = c }
                             } label: {
                                 Text(c)
-                                    .font(.system(size: 13, weight: category == c ? .semibold : .regular))
+                                    .scaledFont(13, weight: category == c ? .semibold : .regular)
                                     .foregroundColor(category == c ? Color(red: 30/255, green: 24/255, blue: 14/255) : .adaptiveText)
                                     .padding(.horizontal, 16)
                                     .padding(.vertical, 8)
@@ -67,7 +67,7 @@ struct AmbientSoundsView: View {
                 .padding(.horizontal, 18)
 
                 Text(isHi ? "ध्यान, जर्नलिंग या नींद से पहले कोमलता से बजें। अंतहीन लूप, बैटरी पर हल्का।" : "Play softly during meditation, journaling, or before sleep. Loops endlessly, gentle on battery.")
-                    .font(.system(size: 11))
+                    .scaledFont(11)
                     .foregroundColor(.adaptiveSecondary)
                     .padding(.horizontal, 22)
                     .padding(.bottom, 110)
@@ -108,10 +108,10 @@ private struct SoundCard: View {
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(sound.title(for: lang))
-                        .font(.system(size: 15, weight: .semibold))
+                        .scaledFont(15, weight: .semibold)
                         .foregroundColor(.white)
                     Text(sound.subtitle(for: lang))
-                        .font(.system(size: 11))
+                        .scaledFont(11)
                         .foregroundColor(.white.opacity(0.85))
                 }
                 .padding(12)
@@ -123,7 +123,7 @@ private struct SoundCard: View {
                         ZStack {
                             Color.clear.frame(width: 34, height: 34).glassCircle()
                             Image(systemName: isLocked ? "lock.fill" : (isPlaying ? "pause.fill" : "play.fill"))
-                                .font(.system(size: 13, weight: .bold))
+                                .scaledFont(13, weight: .bold)
                                 .foregroundColor(isLocked ? Color.adaptiveGold : .white)
                         }
                         .padding(10)
@@ -169,19 +169,19 @@ struct SoundPlayerSheet: View {
                             .font(.custom("Georgia", size: 19).bold())
                             .foregroundColor(.adaptiveText)
                         Text(audio.isPlaying ? loc(.nowPlaying) : loc(.paused))
-                            .font(.system(size: 12))
+                            .scaledFont(12)
                             .foregroundColor(.adaptiveSecondary)
                     }
 
                     // Volume
                     HStack(spacing: 12) {
                         Image(systemName: "speaker.fill")
-                            .font(.system(size: 12))
+                            .scaledFont(12)
                             .foregroundColor(.adaptiveSecondary)
                         Slider(value: $audio.volume, in: 0...1)
                             .tint(Color.adaptiveGold)
                         Image(systemName: "speaker.wave.3.fill")
-                            .font(.system(size: 12))
+                            .scaledFont(12)
                             .foregroundColor(.adaptiveSecondary)
                     }
                     .padding(.horizontal, 26)
@@ -191,7 +191,7 @@ struct SoundPlayerSheet: View {
                         audio.isPlaying ? audio.pause() : audio.resume()
                     } label: {
                         Image(systemName: audio.isPlaying ? "pause.fill" : "play.fill")
-                            .font(.system(size: 22, weight: .bold))
+                            .scaledFont(22, weight: .bold)
                             .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                             .frame(width: 66, height: 66)
                             .background(Circle().fill(Color.adaptiveGold))

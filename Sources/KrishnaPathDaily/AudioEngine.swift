@@ -450,10 +450,10 @@ struct NowPlayingBar: View {
                     .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                 VStack(alignment: .leading, spacing: 1) {
                     Text(s.title(for: lang.current))
-                        .font(.system(size: 13, weight: .semibold))
+                        .scaledFont(13, weight: .semibold)
                         .foregroundColor(.adaptiveText)
                     Text(audio.isPlaying ? loc(.nowPlaying) : loc(.paused))
-                        .font(.system(size: 10))
+                        .scaledFont(10)
                         .foregroundColor(.adaptiveSecondary)
                 }
                 Spacer()
@@ -461,7 +461,7 @@ struct NowPlayingBar: View {
                     if audio.isPlaying { audio.pause() } else { audio.resume() }
                 } label: {
                     Image(systemName: audio.isPlaying ? "pause.fill" : "play.fill")
-                        .font(.system(size: 14, weight: .bold))
+                        .scaledFont(14, weight: .bold)
                         .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                         .frame(width: 32, height: 32)
                         .background(Circle().fill(Color.adaptiveGold))
@@ -473,7 +473,7 @@ struct NowPlayingBar: View {
                     audio.stop()
                 } label: {
                     Image(systemName: "xmark")
-                        .font(.system(size: 12, weight: .semibold))
+                        .scaledFont(12, weight: .semibold)
                         .foregroundColor(.adaptiveSecondary)
                         .frame(width: 28, height: 28)
                         .background(Circle().stroke(Color.adaptiveHairline, lineWidth: 1))

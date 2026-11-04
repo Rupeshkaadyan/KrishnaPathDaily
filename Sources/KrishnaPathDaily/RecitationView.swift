@@ -150,7 +150,7 @@ struct RecitationView: View {
                 chapterList
                 if let failure = player.failure {
                     Text(failure)
-                        .font(.system(size: 12))
+                        .scaledFont(12)
                         .foregroundColor(.adaptiveSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("recitation-failure")
@@ -169,7 +169,7 @@ struct RecitationView: View {
     private var intro: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(isHi ? "श्रवण" : "LISTENING")
-                .font(.system(size: 11, weight: .semibold))
+                .scaledFont(11, weight: .semibold)
                 .tracking(1.4)
                 .foregroundColor(.adaptiveGold)
             Text(isHi ? "अध्याय पाठ" : "Hear a chapter, start to finish")
@@ -179,7 +179,7 @@ struct RecitationView: View {
             Text(isHi
                  ? "केवल प्रामाणिक, लाइसेंस प्राप्त पाठ। जहाँ रिकॉर्डिंग नहीं है, वहाँ कुछ नहीं बजता।"
                  : "Only authentic, licensed recitation. Where a chapter has no recording, nothing plays.")
-                .font(.system(size: 13))
+                .scaledFont(13)
                 .foregroundColor(.adaptiveSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -189,16 +189,16 @@ struct RecitationView: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Image(systemName: "waveform.slash")
-                    .font(.system(size: 14, weight: .medium))
+                    .scaledFont(14, weight: .medium)
                     .foregroundColor(.adaptiveGold)
                 Text(isHi ? "अभी कोई रिकॉर्डिंग नहीं" : "No recordings yet")
-                    .font(.system(size: 14, weight: .semibold))
+                    .scaledFont(14, weight: .semibold)
                     .foregroundColor(.adaptiveText)
             }
             Text(isHi
                  ? "इस ऐप में अभी किसी अध्याय का पाठ शामिल नहीं है। हम परिवेशी (ambient) ध्वनि को पाठ बनाकर नहीं दिखाते — रिकॉर्डिंग मिलने पर यही सूची चलने लगेगी।"
                  : "No chapter has been licensed into the app yet. Ambient audio is never passed off as recitation — when a recording is added, this list starts playing it.")
-                .font(.system(size: 12))
+                .scaledFont(12)
                 .foregroundColor(.adaptiveSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -212,7 +212,7 @@ struct RecitationView: View {
     private var chapterList: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(isHi ? "अध्याय १–१८" : "Chapters 1–18")
-                .font(.system(size: 11, weight: .semibold))
+                .scaledFont(11, weight: .semibold)
                 .foregroundColor(.adaptiveGold)
             VStack(spacing: 8) {
                 ForEach(chapters) { chapter in
@@ -233,27 +233,27 @@ struct RecitationView: View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 12) {
                     Text("\(chapter.number)")
-                        .font(.system(size: 12, weight: .semibold))
+                        .scaledFont(12, weight: .semibold)
                         .foregroundColor(playable ? .adaptiveGold : .adaptiveSecondary)
                         .frame(width: 30, height: 30)
                         .background(Circle().fill(Color.adaptiveGold.opacity(playable ? 0.13 : 0.06)))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(isHi ? chapter.nameHi : chapter.nameEn)
-                            .font(.system(size: 14, weight: .semibold))
+                            .scaledFont(14, weight: .semibold)
                             .foregroundColor(.adaptiveText)
                             .lineLimit(1)
                         Text(isHi ? "\(chapter.verseCount) श्लोक" : "\(chapter.verseCount) verses")
-                            .font(.system(size: 11))
+                            .scaledFont(11)
                             .foregroundColor(.adaptiveSecondary)
                     }
                     Spacer(minLength: 0)
                     if playable {
                         Image(systemName: isCurrent && player.isPlaying ? "pause.circle.fill" : "play.circle.fill")
-                            .font(.system(size: 20))
+                            .scaledFont(20)
                             .foregroundColor(.adaptiveGold)
                     } else {
                         Text(isHi ? "उपलब्ध नहीं" : "Not yet")
-                            .font(.system(size: 11, weight: .semibold))
+                            .scaledFont(11, weight: .semibold)
                             .foregroundColor(.adaptiveSecondary)
                     }
                 }

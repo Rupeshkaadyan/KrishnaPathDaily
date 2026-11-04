@@ -29,7 +29,7 @@ struct PrivacyPolicyView: View {
                     Text(isHi
                          ? "कृष्ण पाथ डेली आपके फ़ोन से बाहर कुछ भी नहीं भेजती।"
                          : "Krishna Path Daily never sends anything off your phone.")
-                        .font(.system(size: 13))
+                        .scaledFont(13)
                         .foregroundColor(.adaptiveSecondary)
                         .multilineTextAlignment(.center)
                 }
@@ -81,7 +81,7 @@ struct PrivacyPolicyView: View {
                 Text(isHi
                      ? "अंतिम अपडेट: सितंबर 2026"
                      : "Last updated: September 2026")
-                    .font(.system(size: 11))
+                    .scaledFont(11)
                     .foregroundColor(.adaptiveSecondary.opacity(0.8))
                     .frame(maxWidth: .infinity)
                     .padding(.top, 4)
@@ -100,11 +100,11 @@ struct PrivacyPolicyView: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 10) {
                 Image(systemName: icon)
-                    .font(.system(size: 14))
+                    .scaledFont(14)
                     .foregroundColor(.adaptiveGold)
                     .frame(width: 24)
                 Text(title)
-                    .font(.system(size: 15, weight: .semibold))
+                    .scaledFont(15, weight: .semibold)
                     .foregroundColor(.adaptiveText)
             }
             Text(body)

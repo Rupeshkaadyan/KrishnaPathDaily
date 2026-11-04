@@ -194,7 +194,7 @@ struct BottomHeroSection: View {
                     .frame(width: 90, height: 1)
 
                 Text(loc(.brandBetterYou))
-                    .font(.system(size: 10, weight: .medium))
+                    .scaledFont(10, weight: .medium)
                     .tracking(1.2)
                     .foregroundColor(.white)
                     .shadow(color: .black.opacity(0.35), radius: 2, x: 0, y: 1)
@@ -311,9 +311,9 @@ struct MoodPickerView: View {
         } label: {
             HStack(spacing: 5) {
                 Image(systemName: "chevron.left")
-                    .font(.system(size: 13, weight: .bold))
+                    .scaledFont(13, weight: .bold)
                 Text(LanguageManager.shared.current == .hindi ? "वापस" : "Back")
-                    .font(.system(size: 12.5, weight: .semibold))
+                    .scaledFont(12.5, weight: .semibold)
             }
             .foregroundColor(.adaptiveText)
             .padding(.horizontal, 12)
@@ -337,7 +337,7 @@ struct MoodPickerView: View {
             }
         } label: {
             Image(systemName: theme.toggleIconName(currentLookIsDark: scheme == .dark))
-                .font(.system(size: 13, weight: .semibold))
+                .scaledFont(13, weight: .semibold)
                 .foregroundColor(.adaptiveGold)
                 .frame(width: 34, height: 34)
                 .background(Circle().fill(Color.adaptiveCard.opacity(0.8)))
@@ -376,7 +376,7 @@ struct MoodPickerView: View {
                         .bold()
                         .foregroundColor(.adaptiveText)
                     Text(loc(.brandCalmerYou))
-                        .font(.system(size: 9, weight: .semibold))
+                        .scaledFont(9, weight: .semibold)
                         .tracking(1.5)
                         .foregroundColor(.adaptiveSecondary)
                 }
@@ -384,7 +384,7 @@ struct MoodPickerView: View {
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
                 Text(loc(.brandCloser))
-                    .font(.system(size: 11))
+                    .scaledFont(11)
                     .foregroundColor(.adaptiveSecondary)
                     .multilineTextAlignment(.trailing)
             }
@@ -407,7 +407,7 @@ struct MoodPickerView: View {
                 .font(.custom("Georgia", size: 24))
                 .foregroundColor(.adaptiveText)
             Text(loc(.moodArjuna))
-                .font(.system(size: 13))
+                .scaledFont(13)
                 .foregroundColor(.adaptiveSecondary)
         }
         .padding(.top, 10)
@@ -449,12 +449,12 @@ struct MoodPickerView: View {
 
                         VStack(spacing: 3) {
                             Text(mood.titleEn)
-                                .font(.system(size: 12.5, weight: .semibold))
+                                .scaledFont(12.5, weight: .semibold)
                                 .foregroundColor(.adaptiveText)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.8)
                             Text(mood.titleHi)
-                                .font(.system(size: 10.5))
+                                .scaledFont(10.5)
                                 .foregroundColor(.adaptiveSecondary)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.8)

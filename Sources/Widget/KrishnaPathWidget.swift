@@ -149,11 +149,11 @@ struct VerseEntryView: View {
                 HStack(spacing: 4) {
                     MiniLotus().fill(t.gold).frame(width: 12, height: 11)
                     Text(shortRef)
-                        .font(.system(size: 11, weight: .bold))
+                        .scaledFont(11, weight: .bold)
                         .foregroundColor(t.gold)
                     Spacer()
                     Text("DAILY")
-                        .font(.system(size: 8, weight: .bold))
+                        .scaledFont(8, weight: .bold)
                         .tracking(1.2)
                         .foregroundColor(t.secondary)
                 }
@@ -170,7 +170,7 @@ struct VerseEntryView: View {
                 HStack(spacing: 4) {
                     Rectangle().fill(t.gold.opacity(0.5)).frame(width: 10, height: 0.8)
                     Text("Krishna Path Daily")
-                        .font(.system(size: 9, weight: .semibold))
+                        .scaledFont(9, weight: .semibold)
                         .foregroundColor(t.secondary)
                 }
             }
@@ -184,7 +184,7 @@ struct VerseEntryView: View {
                         HStack(spacing: 5) {
                             MiniLotus().fill(t.gold).frame(width: 13, height: 12)
                             Text(v.ref.replacingOccurrences(of: "Chapter ", with: "Ch. "))
-                                .font(.system(size: 11, weight: .bold))
+                                .scaledFont(11, weight: .bold)
                                 .foregroundColor(t.gold)
                         }
                         Rectangle().fill(t.gold.opacity(0.4)).frame(width: 30, height: 0.8)
@@ -203,11 +203,11 @@ struct VerseEntryView: View {
                 if entry.language.showsHindi {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("हिन्दी")
-                            .font(.system(size: 9, weight: .bold))
+                            .scaledFont(9, weight: .bold)
                             .tracking(1)
                             .foregroundColor(t.secondary)
                         Text(v.hindi)
-                            .font(.system(size: 13.5))
+                            .scaledFont(13.5)
                             .foregroundColor(t.text.opacity(0.92))
                             .lineLimit(7)
                             .multilineTextAlignment(.leading)
@@ -223,11 +223,11 @@ struct VerseEntryView: View {
                 HStack(spacing: 5) {
                     MiniLotus().fill(t.gold).frame(width: 15, height: 14)
                     Text(v.ref.replacingOccurrences(of: "Chapter ", with: "Ch. "))
-                        .font(.system(size: 12, weight: .bold))
+                        .scaledFont(12, weight: .bold)
                         .foregroundColor(t.gold)
                     Spacer()
                     Text("DAILY VERSE")
-                        .font(.system(size: 8, weight: .bold))
+                        .scaledFont(8, weight: .bold)
                         .tracking(1.2)
                         .foregroundColor(t.secondary)
                 }
@@ -242,7 +242,7 @@ struct VerseEntryView: View {
                 }
                 if entry.language.showsHindi {
                     Text(v.hindi)
-                        .font(.system(size: 14))
+                        .scaledFont(14)
                         .foregroundColor(t.text.opacity(0.9))
                         .lineLimit(entry.language.showsEnglish ? 3 : 6)
                         .multilineTextAlignment(.leading)
@@ -251,10 +251,10 @@ struct VerseEntryView: View {
                 Spacer(minLength: 2)
                 HStack(spacing: 6) {
                     Image(systemName: "hands.sparkles.fill")
-                        .font(.system(size: 10))
+                        .scaledFont(10)
                         .foregroundColor(t.gold)
                     Text(entry.language == .hindi ? todaysKarmaTask().hindi : todaysKarmaTask().text)
-                        .font(.system(size: 11, weight: .medium))
+                        .scaledFont(11, weight: .medium)
                         .foregroundColor(t.secondary)
                         .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
@@ -270,7 +270,7 @@ struct VerseEntryView: View {
                 VStack(spacing: 1.5) {
                     MiniLotus().fill(t.gold).frame(width: 15, height: 13)
                     Text(shortRef)
-                        .font(.system(size: 9, weight: .bold))
+                        .scaledFont(9, weight: .bold)
                         .foregroundColor(t.text)
                         .minimumScaleFactor(0.7)
                         .lineLimit(1)
@@ -280,7 +280,7 @@ struct VerseEntryView: View {
         case .accessoryInline:
             // Single text slot on the Lock Screen
             Text("🪷 \(shortRef) · \(entry.language.primaryText(of: v))")
-                .font(.system(size: 13).italic())
+                .scaledFont(13).italic()
                 .lineLimit(1)
 
         default: // accessoryRectangular + anything new
@@ -288,7 +288,7 @@ struct VerseEntryView: View {
                 HStack(spacing: 4) {
                     MiniLotus().fill(t.gold).frame(width: 11, height: 10)
                     Text(v.ref.replacingOccurrences(of: "Chapter ", with: "Ch. "))
-                        .font(.system(size: 11, weight: .bold))
+                        .scaledFont(11, weight: .bold)
                         .foregroundColor(t.gold)
                 }
                 Text(entry.language.primaryText(of: v))

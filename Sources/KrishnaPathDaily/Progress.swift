@@ -87,7 +87,7 @@ struct ProgressView2: View {
 
             if !narrativeFootnote.isEmpty {
                 Text(narrativeFootnote)
-                    .font(.system(size: 11.5))
+                    .scaledFont(11.5)
                     .foregroundColor(.adaptiveSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -144,7 +144,7 @@ struct ProgressView2: View {
                         .font(.custom("Georgia", size: 17).bold())
                         .foregroundColor(.adaptiveText)
                     Text(isHi ? "प्रति दिन जर्नल प्रविष्टियाँ" : "Journal entries per day")
-                        .font(.system(size: 12))
+                        .scaledFont(12)
                         .foregroundColor(.adaptiveSecondary)
 
                     HStack(alignment: .bottom, spacing: 10) {
@@ -154,7 +154,7 @@ struct ProgressView2: View {
                                     .fill(d.count > 0 ? AnyShapeStyle(Color.adaptiveGold) : AnyShapeStyle(Color.adaptiveHairline))
                                     .frame(height: CGFloat(12 + (CGFloat(d.count) / CGFloat(maxCount)) * 76))
                                 Text(d.day)
-                                    .font(.system(size: 10, weight: d.count > 0 ? .semibold : .regular))
+                                    .scaledFont(10, weight: d.count > 0 ? .semibold : .regular)
                                     .foregroundColor(d.count > 0 ? .adaptiveText : .adaptiveSecondary)
                             }
                             .frame(maxWidth: .infinity)
@@ -201,14 +201,14 @@ struct ProgressView2: View {
             ZStack {
                 Circle().fill(tint.opacity(0.15)).frame(width: 42, height: 42)
                 Image(systemName: icon)
-                    .font(.system(size: 17, weight: .medium))
+                    .scaledFont(17, weight: .medium)
                     .foregroundColor(tint)
             }
             Text(value)
                 .font(.custom("Georgia", size: 22).bold())
                 .foregroundColor(.adaptiveText)
             Text(label)
-                .font(.system(size: 10, weight: .medium))
+                .scaledFont(10, weight: .medium)
                 .foregroundColor(.adaptiveSecondary)
                 .multilineTextAlignment(.center)
         }
@@ -225,15 +225,15 @@ struct ProgressView2: View {
                     .fill(done ? AnyShapeStyle(Color.adaptiveGold) : AnyShapeStyle(Color.adaptiveHairline))
                     .frame(width: 30, height: 30)
                 Image(systemName: done ? "checkmark" : "circle.dotted")
-                    .font(.system(size: 12, weight: .bold))
+                    .scaledFont(12, weight: .bold)
                     .foregroundColor(done ? Color(red: 30/255, green: 24/255, blue: 14/255) : .adaptiveSecondary)
             }
             VStack(alignment: .leading, spacing: 1) {
                 Text(title)
-                    .font(.system(size: 14, weight: .medium))
+                    .scaledFont(14, weight: .medium)
                     .foregroundColor(.adaptiveText)
                 Text(sub)
-                    .font(.system(size: 11))
+                    .scaledFont(11)
                     .foregroundColor(.adaptiveSecondary)
             }
             Spacer()
@@ -310,7 +310,7 @@ struct PracticeHeatmapCard: View {
                 .font(.custom("Georgia", size: 17).bold())
                 .foregroundColor(.adaptiveText)
             Text(loc(.heatmapSub))
-                .font(.system(size: 12))
+                .scaledFont(12)
                 .foregroundColor(.adaptiveSecondary)
 
             let weeks = days.weeksOf(7)
@@ -329,7 +329,7 @@ struct PracticeHeatmapCard: View {
             HStack {
                 if let selected {
                     Text(detailText(selected))
-                        .font(.system(size: 12, weight: .medium))
+                        .scaledFont(12, weight: .medium)
                         .foregroundColor(.adaptiveText)
                 } else {
                     HStack(spacing: 4) {
@@ -339,10 +339,10 @@ struct PracticeHeatmapCard: View {
                                 .frame(width: 12, height: 12)
                         }
                         Text(loc(.heatmapLess))
-                            .font(.system(size: 10))
+                            .scaledFont(10)
                             .foregroundColor(.adaptiveSecondary)
                         Text(loc(.heatmapMore))
-                            .font(.system(size: 10))
+                            .scaledFont(10)
                             .foregroundColor(.adaptiveSecondary)
                             .padding(.leading, -2)
                     }

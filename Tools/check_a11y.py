@@ -50,7 +50,17 @@ def _button_span(lines, start):
             elif ch == "}":
                 depth -= 1
         if started and depth <= 0:
+            rest = lines[start + len(out):]
             break
+    else:
+        rest = []
+    # Modifiers chained after the closure (`.accessibilityLabel`, `.frame`) are
+    # part of the same control; a button labelled there is not unlabelled.
+    for follow in rest:
+        stripped = follow.strip()
+        if not stripped.startswith("."):
+            break
+        out.append(follow)
     return "\n".join(out)
 
 

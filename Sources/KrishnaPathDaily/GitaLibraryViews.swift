@@ -23,7 +23,7 @@ struct GitaLibraryView: View {
                             .padding(.bottom, 4)
 
                         Text(isHi ? "अठारह अध्याय" : "Eighteen Chapters")
-                            .font(.system(size: 11, weight: .semibold))
+                            .scaledFont(11, weight: .semibold)
                             .tracking(1.5)
                             .foregroundColor(.adaptiveSecondary)
 
@@ -52,7 +52,7 @@ struct GitaLibraryView: View {
             Image(systemName: "magnifyingglass")
                 .foregroundColor(.adaptiveSecondary)
             TextField(isHi ? "खोजें — श्लोक, कीवर्ड, 2.47…" : "Search — keyword, translit, 2.47…", text: $query)
-                .font(.system(size: 14))
+                .scaledFont(14)
                 .foregroundColor(.adaptiveText)
                 .autocorrectionDisabled()
                 .accessibilityLabel(isHi ? "गीता खोजें" : "Search the Gita")
@@ -79,7 +79,7 @@ struct GitaLibraryView: View {
                 Text(isHi
                      ? "\(results.count) श्लोक मिले"
                      : results.isEmpty ? "No verses found" : "\(results.count) verses found")
-                    .font(.system(size: 12, weight: .medium))
+                    .scaledFont(12, weight: .medium)
                     .foregroundColor(.adaptiveSecondary)
                     .padding(.top, 6)
                 ForEach(results.prefix(40)) { v in
@@ -101,25 +101,25 @@ struct GitaLibraryView: View {
                     .fill(Color.adaptiveGold.opacity(0.12))
                     .frame(width: 48, height: 48)
                 Text("\(ch.number)")
-                    .font(.system(size: 20, weight: .semibold, design: .serif))
+                    .scaledFont(20, weight: .semibold, design: .serif)
                     .foregroundColor(.adaptiveGold)
             }
             VStack(alignment: .leading, spacing: 3) {
                 Text(isHi ? ch.nameHi : ch.nameEn)
-                    .font(.system(size: 15, weight: .semibold))
+                    .scaledFont(15, weight: .semibold)
                     .foregroundColor(.adaptiveText)
                 Text(isHi ? ch.nameSanskrit : ch.nameHi)
-                    .font(.system(size: 12))
+                    .scaledFont(12)
                     .foregroundColor(.adaptiveSecondary)
                     .lineLimit(1)
                 Text(isHi ? "\(ch.verseCount) श्लोक" : "\(ch.verseCount) verses")
-                    .font(.system(size: 10, weight: .medium))
+                    .scaledFont(10, weight: .medium)
                     .tracking(0.8)
                     .foregroundColor(.adaptiveGold)
             }
             Spacer()
             Image(systemName: "chevron.right")
-                .font(.system(size: 12, weight: .semibold))
+                .scaledFont(12, weight: .semibold)
                 .foregroundColor(.adaptiveSecondary.opacity(0.6))
         }
         .padding(16)
@@ -146,14 +146,14 @@ struct ChapterDetailView: View {
                     // Chapter intro card
                     VStack(alignment: .leading, spacing: 8) {
                         Text(isHi ? "अध्याय \(chapter.number)" : "Chapter \(chapter.number)")
-                            .font(.system(size: 11, weight: .semibold))
+                            .scaledFont(11, weight: .semibold)
                             .tracking(1.5)
                             .foregroundColor(.adaptiveGold)
                         Text(isHi ? chapter.nameHi : chapter.nameEn)
                             .font(.custom("Georgia", size: 22).bold())
                             .foregroundColor(.adaptiveText)
                         Text(isHi ? chapter.nameSanskrit : chapter.nameHi)
-                            .font(.system(size: 13))
+                            .scaledFont(13)
                             .foregroundColor(.adaptiveSecondary)
                         Text(chapter.summary)
                             .font(.custom("Georgia", size: 13).italic())
@@ -197,7 +197,7 @@ struct LibraryVerseRow: View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 6) {
                 Text(verse.ref.replacingOccurrences(of: "Chapter ", with: "Ch. "))
-                    .font(.system(size: 11, weight: .bold))
+                    .scaledFont(11, weight: .bold)
                     .foregroundColor(.adaptiveGold)
                 Image("IconLotus").resizable().scaledToFit().frame(width: 10, height: 9).foregroundColor(.adaptiveGold.opacity(0.6))
             }
@@ -241,11 +241,11 @@ struct LibraryVerseDetail: View {
             ScrollView {
                 VStack(spacing: 18) {
                     Text(isHi ? "भगवद् गीता" : "BHAGAVAD GITA")
-                        .font(.system(size: 10, weight: .semibold))
+                        .scaledFont(10, weight: .semibold)
                         .tracking(2.2)
                         .foregroundColor(.adaptiveGold)
                     Text(verse.ref)
-                        .font(.system(size: 12, weight: .medium))
+                        .scaledFont(12, weight: .medium)
                         .foregroundColor(.adaptiveSecondary)
 
                     // Sanskrit (tap to hide words in memorize mode)
@@ -339,7 +339,7 @@ struct LibraryVerseDetail: View {
             Text(isHi
                  ? (memorizeProgress >= 1.0 ? "याद हो गया! 🪷" : "छुपे शब्द: \(hiddenWords)/\(sanskritWords.count) — याद करके टैप करें")
                  : (memorizeProgress >= 1.0 ? "Memorized! 🪷" : "Hidden \(hiddenWords)/\(sanskritWords.count) — recite from memory, then tap"))
-                .font(.system(size: 11, weight: .medium))
+                .scaledFont(11, weight: .medium)
                 .foregroundColor(.adaptiveSecondary)
         }
         .padding(.horizontal, 20)
@@ -370,7 +370,7 @@ struct LibraryVerseDetail: View {
                              label: isHi ? "वॉलपेपर" : "Wallpaper") { showWallpaper = true }
             }
             Text(isHi ? "संस्कृत पर टैप करके भी याद करना शुरू करें" : "Tap the Sanskrit to start memorizing too")
-                .font(.system(size: 10))
+                .scaledFont(10)
                 .foregroundColor(.adaptiveSecondary.opacity(0.7))
         }
         .padding(.top, 6)
@@ -383,10 +383,10 @@ struct LibraryVerseDetail: View {
         } label: {
             VStack(spacing: 6) {
                 Image(systemName: icon)
-                    .font(.system(size: 17, weight: .medium))
+                    .scaledFont(17, weight: .medium)
                     .foregroundColor(.adaptiveGold)
                 Text(label)
-                    .font(.system(size: 10, weight: .medium))
+                    .scaledFont(10, weight: .medium)
                     .foregroundColor(.adaptiveSecondary)
             }
             .frame(maxWidth: .infinity)

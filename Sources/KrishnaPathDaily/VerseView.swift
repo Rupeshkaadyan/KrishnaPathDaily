@@ -150,7 +150,7 @@ struct VerseView: View {
     private var topBar: some View {
         ZStack {
             Text(isHi ? "उस भाव के लिए उन्होंने क्या कहा" : "What He said to that feeling")
-                .font(.system(size: 10.5, weight: .semibold))
+                .scaledFont(10.5, weight: .semibold)
                 .tracking(1.0)
                 .foregroundColor(.adaptiveSecondary)
                 .lineLimit(1)
@@ -160,7 +160,7 @@ struct VerseView: View {
             HStack {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left")
-                        .font(.system(size: 17, weight: .semibold))
+                        .scaledFont(17, weight: .semibold)
                         .foregroundColor(.adaptiveText)
                         .frame(width: 44, height: 44)
                         .background(Circle().fill(Color.adaptiveCard.opacity(0.8)))
@@ -183,9 +183,9 @@ struct VerseView: View {
             // Which feeling this verse answers — named right on the card.
             HStack(spacing: 7) {
                 Image(systemName: mood.iconName)
-                    .font(.system(size: 11, weight: .semibold))
+                    .scaledFont(11, weight: .semibold)
                 Text("\(mood.titleEn) · \(mood.titleHi)")
-                    .font(.system(size: 11.5, weight: .semibold))
+                    .scaledFont(11.5, weight: .semibold)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
@@ -197,11 +197,11 @@ struct VerseView: View {
 
             VStack(spacing: 4) {
                 Text(isHi ? "भगवद् गीता" : "BHAGAVAD GITA")
-                    .font(.system(size: 10, weight: .semibold))
+                    .scaledFont(10, weight: .semibold)
                     .tracking(2.0)
                     .foregroundColor(.adaptiveGold)
                 Text(verse.ref)
-                    .font(.system(size: 12, weight: .medium))
+                    .scaledFont(12, weight: .medium)
                     .foregroundColor(.adaptiveSecondary)
             }
 
@@ -245,7 +245,7 @@ struct VerseView: View {
             if !verse.why.isEmpty {
                 VStack(alignment: .leading, spacing: 9) {
                     Text(isHi ? "आज यह क्यों मायने रखता है" : "WHY THIS MATTERS TODAY")
-                        .font(.system(size: 9.5, weight: .semibold))
+                        .scaledFont(9.5, weight: .semibold)
                         .tracking(1.6)
                         .foregroundColor(.adaptiveGold)
                     Text(isHi ? verse.whyHi : verse.why)
@@ -257,12 +257,12 @@ struct VerseView: View {
                     if !verse.action.isEmpty {
                         HStack(alignment: .top, spacing: 7) {
                             Image(systemName: "arrow.right.circle.fill")
-                                .font(.system(size: 13))
+                                .scaledFont(13)
                                 .foregroundColor(.adaptiveGold)
                                 .padding(.top, 2)
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(isHi ? "एक छोटा कदम" : "ONE SMALL STEP")
-                                    .font(.system(size: 9, weight: .semibold))
+                                    .scaledFont(9, weight: .semibold)
                                     .tracking(1.2)
                                     .foregroundColor(.adaptiveGold.opacity(0.9))
                                 Text(isHi ? verse.actionHi : verse.action)
@@ -318,7 +318,7 @@ struct VerseView: View {
                     onOpenJar()
                 } label: {
                     Text(isHi ? "या विस्डम जार से पूछो →" : "Or let the jar choose →")
-                        .font(.system(size: 12, weight: .semibold))
+                        .scaledFont(12, weight: .semibold)
                         .foregroundColor(.adaptiveGold)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 8)
@@ -371,9 +371,9 @@ struct VerseView: View {
             Button(action: nextVerse) {
                 HStack(spacing: 8) {
                     Text(isHi ? "अगला" : "Next")
-                        .font(.system(size: 15, weight: .medium))
+                        .scaledFont(15, weight: .medium)
                     Image(systemName: "arrow.right")
-                        .font(.system(size: 13, weight: .semibold))
+                        .scaledFont(13, weight: .semibold)
                 }
                 .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                 .frame(maxWidth: .infinity)
@@ -407,7 +407,7 @@ struct VerseView: View {
             action()
         } label: {
             Image(systemName: icon)
-                .font(.system(size: 16, weight: .semibold))
+                .scaledFont(16, weight: .semibold)
                 .foregroundColor(active ? Color(red: 30/255, green: 24/255, blue: 14/255) : .adaptiveText)
                 .frame(width: 46, height: 46)
                 .background(
@@ -417,7 +417,7 @@ struct VerseView: View {
                 .overlay(alignment: .topTrailing) {
                     if locked {
                         Image(systemName: "lock.fill")
-                            .font(.system(size: 8, weight: .bold))
+                            .scaledFont(8, weight: .bold)
                             .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                             .padding(3)
                             .background(Circle().fill(Color.adaptiveGold))

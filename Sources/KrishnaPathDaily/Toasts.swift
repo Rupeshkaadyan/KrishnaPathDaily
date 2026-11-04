@@ -55,17 +55,17 @@ struct ToastOverlay: View {
             if center.visible {
                 HStack(spacing: 14) {
                     Image(systemName: "checkmark.circle.fill")
-                        .font(.system(size: 16))
+                        .scaledFont(16)
                         .foregroundColor(.adaptiveGold)
                     Text(center.message)
-                        .font(.system(size: 13, weight: .medium))
+                        .scaledFont(13, weight: .medium)
                         .foregroundColor(.adaptiveText)
                         .lineLimit(2)
                     Spacer(minLength: 0)
                     if let undo = center.undoLabel {
                         Button(action: { center.undoTapped() }) {
                             Text(undo)
-                                .font(.system(size: 13, weight: .bold))
+                                .scaledFont(13, weight: .bold)
                                 .foregroundColor(.adaptiveGold)
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 7)

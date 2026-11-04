@@ -101,21 +101,21 @@ struct FestivalCard: View {
         Button { withAnimation { showVerse = true } } label: {
             HStack(spacing: 12) {
                 Image(systemName: festival.symbol)
-                    .font(.system(size: 22))
+                    .scaledFont(22)
                     .foregroundColor(VerseShareCard.gold)
                     .frame(width: 44, height: 44)
                     .background(Circle().fill(VerseShareCard.gold.opacity(0.16)))
                 VStack(alignment: .leading, spacing: 3) {
                     Text(isHi ? festival.nameHi : festival.name)
-                        .font(.system(size: 15, weight: .semibold))
+                        .scaledFont(15, weight: .semibold)
                         .foregroundColor(.white)
                     Text(isHi ? "आज का विशेष श्लोक देखने के लिए टैप करें" : "Tap for today's special verse")
-                        .font(.system(size: 11))
+                        .scaledFont(11)
                         .foregroundColor(.white.opacity(0.7))
                 }
                 Spacer()
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 12, weight: .semibold))
+                    .scaledFont(12, weight: .semibold)
                     .foregroundColor(.white.opacity(0.6))
             }
             .padding(14)
@@ -147,7 +147,7 @@ struct FestivalVerseCover: View {
                     HStack {
                         Button { dismiss() } label: {
                             Image(systemName: "chevron.left")
-                                .font(.system(size: 17, weight: .semibold))
+                                .scaledFont(17, weight: .semibold)
                                 .foregroundColor(.white)
                                 .frame(width: 44, height: 44)
                                 .glassCircle()
@@ -160,19 +160,19 @@ struct FestivalVerseCover: View {
                     Spacer(minLength: 20)
 
                     Image(systemName: festival.symbol)
-                        .font(.system(size: 30))
+                        .scaledFont(30)
                         .foregroundColor(VerseShareCard.gold)
                     Text(isHi ? festival.nameHi : festival.name)
                         .font(.custom("Georgia", size: 26).bold())
                         .foregroundColor(.white)
                     Text(isHi ? "आज का विशेष श्लोक" : "Today's special verse")
-                        .font(.system(size: 11, weight: .semibold))
+                        .scaledFont(11, weight: .semibold)
                         .tracking(1.5)
                         .foregroundColor(VerseShareCard.paleGold)
 
                     if let v = GitaLibrary.verse(chapter: festival.verse.ch, verse: festival.verse.v) {
                         Text(v.sanskrit)
-                            .font(.system(size: 19))
+                            .scaledFont(19)
                             .lineSpacing(8)
                             .multilineTextAlignment(.center)
                             .foregroundColor(.white)
@@ -186,7 +186,7 @@ struct FestivalVerseCover: View {
                             .padding(.horizontal, 28)
 
                         Text("— \(v.ref) —")
-                            .font(.system(size: 12, weight: .medium))
+                            .scaledFont(12, weight: .medium)
                             .foregroundColor(VerseShareCard.paleGold)
                     }
                 }
@@ -247,13 +247,13 @@ struct SleepRitualView: View {
                 Text(isHi
                      ? "मन शांत करो — रात का अंतिम विचार कृष्ण हो।"
                      : "Settle the mind — let the last thought of the day be Krishna.")
-                    .font(.system(size: 13))
+                    .scaledFont(13)
                     .foregroundColor(.white.opacity(0.8))
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 34)
 
                 Text(nightVerse.sanskrit)
-                    .font(.system(size: 17))
+                    .scaledFont(17)
                     .lineSpacing(7)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.white.opacity(0.95))
@@ -267,7 +267,7 @@ struct SleepRitualView: View {
                     .padding(.horizontal, 30)
 
                 Text("— \(nightVerse.ref) —")
-                    .font(.system(size: 11, weight: .medium))
+                    .scaledFont(11, weight: .medium)
                     .foregroundColor(VerseShareCard.paleGold)
 
                 Spacer();                if rainStarted {
@@ -285,7 +285,7 @@ struct SleepRitualView: View {
                                 }
                             } label: {
                                 Image(systemName: rainIsPlaying ? "pause.fill" : "play.fill")
-                                    .font(.system(size: 18, weight: .bold))
+                                    .scaledFont(18, weight: .bold)
                                     .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                                     .frame(width: 54, height: 54)
                                     .background(Circle().fill(VerseShareCard.gold))
@@ -302,22 +302,23 @@ struct SleepRitualView: View {
                                 rainStarted = false
                             } label: {
                                 Image(systemName: "xmark")
-                                    .font(.system(size: 16, weight: .semibold))
+                                    .scaledFont(16, weight: .semibold)
                                     .foregroundColor(.white)
                                     .frame(width: 46, height: 46)
                                     .background(Circle().fill(Color.white.opacity(0.16)))
                             }
                             .buttonStyle(SmoothPressStyle())
                             .accessibilityLabel(isHi ? "ध्वनि बंद करें" : "Stop the sound")
+                            .accessibilityLabel(isHi ? "बारिश की आवाज़ बंद करें" : "Stop rain sound")
 
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(isHi ? "वर्षा" : "Rain")
-                                    .font(.system(size: 14, weight: .semibold))
+                                    .scaledFont(14, weight: .semibold)
                                     .foregroundColor(.white)
                                 Text(rainIsPlaying
                                      ? (isHi ? "चल रही है · रोक सकते हैं" : "Playing · pause anytime")
                                      : (isHi ? "रुकी हुई है" : "Paused"))
-                                    .font(.system(size: 11))
+                                    .scaledFont(11)
                                     .foregroundColor(.white.opacity(0.75))
                             }
                             Spacer(minLength: 0)
@@ -327,7 +328,7 @@ struct SleepRitualView: View {
                         Text(isHi
                              ? "यह बंद करने पर भी चलती रहेगी — किसी भी स्क्रीन पर नीचे दिखने वाले पिल से रोक सकते हैं।"
                              : "It keeps playing if you close this — pause it from the pill at the bottom of any screen.")
-                            .font(.system(size: 10.5))
+                            .scaledFont(10.5)
                             .foregroundColor(.white.opacity(0.6))
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 34)
@@ -343,7 +344,7 @@ struct SleepRitualView: View {
                         }
                     } label: {
                         Text(isHi ? "वर्षा + रात्रि थीम चालू करें" : "Play rain + night theme")
-                            .font(.system(size: 15, weight: .semibold))
+                            .scaledFont(15, weight: .semibold)
                             .foregroundColor(Color(red: 30/255, green: 24/255, blue: 14/255))
                             .frame(maxWidth: .infinity)
                             .frame(height: 50)
@@ -355,7 +356,7 @@ struct SleepRitualView: View {
 
                 Button { dismiss() } label: {
                     Text(isHi ? "बंद करें" : "Not now")
-                        .font(.system(size: 13))
+                        .scaledFont(13)
                         .foregroundColor(.white.opacity(0.7))
                         .padding(.bottom, 20)
                 }
