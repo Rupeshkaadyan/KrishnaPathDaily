@@ -108,6 +108,8 @@ if [ "$quick" = 1 ]; then
     exit 1
 fi
 
+run "gloss corpus reproducible" bash Tools/check_gloss.sh
+
 # --- builds and tests -------------------------------------------------------
 sim=$(Tools/ci/select_simulator.sh) || exit 1
 echo "  SIM_UDID=$sim"

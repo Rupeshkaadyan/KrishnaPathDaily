@@ -186,4 +186,68 @@ final class Wave6WordByWordTests: XCTestCase {
         XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_18_66")?.tokens.count, 10)
         XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_2_20")?.tokens.count, 19)
     }
+
+    // MARK: - Corpus integrity beyond the happy path
+
+    /// The phrase flag is a claim about the chunk, so it has to be true in both
+    /// directions: a chunk spanning words is a phrase, and nothing else is.
+    func testPhraseFlagIsExact() {
+        var phrases = 0
+        for gloss in WordByWordStore.shared.verses {
+            for token in gloss.tokens {
+                let spansWords = token.iast.contains(" ")
+                XCTAssertEqual(token.isPhrase, spansWords,
+                               "\(gloss.id): '\(token.word)' / '\(token.iast)' has phrase=\(token.isPhrase)")
+                if token.isPhrase {
+                    phrases += 1
+                    XCTAssertGreaterThan(token.iast.split(separator: " ").count, 1)
+                    XCTAssertFalse(token.meaning.isEmpty)
+                    XCTAssertFalse((token.hindi ?? "").isEmpty)
+                }
+            }
+        }
+        XCTAssertEqual(phrases, 22, "the chunk set changed; regenerate and re-verify against the shloka")
+    }
+
+    /// Every word token is Devanagari — a Latin-script or punctuation token would
+    /// mean the split invented a boundary that the shloka does not print.
+    func testWordTokensAreDevanagariAndClean() {
+        let devanagari = CharacterSet(charactersIn: "\u{0900}"..."\u{097F}")
+        for gloss in WordByWordStore.shared.verses {
+            for token in gloss.tokens {
+                XCTAssertTrue(token.word.unicodeScalars.allSatisfy(devanagari.contains),
+                              "\(gloss.id): '\(token.word)' is not pure Devanagari")
+                XCTAssertEqual(token.word, token.word.trimmingCharacters(in: .whitespacesAndNewlines))
+                XCTAssertFalse(token.word.contains("  "), "\(gloss.id): doubled space in a token")
+                XCTAssertEqual(token.iast, token.iast.trimmingCharacters(in: .whitespaces))
+                XCTAssertFalse(token.iast.contains("  "), "\(gloss.id): doubled space in IAST")
+                XCTAssertNotEqual(token.meaning, token.word, "\(gloss.id): meaning is the Devanagari")
+                XCTAssertNotEqual(token.meaning, token.iast, "\(gloss.id): meaning is the IAST")
+            }
+        }
+    }
+
+    /// The deliverable is all 80 references, in both languages, readable — not a
+    /// sample. Hindi must be Devanagari, not a transliteration of English.
+    func testEveryMoodPoolVerseReadsInBothLanguages() {
+        let devanagari = CharacterSet(charactersIn: "\u{0900}"..."\u{097F}")
+        XCTAssertEqual(WordByWordCoverage.moodPoolRefs.count, 80)
+        for ref in WordByWordCoverage.moodPoolRefs {
+            guard let gloss = WordByWordStore.shared.verse(for: ref) else {
+                XCTFail("\(ref) has no gloss"); continue
+            }
+            XCTAssertTrue(gloss.isShlokaVerified, "\(ref) is not shloka-verified")
+            XCTAssertFalse(gloss.tokens.isEmpty, "\(ref) has no tokens")
+            XCTAssertEqual(gloss.tokens.map(\.word).joined().filter { !$0.isWhitespace }.count,
+                           gloss.tokens.map(\.word).joined().count,
+                           "\(ref) tokens contain whitespace")
+            for token in gloss.tokens {
+                XCTAssertFalse(token.meaning(in: .english).isEmpty, "\(ref): empty English")
+                let hindi = token.meaning(in: .hindi)
+                XCTAssertFalse(hindi.isEmpty, "\(ref): empty Hindi")
+                XCTAssertTrue(hindi.unicodeScalars.contains(where: devanagari.contains),
+                              "\(ref): Hindi gloss '\(hindi)' is not Devanagari")
+            }
+        }
+    }
 }
