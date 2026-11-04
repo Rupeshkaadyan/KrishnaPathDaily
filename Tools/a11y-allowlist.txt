@@ -1,0 +1,21 @@
+# Icon-only buttons that still need a VoiceOver label (debt, may shrink).
+# Regenerate only after adding labels: Tools/check_a11y.py --write-allowlist
+Sources/KrishnaPathDaily/AudioEngine.swift:xmark
+Sources/KrishnaPathDaily/ContentView.swift:xmark
+Sources/KrishnaPathDaily/Features.swift:arrow.counterclockwise
+Sources/KrishnaPathDaily/Features.swift:chevron.left
+Sources/KrishnaPathDaily/Features.swift:folder.badge.plus
+Sources/KrishnaPathDaily/Features.swift:square.and.arrow.up
+Sources/KrishnaPathDaily/Features.swift:xmark
+Sources/KrishnaPathDaily/Features.swift:xmark.circle.fill
+Sources/KrishnaPathDaily/FestivalsAndSleep.swift:chevron.left
+Sources/KrishnaPathDaily/FestivalsAndSleep.swift:xmark
+Sources/KrishnaPathDaily/GitaLibraryViews.swift:xmark.circle.fill
+Sources/KrishnaPathDaily/GratitudeAndInsight.swift:plus
+Sources/KrishnaPathDaily/KrishnaGuide.swift:arrow.up
+Sources/KrishnaPathDaily/SituationFinderView.swift:xmark.circle.fill
+Sources/KrishnaPathDaily/SunriseAlarmSection.swift:minus.circle.fill
+Sources/KrishnaPathDaily/VerseView.swift:chevron.left
+Sources/KrishnaPathDaily/VerseView.swift:lock.fill
+Sources/KrishnaPathDaily/WallpaperMaker.swift:xmark.circle.fill
+Sources/KrishnaPathDaily/WisdomJarView.swift:chevron.left

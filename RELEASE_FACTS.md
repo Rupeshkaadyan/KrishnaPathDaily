@@ -1,16 +1,19 @@
 # RELEASE FACTS — Single Source of Truth
 Derived from the shipped code/build (not from any doc). Update HERE first; every other doc must match.
-Audited: 2026-09-19, against commit 762d6d0 + the Sound & Polish wave.
+Audited: 2026-11-04, against the 80-verse glossary + 3.0.0 hardening cycle.
 
 | Fact | Value | Verified from |
 |---|---|---|
 | App name | Krishna Path Daily (20 chars — under Apple's 30 limit) | project.yml |
 | Subtitle | A calmer you | README |
 | Marketing version | 3.0.0 (this release) | project.yml |
-| Build number | 4 | project.yml |
+| Build number | 5 | project.yml |
 | Moods | 12 | MoodPickerView.swift |
 | Mood verses (curated pools) | 80 across 12 pools | Sources/Shared/GitaVerses.swift |
 | Gita library | 701 verses, 18 chapters | Sources/Shared/GitaLibrary.swift |
+| Word-by-word glosses | 84 verses, 758 chunks, 80 of 80 mood-pool refs, every entry shloka-verified. Hindi + English per chunk; generated from the app's own text by `Tools/gloss_build.py` | Resources/Data/word-by-word-starter.json |
+| Sunrise alarm | BUILT, NOT DEVICE-VERIFIED (`DEVICE VERIFICATION: NOT RUN`). AlarmKit never fires in the Simulator; the app says so. Checklist: Docs/ALARMKIT_DEVICE_CHECKLIST.md | Tools/check_alarm_kit.py |
+| Recitation | NONE SHIPPED — 18 chapters pending a written licence; an unlicensed file fails the build | Tools/Audio/check_recitation.py |
 | Journal | SHIPPED (Features.swift JournalView) | code |
 | Verse narration | SHIPPED (NarrationEngine, Pro) | code |
 | Krishna Breathing | SHIPPED (3/5/10/15 free · 20/30 Pro) | Features.swift MeditationView |
@@ -25,7 +28,7 @@ Audited: 2026-09-19, against commit 762d6d0 + the Sound & Polish wave.
 | Widgets | 4 SHIPPED — Daily Verse (small/medium/large + Lock Screen), Your Practice (streak + time invested), Today's Small Step, plus the meditation Live Activity. All use a 7-day pre-built timeline, so rollover never depends on WidgetKit's refresh budget | Sources/Widget |
 | App Group | OFF by default, flag-gated like HealthKit. When enabled, the two practice widgets show real numbers; without it they show a start-here state rather than a fabricated zero. See APPGROUP.md | SharedDefaults.swift |
 | Practice narrative | SHIPPED — lifetime time invested, distinct days practised, sessions, mala rounds. Every figure measured; nothing estimated | Progress.swift |
-| Test suite | 130 tests, 0 failures — including catalog completeness, deep-link routing for every `kpd://` URL the widgets emit, heatmap grid math, and Guide matching/citation | Tests/ |
+| Test suite | 230 tests, 0 failures — including catalog completeness, deep-link routing for every `kpd://` URL the widgets emit, heatmap grid math, and Guide matching/citation | Tests/ |
 | Continuous integration | SHIPPED — GitHub Actions on every push: regenerates the project from `project.yml`, builds all three schemes (app, widgets, watch), runs the full test suite, runs the content gates (Hindi coverage, entitlement guard, privacy manifest, audio mastering), and runs **every .mob UI flow** on a simulator via mobai-ci — one invocation per flow with the container wiped between them, because a single batched run shares UserDefaults and the second flow's onboarding asserts die on the first flow's leftovers. A failing flow fails the job; uitrees + screenshots upload as an artifact | .github/workflows/ci.yml |
 | CI toolchain pin | SHIPPED — CI compiles with Xcode 26.6 and xcodegen 2.46.0, pinned in the workflow. Run #1 failed on a line that compiled locally: CI had Xcode 26.6, the dev machine Xcode 27.0, and 26.6 rejects a nil-yielding ternary in a Void context. `Tools/ci_preflight.sh` runs CI's exact steps locally and warns when the local Xcode differs from the pin | Tools/ci/select_xcode.sh |
 | project.yml enforcement | SHIPPED — `Tools/check_project.py` fails when a tracked file is not referenced by the generated project (the way the Hindi catalog once sat inert) or the committed project drifts from project.yml. Deliberate non-shipped files are admitted in `Tools/project-allowlist.txt` | Tools/check_project.py |

@@ -101,6 +101,7 @@ struct DailyChallengeView: View {
         } label: {
             HStack(spacing: 8) {
                 Image(systemName: "square.and.arrow.up")
+                    .accessibilityLabel(isHi ? "परिणाम साझा करें" : "Share your result")
                     .font(.system(size: 13, weight: .semibold))
                 Text(isHi ? "परिणाम साझा करें" : "Share result")
                     .font(.system(size: 14, weight: .semibold))

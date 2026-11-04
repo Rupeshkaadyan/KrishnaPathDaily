@@ -2,6 +2,27 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## 3.0.0 — build 5 (release hardening)
+
+### Added
+- **Alarm verification gate** — `Tools/check_alarm_kit.py` cross-checks the usage string, the AlarmKit
+  entitlement file, the device checklist status and the code's own claim, and fails when they
+  disagree. The alarm screen now says plainly that the ring is unverified until hardware testing
+  passes; `Docs/ALARMKIT_DEVICE_CHECKLIST.md` is the exact physical-iPhone procedure.
+- **Recitation licensing gate** — `Tools/Audio/recitation_manifest.json` (all 18 chapters) plus
+  `Tools/Audio/check_recitation.py`: a recording can only ship with a narrator, licence, source,
+  permission date, duration and sha256, and an unlicensed file in the tree fails the build.
+  `Docs/AUDIO_LICENSING.md` documents both audio libraries and the attribution format.
+- **Accessibility gate** — `Tools/check_a11y.py` fails on an icon-only button without a VoiceOver
+  label (debt admitted in `Tools/a11y-allowlist.txt`) and reports Dynamic Type debt per file.
+- **Release QA checklist** — `Docs/QA_RELEASE_CHECKLIST.md` maps every journey to its automated
+  proof and to the manual step a person still has to perform.
+
+### Changed
+- Sunrise alarm screen shows the unverified-on-device disclosure.
+- The daily challenge share button now has a VoiceOver label.
+- Build number 4 → 5.
+
 ## Unreleased
 
 ### Added

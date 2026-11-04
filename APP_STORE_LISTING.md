@@ -99,3 +99,21 @@ Capture all 7 in **day** theme for slots 1–4 and **night** theme for 5–7 (mi
 
 ## Support URL / Marketing URL
 Use the GitHub repo's README page or a simple landing page; email rupeshjat5@gmail.com as support contact.
+
+## What's New — 3.0.0 (build 5)
+
+Read the Gita word by word. Every verse the mood picker can reach — all 80 — now
+opens a checked gloss: the Devanagari chunk, its transliteration, and its meaning in
+English and Hindi. Chunks that sandhi joins are shown as the phrase the shloka
+prints, never split into words the verse does not contain. Tap any chunk to read it
+whole.
+
+Find the verse for what you are actually facing with the Life Situation Finder, save
+a path to your private journal, and practise with a new study mode.
+
+The Sunrise Alarm is in beta: it schedules a real system alarm that opens the day's
+verse, but it has not yet been verified on physical hardware. If alarm access is
+off, the app says plainly that wake-ups arrive as a reminder instead.
+
+Everything that is scripture — verses, meanings, the library — stays free. No
+account, no ads, no tracking; your journal and practice never leave the device.
