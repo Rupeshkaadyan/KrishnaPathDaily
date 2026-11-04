@@ -203,3 +203,16 @@ or drifted content — so coverage and citation beat new content types.
 | 2 | Word-by-word coverage, measured | ◐ | `WordByWordCoverage` reports glossed vs the 80 mood-pool refs; coverage is now **84 verses, 80 of the 80 mood-pool refs (100%)** and `isComplete`. Tests require every ref to resolve to a real `GitaLibrary` verse, every gloss to rebuild its shloka, every multi-word chunk to declare itself a phrase, no empty field, no duplicate id or verse, and a Hindi gloss that is not the English string copied across. The 12 legacy word-level glosses were rebuilt in the chunk format, so nothing in the dataset claims Devanagari it cannot reproduce. Remaining: glossing chapters beyond the mood pool |
 | 3 | Device-verify the alarm | ☐ | Unchanged from v6 row 5; needs a physical device and the AlarmKit entitlement |
 | 4 | Licensed recitation | ☐ | Blocked on licensed recordings; the screen stays honest until then |
+
+## Accessibility track (3.0.0, build 6)
+
+- [x] Scalable typography for every screen specified in points (`scaledFont`,
+      575 call sites, app + watch + widgets).
+- [x] VoiceOver labels for icon-only controls; allowlist at zero.
+- [x] 44 pt minimum touch targets on small chrome.
+- [x] `AccessibilityTests` guarding the scaling curve.
+- [ ] Manual pass at AX4/AX5 on a small iPhone in English and Hindi: daily verse,
+      word-by-word chips, situation finder results, alarm rows — wrapping, not
+      clipping.
+- [ ] Landscape check for the verse reader and the wallpaper canvas.
+

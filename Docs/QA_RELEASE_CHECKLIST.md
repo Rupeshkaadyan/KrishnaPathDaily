@@ -64,3 +64,16 @@ mid-flow and confirm nothing is unlocked.
 
 A row is only "tested" when its manual column was actually performed and the result recorded. This
 document exists so that gap is visible rather than assumed.
+
+## Accessibility (build 6)
+
+| Check | Proof | State |
+| --- | --- | --- |
+| Icon-only controls labelled | `Tools/check_a11y.py` | pass — 0 admitted findings |
+| Standard text scales | `AccessibilityTests` (4 tests) + `scaledFont` | pass |
+| Display numerals stay fixed | `DynamicTypeScale.displayThreshold` | pass |
+| Touch targets ≥ 44 pt | `.frame(minWidth: 44, minHeight: 44)` + `contentShape` | pass |
+| Bilingual labels | `Tools/check_strings.sh` | pass |
+| AX5 pass on a small iPhone, EN + HI | manual | **owed** |
+| Landscape layout | manual | **owed** |
+

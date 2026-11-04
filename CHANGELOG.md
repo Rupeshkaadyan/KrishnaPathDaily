@@ -2,6 +2,22 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## 3.0.0 — build 6 (accessibility and Dynamic Type)
+
+- Text honours the reader's text size. `Sources/Shared/ScaledFont.swift` scales
+  586 design point sizes through a monotonic curve — identical at the default
+  setting, 3.12× at the largest accessibility size — across app, watch and
+  widgets. Display numerals at 32 pt and above stay fixed by design.
+- Six icon-only controls gained real VoiceOver labels (back, close, dismiss
+  insight, clear search, remove alarm, stop rain, send, add gratitude) and
+  sub-44 pt ones gained a 44 pt touch target. The accessibility allowlist went
+  from nineteen admitted findings to zero.
+- The icon-only audit no longer misses a label written after the button closure,
+  and `AccessibilityTests` guard the curve: identity at the default, growth at
+  every step, no shrinking.
+- `Docs/ACCESSIBILITY.md` records the policy, the deliberate exceptions, and the
+  one check still owed: an on-device pass at the largest text size.
+
 ## 3.0.0 — build 5 (release hardening)
 
 ### Added
