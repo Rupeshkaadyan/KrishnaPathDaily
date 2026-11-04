@@ -58,3 +58,24 @@ item marked **open**.
 - **Bulk gloss expansion** — sandhi-joined shlokas (e.g. 2.62) cannot be split into
   single-word chips without a chunk-level gloss format; the coverage API now measures
   the gap so the work is trackable rather than guessed.
+
+## Cycle — complete 80-verse learning corpus
+
+- Source of truth split: `Tools/gloss/pool.tsv` holds only the Hindi and English
+  meanings per printed chunk; `Tools/gloss_build.py` derives the Devanagari, IAST and
+  sandhi grouping from `GitaLibrary.swift` and writes
+  `Resources/Data/word-by-word-starter.json`. A chunk that does not rejoin to its
+  shloka fails the build, so a mistyped verse cannot ship.
+- Coverage: 72 verses added this cycle (60 missing mood-pool refs + the 12 legacy
+  word-level glosses rebuilt as chunks) plus Hindi for the 12 earlier library extras.
+  Result: 84 glossed verses, 80 of 80 mood-pool refs.
+- `2.64` is the only shloka whose library text carries an editor's alternative reading
+  in brackets; the parenthetical is dropped from both scripts and is not glossed as a
+  word the verse does not contain.
+- Model: `WordByWordToken.hindi` (optional, English fallback) with `meaning(in:)`;
+  `WordByWordCoverage.isComplete`.
+- UI: Hindi/English following the app language, Dynamic Type text styles, scaled chip
+  widths, and a tap-to-read line for chunks too long to read inside a chip.
+- Tests rewritten: all 84 rebuild their shlokas, all 80 pool refs resolve to real
+  `GitaLibrary` verses and glosses, phrase flags, dataset hygiene (no empty field, no
+  duplicate id/verse), Hindi rendering and fallback, the 2.64 editorial case.

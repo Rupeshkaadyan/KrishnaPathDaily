@@ -5,6 +5,16 @@ Releases are recorded here by version. Dates are the date the work landed on `ma
 ## Unreleased
 
 ### Added
+- **The 80-verse learning corpus is complete** — every verse the mood picker can
+  surface now reads word by word, 84 glossed verses in all. Each one is verified: its
+  chunks rebuild the shloka exactly, and a test now enforces that for the whole set
+  rather than a sample. The 12 older word-level glosses were rebuilt in the chunk
+  format, so nothing in the dataset claims Devanagari it cannot reproduce.
+- **Hindi word meanings** — each chunk carries a Hindi gloss as well as an English
+  one, and the section follows the app language instead of always showing English.
+- **Tap a chunk to read it whole** — long phrases wrap inside a chip, so tapping one
+  shows its transliteration and full meaning on one line, with a note when the chunk
+  covers more than a single word. Free.
 - **Chunked word-by-word glosses** — sandhi-joined shlokas are glossed chunk by chunk
   rather than with an invented word split; 24 verses now carry glosses (20 of the 80
   reachable mood-pool verses), and every chunked entry is re-checked against the shloka.
@@ -19,6 +29,10 @@ Releases are recorded here by version. Dates are the date the work landed on `ma
   verses, plus further verified glosses.
 
 ### Changed
+- Word-by-word chips use Dynamic Type text styles and scale with the reader's text
+  size; widths are `@ScaledMetric` instead of fixed points.
+- Gloss data is now generated from the app's own Gita text by `Tools/gloss_build.py`
+  from `Tools/gloss/pool.tsv`, so a mistyped shloka cannot ship.
 - Daily-verse cover now shows the word-by-word section (previous cycle).
 - Daily challenge result can be shared as a deterministic Wordle-style block.
 

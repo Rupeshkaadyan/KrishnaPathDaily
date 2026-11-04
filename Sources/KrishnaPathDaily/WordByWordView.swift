@@ -27,6 +27,14 @@ struct WordByWordSection: View {
     /// Keyed by position, not by word: shlokas repeat words ("yuge yuge"),
     /// and two identical words must still reveal independently.
     @State private var revealed: Set<Int> = []
+    /// The chunk the reader tapped, held in one line under the grid. Long
+    /// phrases wrap over several lines in a chip, so this is where the whole
+    /// gloss can be read at once. Free: it is part of basic word meanings.
+    @State private var focused: Int?
+
+    /// Chip widths scale with the reader's text size instead of staying fixed.
+    @ScaledMetric(relativeTo: .caption) private var phraseWidth: CGFloat = 224
+    @ScaledMetric(relativeTo: .caption) private var wordWidth: CGFloat = 168
 
     private var isHi: Bool { lang.current == .hindi }
     private var gloss: WordByWordVerse? { WordByWordStore.shared.verse(for: verseRef) }
@@ -41,6 +49,7 @@ struct WordByWordSection: View {
                         chip(token, index: index)
                     }
                 }
+                focusLine
                 footer
             } else {
                 emptyState
@@ -50,6 +59,7 @@ struct WordByWordSection: View {
             // A new verse starts a fresh pass; never carry a stale study state.
             studyMode = false
             revealed = []
+            focused = nil
         }
     }
 
@@ -86,19 +96,25 @@ struct WordByWordSection: View {
     private func chip(_ token: WordByWordToken, index: Int) -> some View {
         let hidden = studyMode && !revealed.contains(index)
         return Button {
-            guard hidden else { return }
-            withAnimation(.easeOut(duration: 0.15)) { _ = revealed.insert(index) }
+            if hidden {
+                withAnimation(.easeOut(duration: 0.15)) { _ = revealed.insert(index) }
+            } else {
+                withAnimation(.easeOut(duration: 0.15)) {
+                    focused = focused == index ? nil : index
+                }
+            }
             Haptics.tap()
         } label: {
             VStack(spacing: 2) {
                 Text(token.word)
-                    .font(.system(size: 14.5))
+                    .font(.body)                                  // Dynamic Type
                     .foregroundColor(.adaptiveText)
                 Text(token.iast)
-                    .font(.system(size: 10, weight: .medium))
+                    .font(.caption2.weight(.medium))
                     .foregroundColor(.adaptiveGold.opacity(0.9))
-                Text(hidden ? (isHi ? "याद करें" : "recall") : token.meaning)
-                    .font(.system(size: 10.5))
+                Text(hidden ? (isHi ? "याद करें" : "recall")
+                            : token.meaning(in: lang.current))
+                    .font(.caption)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.adaptiveSecondary)
                     .lineLimit(hidden ? 1 : 3)
@@ -106,7 +122,7 @@ struct WordByWordSection: View {
             }
             .padding(.horizontal, 9)
             .padding(.vertical, 6)
-            .frame(maxWidth: token.isPhrase ? 224 : 168)
+            .frame(maxWidth: token.isPhrase ? phraseWidth : wordWidth)
             .background(
                 RoundedRectangle(cornerRadius: 9, style: .continuous)
                     .fill(Color.adaptiveGold.opacity(hidden ? 0.05 : 0.10))
@@ -120,7 +136,37 @@ struct WordByWordSection: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(token.word), \(token.iast)")
-        .accessibilityValue(hidden ? (isHi ? "अर्थ छुपा है" : "meaning hidden") : token.meaning)
+        .accessibilityValue(hidden
+                           ? (isHi ? "अर्थ छुपा है" : "meaning hidden")
+                           : token.meaning(in: lang.current))
+    }
+
+    // MARK: focus line
+
+    /// One readable line for the tapped chunk: the transliteration, the gloss
+    /// in the reader's language, and whether it covers more than one word.
+    @ViewBuilder
+    private var focusLine: some View {
+        if let focused, let gloss, gloss.tokens.indices.contains(focused) {
+            let token = gloss.tokens[focused]
+            VStack(alignment: .leading, spacing: 2) {
+                Text(token.iast)
+                    .font(.caption.weight(.semibold))
+                    .foregroundColor(.adaptiveGold)
+                Text(token.meaning(in: lang.current))
+                    .font(.caption)
+                    .foregroundColor(.adaptiveText)
+                    .fixedSize(horizontal: false, vertical: true)
+                if token.isPhrase {
+                    Text(isHi ? "यह एक पद है, अलग शब्द नहीं"
+                              : "printed as one chunk, not a single word")
+                        .font(.caption2)
+                        .foregroundColor(.adaptiveSecondary)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+        }
     }
 
     // MARK: footer
