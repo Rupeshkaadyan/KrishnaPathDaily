@@ -4,61 +4,50 @@ import XCTest
 @MainActor
 final class Wave6WordByWordTests: XCTestCase {
 
-    /// The singletons compile and load without crashing.
+    /// The bundled dataset is what ships; nothing here may be invented at runtime.
     func testStoreLoads() {
         let store = WordByWordStore.shared
         XCTAssertFalse(store.isEmpty, "the app bundle must ship the gloss dataset")
-        XCTAssertEqual(store.verses.count, 24, "seed + verified glosses")
+        XCTAssertEqual(store.verses.count, 84, "80 mood-pool verses + 4 extra library glosses")
     }
 
-    /// Every documented seed verse is reachable by its seed id and carries
-    /// tokens.
-    func testSeedVersesPresent() {
-        let ids = [
-            "bg_18_66", "bg_2_63", "bg_2_47", "bg_2_14",
-            "bg_6_5", "bg_2_48", "bg_9_27", "bg_18_65",
-            "bg_2_20", "bg_3_19", "bg_3_35", "bg_6_40"
-        ]
-        for id in ids {
-            let verse = WordByWordStore.shared.verse(id: id)
-            XCTAssertNotNil(verse, "seed verse \(id) must load")
-            XCTAssertFalse(verse?.tokens.isEmpty ?? true, "\(id) must have tokens")
-        }
+    /// Every gloss claims to be checked against the shloka now, so every gloss
+    /// must say so.
+    func testEveryGlossIsShlokaVerified() {
+        let unverified = WordByWordStore.shared.verses.filter { !$0.isShlokaVerified }
+        XCTAssertTrue(unverified.isEmpty,
+                      "unverified glosses: \(unverified.map(\.chapterVerse))")
     }
 
-    /// A verse not in the seed must NEVER fabricate a gloss.
-    func testUnseededVerseReturnsNil() {
-        XCTAssertNil(WordByWordStore.shared.verse(id: "bg_5_29"))
-        XCTAssertNil(WordByWordStore.shared.verse(for: "Chapter 5 · Verse 29"))
-        XCTAssertNil(WordByWordStore.shared.verse(for: "Chapter 16 · Verse 2"), "deliberately deferred — must stay nil until the data lands")
+    /// The whole point of this cycle: every verse the mood picker can surface
+    /// reads word by word.
+    func testEveryMoodPoolVerseIsGlossed() {
+        XCTAssertEqual(WordByWordCoverage.moodPoolRefs.count, 80)
+        XCTAssertTrue(WordByWordCoverage.missingMoodPoolRefs.isEmpty,
+                      "still missing: \(WordByWordCoverage.missingMoodPoolRefs)")
+        XCTAssertEqual(WordByWordCoverage.coveredMoodPoolRefs.count, 80)
+        XCTAssertEqual(WordByWordCoverage.ratio, 1.0, accuracy: 0.0001)
+        XCTAssertTrue(WordByWordCoverage.isComplete)
     }
 
-    /// The ref format the app uses matches the store's built ref.
-    func testRefLookupMatchesAppRefs() {
-        XCTAssertNotNil(WordByWordStore.shared.verse(for: "Chapter 2 · Verse 47"))
-        XCTAssertNotNil(WordByWordStore.shared.verse(for: "Chapter 18 · Verse 66"))
-    }
-
-    /// Every token carries all three fields, in our own wording.
-    func testTokenIntegrity() {
-        for verse in WordByWordStore.shared.verses {
-            for token in verse.tokens {
-                XCTAssertFalse(token.word.isEmpty, "\(verse.id): empty word")
-                XCTAssertFalse(token.iast.isEmpty, "\(verse.id): empty iast")
-                XCTAssertFalse(token.meaning.isEmpty, "\(verse.id): empty meaning")
-            }
-        }
-    }
-
-    /// Every gloss that claims to be checked against the shloka must rebuild it
-    /// exactly — the chunk format exists precisely so sandhi-joined verses can be
-    /// glossed without inventing a word split.
-    func testEveryVerifiedGlossRebuildsItsShloka() {
+    /// A gloss may only claim machine-checked Devanagari if its tokens rejoin to
+    /// the shloka exactly. This runs over every entry, not a sample.
+    func testEveryGlossRebuildsItsShloka() {
+        // Editorial notes in brackets ("(or वियुक्तैस्तु)") are annotations, not
+        // shloka text; they are excluded when the rebuild is compared.
         func normalize(_ text: String) -> String {
-            text.filter { !$0.isWhitespace && $0 != "\u{0964}" && $0 != "\u{0965}" && $0 != "|" && $0 != "-" }
+            var out = ""
+            var depth = 0
+            for c in text {
+                if c == "(" || c == "（" { depth += 1; continue }
+                if c == ")" || c == "）" { depth = max(0, depth - 1); continue }
+                guard depth == 0 else { continue }
+                if c.isWhitespace || c == "\u{0964}" || c == "\u{0965}" || c == "|" { continue }
+                out.append(c)
+            }
+            return out
         }
-        var verified = 0
-        for gloss in WordByWordStore.shared.verses where gloss.isShlokaVerified {
+        for gloss in WordByWordStore.shared.verses {
             let parts = gloss.chapterVerse.split(separator: ".")
             guard parts.count == 2, let chapter = Int(parts[0]), let verse = Int(parts[1]),
                   let shloka = GitaLibrary.verse(chapter: chapter, verse: verse) else {
@@ -67,23 +56,118 @@ final class Wave6WordByWordTests: XCTestCase {
             XCTAssertEqual(normalize(gloss.tokens.map(\.word).joined()),
                            normalize(shloka.sanskrit),
                            "\(gloss.id) tokens must rebuild the shloka")
-            verified += 1
         }
-        XCTAssertGreaterThanOrEqual(verified, 12, "verified coverage regressed")
     }
 
-    /// A chunk is a token whose transliteration carries more than one word; it
-    /// must say so, because the UI sizes it differently and the reader deserves
-    /// to know the gloss covers a phrase rather than a word.
+    /// Every gloss must point at a verse the app actually ships — a gloss for a
+    /// verse that is not in the library would be a dangling claim.
+    func testEveryGlossResolvesToALibraryVerse() {
+        for gloss in WordByWordStore.shared.verses {
+            let parts = gloss.chapterVerse.split(separator: ".")
+            XCTAssertEqual(parts.count, 2, "\(gloss.id) is not a chapter.verse ref")
+            guard parts.count == 2, let chapter = Int(parts[0]), let verse = Int(parts[1]) else { continue }
+            XCTAssertNotNil(GitaLibrary.verse(chapter: chapter, verse: verse),
+                            "\(gloss.chapterVerse) is not in the library")
+            XCTAssertEqual(gloss.id, "bg_\(chapter)_\(verse)")
+            XCTAssertEqual(gloss.ref, "Chapter \(chapter) · Verse \(verse)")
+        }
+    }
+
+    /// Every mood-pool ref the reader can reach must resolve to a real verse,
+    /// and to the gloss that is supposed to cover it.
+    func testEveryMoodPoolRefResolves() {
+        for ref in WordByWordCoverage.moodPoolRefs {
+            let numbers = ref.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
+            XCTAssertEqual(numbers.count, 2, "unparsable ref \(ref)")
+            guard numbers.count == 2 else { continue }
+            XCTAssertNotNil(GitaLibrary.verse(chapter: numbers[0], verse: numbers[1]),
+                            "\(ref) is offered by the mood picker but missing from the library")
+            XCTAssertNotNil(WordByWordStore.shared.verse(for: ref), "\(ref) has no gloss")
+        }
+    }
+
+    /// A chunk whose transliteration spans words is a phrase, and says so: the
+    /// chip is wider and the reader is told it covers a chunk, not a word.
     func testChunksAreDeclaredAsPhrases() {
+        var phrases = 0
         for gloss in WordByWordStore.shared.verses {
             for token in gloss.tokens where token.iast.contains(" ") {
-                XCTAssertTrue(token.isPhrase, "\(gloss.id): '\(token.word)' spans words but is not marked a phrase")
+                XCTAssertTrue(token.isPhrase,
+                              "\(gloss.id): '\(token.word)' spans words but is not marked a phrase")
+                phrases += 1
+            }
+        }
+        XCTAssertGreaterThan(phrases, 20, "the chunk format must actually be in use")
+    }
+
+    /// No empty field, no duplicate id or verse, no malformed token.
+    func testDatasetIsClean() {
+        let verses = WordByWordStore.shared.verses
+        XCTAssertEqual(verses.count, Set(verses.map(\.id)).count, "duplicate verse id")
+        XCTAssertEqual(verses.count, Set(verses.map(\.chapterVerse)).count, "duplicate chapterVerse")
+
+        for verse in verses {
+            XCTAssertFalse(verse.tokens.isEmpty, "\(verse.id) has no tokens")
+            for token in verse.tokens {
+                XCTAssertFalse(token.word.isEmpty, "\(verse.id): empty word")
+                XCTAssertFalse(token.iast.isEmpty, "\(verse.id): empty iast")
+                XCTAssertFalse(token.meaning.isEmpty, "\(verse.id): empty meaning")
+                XCTAssertFalse(token.hindi?.isEmpty ?? true, "\(verse.id): empty hindi")
+                XCTAssertFalse(token.word.contains(" "),
+                               "\(verse.id): '\(token.word)' contains a space — chunks are split on it")
             }
         }
     }
 
-    /// Coverage is a measurement, not a claim: the three sets must agree.
+    /// Hindi is a real translation, not the English string copied across.
+    func testHindiAndEnglishRenderInTheReadersLanguage() {
+        let verses = WordByWordStore.shared.verses
+        var differs = 0
+        for verse in verses {
+            for token in verse.tokens {
+                XCTAssertEqual(token.meaning(in: .english), token.meaning)
+                XCTAssertEqual(token.meaning(in: .hindi), token.hindi)
+                if token.meaning(in: .hindi) != token.meaning { differs += 1 }
+            }
+        }
+        XCTAssertEqual(differs, verses.reduce(0) { $0 + $1.tokens.count },
+                       "every gloss needs its own Hindi wording")
+    }
+
+    /// A missing Hindi gloss falls back to English instead of a blank chip.
+    func testMissingHindiFallsBackToEnglish() {
+        let token = WordByWordToken(word: "न", iast: "na", meaning: "not", hindi: nil, phrase: nil)
+        XCTAssertEqual(token.meaning(in: .hindi), "not")
+        let blank = WordByWordToken(word: "न", iast: "na", meaning: "not", hindi: "", phrase: nil)
+        XCTAssertEqual(blank.meaning(in: .hindi), "not")
+        let both = WordByWordToken(word: "न", iast: "na", meaning: "not", hindi: "नहीं", phrase: nil)
+        XCTAssertEqual(both.meaning(in: .hindi), "नहीं")
+        XCTAssertEqual(both.meaning(in: .english), "not")
+    }
+
+    /// The editorial alternative reading in 2.64 is not glossed as a word.
+    func testEditorialReadingIsNotGlossed() {
+        let verse = WordByWordStore.shared.verse(for: "Chapter 2 · Verse 64")
+        XCTAssertNotNil(verse)
+        XCTAssertFalse(verse?.tokens.contains { $0.word.contains("(") || $0.word.contains(")") } ?? true)
+        XCTAssertFalse(verse?.tokens.contains { $0.iast.contains("orviyukta") } ?? true)
+        XCTAssertEqual(verse?.tokens.count, 4)
+    }
+
+    /// A verse outside the corpus is still honestly empty — never fabricated.
+    func testUnseededVerseReturnsNil() {
+        XCTAssertNil(WordByWordStore.shared.verse(id: "bg_1_1"))
+        XCTAssertNil(WordByWordStore.shared.verse(for: "Chapter 16 · Verse 2"))
+    }
+
+    /// Verses that used to be unglossed are now covered.
+    func testFormerlyMissingVersesAreGlossed() {
+        for ref in ["Chapter 5 · Verse 29", "Chapter 2 · Verse 47", "Chapter 6 · Verse 6"] {
+            XCTAssertNotNil(WordByWordStore.shared.verse(for: ref), "\(ref) should be glossed now")
+        }
+    }
+
+    /// Coverage is measured, not claimed: the three sets must agree.
     func testCoverageAddsUp() {
         let pool = WordByWordCoverage.moodPoolRefs
         let covered = WordByWordCoverage.coveredMoodPoolRefs
@@ -95,18 +179,11 @@ final class Wave6WordByWordTests: XCTestCase {
         XCTAssertTrue((0...1).contains(WordByWordCoverage.ratio))
     }
 
-    /// Progress has to be real, not aspirational: at least a fifth of the verses
-    /// a reader can reach must actually read word by word.
-    func testCoverageHasReachedAShowableFraction() {
-        XCTAssertGreaterThanOrEqual(WordByWordCoverage.coveredMoodPoolRefs.count, 20,
-                                    "coverage regressed below the shipped set")
-        XCTAssertGreaterThanOrEqual(WordByWordCoverage.ratio, 0.24)
-    }
-
-    /// Known token counts guard against silent seed drift.
+    /// Known chunk counts guard against silent drift in the generated data.
     func testKnownTokenCounts() {
-        XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_2_47")?.tokens.count, 12)
+        XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_2_47")?.tokens.count, 8)
         XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_9_27")?.tokens.count, 9)
-        XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_18_66")?.tokens.count, 12)
+        XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_18_66")?.tokens.count, 10)
+        XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_2_20")?.tokens.count, 19)
     }
 }

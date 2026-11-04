@@ -1,0 +1,762 @@
+# Chunk glosses for the 80 mood-pool verses.
+# Columns: <chapter.verse> <1-based chunk index> <hindi> <english>
+# Devanagari, IAST and the phrase flag are derived from GitaLibrary.swift by
+# Tools/gloss_build.py; only the two meanings are authored here.
+2.7	1	कायरता के दोष से ग्रस्त स्वभाव	my nature overcome by the flaw of faint-hearted pity
+2.7	2	मैं पूछता हूँ	I ask
+2.7	3	आपको	you
+2.7	4	धर्म के विषय में मोहित चित्त	mind bewildered about duty
+2.7	5	जो कल्याणकारी हो	what is truly good for me
+2.7	6	वह निश्चित हो	that would be certain
+2.7	7	बताइए	tell me
+2.7	8	वह मुझे	that to me
+2.7	9	मैं आपका शिष्य हूँ	I am your disciple
+2.7	10	शिक्षा दीजिए	instruct me
+2.7	11	मुझे	me
+2.7	12	आपकी	to you
+2.7	13	शरण में आया हुआ	one who has taken refuge
+2.11	1	श्री भगवान ने कहा	the Lord said
+2.11	2	जिसका शोक नहीं करना चाहिए, उसका तुम शोक करते हो	you grieve for those who are not to be grieved for
+2.11	3	और ज्ञान की बातें भी	and yet you speak words of wisdom
+2.11	4	बोलते हो	you speak
+2.11	5	गए हुए और न गए हुए का	the departed and the not yet departed
+2.11	6	शोक नहीं करते	do not grieve
+2.11	7	विद्वान	the wise
+2.40	1	यहाँ आरंभ का नाश नहीं होता	here no begun effort is lost
+2.40	2	और उलटा फल भी	and no reversal follows
+2.40	3	नहीं	not
+2.40	4	होता	exists
+2.40	5	इसका थोड़ा-सा भी	even a little of this
+2.40	6	धर्म का	of this dharma
+2.40	7	रक्षा करता है	protects
+2.40	8	बड़े	from great
+2.40	9	भय से	danger
+2.41	1	निश्चयात्मिका	resolute
+2.41	2	यहाँ बुद्धि एक ही होती है	here the intellect is one-pointed
+2.41	3	हे कुरुनंदन	O joy of the Kurus
+2.41	4	अनेक शाखाओं वाली	many-branched
+2.41	5	और अनंत	and endless
+2.41	6	अनिश्चयी लोगों की बुद्धियाँ	the thoughts of the irresolute
+2.44	1	भोग और ऐश्वर्य में लगे लोगों की	of those absorbed in pleasure and power
+2.44	2	जिनका चित्त उससे हर लिया गया	whose minds are carried away by that
+2.44	3	निश्चयात्मिका	resolute
+2.44	4	बुद्धि	the intellect
+2.44	5	समाधि में	in absorption
+2.44	6	नहीं	not
+2.44	7	स्थिर होती	is established
+2.50	1	बुद्धि से युक्त	one joined to wisdom
+2.50	2	यहीं त्याग देता है	casts off here
+2.50	3	दोनों	both
+2.50	4	पुण्य और पाप कर्म	good and evil deeds
+2.50	5	इसलिए योग के लिए	therefore to yoga
+2.50	6	जुड़ो	bind yourself
+2.50	7	योग	yoga
+2.50	8	कर्मों में	in actions
+2.50	9	कुशलता	skill
+2.53	1	श्रुतियों से भ्रमित	bewildered by what is heard
+2.53	2	तुम्हारी	your
+2.53	3	जब	when
+2.53	4	स्थिर रहेगी	stands
+2.53	5	अचल	unmoved
+2.53	6	समाधि में अविचल	unshaken in absorption
+2.53	7	तब बुद्धि	then the intellect
+2.53	8	तुम योग को प्राप्त होगे	you will attain yoga
+2.56	1	दुख में जिसका मन उद्विग्न नहीं होता	whose mind is not shaken in sorrow
+2.56	2	सुखों में	in pleasures
+2.56	3	स्पृहा से रहित	free of craving
+2.56	4	राग, भय और क्रोध से मुक्त	freed from attachment, fear and anger
+2.56	5	वह स्थितप्रज्ञ मुनि कहलाता है	such a one is called a sage of steady wisdom
+2.58	1	जब	when
+2.58	2	समेट लेता है	withdraws
+2.58	3	और यह	and this
+2.58	4	जैसे कछुआ अपने अंगों को	as a tortoise its limbs
+2.58	5	सब ओर से	from every side
+2.58	6	इंद्रियाँ विषयों से — उसकी	senses from their objects — his
+2.58	7	प्रज्ञा	wisdom
+2.58	8	स्थिर होती है	becomes firm
+2.64	1	राग-द्वेष से मुक्त होकर	freed from liking and aversion
+2.64	2	इंद्रियों से विषयों में विचरते हुए	moving among objects with the senses
+2.64	3	इंद्रियों को वश में रखने वाला, आत्मा को वश में करने वाला	with senses mastered and self subdued
+2.64	4	प्रसाद (शांति) को प्राप्त होता है	attains serenity
+2.65	1	प्रसाद में	in serenity
+2.65	2	सब दुखों का	of all sorrows
+2.65	3	उसका नाश हो जाता है	its destruction comes
+2.65	4	प्रसन्न चित्त वाले की	of the serene-minded
+2.65	5	शीघ्र ही	and swiftly
+2.65	6	बुद्धि	the intellect
+2.65	7	भलीभाँति स्थिर हो जाती है	becomes firmly established
+2.66	1	नहीं होती	there is no
+2.66	2	अयुक्त (असंयमी) की बुद्धि	wisdom for the uncontrolled
+2.66	3	नहीं	nor
+2.66	4	और अयुक्त का	and for the uncontrolled
+2.66	5	भावना	feeling
+2.66	6	नहीं	nor
+2.66	7	और जो भावना नहीं करता उसका	and for one who does not feel
+2.66	8	अशांत की शांति	peace for the unpeaceful
+2.66	9	कहाँ से	whence
+2.66	10	सुख	happiness
+2.67	1	इंद्रियों का	of the senses
+2.67	2	तो	indeed
+2.67	3	विचरती हुई	roaming
+2.67	4	जिसके पीछे मन लग जाता है	whichever the mind follows
+2.67	5	वह उसकी	that of his
+2.67	6	हर लेता है	carries away
+2.67	7	प्रज्ञा को	wisdom
+2.67	8	जैसे वायु जल में नाव को	as the wind a boat on water
+2.70	1	भरता हुआ भी अचल	ever filling yet unmoved
+2.70	2	जल समुद्र को	waters the ocean
+2.70	3	प्रवेश करते हैं	enter
+2.70	4	जैसे	just as
+2.70	5	वैसे ही कामनाएँ	so do desires
+2.70	6	जिसमें	whom
+2.70	7	प्रवेश करती हैं	enter
+2.70	8	सब	all
+2.70	9	वह	he
+2.70	10	शांति पाता है	attains peace
+2.70	11	नहीं	not
+2.70	12	कामनाओं का चाहने वाला	the desirer of desires
+2.71	1	त्याग कर	abandoning
+2.71	2	जो कामनाओं को	who desires
+2.71	3	सबको — पुरुष विचरता है	all of them — a person moves
+2.71	4	निःस्पृह	without longing
+2.71	5	ममता रहित	without mine-ness
+2.71	6	अहंकार रहित	without ego
+2.71	7	वह	he
+2.71	8	शांति पाता है	attains peace
+2.72	1	यह	this
+2.72	2	ब्रह्म की	of Brahman
+2.72	3	स्थिति	the state
+2.72	4	हे पार्थ	O Partha
+2.72	5	इसे	this
+2.72	6	प्राप्त करके	having attained
+2.72	7	मोहित नहीं होता	is not deluded
+2.72	8	अंतकाल में भी इसमें स्थित होकर	even at the final hour resting in it
+2.72	9	ब्रह्मनिर्वाण प्राप्त करता है	reaches the peace of Brahman
+3.20	1	कर्म से ही	by action alone
+3.20	2	तो	indeed
+3.20	3	सिद्धि को प्राप्त हुए	attained perfection
+3.20	4	जनक आदि	Janaka and others
+3.20	5	लोकसंग्रह को भी	even the holding together of the world
+3.20	6	देखते हुए तुम्हें करना चाहिए	seeing this, you should act
+3.21	1	जो जो करता है	whatever a person does
+3.21	2	श्रेष्ठ वही, तो अन्य	what the best does, the other
+3.21	3	लोग	people
+3.21	4	वह	he
+3.21	5	जो प्रमाण	whatever standard
+3.21	6	बनाता है	sets
+3.21	7	लोक उसका अनुसरण करता है	the world follows that
+3.30	1	मुझमें	to Me
+3.30	2	सब	all
+3.30	3	कर्मों को	actions
+3.30	4	अध्यात्म चेतना से अर्पित करके	renouncing with the mind fixed on the Self
+3.30	5	आशा और ममता रहित	without hope, without mine-ness
+3.30	6	होकर	having become
+3.30	7	युद्ध करो	fight
+3.30	8	ज्वर (उद्वेग) से मुक्त	free of the fever of agitation
+4.7	1	जब-जब	whenever
+4.7	2	जब-जब	whenever
+4.7	3	तो	indeed
+4.7	4	धर्म की	of dharma
+4.7	5	हानि होती है	there is decline
+4.7	6	हे भारत	O Bharata
+4.7	7	अधर्म का उत्थान	the rise of adharma
+4.7	8	तब स्वयं को	then Myself
+4.7	9	मैं प्रकट करता हूँ	I send forth
+4.36	1	यदि	even
+4.36	2	तुम हो	you are
+4.36	3	पापियों से	than sinners
+4.36	4	सब	of all
+4.36	5	सबसे बड़े पापी	the worst doer of sin
+4.36	6	सब	all
+4.36	7	ज्ञान की नाव से	by the boat of knowledge
+4.36	8	पाप को	evil
+4.36	9	पार हो जाओगे	you will cross over
+4.39	1	श्रद्धावान प्राप्त करता है	the faithful one attains
+4.39	2	ज्ञान	knowledge
+4.39	3	उसमें तत्पर	devoted to it
+4.39	4	संयमित इंद्रियों वाला	with senses restrained
+4.39	5	ज्ञान को	knowledge
+4.39	6	प्राप्त करके	having obtained
+4.39	7	परम	supreme
+4.39	8	शीघ्र शांति पाता है	soon attains peace
+5.8	1	नहीं	not at all
+5.8	2	'मैं कुछ नहीं करता'	'I do nothing'
+5.8	3	युक्त पुरुष	the one joined in yoga
+5.8	4	माने	would think
+5.8	5	तत्त्ववेत्ता	knower of truth
+5.8	6	देखता, सुनता, स्पर्श करता, सूँघता, खाता, चलता, सोता, श्वास लेता	seeing, hearing, touching, smelling, eating, walking, sleeping, breathing
+5.26	1	काम-क्रोध से मुक्त	of those freed from desire and anger
+5.26	2	यतियों की	of the disciplined
+5.26	3	जिनका चित्त संयत है	of controlled minds
+5.26	4	चारों ओर	on every side
+5.26	5	ब्रह्मनिर्वाण	the peace of Brahman
+5.26	6	स्थित है	is present
+5.26	7	आत्मज्ञानियों के	for those who know the Self
+5.28	1	इंद्रिय-मन-बुद्धि संयत, मोक्षपरायण मुनि	the sage with senses, mind and intellect restrained, bent on liberation
+5.28	2	इच्छा, भय और क्रोध से रहित	freed from desire, fear and anger
+5.28	3	जो	who
+5.28	4	सदा	always
+5.28	5	मुक्त	liberated
+5.28	6	ही	indeed
+5.28	7	वह	he
+5.29	1	भोक्ता	the enjoyer
+5.29	2	यज्ञ और तप का	of sacrifices and austerities
+5.29	3	सब लोकों का महेश्वर	the great lord of all worlds
+5.29	4	सुहृद	the friend
+5.29	5	सब प्राणियों का	of all beings
+5.29	6	जानकर	having known
+5.29	7	मुझे	Me
+5.29	8	शांति पाता है	attains peace
+6.6	1	उसका आत्मा मित्र है	the Self is a friend of that one
+6.6	2	जिसने आत्मा को आत्मा से	by whom the Self by the self
+6.6	3	जीत लिया	is conquered
+6.6	4	पर जिसका आत्मा वश में नहीं	but for one whose self is not mastered
+6.6	5	शत्रुता में	in enmity
+6.6	6	आत्मा ही	the Self itself
+6.6	7	शत्रु की तरह	like an enemy
+6.16	1	अधिक खाने वाले का तो	of one who eats too much
+6.16	2	योग होता	yoga exists
+6.16	3	नहीं	not
+6.16	4	और बिल्कुल न खाने वाले का	nor of one who does not eat at all
+6.16	5	नहीं	nor
+6.16	6	और अधिक सोने वाले का	nor of one who sleeps too much
+6.16	7	अधिक जागने वाले का	nor of one who stays awake too long
+6.16	8	नहीं	not
+6.16	9	और हे अर्जुन	and O Arjuna
+6.17	1	संयमित आहार-विहार वाले का	of one balanced in food and recreation
+6.17	2	संयमित चेष्टा वाले का	of one balanced in effort
+6.17	3	कर्मों में	in actions
+6.17	4	संयमित नींद और जागरण वाले का	of one balanced in sleep and waking
+6.17	5	योग	yoga
+6.17	6	होता है	becomes
+6.17	7	दुख का नाश करने वाला	the destroyer of sorrow
+6.19	1	जैसे	as
+6.19	2	दीपक	a lamp
+6.19	3	वायुरहित स्थान में रखा	placed in a windless place
+6.19	4	नहीं काँपता	does not flicker
+6.19	5	यही उपमा	that is the simile
+6.19	6	कही गई	is remembered
+6.19	7	योगी की	of the yogi
+6.19	8	जिसका चित्त संयत है	whose mind is restrained
+6.19	9	अभ्यास करते हुए	practising
+6.19	10	आत्म-योग	the yoga of the self
+6.20	1	जहाँ शांत हो जाता है	where it comes to rest
+6.20	2	चित्त	the mind
+6.20	3	निरुद्ध	restrained
+6.20	4	योग के अभ्यास से	by the practice of yoga
+6.20	5	जहाँ	where
+6.20	6	और आत्मा से आत्मा को	and by the self the self
+6.20	7	आत्मा में देखता हुआ	seeing within the self
+6.20	8	संतुष्ट होता है	is satisfied
+6.23	1	उसे	that
+6.23	2	जाने	one should know
+6.23	3	दुख के संयोग का वियोग	the severance of union with sorrow
+6.23	4	योग कहा गया	is called yoga
+6.23	5	वह	that
+6.23	6	निश्चय से	with determination
+6.23	7	अभ्यास करना चाहिए	should be practised
+6.23	8	उत्साह न खोने वाले चित्त से योग	yoga with a mind that does not give up
+6.25	1	धीरे-धीरे	gradually
+6.25	2	क्रमशः शांत करे	step by step one should still it
+6.25	3	बुद्धि से	with the intellect
+6.25	4	धैर्य से थामी हुई	held by steadiness
+6.25	5	आत्मा में स्थित	resting in the Self
+6.25	6	मन	the mind
+6.25	7	करके	having made
+6.25	8	नहीं	not
+6.25	9	कुछ भी	anything at all
+6.25	10	विचार करे	should think
+6.26	1	जहाँ-जहाँ	wherever
+6.26	2	जहाँ-जहाँ	wherever
+6.26	3	निकलता है	wanders out
+6.26	4	चंचल, अस्थिर मन	the restless, unsteady mind
+6.26	5	वहाँ-वहाँ से	from there, from there
+6.26	6	इसे रोककर आत्मा में ही	having restrained it, into the Self
+6.26	7	वश	control
+6.26	8	लाए	one should bring
+6.28	1	इस प्रकार अभ्यास करता हुआ	thus practising
+6.28	2	सदा आत्मा को	the self always
+6.28	3	योगी	the yogi
+6.28	4	कल्मष से मुक्त	freed of impurity
+6.28	5	सुख से	easily
+6.28	6	ब्रह्म का परम स्पर्श	the supreme touch of Brahman
+6.28	7	सुख पाता है	attains happiness
+6.29	1	सब भूतों में स्थित आत्मा को	the Self dwelling in all beings
+6.29	2	सब भूतों को	all beings
+6.29	3	और आत्मा में	and in the Self
+6.29	4	देखता है	sees
+6.29	5	योगयुक्त आत्मा	the self joined in yoga
+6.29	6	सर्वत्र	everywhere
+6.29	7	समदर्शी	seeing equally
+6.32	1	आत्मा की उपमा से	by likeness to oneself
+6.32	2	सर्वत्र	everywhere
+6.32	3	समान	equally
+6.32	4	देखता है	sees
+6.32	5	जो हे अर्जुन	who, O Arjuna
+6.32	6	सुख	happiness
+6.32	7	या	or
+6.32	8	यदि	if
+6.32	9	या	or
+6.32	10	दुख	sorrow
+6.32	11	वह	he
+6.32	12	योगी	the yogi
+6.32	13	परम	the highest
+6.32	14	माना गया	is considered
+6.34	1	चंचल	restless
+6.34	2	ही	indeed
+6.34	3	मन	the mind
+6.34	4	हे कृष्ण	O Krishna
+6.34	5	प्रमथन करने वाला	turbulent
+6.34	6	बलवान	strong
+6.34	7	दृढ़	obstinate
+6.34	8	उसका मैं	its
+6.34	9	निग्रह	restraint
+6.34	10	मानता हूँ	I think
+6.34	11	वायु के समान	like the wind
+6.34	12	अत्यंत कठिन	very difficult
+6.35	1	श्री भगवान ने कहा	the Lord said
+6.35	2	निःसंदेह	undoubtedly
+6.35	3	हे महाबाहो	O mighty-armed
+6.35	4	मन	the mind
+6.35	5	कठिनता से वश होता	hard to restrain
+6.35	6	चंचल	and restless
+6.35	7	अभ्यास से	by practice
+6.35	8	पर	but
+6.35	9	हे कुंतीपुत्र	O son of Kunti
+6.35	10	वैराग्य से	by dispassion
+6.35	11	और	and
+6.35	12	वश में आता है	is held
+6.36	1	असंयत आत्मा वाले से	by one of uncontrolled self
+6.36	2	योग	yoga
+6.36	3	दुर्लभ	hard to attain
+6.36	4	यह	thus
+6.36	5	मेरा	my
+6.36	6	मत है	is the opinion
+6.36	7	वश में आत्मा वाले से	by one of controlled self
+6.36	8	पर	but
+6.36	9	प्रयत्न करने वाले से	by one who strives
+6.36	10	उपाय से प्राप्त किया जा सकता है	can be attained by proper means
+6.45	1	प्रयत्न से यत्न करता हुआ	but striving with effort
+6.45	2	योगी	the yogi
+6.45	3	जिसके पाप धुल गए	whose impurities are cleansed
+6.45	4	अनेक जन्मों में सिद्ध होकर, तब	perfected through many births, then
+6.45	5	जाता है	goes
+6.45	6	परम	to the supreme
+6.45	7	गति को	goal
+7.16	1	चार प्रकार के	fourfold
+7.16	2	भजते हैं	worship
+7.16	3	मुझे	Me
+7.16	4	लोग	people
+7.16	5	पुण्यवान, हे अर्जुन	the virtuous, O Arjuna
+7.16	6	आर्त (दुखी)	the distressed
+7.16	7	जिज्ञासु और अर्थार्थी	the seeker of knowledge and the seeker of wealth
+7.16	8	ज्ञानी	the wise
+7.16	9	और	and
+7.16	10	हे भरतश्रेष्ठ	O best of the Bharatas
+8.14	1	अनन्य चित्त से	with a mind on none else
+8.14	2	निरंतर	constantly
+8.14	3	जो	who
+8.14	4	मुझे	Me
+8.14	5	स्मरण करता है	remembers
+8.14	6	नित्य	always
+8.14	7	उसके लिए मैं	for him I
+8.14	8	सुलभ	am easy to reach
+8.14	9	हे पार्थ	O Partha
+8.14	10	नित्य युक्त	ever united
+8.14	11	योगी के	of the yogi
+9.22	1	अनन्य भाव से चिंतन करते हुए	thinking of no other
+9.22	2	मुझे	Me
+9.22	3	जो	who
+9.22	4	लोग	people
+9.22	5	भलीभाँति उपासना करते हैं	worship fully
+9.22	6	उनका	of them
+9.22	7	नित्य युक्त रहने वालों का	of those ever devoted
+9.22	8	योगक्षेम	what they lack and what they have
+9.22	9	मैं वहन करता हूँ	I carry
+9.29	1	मैं समान हूँ	I am the same
+9.29	2	सब भूतों में	to all beings
+9.29	3	न	no one is
+9.29	4	मुझे	to Me
+9.29	5	द्वेष्य है	hateful
+9.29	6	न	nor
+9.29	7	प्रिय	dear
+9.29	8	जो	who
+9.29	9	भजते हैं	worship
+9.29	10	पर	but
+9.29	11	मुझे	Me
+9.29	12	भक्ति से	with devotion
+9.29	13	मुझमें	in Me
+9.29	14	वे	they
+9.29	15	उनमें	in them
+9.29	16	और मैं भी	and I too
+9.31	1	शीघ्र	quickly
+9.31	2	हो जाता है	becomes
+9.31	3	धर्मात्मा	righteous
+9.31	4	शाश्वत शांति	everlasting peace
+9.31	5	प्राप्त करता है	attains
+9.31	6	हे कुंतीपुत्र	O son of Kunti
+9.31	7	घोषणा करो	declare
+9.31	8	नहीं	never
+9.31	9	मेरा	my
+9.31	10	भक्त	devotee
+9.31	11	नष्ट होता है	is lost
+9.34	1	मन मुझमें	with mind on Me
+9.34	2	हो	be
+9.34	3	मेरा भक्त	My devotee
+9.34	4	मेरा याजक	My worshipper
+9.34	5	मुझे	to Me
+9.34	6	प्रणाम कर	bow down
+9.34	7	तुम मुझे ही प्राप्त होगे	you will come to Me
+9.34	8	इस प्रकार आत्मा को युक्त करके	thus having joined the self
+9.34	9	मुझे परम गति मानने वाला	with Me as the final goal
+10.4	1	बुद्धि, ज्ञान, असम्मोह	intellect, knowledge, freedom from delusion
+10.4	2	क्षमा	forgiveness
+10.4	3	सत्य	truth
+10.4	4	दम	control of the senses
+10.4	5	शम	peace of mind
+10.4	6	सुख	happiness
+10.4	7	दुख	sorrow
+10.4	8	भव और अभाव	birth and non-existence
+10.4	9	भय	fear
+10.4	10	और अभय भी	and fearlessness too
+10.4	11	और	and
+11.54	1	भक्ति से	by devotion
+11.54	2	पर अनन्य	but undivided
+11.54	3	संभव	possible
+11.54	4	मैं ऐसा, हे अर्जुन	I, of this form, O Arjuna
+11.54	5	जानने को	to know
+11.54	6	देखने को	to see
+11.54	7	और	and
+11.54	8	तत्त्व से	in truth
+11.54	9	प्रवेश करने को	to enter
+11.54	10	और	and
+11.54	11	हे परंतप	O scorcher of foes
+12.4	1	इंद्रिय-समूह को वश में करके	having subdued the host of senses
+12.4	2	सर्वत्र	everywhere
+12.4	3	समबुद्धि वाले	of equal mind
+12.4	4	वे	they
+12.4	5	प्राप्त करते हैं	attain
+12.4	6	मुझे ही	Me alone
+12.4	7	सब भूतों के हित में	in the welfare of all beings
+12.4	8	रत	devoted
+15.4	1	तब	then
+15.4	2	उस पद को	that goal
+15.4	3	उसकी खोज करनी चाहिए	must be sought
+15.4	4	जहाँ पहुँचकर	having reached which
+15.4	5	नहीं	not
+15.4	6	लौटते	return
+15.4	7	फिर	again
+15.4	8	उसी	that very
+15.4	9	और आदि	and the primal
+15.4	10	पुरुष की	Person
+15.4	11	मैं शरण लेता हूँ	I take refuge
+15.4	12	जिससे	from whom
+15.4	13	प्रवृत्ति	the activity
+15.4	14	निकली है	streamed forth
+15.4	15	पुरातन	ancient
+16.1	1	श्री भगवान ने कहा	the Lord said
+16.1	2	अभय	fearlessness
+16.1	3	सत्त्व की शुद्धि, ज्ञान-योग में स्थिरता	purity of being, steadiness in knowledge and yoga
+16.1	4	दान	giving
+16.1	5	और दम	and self-control
+16.1	6	और यज्ञ	and sacrifice
+16.1	7	स्वाध्याय और तप	study of scripture and austerity
+16.1	8	आर्जव	straightforwardness
+16.3	1	तेज	vigour
+16.3	2	क्षमा	forgiveness
+16.3	3	धृति	steadfastness
+16.3	4	शौच और अद्रोह	purity and harmlessness
+16.3	5	अति अभिमान न होना	absence of arrogance
+16.3	6	होते हैं	belong
+16.3	7	सम्पदा से	to the wealth
+16.3	8	दैवी सम्पदा वाले का	of one born to the divine
+16.3	9	हे भारत	O Bharata
+16.21	1	तीन प्रकार का	threefold
+16.21	2	यह नरक का	this of hell
+16.21	3	द्वार	gate
+16.21	4	आत्मा का नाश करने वाला	destroyer of the self
+16.21	5	काम	desire
+16.21	6	और क्रोध	and anger
+16.21	7	लोभ; इसलिए यह तीन	greed; therefore this threefold
+16.21	8	त्याग देना चाहिए	one should abandon
+17.14	1	देव, द्विज, गुरु और ज्ञानी की पूजा	worship of the Lord, the twice-born, the teacher and the wise
+17.14	2	शौच और आर्जव	purity and straightforwardness
+17.14	3	ब्रह्मचर्य और अहिंसा	continence and non-violence
+17.14	4	और	and
+17.14	5	शरीर का	bodily
+17.14	6	तप	austerity
+17.14	7	कहा जाता है	is called
+18.5	1	यज्ञ, दान और तप का कर्म	the work of sacrifice, giving and austerity
+18.5	2	न	not
+18.5	3	त्यागने योग्य	to be abandoned
+18.5	4	करना ही चाहिए	must be done
+18.5	5	वह	that
+18.5	6	यज्ञ	sacrifice
+18.5	7	दान	giving
+18.5	8	और तप	and austerity
+18.5	9	पवित्र करने वाले	purifying
+18.5	10	मनीषियों के	for the thoughtful
+18.47	1	अपना धर्म श्रेष्ठ है	better is one's own duty
+18.47	2	गुणरहित होने पर भी	though imperfect
+18.47	3	भलीभाँति किए पराए धर्म से	than another's duty well performed
+18.47	4	स्वभाव से नियत	fixed by one's nature
+18.47	5	कर्म	work
+18.47	6	करता हुआ नहीं पाता	doing it, one does not incur
+18.47	7	पाप	sin
+18.48	1	सहज	inborn
+18.48	2	कर्म	work
+18.48	3	हे कुंतीपुत्र	O son of Kunti
+18.48	4	दोष सहित भी	even though flawed
+18.48	5	न	not
+18.48	6	त्यागे	should abandon
+18.48	7	सब आरंभ	all undertakings
+18.48	8	ही	indeed
+18.48	9	दोष से	with fault
+18.48	10	जैसे धुएँ से अग्नि ढकी है	as fire is covered by smoke
+18.57	1	चित्त से	with the mind
+18.57	2	सब कर्मों को	all actions
+18.57	3	मुझमें	in Me
+18.57	4	अर्पित करके	renouncing
+18.57	5	मुझे परम मानकर	with Me as supreme
+18.57	6	बुद्धियोग का आश्रय लेकर	taking refuge in the yoga of the intellect
+18.57	7	चित्त मुझमें	with mind on Me
+18.57	8	निरंतर	always
+18.57	9	हो	be
+18.63	1	इस प्रकार	thus
+18.63	2	तुम्हें	to you
+18.63	3	ज्ञान कहा गया	knowledge has been declared
+18.63	4	गुह्य से भी गुह्यतर	more secret than the secret
+18.63	5	मेरे द्वारा	by Me
+18.63	6	इस पर पूरी तरह विचार कर	reflect on this fully
+18.63	7	जैसे चाहो	as you wish
+18.63	8	वैसे	so
+18.63	9	करो	do
+18.66	1	सब धर्मों को त्याग कर	abandoning all duties
+18.66	2	मुझ एक की	to Me alone
+18.66	3	शरण	refuge
+18.66	4	जाओ	go
+18.66	5	मैं	I
+18.66	6	तुम्हें	you
+18.66	7	सब पापों से	from all sins
+18.66	8	मुक्त करूँगा	will free
+18.66	9	मत	do not
+18.66	10	शोक करो	grieve
+2.63	1	क्रोध से होता है	from anger comes
+2.63	2	सम्मोह	delusion
+2.63	3	सम्मोह से स्मृति का भ्रम	from delusion the confusion of memory
+2.63	4	स्मृति के नष्ट होने से	from loss of memory
+2.63	5	बुद्धि का नाश	destruction of the intellect
+2.63	6	बुद्धि के नाश से वह नष्ट हो जाता है	from destruction of the intellect one perishes
+2.47	1	कर्म में ही तुम्हारा अधिकार है	your right is to action alone
+2.47	2	मत	never
+2.47	3	फलों में	in the results
+2.47	4	कभी	at any time
+2.47	5	मत	nor be
+2.47	6	कर्मफल का कारण मत बनो	the cause of the fruits of action
+2.47	7	तुम्हारी	your
+2.47	8	अकर्म में आसक्ति हो	attachment to inaction
+2.14	1	इंद्रियों के विषय-स्पर्श तो	the contacts of the senses, indeed
+2.14	2	हे कुंतीपुत्र	O son of Kunti
+2.14	3	शीत-उष्ण और सुख-दुख देने वाले	giving cold and heat, pleasure and pain
+2.14	4	आने-जाने वाले, अनित्य — उन्हें सहन करो	they come and go and are impermanent — endure them
+2.14	5	हे भारत	O Bharata
+6.5	1	आत्मा से आत्मा का उद्धार करे	one should lift the self by the self
+6.5	2	आत्मा को गिराए नहीं	one should not degrade the self
+6.5	3	आत्मा ही	the self alone
+6.5	4	तो आत्मा का	indeed of the self
+6.5	5	आत्मा ही मित्र है	the self is the friend
+6.5	6	आत्मा का शत्रु	the self's enemy
+2.48	1	योग में स्थित होकर	steadfast in yoga
+2.48	2	करो	perform
+2.48	3	कर्म	actions
+2.48	4	आसक्ति	attachment
+2.48	5	त्याग कर	having abandoned
+2.48	6	हे धनंजय	O winner of wealth
+2.48	7	सिद्धि और असिद्धि में	in success and failure
+2.48	8	समान	even
+2.48	9	होकर	having become
+2.48	10	समत्व	evenness
+2.48	11	योग	yoga
+2.48	12	कहा जाता है	is called
+9.27	1	जो तुम करते हो	whatever you do
+9.27	2	जो खाते हो	whatever you eat
+9.27	3	जो हवन करते हो	whatever you offer
+9.27	4	जो देते हो	whatever you give
+9.27	5	जो	whatever
+9.27	6	जो तप करते हो	whatever austerity you perform
+9.27	7	हे कुंतीपुत्र	O son of Kunti
+9.27	8	वह करो	do that
+9.27	9	मुझे अर्पण करके	as an offering to Me
+18.65	1	मन मुझमें	with mind on Me
+18.65	2	हो	become
+18.65	3	मेरा भक्त	My devotee
+18.65	4	मेरा याजक	My worshipper
+18.65	5	मुझे	to Me
+18.65	6	प्रणाम कर	bow down
+18.65	7	तुम मुझे ही प्राप्त होगे	you will come to Me
+18.65	8	सत्य	in truth
+18.65	9	तुम्हें	to you
+18.65	10	मैं वचन देता हूँ	I promise
+18.65	11	तुम प्रिय हो	you are dear
+18.65	12	मेरे	to Me
+2.20	1	न	never
+2.20	2	जन्म लेता है	is born
+2.20	3	मरता है	dies
+2.20	4	या	or
+2.20	5	कभी	at any time
+2.20	6	यह न	this is not
+2.20	7	होकर	having been
+2.20	8	होगा	will be
+2.20	9	या	or
+2.20	10	न	not
+2.20	11	फिर	again
+2.20	12	अज (अजन्मा)	unborn
+2.20	13	नित्य	eternal
+2.20	14	यह शाश्वत	this everlasting
+2.20	15	पुरातन	the ancient
+2.20	16	न	not
+2.20	17	मारा जाता है	is slain
+2.20	18	मारे जाते समय	when the body is being slain
+2.20	19	शरीर	in the body
+3.19	1	इसलिए अनासक्त होकर	therefore unattached
+3.19	2	निरंतर	constantly
+3.19	3	कर्तव्य	the duty
+3.19	4	कर्म	action
+3.19	5	भलीभाँति करो	perform well
+3.19	6	अनासक्त	unattached
+3.19	7	कर्म करता हुआ ही	for performing action
+3.19	8	परम को प्राप्त करता है	attains the highest
+3.19	9	पुरुष	a person
+3.35	1	अपना धर्म श्रेष्ठ है	better one's own duty
+3.35	2	गुणरहित होने पर भी	though imperfect
+3.35	3	भलीभाँति किए परधर्म से	than another's duty well performed
+3.35	4	अपने धर्म में	in one's own duty
+3.35	5	मरना	death
+3.35	6	श्रेष्ठ है	is better
+3.35	7	परधर्म	another's duty
+3.35	8	भय लाता है	brings danger
+6.40	1	श्री भगवान ने कहा	the Lord said
+6.40	2	हे पार्थ	O Partha
+6.40	3	न यहाँ	neither here
+6.40	4	न परलोक में	nor in the next world
+6.40	5	उसका विनाश	destruction of his
+6.40	6	होता है	exists
+6.40	7	न	never
+6.40	8	तो	indeed
+6.40	9	कोई भी कल्याण करने वाला	anyone who does good
+6.40	10	दुर्गति को	to a bad state
+6.40	11	हे तात	my dear
+6.40	12	जाता है	goes
+2.62	1	विषयों का चिंतन करते हुए	while dwelling on objects
+2.62	2	विषय — पुरुष के	sense objects — of the person
+2.62	3	उनमें आसक्ति उत्पन्न होती है	attachment to them is born
+2.62	4	आसक्ति से उत्पन्न होता है	from attachment is born
+2.62	5	काम	desire
+2.62	6	काम से क्रोध उत्पन्न होता है	from desire, anger arises
+3.8	1	नियत	the prescribed
+3.8	2	करो	do
+3.8	3	कर्म	action
+3.8	4	तुम	you
+3.8	5	कर्म	action
+3.8	6	श्रेष्ठ	better
+3.8	7	अकर्म से, तो	is than no action, indeed
+3.8	8	शरीर-यात्रा भी	even the journey of the body
+3.8	9	और	and
+3.8	10	तुम्हारी	your
+3.8	11	नहीं	not
+3.8	12	अकर्म के बिना सिद्ध होगी	would succeed without action
+4.8	1	रक्षा के लिए	for the protection
+4.8	2	साधुओं की	of the good
+4.8	3	विनाश के लिए	for the destruction
+4.8	4	और	and
+4.8	5	दुष्कृति करने वालों का	of those who do wrong
+4.8	6	धर्म की स्थापना के लिए	for the establishing of dharma
+4.8	7	मैं प्रकट होता हूँ	I take birth
+4.8	8	युग में	in age
+4.8	9	युग के बाद	after age
+9.26	1	पत्र	a leaf
+9.26	2	पुष्प	a flower
+9.26	3	फल	a fruit
+9.26	4	जल	water
+9.26	5	जो	whoever
+9.26	6	मुझे	to Me
+9.26	7	भक्ति से	with devotion
+9.26	8	अर्पित करता है	offers
+9.26	9	उसे मैं	that I
+9.26	10	भक्ति से अर्पित को स्वीकार करता हूँ	offered with devotion, I accept
+9.26	11	शुद्ध चित्त वाले से	from one of purified mind
+10.10	1	उनका	of those
+10.10	2	निरंतर युक्त	ever steadfast
+10.10	3	जो भजते हैं	who worship
+10.10	4	प्रेमपूर्वक	with love
+10.10	5	मैं देता हूँ	I give
+10.10	6	बुद्धियोग	the yoga of understanding
+10.10	7	वह	that
+10.10	8	जिससे	by which
+10.10	9	वे मुझे प्राप्त होते हैं	they come to Me
+10.10	10	वे	they
+10.20	1	मैं आत्मा हूँ	I am the Self
+10.20	2	हे गुडाकेश	O Arjuna
+10.20	3	सब भूतों के हृदय में स्थित	dwelling in the heart of all beings
+10.20	4	मैं आदि हूँ और	I am the beginning and
+10.20	5	मध्य	the middle
+10.20	6	और	and
+10.20	7	भूतों का अंत	the end of beings
+10.20	8	ही	indeed
+10.20	9	और	and
+12.11	1	यदि यह भी न कर सको	if you cannot do even this
+12.11	2	करने को	to do
+12.11	3	मेरे योग का आश्रय लेकर	taking refuge in union with Me
+12.11	4	सब कर्मों के फल का त्याग	renouncing the fruit of all action
+12.11	5	तब	then
+12.11	6	करो	do
+12.11	7	आत्मसंयमी	self-controlled
+12.13	1	द्वेष न करने वाला	one who hates none
+12.13	2	सब भूतों का	of all beings
+12.13	3	मैत्री करने वाला	friendly
+12.13	4	करुणामय	compassionate
+12.13	5	ही	indeed
+12.13	6	और	and
+12.13	7	ममता रहित	free of possessiveness
+12.13	8	अहंकार रहित	free of ego
+12.13	9	दुख-सुख में समान	equal in pain and pleasure
+12.13	10	क्षमाशील	forgiving
+12.15	1	जिससे कोई उद्विग्न नहीं होता	at whom none is disturbed
+12.15	2	लोक	the world
+12.15	3	जो लोक से उद्विग्न नहीं होता	who is not disturbed by the world
+12.15	4	और	and
+12.15	5	जो	who
+12.15	6	हर्ष, ईर्ष्या, भय और उद्वेग से मुक्त	freed from joy, envy, fear and agitation
+12.15	7	जो	who
+12.15	8	वह	that one
+12.15	9	और	and
+12.15	10	मुझे	to Me
+12.15	11	प्रिय	dear
+12.18	1	समान	equal
+12.18	2	शत्रु में	to an enemy
+12.18	3	और	and
+12.18	4	मित्र में	to a friend
+12.18	5	और	and
+12.18	6	वैसे ही	likewise
+12.18	7	मान और अपमान में	in honour and dishonour
+12.18	8	शीत-उष्ण और सुख-दुख में	in cold and heat, pleasure and pain
+12.18	9	समान	equal
+12.18	10	आसक्ति से रहित	free of attachment
+12.19	1	निंदा और स्तुति में समान, मौन	equal in blame and praise, silent
+12.19	2	संतुष्ट	content
+12.19	3	जिससे	with whatever
+12.19	4	किसी भी	anything at all
+12.19	5	निवास रहित	without a fixed abode
+12.19	6	स्थिर मति और मुझमें भक्ति वाला	steady-minded and devoted to Me
+12.19	7	प्रिय	dear
+12.19	8	मनुष्य	person
+13.28	1	समान रूप से	equally
+13.28	2	सब में	in all
+13.28	3	भूतों में	beings
+13.28	4	स्थित	present
+13.28	5	परमेश्वर को	the Supreme Lord
+13.28	6	नष्ट होते हुए में अविनाशी को	among the perishing, the imperishable
+13.28	7	जो	who
+13.28	8	देखता है	sees
+13.28	9	वह	that one
+13.28	10	देखता है	truly sees
