@@ -33,6 +33,10 @@ struct SunriseAlarmSection: View {
             if AppStore.alarmPlatformState == .notificationFallback {
                 fallbackNote
             }
+
+            if !AlarmVerification.isDeviceVerified {
+                unverifiedNote
+            }
         }
         .padding(.top, 4)
         .accessibilityIdentifier("sunrise-extra-alarms")
@@ -152,6 +156,17 @@ struct SunriseAlarmSection: View {
             .foregroundColor(.adaptiveSecondary)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("sunrise-alarm-fallback")
+    }
+
+    /// Says out loud that the ring is unproven on hardware. AlarmKit cannot be
+    /// exercised in the Simulator, so this is not modesty — it is the truth
+    /// about this build.
+    private var unverifiedNote: some View {
+        Text(AlarmVerification.disclosure(isHindi: isHi))
+            .font(.caption2)
+            .foregroundColor(.adaptiveSecondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("sunrise-alarm-unverified")
     }
 
     // MARK: binding

@@ -13,8 +13,14 @@ denied permission is reported as "reminders, not an alarm" rather than as an ala
 `AppStore.alarmPlatformState(isDenied:)` is the one place that decision is made, and it is tested.
 
 Manual, still required on a device build: add the `com.apple.developer.alarmkit` entitlement and
-`NSAlarmKitUsageDescription` (an empty string blocks scheduling entirely), then walk the device
-checklist below. No code change can grant either of these.
+`NSAlarmKitUsageDescription` (an empty string blocks scheduling entirely), then walk
+`Docs/ALARMKIT_DEVICE_CHECKLIST.md` — the exact procedure, with pass criteria and a record table
+to paste into the commit. No code change can grant either of these.
+
+**Device verification: NOT RUN.** `AlarmVerification.isDeviceVerified` is `false`, the alarm
+screen says the ring is unproven, and `Tools/check_alarm_kit.py` fails the build if this status,
+the usage string, the entitlement file and the code's claim ever disagree. The opt-in entitlement
+file is `Support/AlarmKit.entitlements`, deliberately not wired for signing yet.
 
 Not built: the pre-rendered wake track (narrator over a bed, soft-start envelope inside the file).
 Until `Tools/Audio/generate_audio.py` produces it, the alarm rings the system tone.

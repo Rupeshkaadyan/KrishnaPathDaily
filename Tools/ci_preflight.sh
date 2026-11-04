@@ -94,7 +94,9 @@ fi
 run "Hindi coverage gate" Tools/check_strings.sh
 run "entitlement guard" Tools/check_entitlements.sh
 run "privacy manifest gate" Tools/check_privacy.sh
-run "audio gate" Tools/check_audio.sh
+run "audio gate" python3 Tools/check_alarm_kit.py || fail=1
+
+Tools/check_audio.sh
 
 if [ "$quick" = 1 ]; then
     printf '\n== Summary ==\n'

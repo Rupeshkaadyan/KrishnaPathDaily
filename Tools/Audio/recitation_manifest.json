@@ -1,0 +1,228 @@
+{
+  "_readme": "Recitation licensing manifest. One row per Gita chapter. A chapter is playable only when its row is 'licensed' AND the file it names exists with the recorded sha256 and duration. 'pending' rows must have no file in Resources/Audio/Recitation — that is what keeps an unlicensed or synthetic recording from ever shipping. Validate with Tools/Audio/check_recitation.py (wired into Tools/check_audio.sh).",
+  "_specs": {
+    "container": [
+      "m4a",
+      "caf"
+    ],
+    "sampleRate": [
+      44100,
+      48000
+    ],
+    "channels": [
+      1,
+      2
+    ],
+    "maxDurationSeconds": 3600,
+    "naming": "recitation_ch<chapter>.m4a"
+  },
+  "_requiredWhenLicensed": [
+    "file",
+    "narrator",
+    "license",
+    "source",
+    "licensedOn",
+    "durationSeconds",
+    "sha256"
+  ],
+  "chapters": [
+    {
+      "chapter": 1,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    },
+    {
+      "chapter": 2,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    },
+    {
+      "chapter": 3,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    },
+    {
+      "chapter": 4,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    },
+    {
+      "chapter": 5,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    },
+    {
+      "chapter": 6,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    },
+    {
+      "chapter": 7,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    },
+    {
+      "chapter": 8,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    },
+    {
+      "chapter": 9,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    },
+    {
+      "chapter": 10,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    },
+    {
+      "chapter": 11,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    },
+    {
+      "chapter": 12,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    },
+    {
+      "chapter": 13,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    },
+    {
+      "chapter": 14,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    },
+    {
+      "chapter": 15,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    },
+    {
+      "chapter": 16,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    },
+    {
+      "chapter": 17,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    },
+    {
+      "chapter": 18,
+      "status": "pending",
+      "file": null,
+      "narrator": null,
+      "license": null,
+      "source": null,
+      "licensedOn": null,
+      "durationSeconds": null,
+      "sha256": null
+    }
+  ]
+}

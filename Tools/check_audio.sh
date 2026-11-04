@@ -74,4 +74,8 @@ if [ "$fail" -eq 0 ]; then
 else
     echo "Audio gate FAILED."
 fi
+echo
+echo "== Recitation licensing (no unlicensed recording may ship)"
+python3 Tools/Audio/check_recitation.py || fail=1
+
 exit "$fail"

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  AlarmKit. Opt-in, exactly like the App Group file beside it.
+
+	  Referenced only when CODE_SIGN_ENTITLEMENTS in project.yml points at this
+	  file. It is deliberately NOT wired yet: the capability must first be
+	  enabled on the App ID in the Apple Developer portal and present in the
+	  provisioning profile for the app target, or every build fails to sign —
+	  the same failure mode that once blocked this project on HealthKit.
+
+	  Enabling it is a two-step, human-only change:
+	    1. portal: App ID → Additional Capabilities → AlarmKit
+	    2. project.yml: KrishnaPathDaily → settings → base → CODE_SIGN_ENTITLEMENTS: Support/AlarmKit.entitlements
+
+	  After that, run the device checklist in Docs/ALARMKIT_DEVICE_CHECKLIST.md.
+	  Tools/check_alarm_kit.py fails the build if this file, the usage string,
+	  the checklist status and the code's own claim disagree.
+	-->
+	<key>com.apple.developer.alarmkit</key>
+	<true/>
+</dict>
+</plist>

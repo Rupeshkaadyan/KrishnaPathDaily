@@ -18,6 +18,25 @@ import AlarmKit
 // Nothing here claims a feature is live before AlarmKit accepted it: the add
 // path returns nil on refusal and the caller reports that honestly.
 
+// MARK: - Verification status (honest disclosure)
+//
+// AlarmKit does not fire in the Simulator, so a green test run proves nothing
+// about the ring. This constant is the app's own claim, and it must agree with
+// the status line in Docs/ALARMKIT_DEVICE_CHECKLIST.md: Tools/check_alarm_kit.py
+// fails the build when they disagree, or when the alarm entitlement is wired
+// before anyone has run the device checklist.
+enum AlarmVerification {
+    /// Flip to true in the same commit that records a PASS on hardware.
+    static let isDeviceVerified = false
+
+    /// One quiet line for the alarm screen, shown only while unverified.
+    static func disclosure(isHindi: Bool) -> String {
+        isHindi
+            ? "यह अलार्म अभी असली iPhone पर परखा नहीं गया — बजने की पुष्टि के बाद ही इसे पूरा माना जाएगा।"
+            : "This alarm has not been verified on a real iPhone yet — it will only be called complete once a ring is confirmed."
+    }
+}
+
 extension AppStore {
     // MARK: persistence (wired from the property's didSet in AppStore.swift)
 
