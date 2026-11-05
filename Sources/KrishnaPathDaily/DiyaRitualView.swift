@@ -91,7 +91,7 @@ struct DiyaRitualView: View {
                 .scaleEffect(appeared ? 1 : 0.85)
                 .accessibilityHidden(true)
             Text(hi ? "एक शांत पल" : "A quiet moment")
-                .font(.custom("Georgia", size: 26).bold())
+                .scaledCustomFont("Georgia", 26, weight: .bold)
                 .foregroundColor(.white)
                 .shadow(color: .black.opacity(0.5), radius: 4, y: 1)
             Text(hi ? "दिन शुरू होने से पहले" : "Before the day begins")
@@ -123,7 +123,7 @@ struct DiyaRitualView: View {
             .accessibilityHidden(true)
 
             Text(breathOut ? (hi ? "साँस छोड़ो…" : "Breathe out…") : (hi ? "साँस लो…" : "Breathe in…"))
-                .font(.custom("Georgia", size: 19))
+                .scaledCustomFont("Georgia", 19)
                 .foregroundColor(.white)
                 .shadow(color: .black.opacity(0.45), radius: 3, y: 1)
         }
@@ -140,7 +140,7 @@ struct DiyaRitualView: View {
     private var diyaPhase: some View {
         VStack(spacing: 22) {
             Text(hi ? "अपना दीया जलाएँ" : "Light your diya")
-                .font(.custom("Georgia", size: 24).bold())
+                .scaledCustomFont("Georgia", 24, weight: .bold)
                 .foregroundColor(.white)
                 .shadow(color: .black.opacity(0.5), radius: 4, y: 1)
             Text(hi ? "एक छोटा संकल्प — ज्योति को देखें" : "One small intention — watch the flame")
@@ -195,7 +195,7 @@ struct DiyaRitualView: View {
                 .font(.system(size: 54))
                 .accessibilityHidden(true)
             Text(hi ? "आपका दिन स्थिर रहे।" : "May your day be steady.")
-                .font(.custom("Georgia", size: 22).bold())
+                .scaledCustomFont("Georgia", 22, weight: .bold)
                 .foregroundColor(.white)
                 .shadow(color: .black.opacity(0.5), radius: 4, y: 1)
             if store.diyaDaysLabel >= 2 {

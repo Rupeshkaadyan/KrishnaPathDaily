@@ -65,7 +65,7 @@ struct HelpFAQView: View {
                                 .scaledFont(14)
                                 .foregroundColor(.adaptiveGold)
                             Text(item.q)
-                                .font(.custom("Georgia", size: 15).bold())
+                                .scaledCustomFont("Georgia", 15, weight: .bold)
                                 .foregroundColor(.adaptiveText)
                         }
                         Text(item.a)

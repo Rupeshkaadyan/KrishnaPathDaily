@@ -86,7 +86,7 @@ struct JapaMalaView: View {
                                 .frame(width: 40, height: 40)
                                 .foregroundColor(.adaptiveGold)
                             Text(isHi ? "माला पूर्ण 🪷" : "Mala complete 🪷")
-                                .font(.custom("Georgia", size: 20))
+                                .scaledCustomFont("Georgia", 20)
                                 .foregroundColor(.adaptiveText)
                             Text(isHi ? "108 जप — अद्भुत।" : "108 chants — beautiful.")
                                 .scaledFont(12)

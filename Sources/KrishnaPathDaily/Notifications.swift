@@ -474,7 +474,7 @@ struct NotificationsView: View {
                             .scaledFont(30)
                             .foregroundColor(.adaptiveGold)
                         Text(isHi ? "सूचनाएँ की अनुमति" : "Allow notifications")
-                            .font(.custom("Georgia", size: 17).bold())
+                            .scaledCustomFont("Georgia", 17, weight: .bold)
                             .foregroundColor(.adaptiveText)
                         Text(isHi ? "एक कोमल दैनिक स्मरण आपकी साधना को जीवंत रखता है। स्पैम कभी नहीं।" : "A gentle daily reminder keeps your practice alive. No spam, ever.")
                             .scaledFont(13)
@@ -645,7 +645,7 @@ struct NotificationsView: View {
                     .background(Circle().fill(Color.adaptiveGold.opacity(0.13)))
                 VStack(alignment: .leading, spacing: 3) {
                     Text(isHi ? "प्रभात गीता" : "Morning Gita")
-                        .font(.custom("Georgia", size: 18).bold())
+                        .scaledCustomFont("Georgia", 18, weight: .bold)
                         .foregroundColor(.adaptiveText)
                     Text(isHi ? "अलार्म · रोज़ का श्लोक" : "Alarm · a verse to begin your day")
                         .scaledFont(12)

@@ -372,7 +372,7 @@ struct MoodPickerView: View {
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Krishna Path Daily")
-                        .font(.custom("Georgia", size: 22))
+                        .scaledCustomFont("Georgia", 22)
                         .bold()
                         .foregroundColor(.adaptiveText)
                     Text(loc(.brandCalmerYou))
@@ -404,7 +404,7 @@ struct MoodPickerView: View {
     private var questionSection: some View {
         VStack(spacing: 6) {
             Text(loc(.moodQuestion))
-                .font(.custom("Georgia", size: 24))
+                .scaledCustomFont("Georgia", 24)
                 .foregroundColor(.adaptiveText)
             Text(loc(.moodArjuna))
                 .scaledFont(13)

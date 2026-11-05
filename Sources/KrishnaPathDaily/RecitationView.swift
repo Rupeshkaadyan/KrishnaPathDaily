@@ -173,7 +173,7 @@ struct RecitationView: View {
                 .tracking(1.4)
                 .foregroundColor(.adaptiveGold)
             Text(isHi ? "अध्याय पाठ" : "Hear a chapter, start to finish")
-                .font(.custom("Georgia", size: 22).bold())
+                .scaledCustomFont("Georgia", 22, weight: .bold)
                 .foregroundColor(.adaptiveText)
                 .fixedSize(horizontal: false, vertical: true)
             Text(isHi

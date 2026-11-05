@@ -88,7 +88,7 @@ struct TodayPathView: View {
                 }
             }
             Text(isHi ? model.titleHi : model.titleEn)
-                .font(.custom("Georgia", size: 26).bold())
+                .scaledCustomFont("Georgia", 26, weight: .bold)
                 .foregroundColor(.adaptiveText)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("today-path-title")
@@ -127,7 +127,7 @@ struct TodayPathView: View {
                 .scaledFont(11, weight: .semibold)
                 .foregroundColor(.adaptiveGold)
             Text(verse.sanskrit)
-                .font(.custom("Georgia", size: 17))
+                .scaledCustomFont("Georgia", 17)
                 .foregroundColor(.adaptiveText)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("today-path-sanskrit")
@@ -165,7 +165,7 @@ struct TodayPathView: View {
                     .scaledFont(14, weight: .semibold)
                     .foregroundColor(.adaptiveGold)
                 Text(isHi ? "तीन मिनट की साँस" : "Three quiet minutes")
-                    .font(.custom("Georgia", size: 16).bold())
+                    .scaledCustomFont("Georgia", 16, weight: .bold)
                     .foregroundColor(.adaptiveText)
                 Spacer()
                 if done {
@@ -255,7 +255,7 @@ struct TodayPathView: View {
                     .scaledFont(14, weight: .semibold)
                     .foregroundColor(.adaptiveGold)
                 Text(isHi ? "शाम की एक पंक्ति" : "One line tonight")
-                    .font(.custom("Georgia", size: 16).bold())
+                    .scaledCustomFont("Georgia", 16, weight: .bold)
                     .foregroundColor(.adaptiveText)
                 Spacer()
             }
@@ -281,7 +281,7 @@ struct TodayPathView: View {
                     .scaledFont(14, weight: .semibold)
                     .foregroundColor(.adaptiveGold)
                 Text(title)
-                    .font(.custom("Georgia", size: 16).bold())
+                    .scaledCustomFont("Georgia", 16, weight: .bold)
                     .foregroundColor(.adaptiveText)
                 Spacer()
                 if done {
@@ -356,7 +356,7 @@ struct TodayPathView: View {
                 .scaledFont(28)
                 .foregroundColor(.adaptiveGold)
             Text(isHi ? "इक्कीस दिन, रोज़ एक श्लोक" : "Twenty-one days, one verse a day")
-                .font(.custom("Georgia", size: 26).bold())
+                .scaledCustomFont("Georgia", 26, weight: .bold)
                 .foregroundColor(.adaptiveText)
                 .fixedSize(horizontal: false, vertical: true)
             Text(isHi
@@ -389,7 +389,7 @@ struct TodayPathView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("🪷").scaledFont(30)
             Text(isHi ? "इक्कीस दिन पूरे" : "Twenty-one days, finished")
-                .font(.custom("Georgia", size: 26).bold())
+                .scaledCustomFont("Georgia", 26, weight: .bold)
                 .foregroundColor(.adaptiveText)
             Text(isHi
                  ? "यह पूरा रास्ता तुम्हारे पास है — \(store.journal.count) पंक्तियाँ तुम्हारे अपने शब्दों में। फिर से चलना चाहें तो रास्ता तैयार है।"
@@ -444,7 +444,7 @@ struct PathHomeCard: View {
 
                 VStack(alignment: .leading, spacing: 3) {
                     Text(headline)
-                        .font(.custom("Georgia", size: 18).bold())
+                        .scaledCustomFont("Georgia", 18, weight: .bold)
                         .foregroundColor(Color(red: 0.98, green: 0.90, blue: 0.70))
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)

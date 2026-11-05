@@ -56,11 +56,38 @@ private struct ScaledFontModifier: ViewModifier {
     }
 }
 
+private struct ScaledCustomFontModifier: ViewModifier {
+    let name: String
+    let size: CGFloat
+    let weight: Font.Weight
+    let italic: Bool
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    func body(content: Content) -> some View {
+        var font = Font.custom(name, size: size * DynamicTypeScale.factor(for: dynamicTypeSize))
+            .weight(weight)
+        if italic { font = font.italic() }
+        return content.font(font)
+    }
+}
+
 extension View {
     /// The design's point size, scaled by the reader's text-size setting.
     func scaledFont(_ size: CGFloat,
                     weight: Font.Weight = .regular,
                     design: Font.Design = .default) -> some View {
         modifier(ScaledFontModifier(size: size, weight: weight, design: design))
+    }
+
+    /// A named typeface (the design's Georgia) at its design size, scaled by
+    /// the reader's text-size setting — `Font.custom(size:)` otherwise would
+    /// not honour Dynamic Type at all.
+    func scaledCustomFont(_ name: String,
+                          _ size: CGFloat,
+                          weight: Font.Weight = .regular,
+                          italic: Bool = false) -> some View {
+        modifier(ScaledCustomFontModifier(name: name, size: size, weight: weight,
+                                         italic: italic))
     }
 }

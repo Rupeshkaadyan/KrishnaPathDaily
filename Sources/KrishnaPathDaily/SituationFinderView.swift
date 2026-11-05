@@ -62,7 +62,7 @@ struct SituationFinderView: View {
                 .tracking(1.4)
                 .foregroundColor(.adaptiveGold)
             Text(isHi ? "जो सचमुच चल रहा है" : "Start from what is actually happening")
-                .font(.custom("Georgia", size: 22).bold())
+                .scaledCustomFont("Georgia", 22, weight: .bold)
                 .foregroundColor(.adaptiveText)
                 .fixedSize(horizontal: false, vertical: true)
             Text(isHi
@@ -165,7 +165,7 @@ struct SituationDetailView: View {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(isHi ? situation.titleHi : situation.titleEn)
-                        .font(.custom("Georgia", size: 24).bold())
+                        .scaledCustomFont("Georgia", 24, weight: .bold)
                         .foregroundColor(.adaptiveText)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(isHi ? situation.promptHi : situation.promptEn)
@@ -219,7 +219,7 @@ struct SituationDetailView: View {
                 .tracking(1.2)
                 .foregroundColor(.adaptiveGold)
             Text(verse.sanskrit)
-                .font(.custom("Georgia", size: 16))
+                .scaledCustomFont("Georgia", 16)
                 .foregroundColor(.adaptiveText)
                 .lineSpacing(5)
                 .fixedSize(horizontal: false, vertical: true)

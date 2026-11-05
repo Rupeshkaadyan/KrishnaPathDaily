@@ -115,7 +115,7 @@ struct JournalLockView: View {
                 .background(Circle().fill(Color.adaptiveGold.opacity(0.12)))
             Text(isHi ? "डायरी लॉक के लिए डिवाइस पासकोड ज़रूरी है"
                       : "Journal Lock requires a device passcode.")
-                .font(.custom("Georgia", size: 19).bold())
+                .scaledCustomFont("Georgia", 19, weight: .bold)
                 .foregroundColor(.adaptiveText)
                 .multilineTextAlignment(.center)
             Text(isHi ? "बिना पासकोड के लॉक सुरक्षा नहीं दे सकता। पासकोड सेट करें (सेटिंग्स) या लॉक बंद करें।"
@@ -154,7 +154,7 @@ struct JournalLockView: View {
                     .padding(28)
                     .background(Circle().fill(Color.adaptiveGold.opacity(0.12)))
                 Text(isHi ? "आपकी डायरी सुरक्षित है" : "Your journal is protected")
-                    .font(.custom("Georgia", size: 20).bold())
+                    .scaledCustomFont("Georgia", 20, weight: .bold)
                     .foregroundColor(.adaptiveText)
                 Text(isHi ? "प्राइवेसी के लिए लॉक किया गया। केवल आपके लिए।"
                           : "Locked for your privacy. For your eyes only.")

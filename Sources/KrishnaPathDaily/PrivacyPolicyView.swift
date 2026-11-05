@@ -23,7 +23,7 @@ struct PrivacyPolicyView: View {
                             .foregroundColor(.adaptiveGold)
                     }
                     Text(isHi ? "आपकी आध्यात्मिक यात्रा आपकी है" : "Your journey stays yours")
-                        .font(.custom("Georgia", size: 21).bold())
+                        .scaledCustomFont("Georgia", 21, weight: .bold)
                         .foregroundColor(.adaptiveText)
                         .multilineTextAlignment(.center)
                     Text(isHi
@@ -108,7 +108,7 @@ struct PrivacyPolicyView: View {
                     .foregroundColor(.adaptiveText)
             }
             Text(body)
-                .font(.custom("Georgia", size: 14))
+                .scaledCustomFont("Georgia", 14)
                 .lineSpacing(4)
                 .foregroundColor(.adaptiveText.opacity(0.85))
                 .fixedSize(horizontal: false, vertical: true)

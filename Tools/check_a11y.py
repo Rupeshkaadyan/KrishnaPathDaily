@@ -8,10 +8,11 @@ Two things are checked, because they are the two that quietly exclude people:
    ("chevron dot left") or nothing at all. Findings already in the tree are
    admitted in Tools/a11y-allowlist.txt as `path:symbol` — the list is debt, and
    it may shrink but not grow.
-2. A Dynamic Type debt table: fixed `.font(.system(size:` occurrences per file.
-   These do not scale with the reader's text size. Files are ranked so the work
-   is a list rather than a feeling; the gate does not fail on them, because
-   converting 600 call sites at once is how a release breaks.
+2. A Dynamic Type debt table: fixed `.font(.system(size:` and
+   `.font(.custom(…, size:` occurrences per file. These do not scale with the
+   reader's text size. Files are ranked so the work is a list rather than a
+   feeling; the gate does not fail on them, because converting hundreds of
+   call sites at once is how a release breaks.
 
 Usage: Tools/check_a11y.py [--write-allowlist]
 """
@@ -106,11 +107,12 @@ def main():
         print(f"wrote {len(findings)} admitted finding(s); fix labels and regenerate to shrink it")
         return 0
 
-    # Dynamic Type debt, worst files first.
+    # Dynamic Type debt, worst files first. Counts both fixed system fonts and
+    # fixed custom fonts (Georgia): neither scales with the reader's setting.
     debt = []
     for path in swift_files():
         text = path.read_text(encoding="utf-8")
-        n = text.count(".font(.system(size:")
+        n = text.count(".font(.system(size:") + text.count('.font(.custom("Georgia", size:')
         if n:
             debt.append((n, str(path.relative_to(ROOT)), len(text.split("\n"))))
     debt.sort(reverse=True)

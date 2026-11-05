@@ -163,7 +163,7 @@ struct FestivalVerseCover: View {
                         .scaledFont(30)
                         .foregroundColor(VerseShareCard.gold)
                     Text(isHi ? festival.nameHi : festival.name)
-                        .font(.custom("Georgia", size: 26).bold())
+                        .scaledCustomFont("Georgia", 26, weight: .bold)
                         .foregroundColor(.white)
                     Text(isHi ? "आज का विशेष श्लोक" : "Today's special verse")
                         .scaledFont(11, weight: .semibold)
@@ -179,7 +179,7 @@ struct FestivalVerseCover: View {
                             .padding(.horizontal, 24)
 
                         Text(v.english)
-                            .font(.custom("Georgia", size: 15).italic())
+                            .scaledCustomFont("Georgia", 15, italic: true)
                             .lineSpacing(5)
                             .multilineTextAlignment(.center)
                             .foregroundColor(.white.opacity(0.9))
@@ -242,7 +242,7 @@ struct SleepRitualView: View {
                 Spacer()
                 Image("IconMoon").resizable().scaledToFit().frame(width: 42, height: 42).foregroundColor(VerseShareCard.paleGold)
                 Text(isHi ? "शुभ रात्रि" : "Shubh Ratri")
-                    .font(.custom("Georgia", size: 28))
+                    .scaledCustomFont("Georgia", 28)
                     .foregroundColor(.white)
                 Text(isHi
                      ? "मन शांत करो — रात का अंतिम विचार कृष्ण हो।"
@@ -260,7 +260,7 @@ struct SleepRitualView: View {
                     .padding(.horizontal, 28)
 
                 Text(nightVerse.english)
-                    .font(.custom("Georgia", size: 14).italic())
+                    .scaledCustomFont("Georgia", 14, italic: true)
                     .lineSpacing(4)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.white.opacity(0.85))

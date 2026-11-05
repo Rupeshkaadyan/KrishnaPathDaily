@@ -65,7 +65,7 @@ struct ResetPracticeView: View {
     private var picker: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(isHi ? "अभी क्या भारी है?" : "What's heavy right now?")
-                .font(.custom("Georgia", size: 24).bold())
+                .scaledCustomFont("Georgia", 24, weight: .bold)
                 .foregroundColor(.adaptiveText)
                 .accessibilityIdentifier("reset-question")
             Text(isHi ? "कोई सलाह नहीं, कोई फॉर्म नहीं — एक श्लोक, तीन साँसें, एक कदम।"
@@ -112,7 +112,7 @@ struct ResetPracticeView: View {
                         .scaledFont(11, weight: .semibold)
                         .foregroundColor(.adaptiveGold)
                     Text(verse.sanskrit)
-                        .font(.custom("Georgia", size: 17))
+                        .scaledCustomFont("Georgia", 17)
                         .foregroundColor(.adaptiveText)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(isHi ? verse.hindi : verse.english)

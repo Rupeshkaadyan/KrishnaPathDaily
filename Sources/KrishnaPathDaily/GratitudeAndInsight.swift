@@ -126,7 +126,7 @@ struct GratitudeJarView: View {
                                     .scaledFont(11)
                                     .foregroundColor(.adaptiveGold)
                                 Text(note.text)
-                                    .font(.custom("Georgia", size: 16))
+                                    .scaledCustomFont("Georgia", 16)
                                     .lineSpacing(4)
                                     .multilineTextAlignment(.center)
                                     .foregroundColor(.adaptiveText)
@@ -169,7 +169,7 @@ struct GratitudeJarView: View {
 
                     if showPast {
                         Text(isHi ? "जार में जो है" : "Everything in the jar")
-                            .font(.custom("Georgia", size: 15))
+                            .scaledCustomFont("Georgia", 15)
                             .foregroundColor(.adaptiveSecondary)
                             .padding(.top, 4)
                             .transition(.opacity)
@@ -177,7 +177,7 @@ struct GratitudeJarView: View {
                             ForEach(store.profile.gratitudeEntries.prefix(30)) { e in
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(e.text)
-                                        .font(.custom("Georgia", size: 14))
+                                        .scaledCustomFont("Georgia", 14)
                                         .foregroundColor(.adaptiveText)
                                     Text(e.date.formatted(date: .abbreviated, time: .omitted))
                                         .scaledFont(10)

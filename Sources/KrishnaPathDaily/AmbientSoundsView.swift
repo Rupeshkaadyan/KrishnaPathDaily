@@ -166,7 +166,7 @@ struct SoundPlayerSheet: View {
 
                     VStack(spacing: 3) {
                         Text(s.title(for: lang.current))
-                            .font(.custom("Georgia", size: 19).bold())
+                            .scaledCustomFont("Georgia", 19, weight: .bold)
                             .foregroundColor(.adaptiveText)
                         Text(audio.isPlaying ? loc(.nowPlaying) : loc(.paused))
                             .scaledFont(12)

@@ -315,7 +315,7 @@ private struct JournalReflectionPrompt: View {
                         .foregroundColor(.adaptiveGold)
                         .padding(.top, 2)
                     Text(prompt)
-                        .font(.custom("Georgia", size: 13).italic())
+                        .scaledCustomFont("Georgia", 13, italic: true)
                         .foregroundColor(.adaptiveSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .multilineTextAlignment(.leading)
@@ -407,7 +407,7 @@ struct MeditationView: View {
                 }
 
                 Text(running || paused ? timeString(remaining) : "Krishna Breathing")
-                    .font(.custom("Georgia", size: 28))
+                    .scaledCustomFont("Georgia", 28)
                     .foregroundColor(.white)
                     .monospacedDigit()
                 Text(sessionSubtitle)
@@ -583,7 +583,7 @@ struct MeditationView: View {
                 .frame(width: 44, height: 44)
                 .foregroundColor(.adaptiveGold)
             Text(lang.current == .hindi ? "सत्र पूर्ण 🪷" : "Session complete 🪷")
-                .font(.custom("Georgia", size: 24))
+                .scaledCustomFont("Georgia", 24)
                 .foregroundColor(.white)
             Text(lang.current == .hindi
                  ? "\(sessionTotal / 60) मिनट शांति। कृष्ण की ओर एक कदम और।"
@@ -855,7 +855,7 @@ struct JournalView: View {
                 if showLookBack {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(older.text)
-                            .font(.custom("Georgia", size: 14))
+                            .scaledCustomFont("Georgia", 14)
                             .lineSpacing(3)
                             .foregroundColor(.adaptiveText)
                         Text(isHi ? "— तुम, उस दिन" : "— you, back then")
@@ -968,7 +968,7 @@ struct JournalView: View {
                             .foregroundColor(.adaptiveSecondary)
 
                         Text(lang.current == .hindi ? "आज मन में क्या है?" : "What's on your mind today?")
-                            .font(.custom("Georgia", size: 20))
+                            .scaledCustomFont("Georgia", 20)
                             .foregroundColor(.adaptiveText)
                         Text(journalGreeting)
                             .scaledFont(12.5)
@@ -1008,7 +1008,7 @@ struct JournalView: View {
 
                     if !store.journal.isEmpty {
                         Text(isHi ? "पिछली बातें" : "Past Reflections")
-                            .font(.custom("Georgia", size: 18))
+                            .scaledCustomFont("Georgia", 18)
                             .foregroundColor(.adaptiveText)
                             .padding(.top, 8)
                         ForEach(store.journal) { e in
@@ -1207,7 +1207,7 @@ struct BookmarksView: View {
                                 Text(isHi ? "भगवद् गीता \(v.id)" : "Bhagavad Gita \(v.id)").scaledFont(14, weight: .medium).foregroundColor(.adaptiveText)
                                 if let text = v.text {
                                     Text(text)
-                                        .font(.custom("Georgia", size: 12).italic())
+                                        .scaledCustomFont("Georgia", 12, italic: true)
                                         .foregroundColor(.adaptiveSecondary)
                                         .lineLimit(2)
                                 }
@@ -1282,7 +1282,7 @@ struct CollectionDetailView: View {
                                 .foregroundColor(.adaptiveText)
                             if let saved = store.savedVerses.first(where: { $0.id == ref }), let text = saved.text {
                                 Text(text)
-                                    .font(.custom("Georgia", size: 12).italic())
+                                    .scaledCustomFont("Georgia", 12, italic: true)
                                     .foregroundColor(.adaptiveSecondary)
                             }
                         }
@@ -1325,7 +1325,7 @@ struct SettingsScreen: View {
                             .overlay(Circle().stroke(Color.adaptiveGold.opacity(0.5), lineWidth: 1))
                         VStack(alignment: .leading, spacing: 3) {
                             Text(store.profile.name)
-                                .font(.custom("Georgia", size: 19).bold())
+                                .scaledCustomFont("Georgia", 19, weight: .bold)
                                 .foregroundColor(.adaptiveText)
                                 #if DEBUG
                                 // Developer: long-press your name to toggle Pro for
@@ -2109,7 +2109,7 @@ struct LessonDetailView: View {
                         .tracking(2)
                         .foregroundColor(.adaptiveGold)
                     Text(lesson.title)
-                        .font(.custom("Georgia", size: 26).bold())
+                        .scaledCustomFont("Georgia", 26, weight: .bold)
                         .foregroundColor(.adaptiveText)
                     Text("\(lesson.minutes) min · \(lang.current == .hindi ? "छोटा पाठ" : "mini-lesson")")
                         .scaledFont(12)
@@ -2135,7 +2135,7 @@ struct LessonDetailView: View {
                             .foregroundColor(.adaptiveGold)
                     }
                     Text(lesson.reflection)
-                        .font(.custom("Georgia", size: 16).italic())
+                        .scaledCustomFont("Georgia", 16, italic: true)
                         .lineSpacing(5)
                         .foregroundColor(.adaptiveText)
                         .fixedSize(horizontal: false, vertical: true)
@@ -2318,7 +2318,7 @@ struct ReflectionsView: View {
                     .tracking(1.5)
                     .foregroundColor(.adaptiveGold)
                 Text(today.sanskrit)
-                    .font(.custom("Georgia", size: 15))
+                    .scaledCustomFont("Georgia", 15)
                     .foregroundColor(.adaptiveText)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(hi ? today.hindi : today.english)
@@ -2443,7 +2443,7 @@ struct ReflectionsView: View {
                                 .foregroundColor(.adaptiveSecondary)
                         }
                         Text(entry.text)
-                            .font(.custom("Georgia", size: 13.5))
+                            .scaledCustomFont("Georgia", 13.5)
                             .foregroundColor(.adaptiveText)
                             .lineLimit(4)
                             .fixedSize(horizontal: false, vertical: true)

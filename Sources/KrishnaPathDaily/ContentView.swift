@@ -71,7 +71,7 @@ struct SplashView: View {
                     .scaleEffect(glow ? 1.0 : 0.92)
                     .opacity(glow ? 1.0 : 0.4)
                 Text("Krishna Path Daily")
-                    .font(.custom("Georgia", size: 22).bold())
+                    .scaledCustomFont("Georgia", 22, weight: .bold)
                     .foregroundColor(.white)
                     .shadow(color: .black.opacity(0.45), radius: 3, y: 1)
                 Text("A  C A L M E R  Y O U")
@@ -126,7 +126,7 @@ struct OnboardingFlowView: View {
                     // Scrim makes white type readable on ANY art, day or night.
                     VStack(spacing: 14) {
                         Text(pages[page].title)
-                            .font(.custom("Georgia", size: 30).bold())
+                            .scaledCustomFont("Georgia", 30, weight: .bold)
                             .multilineTextAlignment(.center)
                             .foregroundColor(.white)
                             .shadow(color: .black.opacity(0.55), radius: 5, x: 0, y: 2)
@@ -228,7 +228,7 @@ struct OnboardingFlowView: View {
                         .stroke(Color.adaptiveGold.opacity(0.5), lineWidth: 1))
                     .shadow(radius: 10)
                 Text(isHi ? "अपनी यात्रा\nशुरू करें" : "Begin Your\nJourney")
-                    .font(.custom("Georgia", size: 30).bold())
+                    .scaledCustomFont("Georgia", 30, weight: .bold)
                     .multilineTextAlignment(.center)
                     .foregroundColor(Color(red: 0.30, green: 0.20, blue: 0.08))
                     .shadow(color: .white.opacity(0.5), radius: 3, x: 0, y: 1)
@@ -309,7 +309,7 @@ struct NotifAskView: View {
                     .background(Circle().fill(Color.adaptiveGold.opacity(0.13)))
                     .scaleEffect(asking ? 0.97 : 1.0)
                 Text(isHi ? "हर सुबह एक कोमल स्मरण" : "A gentle reminder\neach morning")
-                    .font(.custom("Georgia", size: 22).bold())
+                    .scaledCustomFont("Georgia", 22, weight: .bold)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.adaptiveText)
                 Text(isHi ? "एक शांत श्लोक, हर सुबह। कभी स्पैम नहीं — कभी भी बंद कर सकते हैं।"
@@ -648,7 +648,7 @@ struct MilestoneView: View {
                     .tracking(2)
                     .foregroundColor(.white.opacity(0.7))
                 Text(lang.current == .hindi ? message.1 : message.0)
-                    .font(.custom("Georgia", size: 17))
+                    .scaledCustomFont("Georgia", 17)
                     .foregroundColor(.white)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 10)
@@ -775,7 +775,7 @@ struct HomeView: View {
                                     .scaledFont(14)
                                     .foregroundColor(.white.opacity(0.85))
                                 Text(store.profile.name)
-                                    .font(.custom("Georgia", size: 26).bold())
+                                    .scaledCustomFont("Georgia", 26, weight: .bold)
                                     .foregroundColor(.white)
                             }
                             Spacer()
@@ -860,7 +860,7 @@ struct HomeView: View {
                                         .foregroundColor(.adaptiveGold)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(isHi ? "वहीं से जारी रखें" : "Continue where you left off")
-                                            .font(.custom("Georgia", size: 15).bold())
+                                            .scaledCustomFont("Georgia", 15, weight: .bold)
                                             .foregroundColor(.white)
                                         Text(continueSubtitle(ritual))
                                             .scaledFont(12)
@@ -912,7 +912,7 @@ struct HomeView: View {
                                     .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.08))
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(lang.current == .hindi ? "आज आपके मन पर क्या है?" : "What weighs on your heart today?")
-                                        .font(.custom("Georgia", size: 17).bold())
+                                        .scaledCustomFont("Georgia", 17, weight: .bold)
                                         .foregroundColor(Color(red: 0.25, green: 0.18, blue: 0.08))
                                     Text(lang.current == .hindi ? "अर्जुन भी यहीं खड़ा था — उत्तर सुनिए" : "Arjuna stood here too — hear the answer")
                                         .scaledFont(12.5)
@@ -1248,7 +1248,7 @@ struct HomeView: View {
                         .stroke(Color(red: 0.94, green: 0.80, blue: 0.48).opacity(0.75), lineWidth: 1))
                 VStack(alignment: .leading, spacing: 4) {
                     Text(isHi ? "विस्डम जार" : "Wisdom Jar")
-                        .font(.custom("Georgia", size: 22).bold())
+                        .scaledCustomFont("Georgia", 22, weight: .bold)
                         .foregroundColor(Color(red: 0.98, green: 0.88, blue: 0.62))
                     Text(isHi ? "आँखें बंद करो। 1 या 2 कार्ड चुनो।" : "Close your eyes. Pick 1 or 2.")
                         .scaledFont(12.5)
@@ -1345,7 +1345,7 @@ struct WeeklyInsightCard: View {
                 .foregroundColor(.adaptiveGold)
             VStack(alignment: .leading, spacing: 3) {
                 Text(hi ? "कृष्ण देखते हैं" : "Krishna notices")
-                    .font(.custom("Georgia", size: 15).bold())
+                    .scaledCustomFont("Georgia", 15, weight: .bold)
                     .foregroundColor(.adaptiveText)
                 Text(hi ? "इस हफ़्ते आप सबसे ज़्यादा \(moodHi) की ओर आए।"
                         : "This week you reached for \(topMood.lowercased()) most.")

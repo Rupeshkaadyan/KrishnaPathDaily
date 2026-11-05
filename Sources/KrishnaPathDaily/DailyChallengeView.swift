@@ -125,7 +125,7 @@ struct DailyChallengeView: View {
                 .foregroundColor(.adaptiveGold)
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Text(isHi ? "तीन श्लोक, तीन प्रश्न" : "Three verses, three questions")
-                    .font(.custom("Georgia", size: 22).bold())
+                    .scaledCustomFont("Georgia", 22, weight: .bold)
                     .foregroundColor(.adaptiveText)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 6)
@@ -212,7 +212,7 @@ struct DailyChallengeView: View {
         return VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 10) {
                 Text(isHi ? "आज पूरा हुआ" : "Today, complete")
-                    .font(.custom("Georgia", size: 20).bold())
+                    .scaledCustomFont("Georgia", 20, weight: .bold)
                     .foregroundColor(.adaptiveText)
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text("\(todayScore)")
@@ -277,7 +277,7 @@ struct DailyChallengeView: View {
     private func stat(value: String, label: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(value)
-                .font(.custom("Georgia", size: 20).bold())
+                .scaledCustomFont("Georgia", 20, weight: .bold)
                 .foregroundColor(.adaptiveText)
             Text(label)
                 .scaledFont(11)
@@ -390,7 +390,7 @@ struct DailyChallengeView: View {
                 Spacer(minLength: 0)
             }
             Text(question.prompt)
-                .font(.custom("Georgia", size: 16))
+                .scaledCustomFont("Georgia", 16)
                 .foregroundColor(.adaptiveText)
                 .fixedSize(horizontal: false, vertical: true)
 

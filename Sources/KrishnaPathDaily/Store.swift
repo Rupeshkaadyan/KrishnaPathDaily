@@ -224,7 +224,7 @@ struct PaywallView: View {
 
                 VStack(spacing: 6) {
                     Text(store.paywallReason.headline)
-                        .font(.custom("Georgia", size: 24).bold())
+                        .scaledCustomFont("Georgia", 24, weight: .bold)
                         .foregroundColor(.adaptiveText)
                     Text(store.paywallReason.detail)
                         .scaledFont(13)

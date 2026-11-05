@@ -77,7 +77,7 @@ struct JournalMemoryCard: View {
                             .foregroundColor(.adaptiveGold.opacity(0.7))
                     }
                     Text("“\(entry.text.trimmingCharacters(in: .whitespacesAndNewlines))”")
-                        .font(.custom("Georgia", size: 14).italic())
+                        .scaledCustomFont("Georgia", 14, italic: true)
                         .foregroundColor(.adaptiveText)
                         .lineLimit(3)
                         .multilineTextAlignment(.leading)
@@ -111,7 +111,7 @@ struct JournalMemoryCard: View {
                             .foregroundColor(.adaptiveSecondary)
                     }
                     Text(entry.text)
-                        .font(.custom("Georgia", size: 17))
+                        .scaledCustomFont("Georgia", 17)
                         .foregroundColor(.adaptiveText)
                         .fixedSize(horizontal: false, vertical: true)
                     if !entry.gratitude.isEmpty {

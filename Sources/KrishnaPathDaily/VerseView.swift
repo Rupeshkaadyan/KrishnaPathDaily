@@ -307,7 +307,7 @@ struct VerseView: View {
             Text(isHi
                  ? "अर्जुन ने संदेह में पूछा। कृष्ण ने प्रेम से उत्तर दिया।"
                  : "Arjuna asked in doubt. Krishna answered in love.")
-                .font(.custom("Georgia", size: 12.5).italic())
+                .scaledCustomFont("Georgia", 12.5, italic: true)
                 .foregroundColor(.adaptiveSecondary)
                 .multilineTextAlignment(.center)
 

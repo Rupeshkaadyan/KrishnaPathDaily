@@ -76,11 +76,11 @@ struct ProgressView2: View {
     private var narrative: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(isHi ? "आपका अभ्यास" : "Your Practice")
-                .font(.custom("Georgia", size: 17).bold())
+                .scaledCustomFont("Georgia", 17, weight: .bold)
                 .foregroundColor(.adaptiveText)
 
             Text(narrativeBody)
-                .font(.custom("Georgia", size: 15))
+                .scaledCustomFont("Georgia", 15)
                 .lineSpacing(5)
                 .foregroundColor(.adaptiveText)
                 .fixedSize(horizontal: false, vertical: true)
@@ -141,7 +141,7 @@ struct ProgressView2: View {
                 // Weekly journal chart
                 VStack(alignment: .leading, spacing: 14) {
                     Text(isHi ? "यह सप्ताह" : "This Week")
-                        .font(.custom("Georgia", size: 17).bold())
+                        .scaledCustomFont("Georgia", 17, weight: .bold)
                         .foregroundColor(.adaptiveText)
                     Text(isHi ? "प्रति दिन जर्नल प्रविष्टियाँ" : "Journal entries per day")
                         .scaledFont(12)
@@ -170,7 +170,7 @@ struct ProgressView2: View {
                 // Journey milestones
                 VStack(alignment: .leading, spacing: 14) {
                     Text(isHi ? "आपकी यात्रा" : "Your Journey")
-                        .font(.custom("Georgia", size: 17).bold())
+                        .scaledCustomFont("Georgia", 17, weight: .bold)
                         .foregroundColor(.adaptiveText)
 
                     milestone(done: store.profile.streakDays >= 1,
@@ -205,7 +205,7 @@ struct ProgressView2: View {
                     .foregroundColor(tint)
             }
             Text(value)
-                .font(.custom("Georgia", size: 22).bold())
+                .scaledCustomFont("Georgia", 22, weight: .bold)
                 .foregroundColor(.adaptiveText)
             Text(label)
                 .scaledFont(10, weight: .medium)
@@ -307,7 +307,7 @@ struct PracticeHeatmapCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(loc(.heatmapTitle))
-                .font(.custom("Georgia", size: 17).bold())
+                .scaledCustomFont("Georgia", 17, weight: .bold)
                 .foregroundColor(.adaptiveText)
             Text(loc(.heatmapSub))
                 .scaledFont(12)

@@ -356,7 +356,7 @@ struct WisdomCardFace: View {
                     .frame(width: 42, height: 42)
                     .foregroundColor(Color(red: 0.98, green: 0.88, blue: 0.64))
                 Text(card.title(isHi))
-                    .font(.custom("Georgia", size: 26).bold())
+                    .scaledCustomFont("Georgia", 26, weight: .bold)
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
                     .foregroundColor(.white)
@@ -820,7 +820,7 @@ struct WisdomJarView: View {
                     .frame(width: 26, height: 26)
                     .foregroundColor(Color(red: 0.93, green: 0.77, blue: 0.45))
                 Text(isHi ? "विस्डम जार" : "Wisdom Jar")
-                    .font(.custom("Georgia", size: 18))
+                    .scaledCustomFont("Georgia", 18)
                     .foregroundColor(.white)
             }
 
@@ -846,7 +846,7 @@ struct WisdomJarView: View {
                     .foregroundColor(.white.opacity(0.78))
                     .multilineTextAlignment(.center)
                 Text(isHi ? "आँखें बंद करो। 1 या 2 कार्ड चुनो।" : "Close your eyes. Pick 1 or 2 cards.")
-                    .font(.custom("Georgia", size: 17))
+                    .scaledCustomFont("Georgia", 17)
                     .foregroundColor(.white.opacity(0.95))
                     .multilineTextAlignment(.center)
             }
@@ -894,7 +894,7 @@ struct WisdomJarView: View {
             Text(session.phase == .revealing
                  ? (isHi ? "…" : "…")
                  : (isHi ? "आँखें बंद करो… जार को टैप करो।" : "Close your eyes… tap the jar."))
-                .font(.custom("Georgia", size: 16))
+                .scaledCustomFont("Georgia", 16)
                 .foregroundColor(.white.opacity(0.9))
                 .multilineTextAlignment(.center)
                 .padding(.top, 6)
@@ -1074,7 +1074,7 @@ struct WisdomJarView: View {
                     Text(isHi
                          ? "दो संदेश, एक दिन। शांति ने जगह दी, और साहस ने कदम उठाया।"
                          : "Two messages, one day. Sometimes peace gives us the space to act with courage.")
-                        .font(.custom("Georgia", size: 13).italic())
+                        .scaledCustomFont("Georgia", 13, italic: true)
                         .foregroundColor(.white.opacity(0.78))
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 26)
@@ -1220,12 +1220,12 @@ struct WisdomJarView: View {
     private func cardPanel(_ card: WisdomCard) -> some View {
         VStack(spacing: 14) {
             Text(card.title(isHi))
-                .font(.custom("Georgia", size: 30).bold())
+                .scaledCustomFont("Georgia", 30, weight: .bold)
                 .foregroundColor(.white)
                 .shadow(color: card.accent.opacity(0.85), radius: 10)
 
             Text("“\(card.message(isHi))”")
-                .font(.custom("Georgia", size: 17))
+                .scaledCustomFont("Georgia", 17)
                 .lineSpacing(5)
                 .multilineTextAlignment(.center)
                 .foregroundColor(Color(red: 0.98, green: 0.86, blue: 0.60))
@@ -1252,12 +1252,12 @@ struct WisdomJarView: View {
                     .multilineTextAlignment(.center)
                     .foregroundColor(Color(red: 0.99, green: 0.93, blue: 0.78))
                 Text(v.transliteration)
-                    .font(.custom("Georgia", size: 13).italic())
+                    .scaledCustomFont("Georgia", 13, italic: true)
                     .lineSpacing(5)
                     .multilineTextAlignment(.center)
                     .foregroundColor(Color(red: 0.94, green: 0.86, blue: 0.68).opacity(0.85))
                 Text(v.english)
-                    .font(.custom("Georgia", size: 13.5).italic())
+                    .scaledCustomFont("Georgia", 13.5, italic: true)
                     .lineSpacing(5)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.white.opacity(0.75))
