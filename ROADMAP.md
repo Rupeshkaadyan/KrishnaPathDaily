@@ -11,7 +11,7 @@ here that contradicts it is a bug in this file.
 | 3 | Onboarding with a notification-permission moment | ✅ | Ties to the Settings reminder toggle |
 | 4 | Paywall + StoreKit 2 | ✅ | Free forever: scripture, moods, journal, library. Paid: ambience, narration, history |
 | 5 | Ambient audio + verse narration | ✅ | Re-authored in v4 — see the audio section below |
-| 6 | Accessibility pass (Dynamic Type, VoiceOver, Reduce Motion) | ✅ | Ongoing; revisited each wave |
+| 6 | Accessibility pass (Dynamic Type, VoiceOver, Reduce Motion) | ✅ | Ongoing; revisited each wave. Now 678 call sites scale (589 `scaledFont` + 89 Georgia `scaledCustomFont`, HTML/serif voice included); remaining 36 fixed sizes are all deliberate and itemised in `Docs/ACCESSIBILITY.md`; icon-only VoiceOver allowlist is empty; `Tools/check_a11y.py` and `Tools/check_strings.sh` gate both |
 **Dropped from v1 (decided):** Krishna AI chat as a hosted feature — per-query API
 cost with no backend in v1. Partially addressed on-device in v4 (see below).
 ---

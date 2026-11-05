@@ -52,6 +52,29 @@ them through `scaledFont` would count that choice twice:
 - `Sources/KrishnaPathDaily/VerseView.swift:252`
 - `Sources/KrishnaPathDaily/VerseView.swift:269`
 
+## Georgia typography (second pass)
+
+The first pass converted the system-font call sites. A re-audit then found the
+design's second voice — `Font.custom("Georgia", …)` section headlines, the
+journal-keeper's serif, verse commentary — which does not scale either:
+`Font.custom(size:)` is fixed like `Font.system(size:)`. The same modifier now
+exists for it:
+
+- `.scaledCustomFont("Georgia", size, weight:italic:)` renders Georgia at the
+  design size and multiplies by `DynamicTypeScale.factor`, so 89 call sites
+  across 25 screen files (Home, Daily Verse, Library, Situation Finder,
+  Challenge, Journal, Japa, Sadhana, Settings and the rest) now follow the
+  reader's text size. English and Hindi at `.accessibility5` grow to 3.12× the
+  design size with the same curve.
+- The checker counts Georgia sites too. Remaining debt is **36 fixed sizes in
+  16 files, every one deliberate**: display numerals (40 pt challenge score,
+  64 pt streak hero, 30 pt jar-totals) which would crowd out content at
+  accessibility sizes; share-card and wallpaper canvases that render at a fixed
+  pixel size; the jar seal wordmark; widget faces (no reader text-size
+  setting); two natively scaling `relativeTo: .body` verses that multiply by
+  the user's own in-app scale; and the system engine site. `Tools/check_a11y.py`
+  reports this stable total, so any new fixed-size site shows up as growth.
+
 ## VoiceOver
 
 `Tools/check_a11y.py` fails when an icon-only button has neither visible text nor
