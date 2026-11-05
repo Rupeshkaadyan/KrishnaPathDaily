@@ -2,6 +2,19 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## Chapter 2 glossed (3.0.0, build 6)
+
+- Chapter 2 now reads word by word end to end: all **72 of 72** verses of
+  Sankhya Yoga are glossed in the verified format, and the corpus grows from
+  131 to **181 verses** (47 + 72 across the first two chapters plus the 62
+  further glossed verses). Every chapter-2 entry is `shlokaVerified`; its
+  chunks rebuild the shloka exactly, derived from `GitaLibrary.swift` by
+  `Tools/gloss_build.py`, with only the Hindi and English meanings authored in
+  `Tools/gloss/pool.tsv`.
+- The phrase-chunk guard moves with the data: the corpus now carries 47 phrase
+  chunks (10 chapter-1 + 25 chapter-2 + 12 other verses), each one re-verified
+  against its shloka, and the store test states the new totals.
+
 ## Chapter 1 glossed (3.0.0, build 6)
 
 - The corpus grows from 84 to **131 verses** — all 47 verses of chapter 1,

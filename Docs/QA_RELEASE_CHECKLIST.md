@@ -89,4 +89,5 @@ document exists so that gap is visible rather than assumed.
 | English + Devanagari Hindi for all 80 | `testEveryMoodPoolVerseReadsInBothLanguages` | pass |
 | Corpus reproducible from source | `Tools/check_gloss.sh` | pass — byte-identical |
 | Chapter 1 complete (47/47) | dataset: 131 verses, all `shlokaVerified` | pass |
+| Chapter 2 complete (72/72) | dataset: 181 verses, all `shlokaVerified`; 47 phrase chunks | pass |
 
