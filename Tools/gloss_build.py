@@ -40,7 +40,9 @@ SKIP = set("।॥|")
 # parentheses ("(or वियुक्तैस्तु)"). A note in brackets is not shloka text, so it is
 # dropped from both scripts rather than glossed as a word that Krishna did not
 # say. The dropped transliteration group is listed here explicitly.
-EDITORIAL = {"2.64": ["orviyuktaistu"]}
+EDITORIAL = {"2.64": ["orviyuktaistu"],
+            # 1.19 carries " (or लोव्यनु)", transliterated " (lo vyanu)".
+            "1.19": ["lo", "vyanu"]}
 
 def chunks_of(sanskrit):
     """Printed chunks, in order: whitespace-split, punctuation and editorial
@@ -71,6 +73,10 @@ def iast_of(transliteration):
     for line in transliteration.split("\n"):
         line = re.sub(r'\|\|\d+-\d+\|\|', ' ', line)
         line = line.replace('||', ' ')
+        # Parentheses in the transliteration mark an editor's note, exactly as
+        # in the Devanagari; treat them as a word boundary so the note's tokens
+        # can be dropped by name (see EDITORIAL).
+        line = line.replace('(', ' ').replace(')', ' ')
         toks = [t for t in line.split() if t.strip('.')]
         lines.append([t.rstrip('.') for t in toks])
     return lines

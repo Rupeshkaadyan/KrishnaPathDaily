@@ -8,7 +8,7 @@ final class Wave6WordByWordTests: XCTestCase {
     func testStoreLoads() {
         let store = WordByWordStore.shared
         XCTAssertFalse(store.isEmpty, "the app bundle must ship the gloss dataset")
-        XCTAssertEqual(store.verses.count, 84, "80 mood-pool verses + 4 extra library glosses")
+        XCTAssertEqual(store.verses.count, 131, "80 mood-pool verses + 4 extra library glosses + all of chapter 1")
     }
 
     /// Every gloss claims to be checked against the shloka now, so every gloss
@@ -156,7 +156,7 @@ final class Wave6WordByWordTests: XCTestCase {
 
     /// A verse outside the corpus is still honestly empty — never fabricated.
     func testUnseededVerseReturnsNil() {
-        XCTAssertNil(WordByWordStore.shared.verse(id: "bg_1_1"))
+        XCTAssertNil(WordByWordStore.shared.verse(id: "bg_3_1"))
         XCTAssertNil(WordByWordStore.shared.verse(for: "Chapter 16 · Verse 2"))
     }
 
@@ -206,7 +206,9 @@ final class Wave6WordByWordTests: XCTestCase {
                 }
             }
         }
-        XCTAssertEqual(phrases, 22, "the chunk set changed; regenerate and re-verify against the shloka")
+        XCTAssertEqual(phrases, 32,
+                       "22 mood-pool + 10 chapter-1 phrase chunks; if this count changes, " +
+                       "regenerate and re-verify every phrase against its shloka")
     }
 
     /// Every word token is Devanagari — a Latin-script or punctuation token would
