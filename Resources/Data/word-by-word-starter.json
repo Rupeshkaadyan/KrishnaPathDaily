@@ -1,5 +1,5 @@
 {
- "_note": "Seed data for the word-by-word Sanskrit verse layer. Devanagari chunks, IAST and sandhi grouping are derived from GitaLibrary.swift; meanings are ours. Every entry carries shlokaVerified and rebuilds its shloka exactly. Coverage: 131 verses (the 80 mood-pool refs).",
+ "_note": "Seed data for the word-by-word Sanskrit verse layer. Devanagari chunks, IAST and sandhi grouping are derived from GitaLibrary.swift; meanings are ours. Every entry carries shlokaVerified and rebuilds its shloka exactly. Coverage: 181 verses (the 80 mood-pool refs).",
  "verses": [
   {
    "id": "bg_1_1",
@@ -2819,6 +2819,433 @@
    ]
   },
   {
+   "id": "bg_2_1",
+   "chapterVerse": "2.1",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "सञ्जय",
+     "iast": "sañjaya",
+     "meaning": "Sanjaya",
+     "hindi": "संजय"
+    },
+    {
+     "word": "उवाच",
+     "iast": "uvāca",
+     "meaning": "said",
+     "hindi": "बोला"
+    },
+    {
+     "word": "तं",
+     "iast": "taṃ",
+     "meaning": "thus",
+     "hindi": "वैसे"
+    },
+    {
+     "word": "तथा",
+     "iast": "tathā",
+     "meaning": "overcome by pity",
+     "hindi": "करुणा से"
+    },
+    {
+     "word": "कृपयाविष्टमश्रुपूर्णाकुलेक्षणम्",
+     "iast": "kṛpayāviṣṭamaśrupūrṇākulekṣaṇam",
+     "meaning": "whose eyes were full of tears and agitated",
+     "hindi": "आँसुओं से भरी, व्याकुल आँखों वाले"
+    },
+    {
+     "word": "विषीदन्तमिदं",
+     "iast": "viṣīdantamidaṃ",
+     "meaning": "grieving",
+     "hindi": "दुःखी होते हुए"
+    },
+    {
+     "word": "वाक्यमुवाच",
+     "iast": "vākyamuvāca",
+     "meaning": "spoke this word",
+     "hindi": "यह वचन कहा"
+    },
+    {
+     "word": "मधुसूदनः",
+     "iast": "madhusūdanaḥ",
+     "meaning": "Madhusudana (Krishna)",
+     "hindi": "मधुसूदन (कृष्ण) ने"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_2",
+   "chapterVerse": "2.2",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "श्रीभगवानुवाच",
+     "iast": "śrībhagavānuvāca",
+     "meaning": "Shri Krishna said",
+     "hindi": "श्रीकृष्ण ने कहा"
+    },
+    {
+     "word": "कुतस्त्वा",
+     "iast": "kutastvā",
+     "meaning": "from where have you",
+     "hindi": "कहाँ से तुम्हें"
+    },
+    {
+     "word": "कश्मलमिदं",
+     "iast": "kaśmalamidaṃ",
+     "meaning": "this taint, this impurity",
+     "hindi": "यह कषाय (बुराई)"
+    },
+    {
+     "word": "विषमे",
+     "iast": "viṣame",
+     "meaning": "in this difficult hour",
+     "hindi": "विषम अवस्था में"
+    },
+    {
+     "word": "समुपस्थितम्",
+     "iast": "samupasthitam",
+     "meaning": "has come upon",
+     "hindi": "यह आ पहुँची है"
+    },
+    {
+     "word": "अनार्यजुष्टमस्वर्ग्यमकीर्तिकरमर्जुन",
+     "iast": "anāryajuṣṭamasvargyamakīrtikaramarjuna",
+     "meaning": "not acceptable to the noble, leading neither to heaven nor to fame",
+     "hindi": "जो आर्यों में नहीं ठहरता, स्वर्ग और प्रतिष्ठा दोनों से रहित है, हे अर्जुन"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_3",
+   "chapterVerse": "2.3",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "क्लैब्यं",
+     "iast": "klaibyaṃ",
+     "meaning": "this unworthy",
+     "hindi": "क्लैब्य"
+    },
+    {
+     "word": "मा",
+     "iast": "mā",
+     "meaning": "do not",
+     "hindi": "मत"
+    },
+    {
+     "word": "स्म",
+     "iast": "sma",
+     "meaning": "ever",
+     "hindi": "(कभी)"
+    },
+    {
+     "word": "गमः",
+     "iast": "gamaḥ",
+     "meaning": "give way to",
+     "hindi": "ग्रहण कर"
+    },
+    {
+     "word": "पार्थ",
+     "iast": "pārtha",
+     "meaning": "O Partha",
+     "hindi": "हे पार्थ"
+    },
+    {
+     "word": "नैतत्त्वय्युपपद्यते",
+     "iast": "naitattvayyupapadyate",
+     "meaning": "(this) does not fit you",
+     "hindi": "यह तुम्हें कभी नहीं शोभित करेगा"
+    },
+    {
+     "word": "क्षुद्रं",
+     "iast": "kṣudraṃ",
+     "meaning": "small",
+     "hindi": "क्षुद्र"
+    },
+    {
+     "word": "हृदयदौर्बल्यं",
+     "iast": "hṛdayadaurbalyaṃ",
+     "meaning": "weakness of heart",
+     "hindi": "हृदय-दुर्बलता"
+    },
+    {
+     "word": "त्यक्त्वोत्तिष्ठ",
+     "iast": "tyaktvottiṣṭha",
+     "meaning": "abandoning it, rise up",
+     "hindi": "त्यागकर उठो"
+    },
+    {
+     "word": "परन्तप",
+     "iast": "parantapa",
+     "meaning": "O tormentor of foes",
+     "hindi": "हे परन्तप"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_4",
+   "chapterVerse": "2.4",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "अर्जुन",
+     "iast": "arjuna",
+     "meaning": "Arjuna",
+     "hindi": "अर्जुन"
+    },
+    {
+     "word": "उवाच",
+     "iast": "uvāca",
+     "meaning": "said",
+     "hindi": "बोला"
+    },
+    {
+     "word": "कथं",
+     "iast": "kathaṃ",
+     "meaning": "how",
+     "hindi": "कैसे"
+    },
+    {
+     "word": "भीष्ममहं",
+     "iast": "bhīṣmamahaṃ",
+     "meaning": "Bhishma, I",
+     "hindi": "भीष्म, मैं"
+    },
+    {
+     "word": "सङ्ख्ये",
+     "iast": "saṅkhye",
+     "meaning": "in battle",
+     "hindi": "युद्ध क्षेत्र में"
+    },
+    {
+     "word": "द्रोणं",
+     "iast": "droṇaṃ",
+     "meaning": "Drona",
+     "hindi": "द्रोण को"
+    },
+    {
+     "word": "च",
+     "iast": "ca",
+     "meaning": "and",
+     "hindi": "और"
+    },
+    {
+     "word": "मधुसूदन",
+     "iast": "madhusūdana",
+     "meaning": "O Madhusudana",
+     "hindi": "हे मधुसूदन"
+    },
+    {
+     "word": "इषुभिः",
+     "iast": "iṣubhiḥ",
+     "meaning": "with arrows",
+     "hindi": "बाणों से"
+    },
+    {
+     "word": "प्रतियोत्स्यामि",
+     "iast": "pratiyotsyāmi",
+     "meaning": "shall I counter-attack",
+     "hindi": "आक्रमण करूँ"
+    },
+    {
+     "word": "पूजार्हावरिसूदन",
+     "iast": "pūjārhāvarisūdana",
+     "meaning": "O worthy one, O slayer of foes",
+     "hindi": "हे पूज्यार्ह अरिसूदन"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_5",
+   "chapterVerse": "2.5",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "गुरूनहत्वा",
+     "iast": "gurūnahatvā",
+     "meaning": "rather than kill these honored elders",
+     "hindi": "गुरुओं को न मारकर"
+    },
+    {
+     "word": "हि",
+     "iast": "hi",
+     "meaning": "for certainly",
+     "hindi": "ही"
+    },
+    {
+     "word": "महानुभावान्",
+     "iast": "mahānubhāvān",
+     "meaning": "great-souled",
+     "hindi": "महान-प्रभाव वाले"
+    },
+    {
+     "word": "श्रेयो",
+     "iast": "śreyo",
+     "meaning": "it is better to",
+     "hindi": "कल्याण है"
+    },
+    {
+     "word": "भोक्तुं",
+     "iast": "bhoktuṃ",
+     "meaning": "than to enjoy",
+     "hindi": "भोग करने"
+    },
+    {
+     "word": "भैक्ष्यमपीह",
+     "iast": "bhaikṣyamapīha",
+     "meaning": "even alms here",
+     "hindi": "भिक्षा भी यहीं"
+    },
+    {
+     "word": "लोके",
+     "iast": "loke",
+     "meaning": "in this world",
+     "hindi": "लोक में"
+    },
+    {
+     "word": "हत्वार्थकामांस्तु",
+     "iast": "hatvārthakāmāṃstu",
+     "meaning": "having slain, enjoying (the fruit)",
+     "hindi": "मारकर (उनके) भोग"
+    },
+    {
+     "word": "गुरूनिहैव",
+     "iast": "gurūnihaiva",
+     "meaning": "these honored elders here",
+     "hindi": "ये गुरु यहाँ ही"
+    },
+    {
+     "word": "भुञ्जीय",
+     "iast": "bhuñjīya",
+     "meaning": "could we even enjoy",
+     "hindi": "भुंजीय"
+    },
+    {
+     "word": "भोगान्",
+     "iast": "bhogān",
+     "meaning": "enjoyments",
+     "hindi": "भोग"
+    },
+    {
+     "word": "रुधिरप्रदिग्धान्",
+     "iast": "rudhirapradigdhān",
+     "meaning": "smeared in blood",
+     "hindi": "रक्त में डूबे हुए"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_6",
+   "chapterVerse": "2.6",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "not",
+     "hindi": "न"
+    },
+    {
+     "word": "चैतद्विद्मः",
+     "iast": "caitadvidmaḥ",
+     "meaning": "this we do not know",
+     "hindi": "और इसे हम नहीं जानते"
+    },
+    {
+     "word": "कतरन्नो",
+     "iast": "kataranno",
+     "meaning": "which",
+     "hindi": "कौन"
+    },
+    {
+     "word": "गरीयो",
+     "iast": "garīyo",
+     "meaning": "is better for us",
+     "hindi": "अधिक श्रेष्ठ"
+    },
+    {
+     "word": "यद्वा",
+     "iast": "yadvā",
+     "meaning": "whether we conquer, or",
+     "hindi": "या हम जीतें"
+    },
+    {
+     "word": "जयेम",
+     "iast": "jayema",
+     "meaning": "whether",
+     "hindi": "यदि"
+    },
+    {
+     "word": "यदि",
+     "iast": "yadi",
+     "meaning": "or",
+     "hindi": "वा"
+    },
+    {
+     "word": "वा",
+     "iast": "vā",
+     "meaning": "they",
+     "hindi": "उनका"
+    },
+    {
+     "word": "नो",
+     "iast": "no",
+     "meaning": "whether we",
+     "hindi": "हमें"
+    },
+    {
+     "word": "जयेयुः",
+     "iast": "jayeyuḥ",
+     "meaning": "conquer us",
+     "hindi": "जीत जाएँ"
+    },
+    {
+     "word": "यानेव",
+     "iast": "yāneva",
+     "meaning": "those whom, after killing",
+     "hindi": "जिन्हें मारकर, भी"
+    },
+    {
+     "word": "हत्वा",
+     "iast": "hatvā",
+     "meaning": "having killed, still",
+     "hindi": "मारकर, तब"
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "do not",
+     "hindi": "न"
+    },
+    {
+     "word": "जिजीविषामस्",
+     "iast": "jijīviṣāmaḥ",
+     "meaning": "want to live",
+     "hindi": "जीना चाहें"
+    },
+    {
+     "word": "तेऽवस्थिताः",
+     "iast": "te avasthitāḥ",
+     "meaning": "these are standing here",
+     "hindi": "वे यहाँ खड़े हैं",
+     "phrase": true
+    },
+    {
+     "word": "प्रमुखे",
+     "iast": "pramukhe",
+     "meaning": "in front of us",
+     "hindi": "सामने"
+    },
+    {
+     "word": "धार्तराष्ट्राः",
+     "iast": "dhārtarāṣṭrāḥ",
+     "meaning": "sons of Dhritarashtra",
+     "hindi": "धृतराष्ट्रपुत्र"
+    }
+   ]
+  },
+  {
    "id": "bg_2_7",
    "chapterVerse": "2.7",
    "shlokaVerified": true,
@@ -2905,6 +3332,207 @@
    ]
   },
   {
+   "id": "bg_2_8",
+   "chapterVerse": "2.8",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "I do not",
+     "hindi": "नहीं"
+    },
+    {
+     "word": "हि",
+     "iast": "hi",
+     "meaning": "indeed",
+     "hindi": "ही"
+    },
+    {
+     "word": "प्रपश्यामि",
+     "iast": "prapaśyāmi",
+     "meaning": "see (any way)",
+     "hindi": "देख पा रहा"
+    },
+    {
+     "word": "ममापनुद्याद्",
+     "iast": "mamāpanudyād",
+     "meaning": "that would drive this away (from me)",
+     "hindi": "मेरे (उस) शमन के"
+    },
+    {
+     "word": "यच्छोकमुच्छोषणमिन्द्रियाणाम्",
+     "iast": "yacchokamucchoṣaṇamindriyāṇām",
+     "meaning": "the grief that would wither the senses",
+     "hindi": "वह संताप, जो इन्द्रियों को बुझा दे"
+    },
+    {
+     "word": "अवाप्य",
+     "iast": "avāpya",
+     "meaning": "even receiving",
+     "hindi": "पा कर"
+    },
+    {
+     "word": "भूमावसपत्नमृद्धं",
+     "iast": "bhūmāvasapatnamṛddhaṃ",
+     "meaning": "on (this) earth, rivalless, opulent",
+     "hindi": "पृथ्वी (पर वह) विघ्न-रहित, सुसंपन्न"
+    },
+    {
+     "word": "राज्यं",
+     "iast": "rājyaṃ",
+     "meaning": "kingdom",
+     "hindi": "राज्य"
+    },
+    {
+     "word": "सुराणामपि",
+     "iast": "surāṇāmapi",
+     "meaning": "of the gods too",
+     "hindi": "देवताओं का भी"
+    },
+    {
+     "word": "चाधिपत्यम्",
+     "iast": "cādhipatyam",
+     "meaning": "kingship over gods",
+     "hindi": "का अधिपत्य हो जाए"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_9",
+   "chapterVerse": "2.9",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "सञ्जय",
+     "iast": "sañjaya",
+     "meaning": "Sanjaya",
+     "hindi": "संजय"
+    },
+    {
+     "word": "उवाच",
+     "iast": "uvāca",
+     "meaning": "said",
+     "hindi": "बोला"
+    },
+    {
+     "word": "एवमुक्त्वा",
+     "iast": "evamuktvā",
+     "meaning": "having spoken thus",
+     "hindi": "यह कहकर"
+    },
+    {
+     "word": "हृषीकेशं",
+     "iast": "hṛṣīkeśaṃ",
+     "meaning": "to Hrishikesha (Krishna)",
+     "hindi": "हृषीकेश (कृष्ण) को"
+    },
+    {
+     "word": "गुडाकेशः",
+     "iast": "guḍākeśaḥ",
+     "meaning": "Gudakesha (Arjuna)",
+     "hindi": "गुड़ाकेश (अर्जुन)"
+    },
+    {
+     "word": "परन्तप",
+     "iast": "parantapaḥ",
+     "meaning": "scorcher of foes",
+     "hindi": "पृथ्वी को तपाने वाला"
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "not",
+     "hindi": "(मुझ) नहीं"
+    },
+    {
+     "word": "योत्स्य",
+     "iast": "yotsya",
+     "meaning": "shall (I) fight",
+     "hindi": "युद्ध करूँगा"
+    },
+    {
+     "word": "इति",
+     "iast": "iti",
+     "meaning": "so saying",
+     "hindi": "इस तरह"
+    },
+    {
+     "word": "गोविन्दमुक्त्वा",
+     "iast": "govindamuktvā",
+     "meaning": "having spoken to Govinda",
+     "hindi": "गोविन्द (कृष्ण) को कहकर"
+    },
+    {
+     "word": "तूष्णीं",
+     "iast": "tūṣṇīṃ",
+     "meaning": "silent",
+     "hindi": "चुपचाप"
+    },
+    {
+     "word": "बभूव",
+     "iast": "babhūva",
+     "meaning": "remained",
+     "hindi": "हो गया"
+    },
+    {
+     "word": "ह",
+     "iast": "ha",
+     "meaning": "he",
+     "hindi": "वही"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_10",
+   "chapterVerse": "2.10",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "तमुवाच",
+     "iast": "tamuvāca",
+     "meaning": "to him",
+     "hindi": "उसको"
+    },
+    {
+     "word": "हृषीकेशः",
+     "iast": "hṛṣīkeśaḥ",
+     "meaning": "Hrishikesha (Krishna)",
+     "hindi": "हृषीकेश (कृष्ण) ने"
+    },
+    {
+     "word": "प्रहसन्निव",
+     "iast": "prahasanniva",
+     "meaning": "as if in mockery",
+     "hindi": "मुसकुराते हुए"
+    },
+    {
+     "word": "भारत",
+     "iast": "bhārata",
+     "meaning": "O Bharata",
+     "hindi": "हे भारत"
+    },
+    {
+     "word": "सेनयोरुभयोर्मध्ये",
+     "iast": "senayorubhayormadhye",
+     "meaning": "between the two armies",
+     "hindi": "दोनों सेनाओं के मध्य में"
+    },
+    {
+     "word": "विषीदन्तमिदं",
+     "iast": "viṣīdantamidaṃ",
+     "meaning": "grieving, this",
+     "hindi": "शोक करते हुए यह"
+    },
+    {
+     "word": "वचः",
+     "iast": "vacaḥ",
+     "meaning": "word",
+     "hindi": "वचन"
+    }
+   ]
+  },
+  {
    "id": "bg_2_11",
    "chapterVerse": "2.11",
    "shlokaVerified": true,
@@ -2954,6 +3582,165 @@
    ]
   },
   {
+   "id": "bg_2_12",
+   "chapterVerse": "2.12",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "never",
+     "hindi": "न"
+    },
+    {
+     "word": "त्वेवाहं",
+     "iast": "tvevāhaṃ",
+     "meaning": "you and I",
+     "hindi": "तुम और मैं"
+    },
+    {
+     "word": "जातु",
+     "iast": "jātu",
+     "meaning": "ever",
+     "hindi": "कभी"
+    },
+    {
+     "word": "नासं",
+     "iast": "nāsaṃ",
+     "meaning": "(not) exist",
+     "hindi": "ना आसम्"
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "nor",
+     "hindi": "न"
+    },
+    {
+     "word": "त्वं",
+     "iast": "tvaṃ",
+     "meaning": "you",
+     "hindi": "तुम"
+    },
+    {
+     "word": "नेमे",
+     "iast": "neme",
+     "meaning": "nor these",
+     "hindi": "और ये भी न"
+    },
+    {
+     "word": "जनाधिपाः",
+     "iast": "janādhipāḥ",
+     "meaning": "rulers of men",
+     "hindi": "राजा-लोग"
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "nor",
+     "hindi": "न"
+    },
+    {
+     "word": "चैव",
+     "iast": "caiva",
+     "meaning": "nor shall we",
+     "hindi": "और भी"
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "not",
+     "hindi": "न"
+    },
+    {
+     "word": "भविष्यामः",
+     "iast": "bhaviṣyāmaḥ",
+     "meaning": "cease to be",
+     "hindi": "अस्तित्व में रहेंगे"
+    },
+    {
+     "word": "सर्वे",
+     "iast": "sarve",
+     "meaning": "all",
+     "hindi": "सब"
+    },
+    {
+     "word": "वयमतः",
+     "iast": "vayamataḥ",
+     "meaning": "we (all) from this point",
+     "hindi": "हम यहाँ से"
+    },
+    {
+     "word": "परम्",
+     "iast": "param",
+     "meaning": "onward",
+     "hindi": "आगे"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_13",
+   "chapterVerse": "2.13",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "देहिनोऽस्मिन्यथा",
+     "iast": "dehino asminyathā",
+     "meaning": "the embodied, in this, as",
+     "hindi": "शरीरी, इसमें, जैसे",
+     "phrase": true
+    },
+    {
+     "word": "देहे",
+     "iast": "dehe",
+     "meaning": "in the (present) body",
+     "hindi": "शरीर में"
+    },
+    {
+     "word": "कौमारं",
+     "iast": "kaumāraṃ",
+     "meaning": "childhood",
+     "hindi": "कौमार अवस्था"
+    },
+    {
+     "word": "यौवनं",
+     "iast": "yauvanaṃ",
+     "meaning": "youth",
+     "hindi": "यौवन"
+    },
+    {
+     "word": "जरा",
+     "iast": "jarā",
+     "meaning": "old age",
+     "hindi": "जरा"
+    },
+    {
+     "word": "तथा",
+     "iast": "tathā",
+     "meaning": "likewise",
+     "hindi": "इसी तरह"
+    },
+    {
+     "word": "देहान्तरप्राप्तिर्धीरस्तत्र",
+     "iast": "dehāntaraprāptirdhīrastatra",
+     "meaning": "(at the acquisition of another body, the steady one is there) not deluded",
+     "hindi": "दूसरे शरीर को प्राप्ति — धीमा वहाँ, न मोहित होता"
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "not",
+     "hindi": "नहीं"
+    },
+    {
+     "word": "मुह्यति",
+     "iast": "muhyati",
+     "meaning": "deceived",
+     "hindi": "मोहित"
+    }
+   ]
+  },
+  {
    "id": "bg_2_14",
    "chapterVerse": "2.14",
    "shlokaVerified": true,
@@ -2988,6 +3775,344 @@
      "iast": "bhārata",
      "meaning": "O Bharata",
      "hindi": "हे भारत"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_15",
+   "chapterVerse": "2.15",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "यं",
+     "iast": "yaṃ",
+     "meaning": "whom",
+     "hindi": "जिसको"
+    },
+    {
+     "word": "हि",
+     "iast": "hi",
+     "meaning": "truly",
+     "hindi": "ही"
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "not",
+     "hindi": "न"
+    },
+    {
+     "word": "व्यथयन्त्येते",
+     "iast": "vyathayantyete",
+     "meaning": "tormented",
+     "hindi": "व्यथित करते ये"
+    },
+    {
+     "word": "पुरुषं",
+     "iast": "puruṣaṃ",
+     "meaning": "the man",
+     "hindi": "पुरुष को"
+    },
+    {
+     "word": "पुरुषर्षभ",
+     "iast": "puruṣarṣabha",
+     "meaning": "O chief of men",
+     "hindi": "हे पुरुषर्षभ"
+    },
+    {
+     "word": "समदुःखसुखं",
+     "iast": "samaduḥkhasukhaṃ",
+     "meaning": "even in pain and pleasure",
+     "hindi": "सुख-दुख में सम"
+    },
+    {
+     "word": "धीरं",
+     "iast": "dhīraṃ",
+     "meaning": "the steadfast",
+     "hindi": "धीर"
+    },
+    {
+     "word": "सोऽमृतत्वाय",
+     "iast": "so amṛtatvāya",
+     "meaning": "for immortality",
+     "hindi": "सो अमृतत्वाय के लिए",
+     "phrase": true
+    },
+    {
+     "word": "कल्पते",
+     "iast": "kalpate",
+     "meaning": "he is fit",
+     "hindi": "कल्पते है"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_16",
+   "chapterVerse": "2.16",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "नासतो",
+     "iast": "nāsato",
+     "meaning": "of the unreal",
+     "hindi": "असतः का"
+    },
+    {
+     "word": "विद्यते",
+     "iast": "vidyate",
+     "meaning": "no being",
+     "hindi": "विद्यते न"
+    },
+    {
+     "word": "भावो",
+     "iast": "bhāvo",
+     "meaning": "existence",
+     "hindi": "भाव"
+    },
+    {
+     "word": "नाभावो",
+     "iast": "nābhāvo",
+     "meaning": "non-existence",
+     "hindi": "अभाव (का)"
+    },
+    {
+     "word": "विद्यते",
+     "iast": "vidyate",
+     "meaning": "there is",
+     "hindi": "विद्यते है"
+    },
+    {
+     "word": "सतः",
+     "iast": "sataḥ",
+     "meaning": "the real",
+     "hindi": "सत — वास्तविक"
+    },
+    {
+     "word": "उभयोरपि",
+     "iast": "ubhayorapi",
+     "meaning": "both (truths)",
+     "hindi": "उभयोर — दोनों का"
+    },
+    {
+     "word": "दृष्टोऽन्तस्त्वनयोस्तत्त्वदर्शिभिः",
+     "iast": "dṛṣṭo antastvanayostattvadarśibhiḥ",
+     "meaning": "has been seen by the seers",
+     "hindi": "दृष्टोऽन्तत्त्वनयोस्तत्त्वदर्शिभिः — अंत तत्त्वदर्शियों ने सब",
+     "phrase": true
+    }
+   ]
+  },
+  {
+   "id": "bg_2_17",
+   "chapterVerse": "2.17",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "अविनाशि",
+     "iast": "avināśi",
+     "meaning": "know this as indestructible",
+     "hindi": "विद्धि अविनाशी"
+    },
+    {
+     "word": "तु",
+     "iast": "tu",
+     "meaning": "however",
+     "hindi": "तु"
+    },
+    {
+     "word": "तद्विद्धि",
+     "iast": "tadviddhi",
+     "meaning": "that is",
+     "hindi": "तत् विद्धि"
+    },
+    {
+     "word": "येन",
+     "iast": "yena",
+     "meaning": "by which",
+     "hindi": "जिससे"
+    },
+    {
+     "word": "सर्वमिदं",
+     "iast": "sarvamidaṃ",
+     "meaning": "all this",
+     "hindi": "सर्वमिदं"
+    },
+    {
+     "word": "ततम्",
+     "iast": "tatam",
+     "meaning": "is pervaded",
+     "hindi": "ततम् — व्याप्त"
+    },
+    {
+     "word": "विनाशमव्ययस्यास्य",
+     "iast": "vināśamavyayasyāsya",
+     "meaning": "anyone can destroy this imperishable",
+     "hindi": "अव्यय का नाश"
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "not",
+     "hindi": "न"
+    },
+    {
+     "word": "कश्चित्कर्तुमर्हति",
+     "iast": "kaścitkartumarhati",
+     "meaning": "is able to do this",
+     "hindi": "कर्तुम अर्हति"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_18",
+   "chapterVerse": "2.18",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "अन्तवन्त",
+     "iast": "antavanta",
+     "meaning": "ending",
+     "hindi": "अंतवन्त — अंत वाले"
+    },
+    {
+     "word": "इमे",
+     "iast": "ime",
+     "meaning": "these",
+     "hindi": "इमे"
+    },
+    {
+     "word": "देहा",
+     "iast": "dehā",
+     "meaning": "bodies",
+     "hindi": "देहा"
+    },
+    {
+     "word": "नित्यस्योक्ताः",
+     "iast": "nityasyoktāḥ",
+     "meaning": "eternal-in-habit",
+     "hindi": "नित्य के स्थित"
+    },
+    {
+     "word": "शरीरिणः",
+     "iast": "śarīriṇaḥ",
+     "meaning": "embodied",
+     "hindi": "शरीरिणः"
+    },
+    {
+     "word": "अनाशिनोऽप्रमेयस्य",
+     "iast": "anāśino aprameyasya",
+     "meaning": "Indestructible, unmeasured",
+     "hindi": "अनाशिनोऽप्रमेयस्य",
+     "phrase": true
+    },
+    {
+     "word": "तस्माद्युध्यस्व",
+     "iast": "tasmādyudhyasva",
+     "meaning": "therefore do thou fight",
+     "hindi": "तस्माद् युध्यस्व"
+    },
+    {
+     "word": "भारत",
+     "iast": "bhārata",
+     "meaning": "O Bharta",
+     "hindi": "हे भारत"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_19",
+   "chapterVerse": "2.19",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "य",
+     "iast": "ya",
+     "meaning": "he who",
+     "hindi": "जो"
+    },
+    {
+     "word": "एनं",
+     "iast": "enaṃ",
+     "meaning": "this soul",
+     "hindi": "इसेको"
+    },
+    {
+     "word": "वेत्ति",
+     "iast": "vetti",
+     "meaning": "recognizes (knows)",
+     "hindi": "जानता है"
+    },
+    {
+     "word": "हन्तारं",
+     "iast": "hantāraṃ",
+     "meaning": "as the slayer",
+     "hindi": "मारने वाला"
+    },
+    {
+     "word": "यश्चैनं",
+     "iast": "yaścainaṃ",
+     "meaning": "and who",
+     "hindi": "और जो इसको"
+    },
+    {
+     "word": "मन्यते",
+     "iast": "manyate",
+     "meaning": "considers it",
+     "hindi": "मानता है"
+    },
+    {
+     "word": "हतम्",
+     "iast": "hatam",
+     "meaning": "slain",
+     "hindi": "मारा गया"
+    },
+    {
+     "word": "उभौ",
+     "iast": "ubhau",
+     "meaning": "both of these",
+     "hindi": "दोनों"
+    },
+    {
+     "word": "तौ",
+     "iast": "tau",
+     "meaning": "they",
+     "hindi": "उन"
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "did",
+     "hindi": "नहीं"
+    },
+    {
+     "word": "विजानीतो",
+     "iast": "vijānīto",
+     "meaning": "not know",
+     "hindi": "जानते"
+    },
+    {
+     "word": "नायं",
+     "iast": "nāyaṃ",
+     "meaning": "this one (immutable) — not",
+     "hindi": "यह (अविकारी) न"
+    },
+    {
+     "word": "हन्ति",
+     "iast": "hanti",
+     "meaning": "slays",
+     "hindi": "मारता"
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "nor",
+     "hindi": "न"
+    },
+    {
+     "word": "हन्यते",
+     "iast": "hanyate",
+     "meaning": "is it slain",
+     "hindi": "हन्यते"
     }
    ]
   },
@@ -3114,6 +4239,1300 @@
    ]
   },
   {
+   "id": "bg_2_21",
+   "chapterVerse": "2.21",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "वेदाविनाशिनं",
+     "iast": "vedāvināśinaṃ",
+     "meaning": "who has known this inextinguishable one",
+     "hindi": "अविनाशी को समझे"
+    },
+    {
+     "word": "नित्यं",
+     "iast": "nityaṃ",
+     "meaning": "everlasting",
+     "hindi": "नित्य"
+    },
+    {
+     "word": "य",
+     "iast": "ya",
+     "meaning": "who",
+     "hindi": "जो"
+    },
+    {
+     "word": "एनमजमव्ययम्",
+     "iast": "enamajamavyayam",
+     "meaning": "this unborn, undying one",
+     "hindi": "इस न जनने वाले, न नष्ट होने वाले को"
+    },
+    {
+     "word": "कथं",
+     "iast": "kathaṃ",
+     "meaning": "how",
+     "hindi": "कैसे"
+    },
+    {
+     "word": "स",
+     "iast": "sa",
+     "meaning": "that",
+     "hindi": "वह"
+    },
+    {
+     "word": "पुरुषः",
+     "iast": "puruṣaḥ",
+     "meaning": "person",
+     "hindi": "पुरुष"
+    },
+    {
+     "word": "पार्थ",
+     "iast": "pārtha",
+     "meaning": "O Partha",
+     "hindi": "हे पार्थ"
+    },
+    {
+     "word": "कं",
+     "iast": "kaṃ",
+     "meaning": "whom",
+     "hindi": "किसको"
+    },
+    {
+     "word": "घातयति",
+     "iast": "ghātayati",
+     "meaning": "shall (he) cause (it)",
+     "hindi": "मारवाएगा"
+    },
+    {
+     "word": "हन्ति",
+     "iast": "hanti",
+     "meaning": "slain",
+     "hindi": "मारता"
+    },
+    {
+     "word": "कम्",
+     "iast": "kam",
+     "meaning": "whom",
+     "hindi": "किसको"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_22",
+   "chapterVerse": "2.22",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "वासांसि",
+     "iast": "vāsāṃsi",
+     "meaning": "(the) garments",
+     "hindi": "वस्त्र"
+    },
+    {
+     "word": "जीर्णानि",
+     "iast": "jīrṇāni",
+     "meaning": "worn-out",
+     "hindi": "जीर्ण"
+    },
+    {
+     "word": "यथा",
+     "iast": "yathā",
+     "meaning": "as",
+     "hindi": "जैसे"
+    },
+    {
+     "word": "विहाय",
+     "iast": "vihāya",
+     "meaning": "abandoning",
+     "hindi": "छोड़कर"
+    },
+    {
+     "word": "नवानि",
+     "iast": "navāni",
+     "meaning": "new",
+     "hindi": "नए"
+    },
+    {
+     "word": "गृह्णाति",
+     "iast": "gṛhṇāti",
+     "meaning": "takes",
+     "hindi": "ग्रहण करता है"
+    },
+    {
+     "word": "नरोऽपराणि",
+     "iast": "naro aparāṇi",
+     "meaning": "a person, others",
+     "hindi": "पुरुष, दूसरे",
+     "phrase": true
+    },
+    {
+     "word": "तथा",
+     "iast": "tathā",
+     "meaning": "so like that",
+     "hindi": "तथा"
+    },
+    {
+     "word": "शरीराणि",
+     "iast": "śarīrāṇi",
+     "meaning": "bodies",
+     "hindi": "शरीर"
+    },
+    {
+     "word": "विहाय",
+     "iast": "vihāya",
+     "meaning": "lays aside",
+     "hindi": "छोड़कर"
+    },
+    {
+     "word": "जीर्णा",
+     "iast": "jīrṇāni",
+     "meaning": "worn-out",
+     "hindi": "जीर्ण"
+    },
+    {
+     "word": "न्यन्यानि",
+     "iast": "anyāni",
+     "meaning": "other",
+     "hindi": "दूसरे"
+    },
+    {
+     "word": "संयाति",
+     "iast": "saṃyāti",
+     "meaning": "goes for, takes on",
+     "hindi": "संयति"
+    },
+    {
+     "word": "नवानि",
+     "iast": "navāni",
+     "meaning": "new",
+     "hindi": "नए"
+    },
+    {
+     "word": "देही",
+     "iast": "dehī",
+     "meaning": "embodied (soul)",
+     "hindi": "शरीरी"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_23",
+   "chapterVerse": "2.23",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "नैनं",
+     "iast": "nainaṃ",
+     "meaning": "this",
+     "hindi": "इसको"
+    },
+    {
+     "word": "छिन्दन्ति",
+     "iast": "chindanti",
+     "meaning": "cut not",
+     "hindi": "चीर नहीं देते"
+    },
+    {
+     "word": "शस्त्राणि",
+     "iast": "śastrāṇi",
+     "meaning": "weapons",
+     "hindi": "शस्त्र"
+    },
+    {
+     "word": "नैनं",
+     "iast": "nainaṃ",
+     "meaning": "this",
+     "hindi": "इसको"
+    },
+    {
+     "word": "दहति",
+     "iast": "dahati",
+     "meaning": "burns not",
+     "hindi": "दहन नहीं"
+    },
+    {
+     "word": "पावकः",
+     "iast": "pāvakaḥ",
+     "meaning": "fire",
+     "hindi": "अग्नि"
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "nor",
+     "hindi": "न"
+    },
+    {
+     "word": "चैनं",
+     "iast": "cainaṃ",
+     "meaning": "also it",
+     "hindi": "भी इसे"
+    },
+    {
+     "word": "क्लेदयन्त्यापो",
+     "iast": "kledayantyāpo",
+     "meaning": "wets",
+     "hindi": "गीला नहीं करती"
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "nor",
+     "hindi": "न"
+    },
+    {
+     "word": "शोषयति",
+     "iast": "śoṣayati",
+     "meaning": "dries up not",
+     "hindi": "सोख नहीं"
+    },
+    {
+     "word": "मारुतः",
+     "iast": "mārutaḥ",
+     "meaning": "wind",
+     "hindi": "वायु"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_24",
+   "chapterVerse": "2.24",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "अच्छेद्योऽयमदाह्योऽयमक्लेद्योऽशोष्य",
+     "iast": "acchedyo ayamadāhyo ayamakledyo aśoṣya",
+     "meaning": "never cut, burned, wet, or dried",
+     "hindi": "वह न काटा जाता — न जलता — न गीला होता — न सूखता",
+     "phrase": true
+    },
+    {
+     "word": "एव",
+     "iast": "eva",
+     "meaning": "indeed",
+     "hindi": "ही"
+    },
+    {
+     "word": "च",
+     "iast": "ca",
+     "meaning": "and",
+     "hindi": "और"
+    },
+    {
+     "word": "नित्यः",
+     "iast": "nityaḥ",
+     "meaning": "eternal",
+     "hindi": "नित्य"
+    },
+    {
+     "word": "सर्वगतः",
+     "iast": "sarvagataḥ",
+     "meaning": "all-pervading",
+     "hindi": "सब ओर व्याप्त"
+    },
+    {
+     "word": "स्थाणुरचलोऽयं",
+     "iast": "sthāṇuracalo ayaṃ",
+     "meaning": "steady, not moving — fixed",
+     "hindi": "स्थिर, न हिलने वाला — का निश्चित",
+     "phrase": true
+    },
+    {
+     "word": "सनातनः",
+     "iast": "sanātanaḥ",
+     "meaning": "everlasting",
+     "hindi": "सनातन"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_25",
+   "chapterVerse": "2.25",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते",
+     "iast": "avyakto ayamacintyo ayamavikāryo ayamucyate",
+     "meaning": "it is said to be unmanifest, unknowable, unchanging",
+     "hindi": "वह अव्यक्त है — अचिंत्य है — परिवर्तन-रहित है",
+     "phrase": true
+    },
+    {
+     "word": "तस्मादेवं",
+     "iast": "tasmādevaṃ",
+     "meaning": "therefore, thus",
+     "hindi": "इसलिए इस तरह"
+    },
+    {
+     "word": "विदित्वैनं",
+     "iast": "viditvainaṃ",
+     "meaning": "having known it",
+     "hindi": "जानकर इसे"
+    },
+    {
+     "word": "नानुशोचितुमर्हसि",
+     "iast": "nānuśocitumarhasi",
+     "meaning": "you have no cause to mourn",
+     "hindi": "शोक नहीं करने योग्य"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_26",
+   "chapterVerse": "2.26",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "अथ",
+     "iast": "atha",
+     "meaning": "also",
+     "hindi": "अथ"
+    },
+    {
+     "word": "चैनं",
+     "iast": "cainaṃ",
+     "meaning": "this soul itself",
+     "hindi": "यह इसे को"
+    },
+    {
+     "word": "नित्यजातं",
+     "iast": "nityajātaṃ",
+     "meaning": "ever-born",
+     "hindi": "नित्य जन्मेन समझेत"
+    },
+    {
+     "word": "नित्यं",
+     "iast": "nityaṃ",
+     "meaning": "everlasting",
+     "hindi": "नित्य"
+    },
+    {
+     "word": "वा",
+     "iast": "vā",
+     "meaning": "both",
+     "hindi": "या"
+    },
+    {
+     "word": "मन्यसे",
+     "iast": "manyase",
+     "meaning": "think of it",
+     "hindi": "मानते हो"
+    },
+    {
+     "word": "मृतम्",
+     "iast": "mṛtam",
+     "meaning": "mortal, ever-dead",
+     "hindi": "मृत्यु — इन्दु"
+    },
+    {
+     "word": "तथापि",
+     "iast": "tathāpi",
+     "meaning": "in turn — actually",
+     "hindi": "फिर भी"
+    },
+    {
+     "word": "त्वं",
+     "iast": "tvaṃ",
+     "meaning": "you",
+     "hindi": "तुम्हें"
+    },
+    {
+     "word": "महाबाहो",
+     "iast": "mahābāho",
+     "meaning": "O mighty-armed one",
+     "hindi": "हे महाबाहु"
+    },
+    {
+     "word": "नैवं",
+     "iast": "naivaṃ",
+     "meaning": "not so",
+     "hindi": "इस तरह न"
+    },
+    {
+     "word": "शोचितुमर्हसि",
+     "iast": "śocitumarhasi",
+     "meaning": "fit to mourn",
+     "hindi": "शोक करने योग्य"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_27",
+   "chapterVerse": "2.27",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "जातस्य",
+     "iast": "jātasya",
+     "meaning": "for the born",
+     "hindi": "जन्मेने वाले के लिए"
+    },
+    {
+     "word": "हि",
+     "iast": "hi",
+     "meaning": "surely",
+     "hindi": "ही"
+    },
+    {
+     "word": "ध्रुवो",
+     "iast": "dhruvo",
+     "meaning": "certain",
+     "hindi": "निश्चित"
+    },
+    {
+     "word": "मृत्युर्ध्रुवं",
+     "iast": "mṛtyurdhruvaṃ",
+     "meaning": "death, certain",
+     "hindi": "मृत्यु है, निश्चित ही"
+    },
+    {
+     "word": "जन्म",
+     "iast": "janma",
+     "meaning": "birth",
+     "hindi": "जन्म"
+    },
+    {
+     "word": "मृतस्य",
+     "iast": "mṛtasya",
+     "meaning": "for the dead",
+     "hindi": "मरने वाले के लिए"
+    },
+    {
+     "word": "च",
+     "iast": "ca",
+     "meaning": "and",
+     "hindi": "और"
+    },
+    {
+     "word": "तस्मादपरिहार्येऽर्थे",
+     "iast": "tasmādaparihārye arthe",
+     "meaning": "for this unavoidable end",
+     "hindi": "इस अपरिहार्य अर्थ के लिए",
+     "phrase": true
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "not",
+     "hindi": "न"
+    },
+    {
+     "word": "त्वं",
+     "iast": "tvaṃ",
+     "meaning": "you",
+     "hindi": "तुम्हें"
+    },
+    {
+     "word": "शोचितुमर्हसि",
+     "iast": "śocitumarhasi",
+     "meaning": "it is fit to be mourned",
+     "hindi": "शोक करने योग्य"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_28",
+   "chapterVerse": "2.28",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "अव्यक्तादीनि",
+     "iast": "avyaktādīni",
+     "meaning": "unmanifest (the unseen)",
+     "hindi": "अव्यक्त से"
+    },
+    {
+     "word": "भूतानि",
+     "iast": "bhūtāni",
+     "meaning": "the (same) unmanifest beings",
+     "hindi": "भूतों की शक्ति"
+    },
+    {
+     "word": "व्यक्तमध्यानि",
+     "iast": "vyaktamadhyāni",
+     "meaning": "manifest in the middle",
+     "hindi": "व्यक्त के मध्य में"
+    },
+    {
+     "word": "भारत",
+     "iast": "bhārata",
+     "meaning": "O Bharata",
+     "hindi": "हे भारत"
+    },
+    {
+     "word": "अव्यक्तनिधनान्येव",
+     "iast": "avyaktanidhanānyeva",
+     "meaning": "which end in the unmanifest",
+     "hindi": "फिर अव्यक्त में ले जाते"
+    },
+    {
+     "word": "तत्र",
+     "iast": "tatra",
+     "meaning": "there",
+     "hindi": "वहाँ"
+    },
+    {
+     "word": "का",
+     "iast": "kā",
+     "meaning": "what",
+     "hindi": "क्या"
+    },
+    {
+     "word": "परिदेवना",
+     "iast": "paridevanā",
+     "meaning": "is there to lament",
+     "hindi": "विलाप"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_29",
+   "chapterVerse": "2.29",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "आश्चर्यवत्पश्यति",
+     "iast": "āścaryavatpaśyati",
+     "meaning": "someone marvels as he looks",
+     "hindi": "अद्भुत रूप से है देखता"
+    },
+    {
+     "word": "कश्चिदेन",
+     "iast": "kaścidenam",
+     "meaning": "some one, this (soul)",
+     "hindi": "कोई इसको"
+    },
+    {
+     "word": "माश्चर्यवद्वदति",
+     "iast": "āścaryavadvadati",
+     "meaning": "another marvels as he talks",
+     "hindi": "अद्भुत रूप से है बताता"
+    },
+    {
+     "word": "तथैव",
+     "iast": "tathaiva",
+     "meaning": "in like manner",
+     "hindi": "वैसे ही"
+    },
+    {
+     "word": "चान्यः",
+     "iast": "cānyaḥ",
+     "meaning": "another",
+     "hindi": "और कोई"
+    },
+    {
+     "word": "आश्चर्यवच्चैनमन्यः",
+     "iast": "āścaryavaccainamanyaḥ",
+     "meaning": "another marvels as he hears",
+     "hindi": "अद्भुत रूप से है सुनता — इसकी महिमा"
+    },
+    {
+     "word": "शृणोति",
+     "iast": "śṛṇoti",
+     "meaning": "hears",
+     "hindi": "सुनता है"
+    },
+    {
+     "word": "श्रुत्वाप्येनं",
+     "iast": "śrutvāpyenaṃ",
+     "meaning": "though having heard",
+     "hindi": "सुनकर भी है"
+    },
+    {
+     "word": "वेद",
+     "iast": "veda",
+     "meaning": "he knows",
+     "hindi": "उसको जानता"
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "not",
+     "hindi": "न"
+    },
+    {
+     "word": "चैव",
+     "iast": "caiva",
+     "meaning": "even",
+     "hindi": "भी"
+    },
+    {
+     "word": "कश्चित्",
+     "iast": "kaścit",
+     "meaning": "anyone",
+     "hindi": "कोई"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_30",
+   "chapterVerse": "2.30",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "देही",
+     "iast": "dehī",
+     "meaning": "embodied one",
+     "hindi": "शरीरी"
+    },
+    {
+     "word": "नित्यमवध्योऽयं",
+     "iast": "nityamavadhyo ayaṃ",
+     "meaning": "ever the Lord is this, ever invulnerable",
+     "hindi": "यह नित्य है, अ-वध्य",
+     "phrase": true
+    },
+    {
+     "word": "देहे",
+     "iast": "dehe",
+     "meaning": "in the bodies",
+     "hindi": "शरीर में"
+    },
+    {
+     "word": "सर्वस्य",
+     "iast": "sarvasya",
+     "meaning": "of all",
+     "hindi": "सबके"
+    },
+    {
+     "word": "भारत",
+     "iast": "bhārata",
+     "meaning": "O Bharata",
+     "hindi": "हे भारत"
+    },
+    {
+     "word": "तस्मात्सर्वाणि",
+     "iast": "tasmātsarvāṇi",
+     "meaning": "the same (that) all",
+     "hindi": "इसके कारण सब"
+    },
+    {
+     "word": "भूतानि",
+     "iast": "bhūtāni",
+     "meaning": "(beings) are not",
+     "hindi": "भूतों को"
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "not",
+     "hindi": "न"
+    },
+    {
+     "word": "त्वं",
+     "iast": "tvaṃ",
+     "meaning": "you",
+     "hindi": "तुम्हें"
+    },
+    {
+     "word": "शोचितुमर्हसि",
+     "iast": "śocitumarhasi",
+     "meaning": "mourn",
+     "hindi": "शोक करने योग्य"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_31",
+   "chapterVerse": "2.31",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "स्वधर्ममपि",
+     "iast": "svadharmamapi",
+     "meaning": "your own duty",
+     "hindi": "स्वधर्म को भी"
+    },
+    {
+     "word": "चावेक्ष्य",
+     "iast": "cāvekṣya",
+     "meaning": "considering",
+     "hindi": "देखकर"
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "not",
+     "hindi": "न"
+    },
+    {
+     "word": "विकम्पितुमर्हसि",
+     "iast": "vikampitumarhasi",
+     "meaning": "you must not waver",
+     "hindi": "न डोलना योग्य"
+    },
+    {
+     "word": "धर्म्याद्धि",
+     "iast": "dharmyāddhi",
+     "meaning": "for that action",
+     "hindi": "धर्म से ही"
+    },
+    {
+     "word": "युद्धाच्छ्रेयोऽन्यत्क्षत्रियस्य",
+     "iast": "yuddhācchreyo anyatkṣatriyasya",
+     "meaning": "nothing but the battle (is found), for a kshatriya",
+     "hindi": "युद्ध से श्रेष्ठ कुछ और क्षत्रिय का",
+     "phrase": true
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "not",
+     "hindi": "न"
+    },
+    {
+     "word": "विद्यते",
+     "iast": "vidyate",
+     "meaning": "does arise",
+     "hindi": "होता"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_32",
+   "chapterVerse": "2.32",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "यदृच्छया",
+     "iast": "yadṛcchayā",
+     "meaning": "by chance",
+     "hindi": "यदृच्छा से"
+    },
+    {
+     "word": "चोपपन्नं",
+     "iast": "copapannaṃ",
+     "meaning": "and found open",
+     "hindi": "और उपपन्न"
+    },
+    {
+     "word": "स्वर्गद्वारमपावृतम्",
+     "iast": "svargadvāramapāvṛtam",
+     "meaning": "gate of heaven found wide open",
+     "hindi": "स्वर्ग का द्वार हुए खुला"
+    },
+    {
+     "word": "सुखिनः",
+     "iast": "sukhinaḥ",
+     "meaning": "happy",
+     "hindi": "सुखी"
+    },
+    {
+     "word": "क्षत्रियाः",
+     "iast": "kṣatriyāḥ",
+     "meaning": "kshatriyas",
+     "hindi": "क्षत्रिय"
+    },
+    {
+     "word": "पार्थ",
+     "iast": "pārtha",
+     "meaning": "O Partha",
+     "hindi": "हे पार्थ"
+    },
+    {
+     "word": "लभन्ते",
+     "iast": "labhante",
+     "meaning": "attain",
+     "hindi": "लाभ पाते हैं"
+    },
+    {
+     "word": "युद्धमीदृशम्",
+     "iast": "yuddhamīdṛśam",
+     "meaning": "such a battle",
+     "hindi": "युद्ध ऐसा"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_33",
+   "chapterVerse": "2.33",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "अथ",
+     "iast": "atha",
+     "meaning": "if now",
+     "hindi": "अब"
+    },
+    {
+     "word": "चेत्त्वमिमं",
+     "iast": "cettvamimaṃ",
+     "meaning": "you this",
+     "hindi": "तुम यह"
+    },
+    {
+     "word": "धर्म्यं",
+     "iast": "dharmyaṃ",
+     "meaning": "dharmic",
+     "hindi": "धर्मयुक्त"
+    },
+    {
+     "word": "संग्रामं",
+     "iast": "saṃgrāmaṃ",
+     "meaning": "battle",
+     "hindi": "संग्राम"
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "not",
+     "hindi": "न"
+    },
+    {
+     "word": "करिष्यसि",
+     "iast": "kariṣyasi",
+     "meaning": "will do",
+     "hindi": "करोगे"
+    },
+    {
+     "word": "ततः",
+     "iast": "tataḥ",
+     "meaning": "then",
+     "hindi": "तो"
+    },
+    {
+     "word": "स्वधर्मं",
+     "iast": "svadharmaṃ",
+     "meaning": "one's own dharma",
+     "hindi": "स्वधर्मयुक्त"
+    },
+    {
+     "word": "कीर्तिं",
+     "iast": "kīrtiṃ",
+     "meaning": "glory",
+     "hindi": "कीर्ति"
+    },
+    {
+     "word": "च",
+     "iast": "ca",
+     "meaning": "and",
+     "hindi": "और"
+    },
+    {
+     "word": "हित्वा",
+     "iast": "hitvā",
+     "meaning": "having abandoned",
+     "hindi": "छोड़कर"
+    },
+    {
+     "word": "पापमवाप्स्यसि",
+     "iast": "pāpamavāpsyasi",
+     "meaning": "sin alone will you gain",
+     "hindi": "पाप ही पाओगे"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_34",
+   "chapterVerse": "2.34",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "अकीर्तिं",
+     "iast": "akīrtiṃ",
+     "meaning": "infamy",
+     "hindi": "अकीर्ति"
+    },
+    {
+     "word": "चापि",
+     "iast": "cāpi",
+     "meaning": "(also)",
+     "hindi": "और"
+    },
+    {
+     "word": "भूतानि",
+     "iast": "bhūtāni",
+     "meaning": "men",
+     "hindi": "प्राणी"
+    },
+    {
+     "word": "कथयिष्यन्ति",
+     "iast": "kathayiṣyanti",
+     "meaning": "will remind you",
+     "hindi": "कहेंगे"
+    },
+    {
+     "word": "तेऽव्ययाम्",
+     "iast": "te avyayām",
+     "meaning": "your, endless",
+     "hindi": "तुम्हारी, अव्यय",
+     "phrase": true
+    },
+    {
+     "word": "सम्भावितस्य",
+     "iast": "sambhāvitasya",
+     "meaning": "for the man of respect",
+     "hindi": "सम्मानित के"
+    },
+    {
+     "word": "चाकीर्तिर्मरणादतिरिच्यते",
+     "iast": "cākīrtirmaraṇādatiricyate",
+     "meaning": "infamy over death is worse",
+     "hindi": "अकीर्ति देह मरने से भी ऊपर है"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_35",
+   "chapterVerse": "2.35",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "भयाद्रणादुपरतं",
+     "iast": "bhayādraṇāduparataṃ",
+     "meaning": "out of fear, having desisted from battle",
+     "hindi": "भय से रण को छोड़ने वाले"
+    },
+    {
+     "word": "मंस्यन्ते",
+     "iast": "maṃsyante",
+     "meaning": "will (so) count",
+     "hindi": "मानेंगे"
+    },
+    {
+     "word": "त्वां",
+     "iast": "tvāṃ",
+     "meaning": "you",
+     "hindi": "तुम्हें"
+    },
+    {
+     "word": "महारथाः",
+     "iast": "mahārathāḥ",
+     "meaning": "great chariot-chiefs",
+     "hindi": "महारथी (लोग)"
+    },
+    {
+     "word": "येषां",
+     "iast": "yeṣāṃ",
+     "meaning": "(those) by whom",
+     "hindi": "जिनके"
+    },
+    {
+     "word": "च",
+     "iast": "ca",
+     "meaning": "and",
+     "hindi": "और"
+    },
+    {
+     "word": "त्वं",
+     "iast": "tvaṃ",
+     "meaning": "you",
+     "hindi": "तुम"
+    },
+    {
+     "word": "बहुमतो",
+     "iast": "bahumato",
+     "meaning": "held in high esteem",
+     "hindi": "बहुमानित रखे हुए"
+    },
+    {
+     "word": "भूत्वा",
+     "iast": "bhūtvā",
+     "meaning": "having been",
+     "hindi": "होकर"
+    },
+    {
+     "word": "यास्यसि",
+     "iast": "yāsyasi",
+     "meaning": "you will incur",
+     "hindi": "इस की हानि उठाने पड़ती"
+    },
+    {
+     "word": "लाघवम्",
+     "iast": "lāghavam",
+     "meaning": "the contempt of the lessened (greatness)",
+     "hindi": "हकीरत (तुच्छता)"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_36",
+   "chapterVerse": "2.36",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "अवाच्यवादांश्च",
+     "iast": "avācyavādāṃśca",
+     "meaning": "fit to be said but saturated",
+     "hindi": "बे-बाबतूर बताने वाली"
+    },
+    {
+     "word": "बहून्वदिष्यन्ति",
+     "iast": "bahūnvadiṣyanti",
+     "meaning": "very many will offer",
+     "hindi": "बहुत लोग कहेंगे"
+    },
+    {
+     "word": "तवाहिताः",
+     "iast": "tavāhitāḥ",
+     "meaning": "by your foes",
+     "hindi": "तुम्हारे लिये शत्रु"
+    },
+    {
+     "word": "निन्दन्तस्तव",
+     "iast": "nindantastava",
+     "meaning": "while belittling",
+     "hindi": "दूषित होकर"
+    },
+    {
+     "word": "सामर्थ्यं",
+     "iast": "sāmarthyaṃ",
+     "meaning": "mandate, capacity",
+     "hindi": "शक्ति को"
+    },
+    {
+     "word": "ततो",
+     "iast": "tato",
+     "meaning": "speaking",
+     "hindi": "इसत्तही"
+    },
+    {
+     "word": "दुःखतरं",
+     "iast": "duḥkhataraṃ",
+     "meaning": "a more",
+     "hindi": "अधिक दुखद"
+    },
+    {
+     "word": "नु",
+     "iast": "nu",
+     "meaning": "it",
+     "hindi": "ही"
+    },
+    {
+     "word": "किम्",
+     "iast": "kim",
+     "meaning": "painful",
+     "hindi": "है"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_37",
+   "chapterVerse": "2.37",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "हतो",
+     "iast": "hato",
+     "meaning": "If you are slain,",
+     "hindi": "मारा गया"
+    },
+    {
+     "word": "वा",
+     "iast": "vā",
+     "meaning": "either way",
+     "hindi": "या"
+    },
+    {
+     "word": "प्राप्स्यसि",
+     "iast": "prāpsyasi",
+     "meaning": "you shall gain",
+     "hindi": "मिलेगा"
+    },
+    {
+     "word": "स्वर्गं",
+     "iast": "svargaṃ",
+     "meaning": "heaven",
+     "hindi": "स्वर्ग"
+    },
+    {
+     "word": "जित्वा",
+     "iast": "jitvā",
+     "meaning": "having won",
+     "hindi": "जीतकर"
+    },
+    {
+     "word": "वा",
+     "iast": "vā",
+     "meaning": "else",
+     "hindi": "या"
+    },
+    {
+     "word": "भोक्ष्यसे",
+     "iast": "bhokṣyase",
+     "meaning": "you will enjoy",
+     "hindi": "भोगोगे"
+    },
+    {
+     "word": "महीम्",
+     "iast": "mahīm",
+     "meaning": "the earth,",
+     "hindi": "पृथ्वी"
+    },
+    {
+     "word": "तस्मादुत्तिष्ठ",
+     "iast": "tasmāduttiṣṭha",
+     "meaning": "therefore, rise up",
+     "hindi": "इसलिए उठो"
+    },
+    {
+     "word": "कौन्तेय",
+     "iast": "kaunteya",
+     "meaning": "O son of Kunti",
+     "hindi": "हे कौन्तेय"
+    },
+    {
+     "word": "युद्धाय",
+     "iast": "yuddhāya",
+     "meaning": "to the battle",
+     "hindi": "युद्ध को"
+    },
+    {
+     "word": "कृतनिश्चयः",
+     "iast": "kṛtaniścayaḥ",
+     "meaning": "firm of resolve",
+     "hindi": "निश्चय रखनदेता"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_38",
+   "chapterVerse": "2.38",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "सुखदुःखे",
+     "iast": "sukhaduḥkhe",
+     "meaning": "in pleasure and pain",
+     "hindi": "सुख-दुख में"
+    },
+    {
+     "word": "समे",
+     "iast": "same",
+     "meaning": "equal",
+     "hindi": "समभाव में"
+    },
+    {
+     "word": "कृत्वा",
+     "iast": "kṛtvā",
+     "meaning": "making (them)",
+     "hindi": "करके"
+    },
+    {
+     "word": "लाभालाभौ",
+     "iast": "lābhālābhau",
+     "meaning": "gain and loss",
+     "hindi": "लाभ-हानि"
+    },
+    {
+     "word": "जयाजयौ",
+     "iast": "jayājayau",
+     "meaning": "victory, to conquer or be defeated",
+     "hindi": "जय-अजय"
+    },
+    {
+     "word": "ततो",
+     "iast": "tato",
+     "meaning": "thereupon",
+     "hindi": "उसी तरह"
+    },
+    {
+     "word": "युद्धाय",
+     "iast": "yuddhāya",
+     "meaning": "to this battle",
+     "hindi": "युद्ध को"
+    },
+    {
+     "word": "युज्यस्व",
+     "iast": "yujyasva",
+     "meaning": "give thou (yourself)",
+     "hindi": "अर्पण करो"
+    },
+    {
+     "word": "नैवं",
+     "iast": "naivaṃ",
+     "meaning": "no, this way",
+     "hindi": "न इस तरह"
+    },
+    {
+     "word": "पापमवाप्स्यसि",
+     "iast": "pāpamavāpsyasi",
+     "meaning": "sin will not come",
+     "hindi": "पाप तुम्हें नहीं"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_39",
+   "chapterVerse": "2.39",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "एषा",
+     "iast": "eṣā",
+     "meaning": "This",
+     "hindi": "यह"
+    },
+    {
+     "word": "तेऽभिहिता",
+     "iast": "te abhihitā",
+     "meaning": "(was) declared to you",
+     "hindi": "तुम्हें कही गई",
+     "phrase": true
+    },
+    {
+     "word": "साङ्ख्ये",
+     "iast": "sāṅkhye",
+     "meaning": "in the Sankhya (way of analysis)",
+     "hindi": "सांख्य"
+    },
+    {
+     "word": "बुद्धिर्योगे",
+     "iast": "buddhiryoge",
+     "meaning": "the yoga (of action)",
+     "hindi": "बुद्धि का योग"
+    },
+    {
+     "word": "त्विमां",
+     "iast": "tvimāṃ",
+     "meaning": "this one, you",
+     "hindi": "तुम इसको"
+    },
+    {
+     "word": "शृणु",
+     "iast": "śṛṇu",
+     "meaning": "listen",
+     "hindi": "सुनो"
+    },
+    {
+     "word": "बुद्ध्या",
+     "iast": "buddhyā",
+     "meaning": "with a (that) mind",
+     "hindi": "बुद्धि से"
+    },
+    {
+     "word": "युक्तो",
+     "iast": "yukto",
+     "meaning": "endowed",
+     "hindi": "युक्त"
+    },
+    {
+     "word": "यया",
+     "iast": "yayā",
+     "meaning": "by which",
+     "hindi": "जिससे"
+    },
+    {
+     "word": "पार्थ",
+     "iast": "pārtha",
+     "meaning": "O Partha",
+     "hindi": "हे पाथ"
+    },
+    {
+     "word": "कर्मबन्धं",
+     "iast": "karmabandhaṃ",
+     "meaning": "the bondage of karma",
+     "hindi": "कर्म-बंधन"
+    },
+    {
+     "word": "प्रहास्यसि",
+     "iast": "prahāsyasi",
+     "meaning": "you will cast off",
+     "hindi": "छोड़ सकोगे"
+    }
+   ]
+  },
+  {
    "id": "bg_2_40",
    "chapterVerse": "2.40",
    "shlokaVerified": true,
@@ -3220,6 +5639,104 @@
    ]
   },
   {
+   "id": "bg_2_42",
+   "chapterVerse": "2.42",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "यामिमां",
+     "iast": "yāmimāṃ",
+     "meaning": "this fleeting",
+     "hindi": "वह यह"
+    },
+    {
+     "word": "पुष्पितां",
+     "iast": "puṣpitāṃ",
+     "meaning": "blossom-laden",
+     "hindi": "फूलों वाली"
+    },
+    {
+     "word": "वाचं",
+     "iast": "vācaṃ",
+     "meaning": "speech",
+     "hindi": "वाणी"
+    },
+    {
+     "word": "प्रवदन्त्यविपश्चितः",
+     "iast": "pravadantyavipaścitaḥ",
+     "meaning": "unwise, expounded",
+     "hindi": "प्रभावहीन लोग वर्णित"
+    },
+    {
+     "word": "वेदवादरताः",
+     "iast": "vedavādaratāḥ",
+     "meaning": "delighted in the letter of the Vedas",
+     "hindi": "वेदवाद में रमे हुए"
+    },
+    {
+     "word": "पार्थ",
+     "iast": "pārtha",
+     "meaning": "O Partha",
+     "hindi": "हे पार्थ"
+    },
+    {
+     "word": "नान्यदस्तीति",
+     "iast": "nānyadastīti",
+     "meaning": "except (attainments); other",
+     "hindi": "इसके अतिरिक्त; और कुछ नहीं"
+    },
+    {
+     "word": "वादिनः",
+     "iast": "vādinaḥ",
+     "meaning": "claiming",
+     "hindi": "वादी हैं"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_43",
+   "chapterVerse": "2.43",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "कामात्मानः",
+     "iast": "kāmātmānaḥ",
+     "meaning": "desire-motivated",
+     "hindi": "आत्मा में काम रखने वाले"
+    },
+    {
+     "word": "स्वर्गपरा",
+     "iast": "svargaparā",
+     "meaning": "heaven alone in view",
+     "hindi": "स्वर्ग के लिए"
+    },
+    {
+     "word": "जन्मकर्मफलप्रदाम्",
+     "iast": "janmakarmaphalapradām",
+     "meaning": "promising birth, deeds, and fruits",
+     "hindi": "जन्म-कर्म-फल देने वाली (क्रियाएँ)"
+    },
+    {
+     "word": "क्रियाविशेषबहुलां",
+     "iast": "kriyāviśeṣabahulāṃ",
+     "meaning": "rich in special rites",
+     "hindi": "क्रिया-विशेषों में बहुल"
+    },
+    {
+     "word": "भोगैश्वर्यगतिं",
+     "iast": "bhogaiśvaryagatiṃ",
+     "meaning": "the path of enjoyment and lordship",
+     "hindi": "भोग-ऐश्वर्य की गति"
+    },
+    {
+     "word": "प्रति",
+     "iast": "prati",
+     "meaning": "toward",
+     "hindi": "प्रति"
+    }
+   ]
+  },
+  {
    "id": "bg_2_44",
    "chapterVerse": "2.44",
    "shlokaVerified": true,
@@ -3265,6 +5782,116 @@
      "iast": "vidhīyate",
      "meaning": "is established",
      "hindi": "स्थिर होती"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_45",
+   "chapterVerse": "2.45",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "त्रैगुण्यविषया",
+     "iast": "traiguṇyaviṣayā",
+     "meaning": "having the three qualities as subject",
+     "hindi": "त्रिगुण-विषय (से युक्त)"
+    },
+    {
+     "word": "वेदा",
+     "iast": "vedā",
+     "meaning": "the Vedas",
+     "hindi": "वेद"
+    },
+    {
+     "word": "निस्त्रैगुण्यो",
+     "iast": "nistraiguṇyo",
+     "meaning": "thou become free of them",
+     "hindi": "त्रिगुणों से रहित हो"
+    },
+    {
+     "word": "भवार्जुन",
+     "iast": "bhavārjuna",
+     "meaning": "O Arjuna, become",
+     "hindi": "हो जाओ हे अर्जुन"
+    },
+    {
+     "word": "निर्द्वन्द्वो",
+     "iast": "nirdvandvo",
+     "meaning": "freed of the pairs",
+     "hindi": "द्वंद्व से रहित"
+    },
+    {
+     "word": "नित्यसत्त्वस्थो",
+     "iast": "nityasattvastho",
+     "meaning": "ever in sattva, firm",
+     "hindi": "नित्य सत्त्व में स्थित"
+    },
+    {
+     "word": "निर्योगक्षेम",
+     "iast": "niryogakṣema",
+     "meaning": "careless of gain and keeping",
+     "hindi": "योगक्षेम-चिंता से रहित"
+    },
+    {
+     "word": "आत्मवान्",
+     "iast": "ātmavān",
+     "meaning": "possessed of the Self",
+     "hindi": "आत्मवान"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_46",
+   "chapterVerse": "2.46",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "यावानर्थ",
+     "iast": "yāvānartha",
+     "meaning": "as much use",
+     "hindi": "उपयोग कितना है"
+    },
+    {
+     "word": "उदपाने",
+     "iast": "udapāne",
+     "meaning": "as there be of a reservoir",
+     "hindi": "जलाशय का"
+    },
+    {
+     "word": "सर्वतः",
+     "iast": "sarvataḥ",
+     "meaning": "everywhere",
+     "hindi": "हर तरफ"
+    },
+    {
+     "word": "सम्प्लुतोदके",
+     "iast": "samplutodake",
+     "meaning": "for one whose flood is overflowing",
+     "hindi": "व्याप्त जल का"
+    },
+    {
+     "word": "तावान्सर्वेषु",
+     "iast": "tāvānsarveṣu",
+     "meaning": "so much indeed",
+     "hindi": "उतनी ही"
+    },
+    {
+     "word": "वेदेषु",
+     "iast": "vedeṣu",
+     "meaning": "in the Vedas",
+     "hindi": "वेदों में"
+    },
+    {
+     "word": "ब्राह्मणस्य",
+     "iast": "brāhmaṇasya",
+     "meaning": "for the Brahmin",
+     "hindi": "ब्राह्मण का"
+    },
+    {
+     "word": "विजानतः",
+     "iast": "vijānataḥ",
+     "meaning": "knowing (that)",
+     "hindi": "जानने वाले की"
     }
    ]
   },
@@ -3404,6 +6031,61 @@
    ]
   },
   {
+   "id": "bg_2_49",
+   "chapterVerse": "2.49",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "दूरेण",
+     "iast": "dūreṇa",
+     "meaning": "spread out",
+     "hindi": "दूर"
+    },
+    {
+     "word": "ह्यवरं",
+     "iast": "hyavaraṃ",
+     "meaning": "indeed, inferior",
+     "hindi": "ही, तुच्छ"
+    },
+    {
+     "word": "कर्म",
+     "iast": "karma",
+     "meaning": "action",
+     "hindi": "कर्म (है)"
+    },
+    {
+     "word": "बुद्धियोगाद्धनञ्जय",
+     "iast": "buddhiyogāddhanañjaya",
+     "meaning": "by buddhi-yoga, Dhananjaya",
+     "hindi": "बुद्धि-योग से, हे धनंजय"
+    },
+    {
+     "word": "बुद्धौ",
+     "iast": "buddhau",
+     "meaning": "in that buddhi",
+     "hindi": "बुद्धि में"
+    },
+    {
+     "word": "शरणमन्विच्छ",
+     "iast": "śaraṇamanviccha",
+     "meaning": "take refuge",
+     "hindi": "शरण लो"
+    },
+    {
+     "word": "कृपणाः",
+     "iast": "kṛpaṇāḥ",
+     "meaning": "lamenting ones",
+     "hindi": "कृपण"
+    },
+    {
+     "word": "फलहेतवः",
+     "iast": "phalahetavaḥ",
+     "meaning": "for fruit's sake",
+     "hindi": "फल के लिए"
+    }
+   ]
+  },
+  {
    "id": "bg_2_50",
    "chapterVerse": "2.50",
    "shlokaVerified": true,
@@ -3465,6 +6147,134 @@
    ]
   },
   {
+   "id": "bg_2_51",
+   "chapterVerse": "2.51",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "कर्मजं",
+     "iast": "karmajaṃ",
+     "meaning": "brought by action",
+     "hindi": "कर्म सम्बन्धी"
+    },
+    {
+     "word": "बुद्धियुक्ता",
+     "iast": "buddhiyuktā",
+     "meaning": "endowed (with) buddhi",
+     "hindi": "बुद्धि से युक्त"
+    },
+    {
+     "word": "हि",
+     "iast": "hi",
+     "meaning": "indeed",
+     "hindi": "ही"
+    },
+    {
+     "word": "फलं",
+     "iast": "phalaṃ",
+     "meaning": "the (karmic) fruit",
+     "hindi": "फल"
+    },
+    {
+     "word": "त्यक्त्वा",
+     "iast": "tyaktvā",
+     "meaning": "abandoning",
+     "hindi": "छोड़कर"
+    },
+    {
+     "word": "मनीषिणः",
+     "iast": "manīṣiṇaḥ",
+     "meaning": "the wise",
+     "hindi": "मनीषी"
+    },
+    {
+     "word": "जन्मबन्धविनिर्मुक्ताः",
+     "iast": "janmabandhavinirmuktāḥ",
+     "meaning": "freed from the bond of birth",
+     "hindi": "जन्म-बन्धन से मुक्त"
+    },
+    {
+     "word": "पदं",
+     "iast": "padaṃ",
+     "meaning": "to that spotless seat",
+     "hindi": "परम पद हो"
+    },
+    {
+     "word": "गच्छन्त्यनामयम्",
+     "iast": "gacchantyanāmayam",
+     "meaning": "they go",
+     "hindi": "गमन करते हैं"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_52",
+   "chapterVerse": "2.52",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "यदा",
+     "iast": "yadā",
+     "meaning": "when",
+     "hindi": "जब"
+    },
+    {
+     "word": "ते",
+     "iast": "te",
+     "meaning": "your",
+     "hindi": "तुम्हारी"
+    },
+    {
+     "word": "मोहकलिलं",
+     "iast": "mohakalilaṃ",
+     "meaning": "that mud-pond of delusion",
+     "hindi": "मोह का कलिल"
+    },
+    {
+     "word": "बुद्धिर्व्यतितरिष्यति",
+     "iast": "buddhirvyatitariṣyati",
+     "meaning": "buddhi will transcend",
+     "hindi": "बुद्धि पार उतरेगी"
+    },
+    {
+     "word": "तदा",
+     "iast": "tadā",
+     "meaning": "then",
+     "hindi": "उस तब"
+    },
+    {
+     "word": "गन्तासि",
+     "iast": "gantāsi",
+     "meaning": "you will reach",
+     "hindi": "प्राप्त करोगे"
+    },
+    {
+     "word": "निर्वेदं",
+     "iast": "nirvedaṃ",
+     "meaning": "detachment",
+     "hindi": "निर्वेद"
+    },
+    {
+     "word": "श्रोतव्यस्य",
+     "iast": "śrotavyasya",
+     "meaning": "of what is yet to be heard",
+     "hindi": "श्रोतव्य की बातों पर"
+    },
+    {
+     "word": "श्रुतस्य",
+     "iast": "śrutasya",
+     "meaning": "of what has been heard",
+     "hindi": "श्रुत की बातों पर"
+    },
+    {
+     "word": "च",
+     "iast": "ca",
+     "meaning": "too",
+     "hindi": "ही"
+    }
+   ]
+  },
+  {
    "id": "bg_2_53",
    "chapterVerse": "2.53",
    "shlokaVerified": true,
@@ -3520,6 +6330,146 @@
    ]
   },
   {
+   "id": "bg_2_54",
+   "chapterVerse": "2.54",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "अर्जुन",
+     "iast": "arjuna",
+     "meaning": "Arjuna",
+     "hindi": "अर्जुन"
+    },
+    {
+     "word": "उवाच",
+     "iast": "uvāca",
+     "meaning": "said",
+     "hindi": "बोले"
+    },
+    {
+     "word": "स्थितप्रज्ञस्य",
+     "iast": "sthitaprajñasya",
+     "meaning": "whose wisdom is steadfast",
+     "hindi": "स्थितप्रज्ञ का"
+    },
+    {
+     "word": "का",
+     "iast": "kā",
+     "meaning": "what",
+     "hindi": "कैसी"
+    },
+    {
+     "word": "भाषा",
+     "iast": "bhāṣā",
+     "meaning": "manner of speech",
+     "hindi": "भाषा"
+    },
+    {
+     "word": "समाधिस्थस्य",
+     "iast": "samādhisthasya",
+     "meaning": "fixed in samadhi",
+     "hindi": "समाधिस्थ का"
+    },
+    {
+     "word": "केशव",
+     "iast": "keśava",
+     "meaning": "O Keshava",
+     "hindi": "हे केशव"
+    },
+    {
+     "word": "स्थितधीः",
+     "iast": "sthitadhīḥ",
+     "meaning": "steady of mind",
+     "hindi": "स्थितधी की"
+    },
+    {
+     "word": "किं",
+     "iast": "kiṃ",
+     "meaning": "how",
+     "hindi": "कैसे"
+    },
+    {
+     "word": "प्रभाषेत",
+     "iast": "prabhāṣeta",
+     "meaning": "how would he speak",
+     "hindi": "बांसे बातें करता"
+    },
+    {
+     "word": "किमासीत",
+     "iast": "kimāsīta",
+     "meaning": "how would he sit",
+     "hindi": "कैसे स्थित रहता"
+    },
+    {
+     "word": "व्रजेत",
+     "iast": "vrajeta",
+     "meaning": "how would he move",
+     "hindi": "कैसे विचरता"
+    },
+    {
+     "word": "किम्",
+     "iast": "kim",
+     "meaning": "how",
+     "hindi": "क्या"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_55",
+   "chapterVerse": "2.55",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "श्रीभगवानुवाच",
+     "iast": "śrībhagavānuvāca",
+     "meaning": "Shri Krishna said",
+     "hindi": "श्रीभगवानुवाच"
+    },
+    {
+     "word": "प्रजहाति",
+     "iast": "prajahāti",
+     "meaning": "casts off",
+     "hindi": "प्रजहाति"
+    },
+    {
+     "word": "यदा",
+     "iast": "yadā",
+     "meaning": "whenever",
+     "hindi": "यदा"
+    },
+    {
+     "word": "कामान्सर्वान्पार्थ",
+     "iast": "kāmānsarvānpārtha",
+     "meaning": "all desires, O Partha",
+     "hindi": "सभी काम, हे पार्थ"
+    },
+    {
+     "word": "मनोगतान्",
+     "iast": "manogatān",
+     "meaning": "dwelling in mind",
+     "hindi": "मन में विद्यमान"
+    },
+    {
+     "word": "आत्मन्येवात्मना",
+     "iast": "ātmanyevātmanā",
+     "meaning": "by the Self in the Self alone",
+     "hindi": "आत्मा में ही आत्मा से"
+    },
+    {
+     "word": "तुष्टः",
+     "iast": "tuṣṭaḥ",
+     "meaning": "contented",
+     "hindi": "सन्तुष्ट"
+    },
+    {
+     "word": "स्थितप्रज्ञस्तदोच्यते",
+     "iast": "sthitaprajñastadocyate",
+     "meaning": "then is he called one of steadfast wisdom",
+     "hindi": "स्थितप्रज्ञ तब कहलाता है"
+    }
+   ]
+  },
+  {
    "id": "bg_2_56",
    "chapterVerse": "2.56",
    "shlokaVerified": true,
@@ -3553,6 +6503,67 @@
      "iast": "sthitadhīrmunirucyate",
      "meaning": "such a one is called a sage of steady wisdom",
      "hindi": "वह स्थितप्रज्ञ मुनि कहलाता है"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_57",
+   "chapterVerse": "2.57",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "यः",
+     "iast": "yaḥ",
+     "meaning": "who",
+     "hindi": "जो (व्यक्ति)"
+    },
+    {
+     "word": "सर्वत्रानभिस्नेहस्तत्तत्प्राप्य",
+     "iast": "sarvatrānabhisnehastattatprāpya",
+     "meaning": "everywhere unattached; whatever he meets",
+     "hindi": "सर्वत्र आसक्ति रहित; तत्तत् प्राप्य"
+    },
+    {
+     "word": "शुभाशुभम्",
+     "iast": "śubhāśubham",
+     "meaning": "good and evil",
+     "hindi": "शुभ-अशुभ"
+    },
+    {
+     "word": "नाभिनन्दति",
+     "iast": "nābhinandati",
+     "meaning": "he neither welcomes",
+     "hindi": "न अभिनन्दति"
+    },
+    {
+     "word": "न",
+     "iast": "na",
+     "meaning": "nor",
+     "hindi": "न"
+    },
+    {
+     "word": "द्वेष्टि",
+     "iast": "dveṣṭi",
+     "meaning": "does he loathe",
+     "hindi": "द्वेष करता"
+    },
+    {
+     "word": "तस्य",
+     "iast": "tasya",
+     "meaning": "his",
+     "hindi": "उसकी"
+    },
+    {
+     "word": "प्रज्ञा",
+     "iast": "prajñā",
+     "meaning": "wisdom",
+     "hindi": "प्रज्ञा"
+    },
+    {
+     "word": "प्रतिष्ठिता",
+     "iast": "pratiṣṭhitā",
+     "meaning": "stands firm",
+     "hindi": "प्रतिष्ठित"
     }
    ]
   },
@@ -3609,6 +6620,214 @@
      "iast": "pratiṣṭhitā",
      "meaning": "becomes firm",
      "hindi": "स्थिर होती है"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_59",
+   "chapterVerse": "2.59",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "विषया",
+     "iast": "viṣayā",
+     "meaning": "the sense-objects",
+     "hindi": "विषय"
+    },
+    {
+     "word": "विनिवर्तन्ते",
+     "iast": "vinivartante",
+     "meaning": "fall away",
+     "hindi": "निवृत्त होते हैं"
+    },
+    {
+     "word": "निराहारस्य",
+     "iast": "nirāhārasya",
+     "meaning": "of one who abstains",
+     "hindi": "निराहार (अन्न छोड़ने वाले)"
+    },
+    {
+     "word": "देहिनः",
+     "iast": "dehinaḥ",
+     "meaning": "of the embodied",
+     "hindi": "देहधारी का"
+    },
+    {
+     "word": "रसवर्जं",
+     "iast": "rasavarjaṃ",
+     "meaning": "spared the taste",
+     "hindi": "रस छोड़कर"
+    },
+    {
+     "word": "रसोऽप्यस्य",
+     "iast": "raso apyasya",
+     "meaning": "the taste",
+     "hindi": "रस (भी)",
+     "phrase": true
+    },
+    {
+     "word": "परं",
+     "iast": "paraṃ",
+     "meaning": "at the Highest",
+     "hindi": "पर"
+    },
+    {
+     "word": "दृष्ट्वा",
+     "iast": "dṛṣṭvā",
+     "meaning": "having seen",
+     "hindi": "देखकर"
+    },
+    {
+     "word": "निवर्तते",
+     "iast": "nivartate",
+     "meaning": "turns away",
+     "hindi": "निवर्तते है"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_60",
+   "chapterVerse": "2.60",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "यततो",
+     "iast": "yatato",
+     "meaning": "even when striving",
+     "hindi": "यत्न करते हुए भी"
+    },
+    {
+     "word": "ह्यपि",
+     "iast": "hyapi",
+     "meaning": "verily",
+     "hindi": "ही"
+    },
+    {
+     "word": "कौन्तेय",
+     "iast": "kaunteya",
+     "meaning": "O Kaunteya",
+     "hindi": "हे कौन्तेय"
+    },
+    {
+     "word": "पुरुषस्य",
+     "iast": "puruṣasya",
+     "meaning": "of the man",
+     "hindi": "पुरुष का"
+    },
+    {
+     "word": "विपश्चितः",
+     "iast": "vipaścitaḥ",
+     "meaning": "wise",
+     "hindi": "बुद्धिमान"
+    },
+    {
+     "word": "इन्द्रियाणि",
+     "iast": "indriyāṇi",
+     "meaning": "the senses",
+     "hindi": "इन्द्रियाँ"
+    },
+    {
+     "word": "प्रमाथीनि",
+     "iast": "pramāthīni",
+     "meaning": "actively stirring",
+     "hindi": "शोधने वाली"
+    },
+    {
+     "word": "हरन्ति",
+     "iast": "haranti",
+     "meaning": "carry away",
+     "hindi": "फेंकती है"
+    },
+    {
+     "word": "प्रसभं",
+     "iast": "prasabhaṃ",
+     "meaning": "forcibly",
+     "hindi": "प्रसभं — बलपूर्वक"
+    },
+    {
+     "word": "मनः",
+     "iast": "manaḥ",
+     "meaning": "the mind",
+     "hindi": "मन"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_61",
+   "chapterVerse": "2.61",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "तानि",
+     "iast": "tāni",
+     "meaning": "they",
+     "hindi": "उन सबको"
+    },
+    {
+     "word": "सर्वाणि",
+     "iast": "sarvāṇi",
+     "meaning": "all restrained",
+     "hindi": "सर्वाणि संयम्य"
+    },
+    {
+     "word": "संयम्य",
+     "iast": "saṃyamya",
+     "meaning": "restrained",
+     "hindi": "वश में करके"
+    },
+    {
+     "word": "युक्त",
+     "iast": "yukta",
+     "meaning": "endowed",
+     "hindi": "युक्त"
+    },
+    {
+     "word": "आसीत",
+     "iast": "āsīta",
+     "meaning": "sits",
+     "hindi": "आसीत"
+    },
+    {
+     "word": "मत्परः",
+     "iast": "matparaḥ",
+     "meaning": "devoted to Me",
+     "hindi": "मत्परः"
+    },
+    {
+     "word": "वशे",
+     "iast": "vaśe",
+     "meaning": "under control",
+     "hindi": "वशे — वश में"
+    },
+    {
+     "word": "हि",
+     "iast": "hi",
+     "meaning": "verily",
+     "hindi": "ही"
+    },
+    {
+     "word": "यस्येन्द्रियाणि",
+     "iast": "yasyendriyāṇi",
+     "meaning": "whose senses",
+     "hindi": "जिसकी इन्द्रियाँ"
+    },
+    {
+     "word": "तस्य",
+     "iast": "tasya",
+     "meaning": "his",
+     "hindi": "उसकी"
+    },
+    {
+     "word": "प्रज्ञा",
+     "iast": "prajñā",
+     "meaning": "wisdom",
+     "hindi": "प्रज्ञा"
+    },
+    {
+     "word": "प्रतिष्ठिता",
+     "iast": "pratiṣṭhitā",
+     "meaning": "stands firm",
+     "hindi": "प्रतिष्ठिता"
     }
    ]
   },
@@ -3899,6 +7118,140 @@
      "iast": "vāyurnāvamivāmbhasi",
      "meaning": "as the wind a boat on water",
      "hindi": "जैसे वायु जल में नाव को"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_68",
+   "chapterVerse": "2.68",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "तस्माद्यस्य",
+     "iast": "tasmādyasya",
+     "meaning": "therefore, whose",
+     "hindi": "इसलिए जिसका"
+    },
+    {
+     "word": "महाबाहो",
+     "iast": "mahābāho",
+     "meaning": "O Mahabahu",
+     "hindi": "हे महाबाहो"
+    },
+    {
+     "word": "निगृहीतानि",
+     "iast": "nigṛhītāni",
+     "meaning": "are restrained",
+     "hindi": "निगृहीत हैं"
+    },
+    {
+     "word": "सर्वशः",
+     "iast": "sarvaśaḥ",
+     "meaning": "one and from every side",
+     "hindi": "सर्वशः — सब ओर से"
+    },
+    {
+     "word": "इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य",
+     "iast": "indriyāṇīndriyārthebhyastasya",
+     "meaning": "senses from sense-objects",
+     "hindi": "इन्द्रिय-इन्द्रियार्थ से"
+    },
+    {
+     "word": "प्रज्ञा",
+     "iast": "prajñā",
+     "meaning": "wisdom",
+     "hindi": "प्रज्ञा"
+    },
+    {
+     "word": "प्रतिष्ठिता",
+     "iast": "pratiṣṭhitā",
+     "meaning": "stands firm",
+     "hindi": "प्रतिष्ठिता"
+    }
+   ]
+  },
+  {
+   "id": "bg_2_69",
+   "chapterVerse": "2.69",
+   "shlokaVerified": true,
+   "tokens": [
+    {
+     "word": "या",
+     "iast": "yā",
+     "meaning": "what",
+     "hindi": "जो"
+    },
+    {
+     "word": "निशा",
+     "iast": "niśā",
+     "meaning": "is night",
+     "hindi": "निशा"
+    },
+    {
+     "word": "सर्वभूतानां",
+     "iast": "sarvabhūtānāṃ",
+     "meaning": "for all beings",
+     "hindi": "सर्वभूतानां के लिए"
+    },
+    {
+     "word": "तस्यां",
+     "iast": "tasyāṃ",
+     "meaning": "in it",
+     "hindi": "उसमें"
+    },
+    {
+     "word": "जागर्ति",
+     "iast": "jāgarti",
+     "meaning": "is awake",
+     "hindi": "जागर्ति रहता है"
+    },
+    {
+     "word": "संयमी",
+     "iast": "saṃyamī",
+     "meaning": "the self-controlled one",
+     "hindi": "संयमी"
+    },
+    {
+     "word": "यस्यां",
+     "iast": "yasyāṃ",
+     "meaning": "in which",
+     "hindi": "जिसमें"
+    },
+    {
+     "word": "जाग्रति",
+     "iast": "jāgrati",
+     "meaning": "are awake",
+     "hindi": "जाग्रति रहते हैं"
+    },
+    {
+     "word": "भूतानि",
+     "iast": "bhūtāni",
+     "meaning": "the beings",
+     "hindi": "भूतानि — प्राणी"
+    },
+    {
+     "word": "सा",
+     "iast": "sā",
+     "meaning": "the same",
+     "hindi": "वह"
+    },
+    {
+     "word": "निशा",
+     "iast": "niśā",
+     "meaning": "is night",
+     "hindi": "निशा"
+    },
+    {
+     "word": "पश्यतो",
+     "iast": "paśyato",
+     "meaning": "of the seeing one",
+     "hindi": "पश्यतो — देखने वाले की"
+    },
+    {
+     "word": "मुनेः",
+     "iast": "muneḥ",
+     "meaning": "the sage",
+     "hindi": "मुनेः"
     }
    ]
   },

@@ -8,7 +8,7 @@ final class Wave6WordByWordTests: XCTestCase {
     func testStoreLoads() {
         let store = WordByWordStore.shared
         XCTAssertFalse(store.isEmpty, "the app bundle must ship the gloss dataset")
-        XCTAssertEqual(store.verses.count, 131, "80 mood-pool verses + 4 extra library glosses + all of chapter 1")
+        XCTAssertEqual(store.verses.count, 181, "80 mood-pool verses + 29 other library glosses + all of chapter 1 + all of chapter 2")
     }
 
     /// Every gloss claims to be checked against the shloka now, so every gloss
@@ -206,9 +206,10 @@ final class Wave6WordByWordTests: XCTestCase {
                 }
             }
         }
-        XCTAssertEqual(phrases, 32,
-                       "22 mood-pool + 10 chapter-1 phrase chunks; if this count changes, " +
-                       "regenerate and re-verify every phrase against its shloka")
+        XCTAssertEqual(phrases, 47,
+                       "10 chapter-1 + 25 chapter-2 + 12 other-verse phrase chunks; the count is " +
+                       "recounted from the regenerated dataset whenever chapters are glossed, and " +
+                       "every phrase is re-verified against its shloka")
     }
 
     /// Every word token is Devanagari — a Latin-script or punctuation token would
