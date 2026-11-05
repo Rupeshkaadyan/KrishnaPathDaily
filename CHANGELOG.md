@@ -2,6 +2,19 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## Chapter 1 glossed (3.0.0, build 6)
+
+- The corpus grows from 84 to **131 verses** — all 47 verses of chapter 1,
+  Arjuna Vishada Yoga, now read word by word, authored directly from the same
+  verified format. Every chapter-1 entry is `shlokaVerified` and rebuilds its
+  shloka exactly; `Tools/check_gloss.sh` gates the whole corpus.
+- Two real defects in the Gita text data were found on the way and fixed at the
+  source, not around: 1.19's editor's note "(or लोव्यनु)" is now dropped from
+  the transliteration like its Devanagari already was, and 1.21's
+  transliteration no longer carries the line that belongs to 1.20
+  ("hṛṣīkeśaṃ tadā vākyamidamāha mahīpate"), which the Devanagari of both
+  verses always printed correctly.
+
 ## Corpus verification (3.0.0, build 6)
 
 - The 80-verse learning corpus is proven reproducible, not just present.
