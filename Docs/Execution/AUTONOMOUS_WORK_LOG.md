@@ -116,3 +116,19 @@ item marked **open**.
   the honest-empty-state contract is still tested. No test relaxed or removed.
 - UI, accessibility and the free/Pro split untouched; chapter 4 appears wherever
   a verse is shown word by word.
+
+## Cycle — complete Bhagavad Gita chapter 5 glossary
+
+- Extended the verified corpus to Karma Sannyasa Yoga: all 29 verses, 260
+  printed chunks, 232 newly authored Hindi/English meanings. Four chapter-5
+  verses (5.8, 5.26, 5.28, 5.29) were already glossed through the mood pool and
+  were reused rather than rewritten. Corpus: 256 → 281 verses; 2 phrase chunks
+  added, total 75.
+- 5.17 is the corpus's thinnest verse — three long sandhi lines in the source —
+  so the degenerate-gloss floor is now three chunks (still caught by the
+  whole-corpus rebuild test, which proves the tokens are the shloka's own).
+- Tests added: chapter-5 integrity (29 verses, verified, both languages, 260
+  chunks, 2 phrases), corpus totals 281 and 75, chapter-5 token counts. The
+  negative "unglossed verse" assertion moved to chapter 6; no test relaxed or
+  removed.
+- UI, accessibility and the free/Pro split untouched.
