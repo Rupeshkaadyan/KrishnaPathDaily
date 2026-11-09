@@ -8,7 +8,7 @@ final class Wave6WordByWordTests: XCTestCase {
     func testStoreLoads() {
         let store = WordByWordStore.shared
         XCTAssertFalse(store.isEmpty, "the app bundle must ship the gloss dataset")
-        XCTAssertEqual(store.verses.count, 256, "80 mood-pool verses + 20 other library glosses + all 47 of chapter 1, 72 of chapter 2, 43 of chapter 3 and 42 of chapter 4")
+        XCTAssertEqual(store.verses.count, 281, "80 mood-pool verses + 19 other library glosses + all 47 of chapter 1, 72 of chapter 2, 43 of chapter 3, 42 of chapter 4 and 29 of chapter 5")
     }
 
     /// Every gloss claims to be checked against the shloka now, so every gloss
@@ -193,6 +193,36 @@ final class Wave6WordByWordTests: XCTestCase {
         }, 17, "chapter 4 prints 17 sandhi-welded phrase chunks")
     }
 
+    /// Chapter 5 is complete on the same terms as 3 and 4: all 29 verses
+    /// present, verified, glossed in both languages, and their printed chunks
+    /// adding up to the 260 the chapter contains.
+    func testChapterFiveIsFullyGlossed() {
+        var found: [Int: WordByWordVerse] = [:]
+        for verse in WordByWordStore.shared.verses where verse.chapterVerse.hasPrefix("5.") {
+            let number = Int(verse.chapterVerse.split(separator: ".")[1])
+            XCTAssertNotNil(number, "unparsable chapter-5 ref \(verse.chapterVerse)")
+            if let number { found[number] = verse }
+        }
+        for verse in 1...29 {
+            guard let gloss = found[verse] else {
+                XCTFail("Chapter 5 · Verse \(verse) has no gloss"); continue
+            }
+            XCTAssertTrue(gloss.isShlokaVerified, "\(gloss.id) is not shloka-verified")
+            // 5.17 prints as three long sandhi lines; every other verse has more.
+            XCTAssertGreaterThanOrEqual(gloss.tokens.count, 3, "\(gloss.id) is suspiciously thin")
+            for token in gloss.tokens {
+                XCTAssertFalse(token.meaning(in: .english).isEmpty, "\(gloss.id): empty English")
+                XCTAssertFalse(token.meaning(in: .hindi).isEmpty, "\(gloss.id): empty Hindi")
+            }
+        }
+        XCTAssertEqual(found.count, 29, "chapter 5 has exactly 29 verses")
+        XCTAssertEqual(found.values.reduce(0) { $0 + $1.tokens.count }, 260,
+                       "chapter-5 chunk total is derived from the 29 shlokas")
+        XCTAssertEqual(found.values.reduce(0) { total, verse in
+            total + verse.tokens.filter(\.isPhrase).count
+        }, 2, "chapter 5 prints two multi-word chunks (5.17's welded compounds)")
+    }
+
     /// A missing Hindi gloss falls back to English instead of a blank chip.
     func testMissingHindiFallsBackToEnglish() {
         let token = WordByWordToken(word: "न", iast: "na", meaning: "not", hindi: nil, phrase: nil)
@@ -213,13 +243,14 @@ final class Wave6WordByWordTests: XCTestCase {
         XCTAssertEqual(verse?.tokens.count, 4)
     }
 
-    /// A four-chunk floor holds across the shipped corpus. A one- or two-token
+    /// A three-chunk floor holds across the shipped corpus — the floor belongs
+    /// to 5.17, which the source prints as three long sandhi lines. A shorter
     /// "gloss" would mean the split silently dropped words from the shloka,
     /// which is the one failure the rebuild test cannot see on its own: if the
     /// generator lost chunks it would lose them from both sides.
     func testNoGlossIsDegenerate() {
         for gloss in WordByWordStore.shared.verses {
-            XCTAssertGreaterThanOrEqual(gloss.tokens.count, 4,
+            XCTAssertGreaterThanOrEqual(gloss.tokens.count, 3,
                                         "\(gloss.id) glosses only \(gloss.tokens.count) chunk(s)")
             XCTAssertLessThanOrEqual(gloss.tokens.count, 40,
                                      "\(gloss.id) has implausibly many chunks")
@@ -230,11 +261,11 @@ final class Wave6WordByWordTests: XCTestCase {
     }
 
     /// A verse outside the corpus is still honestly empty — never fabricated.
-    /// Chapter 4 used to be the unglossed example; it is complete now, so the
+    /// Chapter 5 used to be the unglossed example; it is complete now, so the
     /// gap this checks is the next chapter the corpus has not reached.
     func testUnseededVerseReturnsNil() {
-        XCTAssertNil(WordByWordStore.shared.verse(id: "bg_5_1"))
-        XCTAssertNil(WordByWordStore.shared.verse(for: "Chapter 5 · Verse 1"))
+        XCTAssertNil(WordByWordStore.shared.verse(id: "bg_6_1"))
+        XCTAssertNil(WordByWordStore.shared.verse(for: "Chapter 6 · Verse 1"))
         XCTAssertNil(WordByWordStore.shared.verse(for: "Chapter 16 · Verse 2"))
     }
 
@@ -267,6 +298,8 @@ final class Wave6WordByWordTests: XCTestCase {
         XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_3_43")?.tokens.count, 10)
         XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_4_1")?.tokens.count, 8)
         XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_4_42")?.tokens.count, 7)
+        XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_5_1")?.tokens.count, 13)
+        XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_5_17")?.tokens.count, 3)
     }
 
     // MARK: - Corpus integrity beyond the happy path
@@ -288,10 +321,10 @@ final class Wave6WordByWordTests: XCTestCase {
                 }
             }
         }
-        XCTAssertEqual(phrases, 73,
-                       "10 chapter-1 + 25 chapter-2 + 10 chapter-3 + 17 chapter-4 + 11 other-verse " +
-                       "phrase chunks; the count is recounted from the regenerated dataset whenever " +
-                       "chapters are glossed, and every phrase is re-verified against its shloka")
+        XCTAssertEqual(phrases, 75,
+                       "10 chapter-1 + 25 chapter-2 + 10 chapter-3 + 17 chapter-4 + 2 chapter-5 + 11 " +
+                       "other-verse phrase chunks; the count is recounted from the regenerated dataset " +
+                       "whenever chapters are glossed, and every phrase is re-verified against its shloka")
     }
 
     /// Every word token is Devanagari — a Latin-script or punctuation token would
