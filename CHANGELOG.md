@@ -2,6 +2,25 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## Chapter 6 glossed (3.0.0, build 6)
+
+- Dhyana Yoga now reads word by word end to end: all **47 of 47** verses of
+  chapter 6 are glossed, and the corpus grows from 281 to **311 verses**.
+  Every chapter-6 entry is `shlokaVerified` — its 420 printed chunks
+  rebuild the shloka exactly — with Devanagari, IAST and sandhi grouping derived
+  from `GitaLibrary.swift` and only the Hindi and English meanings authored in
+  `Tools/gloss/pool.tsv`.
+- 266 chunk meanings were authored for the 30 verses that were not already in
+  the corpus; the 17 chapter-6 verses the mood pool already carried were reused
+  unchanged. 11 chapter-6 chunks are print-welded forms; each is
+  glossed as the phrase it is. Corpus phrase total: 82.
+- The degenerate-gloss gate is back at four chunks for the whole corpus, with
+  5.17 named as the single verse-scoped exception because the source prints it
+  as three long sandhi lines; its three chunks are still proven to rebuild its
+  shloka by the corpus-wide reconstruction test. A chapter-6 integrity test
+  walks all 47 verses — presence, verification, both languages, the
+  420-chunk total and the 11 multi-word chunks.
+
 ## Chapter 5 glossed (3.0.0, build 6)
 
 - Karma Sannyasa Yoga now reads word by word end to end: all **29 of 29**

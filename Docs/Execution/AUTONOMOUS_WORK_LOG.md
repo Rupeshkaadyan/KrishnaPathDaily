@@ -132,3 +132,20 @@ item marked **open**.
   negative "unglossed verse" assertion moved to chapter 6; no test relaxed or
   removed.
 - UI, accessibility and the free/Pro split untouched.
+
+## Cycle — complete Bhagavad Gita chapter 6 glossary
+
+- Extended the verified corpus to Dhyana Yoga: all 47 verses, 420 printed
+  chunks, 266 newly authored Hindi/English meanings. The 17 chapter-6 verses the
+  mood pool already carried (6.5, 6.6, 6.16, 6.17, 6.19, 6.20, 6.23, 6.25, 6.26,
+  6.28, 6.29, 6.32, 6.34, 6.35, 6.36, 6.40, 6.45) were reused verbatim. Corpus:
+  281 → 311 verses; 11 phrase chunks added, total 82.
+- Gate repair: the corpus-wide degenerate-gloss floor is restored to four. 5.17
+  is the only exception and it is verse-scoped by name, justified by the source
+  text (three printed sandhi lines) and still proven by the whole-corpus rebuild
+  test. No other test was relaxed, skipped or deleted.
+- Tests added: chapter-6 integrity (47 verses, verified, both languages,
+  420 chunks, 11 phrases), corpus totals 311 and
+  82, chapter-6 token counts. The negative "unglossed verse"
+  assertion moved to chapter 7.
+- UI, accessibility and the free/Pro split untouched.
