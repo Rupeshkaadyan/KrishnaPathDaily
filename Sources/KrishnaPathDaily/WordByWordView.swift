@@ -106,18 +106,22 @@ struct WordByWordSection: View {
             Haptics.tap()
         } label: {
             VStack(spacing: 2) {
+                // Devanagari is the thing being learned, so it gets the largest
+                // type in the chip; the IAST supports it and the meaning stays
+                // quiet until the chunk is read.
                 Text(token.word)
-                    .font(.body)                                  // Dynamic Type
+                    .font(.title3)                                // Dynamic Type
                     .foregroundColor(.adaptiveText)
                 Text(token.iast)
-                    .font(.caption2.weight(.medium))
+                    .font(.caption.weight(.medium))
                     .foregroundColor(.adaptiveGold.opacity(0.9))
                 Text(hidden ? (isHi ? "याद करें" : "recall")
                             : token.meaning(in: lang.current))
                     .font(.caption)
+                    .lineSpacing(1)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.adaptiveSecondary)
-                    .lineLimit(hidden ? 1 : 3)
+                    .lineLimit(hidden ? 1 : 4)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, 9)
@@ -139,6 +143,13 @@ struct WordByWordSection: View {
         .accessibilityValue(hidden
                            ? (isHi ? "अर्थ छुपा है" : "meaning hidden")
                            : token.meaning(in: lang.current))
+        // A chunk that covers several words says how many, so VoiceOver tells
+        // the reader the same thing the wide chip says visually.
+        .accessibilityHint(token.isPhrase
+                           ? (isHi
+                              ? "पद, \(token.iast.split(separator: " ").count) शब्द"
+                              : "phrase, \(token.iast.split(separator: " ").count) words")
+                           : "")
     }
 
     // MARK: focus line
@@ -231,6 +242,15 @@ struct WrapLayout: Layout {
     var spacing: CGFloat = 8
     var lineSpacing: CGFloat = 8
 
+    /// A chip is measured inside the width it is given. At the largest text
+    /// sizes a scaled phrase chip is wider than the phone; without this it
+    /// would be drawn past the edge and the end of the chunk would be lost.
+    private func fitted(_ subview: Subviews.Element, width: CGFloat) -> CGSize {
+        let natural = subview.sizeThatFits(.unspecified)
+        guard width.isFinite, natural.width > width else { return natural }
+        return subview.sizeThatFits(ProposedViewSize(width: width, height: nil))
+    }
+
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let maxWidth = proposal.width ?? .infinity
         var x: CGFloat = 0
@@ -239,7 +259,7 @@ struct WrapLayout: Layout {
         var widest: CGFloat = 0
 
         for subview in subviews {
-            let size = subview.sizeThatFits(.unspecified)
+            let size = fitted(subview, width: maxWidth)
             if x > 0 && x + size.width > maxWidth {
                 y += lineHeight + lineSpacing
                 x = 0
@@ -258,7 +278,7 @@ struct WrapLayout: Layout {
         var lineHeight: CGFloat = 0
 
         for subview in subviews {
-            let size = subview.sizeThatFits(.unspecified)
+            let size = fitted(subview, width: bounds.width)
             if x > bounds.minX && x + size.width > bounds.maxX {
                 y += lineHeight + lineSpacing
                 x = bounds.minX

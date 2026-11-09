@@ -154,6 +154,22 @@ final class Wave6WordByWordTests: XCTestCase {
         XCTAssertEqual(verse?.tokens.count, 4)
     }
 
+    /// A four-chunk floor holds across the shipped corpus. A one- or two-token
+    /// "gloss" would mean the split silently dropped words from the shloka,
+    /// which is the one failure the rebuild test cannot see on its own: if the
+    /// generator lost chunks it would lose them from both sides.
+    func testNoGlossIsDegenerate() {
+        for gloss in WordByWordStore.shared.verses {
+            XCTAssertGreaterThanOrEqual(gloss.tokens.count, 4,
+                                        "\(gloss.id) glosses only \(gloss.tokens.count) chunk(s)")
+            XCTAssertLessThanOrEqual(gloss.tokens.count, 40,
+                                     "\(gloss.id) has implausibly many chunks")
+            XCTAssertGreaterThanOrEqual(gloss.tokens.map(\.iast).joined(separator: " ").split(separator: " ").count,
+                                        gloss.tokens.count,
+                                        "\(gloss.id): every chunk needs its own transliteration")
+        }
+    }
+
     /// A verse outside the corpus is still honestly empty — never fabricated.
     func testUnseededVerseReturnsNil() {
         XCTAssertNil(WordByWordStore.shared.verse(id: "bg_3_1"))
