@@ -98,3 +98,21 @@ item marked **open**.
   resolution, hygiene and Hindi-rendering tests. No test was relaxed.
 - UI, accessibility and the free/Pro split are untouched — chapter 3 simply
   appears wherever a verse is shown word by word.
+
+## Cycle — complete Bhagavad Gita chapter 4 glossary
+
+- Extended the verified corpus to Jnana Karma Sannyasa Yoga: all 42 verses,
+  377 printed chunks, 342 newly authored Hindi/English meanings. Four chapter-4
+  verses (4.7, 4.8, 4.36, 4.39) were already glossed through the mood pool and
+  were reused rather than rewritten. Corpus: 218 → 256 verses; 16 phrase chunks
+  added, total 73.
+- Same pipeline and standards as chapter 3: meanings in `Tools/gloss/pool.tsv`,
+  Devanagari/IAST/grouping derived from `GitaLibrary.swift`,
+  `Tools/gloss_build.py` refusing any verse whose chunks do not rejoin, and
+  `Tools/check_gloss.sh` proving the shipped JSON is byte-reproducible.
+- Tests added: chapter-4 integrity (all 42 verses present, verified, both
+  languages, 377 chunks, 17 phrases), corpus totals 256 and 73, and chapter-4
+  token counts. The negative "unglossed verse" assertion moved to chapter 5, so
+  the honest-empty-state contract is still tested. No test relaxed or removed.
+- UI, accessibility and the free/Pro split untouched; chapter 4 appears wherever
+  a verse is shown word by word.

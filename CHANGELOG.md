@@ -2,6 +2,25 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## Chapter 4 glossed (3.0.0, build 6)
+
+- Jnana Karma Sannyasa Yoga now reads word by word end to end: all **42 of 42**
+  verses of chapter 4 are glossed, and the corpus grows from 218 to **256
+  verses**. Every chapter-4 entry is `shlokaVerified` — its 377 printed chunks
+  rebuild the shloka exactly — with Devanagari, IAST and sandhi grouping derived
+  from `GitaLibrary.swift` and only the Hindi and English meanings authored in
+  `Tools/gloss/pool.tsv`.
+- 342 chunk meanings were authored for the 38 verses that were not already in
+  the corpus; 4.7, 4.8, 4.36 and 4.39 already carried mood-pool glosses and were
+  reused unchanged. Seventeen chapter-4 chunks are print-welded forms
+  (`प्रोक्तवानहमव्ययम्`, `भूतानामीश्वरोऽपि`, `विद्ध्यकर्तारमव्ययम्`); each is
+  glossed as the phrase it is, so no word boundary is invented. Corpus phrase
+  total: 73.
+- `Tools/check_gloss.sh` still regenerates the whole file byte for byte, and a
+  chapter-4 integrity test walks all 42 verses — presence, verification, both
+  languages, the 377-chunk total and the 17 phrase chunks. The unglossed-verse
+  negative test moved from 4.1 to 5.1 rather than being dropped.
+
 ## Chapter 3 glossed (3.0.0, build 6)
 
 - Karma Yoga now reads word by word end to end: all **43 of 43** verses of
