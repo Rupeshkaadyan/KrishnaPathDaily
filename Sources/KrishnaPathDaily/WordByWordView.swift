@@ -121,7 +121,7 @@ struct WordByWordSection: View {
                     .lineSpacing(1)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.adaptiveSecondary)
-                    .lineLimit(hidden ? 1 : 4)
+                    .lineLimit(hidden ? 1 : nil)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, 9)
