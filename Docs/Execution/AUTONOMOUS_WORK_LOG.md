@@ -79,3 +79,22 @@ item marked **open**.
 - Tests rewritten: all 84 rebuild their shlokas, all 80 pool refs resolve to real
   `GitaLibrary` verses and glosses, phrase flags, dataset hygiene (no empty field, no
   duplicate id/verse), Hindi rendering and fallback, the 2.64 editorial case.
+
+## Cycle — complete Bhagavad Gita chapter 3 glossary
+
+- Extended the verified corpus to Karma Yoga: all 43 verses of chapter 3, 382
+  printed chunks, 332 newly authored Hindi/English meanings (the six chapter-3
+  verses already in the mood pool kept theirs). Corpus: 181 → 218 verses.
+- Data path unchanged on purpose: `Tools/gloss/pool.tsv` holds meanings only;
+  `Tools/gloss_build.py` derives Devanagari, IAST and sandhi grouping from
+  `GitaLibrary.swift`, refuses a verse whose chunks do not rejoin, and
+  `Tools/check_gloss.sh` proves the shipped JSON is byte-reproducible.
+- Ten chapter-3 chunks are printed as welded sandhi forms
+  (`कर्मणामनारम्भान्नैस्कर्म्यं`, `वर्त्मानुवर्तन्ते`, `कुर्याद्विद्वांस्…`); each is
+  glossed as a phrase, so the corpus never asserts a word boundary the shloka
+  does not print. Phrase total 47 → 57.
+- Tests: chapter-3 completeness (present, verified, both languages, 382 chunks),
+  corpus total 218, phrase total 57, plus the existing whole-corpus rebuild,
+  resolution, hygiene and Hindi-rendering tests. No test was relaxed.
+- UI, accessibility and the free/Pro split are untouched — chapter 3 simply
+  appears wherever a verse is shown word by word.

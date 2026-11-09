@@ -2,6 +2,25 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## Chapter 3 glossed (3.0.0, build 6)
+
+- Karma Yoga now reads word by word end to end: all **43 of 43** verses of
+  chapter 3 are glossed, and the corpus grows from 181 to **218 verses**. Every
+  chapter-3 entry is `shlokaVerified` — its 382 printed chunks rebuild the
+  shloka exactly — with the Devanagari, IAST and sandhi grouping derived from
+  `GitaLibrary.swift` and only the Hindi and English meanings authored in
+  `Tools/gloss/pool.tsv`.
+- 332 chunk meanings were authored for the 37 verses that were not already in
+  the corpus; the six chapter-3 verses the mood pool already carried kept their
+  existing glosses, so no meaning was written twice. Ten chapter-3 chunks are
+  sandhi-welded forms the shloka prints as one (`कर्मणामनारम्भान्नैष्कर्म्यं`,
+  `वर्त्मानुवर्तन्ते`); they are glossed as the phrases they are, never split
+  into words the verse does not print. The corpus now carries 57 phrase chunks.
+- `Tools/check_gloss.sh` still regenerates the whole file byte for byte, and a
+  new test walks all 43 chapter-3 verses — each must be present, verified,
+  glossed in both languages, and together they must total the 382 chunks the
+  shlokas print.
+
 ## 80-verse learning corpus complete (3.0.0, build 6)
 
 - The premise the free learning layer rests on is now true for every verse the
