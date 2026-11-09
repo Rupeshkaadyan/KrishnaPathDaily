@@ -2,6 +2,26 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## 80-verse learning corpus complete (3.0.0, build 6)
+
+- The premise the free learning layer rests on is now true for every verse the
+  mood picker can offer: all **80 of 80** mood-pool references read word by
+  word, in Hindi and English, with the Devanagari chunk, the printed IAST and a
+  meaning in our own words. The corpus is 181 verses and every entry is
+  `shlokaVerified` — its chunks rebuild the shloka exactly — so there are no
+  legacy glosses left to migrate.
+- `Tools/check_gloss.sh` proves it rather than asserting it: the shipped JSON is
+  regenerated from `GitaLibrary.swift` + `Tools/gloss/pool.tsv` and must match
+  byte for byte. The tests make the same claims from the other side — all 80
+  refs resolve to real verses with a gloss, the tokens rebuild each shloka, the
+  phrase flag is exact in both directions (47 chunks), and Hindi renders in
+  Devanagari, falling back to English only when a gloss has none.
+- Chips came in for a readability pass: larger Devanagari, calmer IAST and
+  meaning lines, a fourth meaning line before truncation, and a phrase chip now
+  tells VoiceOver how many words it covers. The wrap layout measures each chip
+  inside the width it is given, so at the largest text sizes a long chunk wraps
+  instead of running off the edge of the screen.
+
 ## Chapter 2 glossed (3.0.0, build 6)
 
 - Chapter 2 now reads word by word end to end: all **72 of 72** verses of
