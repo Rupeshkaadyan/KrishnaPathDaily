@@ -8,7 +8,7 @@ final class Wave6WordByWordTests: XCTestCase {
     func testStoreLoads() {
         let store = WordByWordStore.shared
         XCTAssertFalse(store.isEmpty, "the app bundle must ship the gloss dataset")
-        XCTAssertEqual(store.verses.count, 340, "80 mood-pool verses + 13 other library glosses + all 47 of chapter 1, 72 of chapter 2, 43 of chapter 3, 42 of chapter 4, 29 of chapter 5, 47 of chapter 6 and 30 of chapter 7")
+        XCTAssertEqual(store.verses.count, 367, "80 mood-pool verses + 13 other library glosses + all 47 of chapter 1, 72 of chapter 2, 43 of chapter 3, 42 of chapter 4, 29 of chapter 5, 47 of chapter 6, 30 of chapter 7 and 28 of chapter 8")
     }
 
     /// Every gloss claims to be checked against the shloka now, so every gloss
@@ -281,6 +281,35 @@ final class Wave6WordByWordTests: XCTestCase {
         }, 10, "chapter 7 prints 10 multi-word chunks")
     }
 
+    /// Chapter 8 is complete on the same terms as chapters 3-7: all 28 verses
+    /// present, verified, glossed in both languages, and their printed chunks
+    /// adding up to the 275 the chapter contains.
+    func testChapterEightIsFullyGlossed() {
+        var found: [Int: WordByWordVerse] = [:]
+        for verse in WordByWordStore.shared.verses where verse.chapterVerse.hasPrefix("8.") {
+            let number = Int(verse.chapterVerse.split(separator: ".")[1])
+            XCTAssertNotNil(number, "unparsable chapter-8 ref \(verse.chapterVerse)")
+            if let number { found[number] = verse }
+        }
+        for verse in 1...28 {
+            guard let gloss = found[verse] else {
+                XCTFail("Chapter 8 · Verse \(verse) has no gloss"); continue
+            }
+            XCTAssertTrue(gloss.isShlokaVerified, "\(gloss.id) is not shloka-verified")
+            XCTAssertGreaterThanOrEqual(gloss.tokens.count, 5, "\(gloss.id) is suspiciously thin")
+            for token in gloss.tokens {
+                XCTAssertFalse(token.meaning(in: .english).isEmpty, "\(gloss.id): empty English")
+                XCTAssertFalse(token.meaning(in: .hindi).isEmpty, "\(gloss.id): empty Hindi")
+            }
+        }
+        XCTAssertEqual(found.count, 28, "chapter 8 has exactly 28 verses")
+        XCTAssertEqual(found.values.reduce(0) { $0 + $1.tokens.count }, 275,
+                       "chapter-8 chunk total is derived from the 28 shlokas")
+        XCTAssertEqual(found.values.reduce(0) { total, verse in
+            total + verse.tokens.filter(\.isPhrase).count
+        }, 11, "chapter 8 prints 11 multi-word chunks")
+    }
+
     /// A missing Hindi gloss falls back to English instead of a blank chip.
     func testMissingHindiFallsBackToEnglish() {
         let token = WordByWordToken(word: "न", iast: "na", meaning: "not", hindi: nil, phrase: nil)
@@ -329,14 +358,14 @@ final class Wave6WordByWordTests: XCTestCase {
     /// Chapter 6 used to be the unglossed example; it is complete now, so the
     /// gap this checks is the next chapter the corpus has not reached.
     func testUnseededVerseReturnsNil() {
-        XCTAssertNil(WordByWordStore.shared.verse(id: "bg_8_1"))
-        XCTAssertNil(WordByWordStore.shared.verse(for: "Chapter 8 · Verse 1"))
+        XCTAssertNil(WordByWordStore.shared.verse(id: "bg_9_1"))
+        XCTAssertNil(WordByWordStore.shared.verse(for: "Chapter 9 · Verse 1"))
         XCTAssertNil(WordByWordStore.shared.verse(for: "Chapter 16 · Verse 2"))
     }
 
     /// Verses that used to be unglossed are now covered.
     func testFormerlyMissingVersesAreGlossed() {
-        for ref in ["Chapter 5 · Verse 29", "Chapter 2 · Verse 47", "Chapter 6 · Verse 6", "Chapter 7 · Verse 1"] {
+        for ref in ["Chapter 5 · Verse 29", "Chapter 2 · Verse 47", "Chapter 6 · Verse 6", "Chapter 7 · Verse 1", "Chapter 8 · Verse 1"] {
             XCTAssertNotNil(WordByWordStore.shared.verse(for: ref), "\(ref) should be glossed now")
         }
     }
@@ -369,6 +398,8 @@ final class Wave6WordByWordTests: XCTestCase {
         XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_6_47")?.tokens.count, 10)
         XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_7_1")?.tokens.count, 11)
         XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_7_30")?.tokens.count, 11)
+        XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_8_1")?.tokens.count, 14)
+        XCTAssertEqual(WordByWordStore.shared.verse(id: "bg_8_28")?.tokens.count, 14)
     }
 
     // MARK: - Corpus integrity beyond the happy path
@@ -390,10 +421,10 @@ final class Wave6WordByWordTests: XCTestCase {
                 }
             }
         }
-        XCTAssertEqual(phrases, 91,
+        XCTAssertEqual(phrases, 102,
                        "10 chapter-1 + 25 chapter-2 + 10 chapter-3 + 17 chapter-4 + 2 chapter-5 + 11 chapter-6 + " +
-                       "10 chapter-7 + 6 other-verse phrase chunks; the count is recounted from the regenerated " +
-                       "dataset whenever chapters are glossed, and every phrase is re-verified against its shloka")
+                       "10 chapter-7 + 11 chapter-8 + 6 other-verse phrase chunks; the count is recounted from the " +
+                       "regenerated dataset whenever chapters are glossed, and every phrase is re-verified against its shloka")
     }
 
     /// Every word token is Devanagari — a Latin-script or punctuation token would
