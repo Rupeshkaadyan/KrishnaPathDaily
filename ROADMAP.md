@@ -218,12 +218,12 @@ or drifted content — so coverage and citation beat new content types.
 
 ### Corpus verification (build 6)
 
-- [x] 80 of 80 mood-pool verses glossed, 84 verses total, every entry
+- [x] 80 of 80 mood-pool verses glossed, 311 verses total, every entry
       `shlokaVerified`.
 - [x] Exact reconstruction enforced over the whole set, not a sample.
 - [x] Corpus reproducible from `GitaLibrary.swift` + `Tools/gloss/pool.tsv`
       (`Tools/check_gloss.sh`, wired into preflight; byte-identical today).
-- [x] Phrase chunks exact in both directions (22 phrases, none mislabelled), all
+- [x] Phrase chunks exact in both directions (82 phrases, none mislabelled), all
       tokens pure Devanagari, English and Hindi present for all 80 refs.
-- [ ] Gloss chapters beyond the mood pool (chapter 2 done in full; ~520 of the 701 verses remain).
+- [ ] Gloss chapters beyond the mood pool (chapters 1-6 done in full; ~390 of the 701 verses remain).
 

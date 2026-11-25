@@ -2,6 +2,25 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## Mood-pool corpus verified complete (3.0.0, build 6)
+
+- This cycle was an audit, not an authoring pass: the reference list was
+  enumerated from its source of truth, every `GitaVerse` literal in
+  `Sources/Shared/GitaVerses.swift` (80 distinct verses across 16 chapters), and
+  each ref was cross-checked against `Resources/Data/word-by-word-starter.json`.
+  Zero are missing: all 80 resolve, all 80 are `shlokaVerified`, all carry
+  non-empty Devanagari, Hindi and English, and together they hold 710 chunks and
+  21 phrase chunks. The full corpus is 311 verses, 2,841 chunks, 82 phrases.
+- The 12 legacy word-level glosses kept in `Docs/Reference/word-by-word-starter.json`
+  all survive as verified chunk entries (18.66, 2.63, 2.47, 2.14, 6.5, 2.48,
+  9.27, 18.65, 2.20, 3.19, 3.35, 6.40), so no shipped verse depends on the old
+  format.
+- Documentation corrected where it still quoted the pre-chapter-3 corpus (84
+  verses, 758 chunks, 22 phrases): `RELEASE_FACTS.md`,
+  `Docs/QA_RELEASE_CHECKLIST.md` and the roadmap checklist now state 311 verses,
+  2,841 chunks and 82 phrases. No code, data, test or gate changed; every gate
+  was re-run to confirm the shipped state.
+
 ## Chapter 6 glossed (3.0.0, build 6)
 
 - Dhyana Yoga now reads word by word end to end: all **47 of 47** verses of

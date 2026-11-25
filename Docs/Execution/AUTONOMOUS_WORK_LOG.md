@@ -149,3 +149,20 @@ item marked **open**.
   82, chapter-6 token counts. The negative "unglossed verse"
   assertion moved to chapter 7.
 - UI, accessibility and the free/Pro split untouched.
+
+## Cycle — audit the 80-verse mood-pool corpus
+
+- Enumerated the reference list from its source of truth: every `GitaVerse`
+  literal in `Sources/Shared/GitaVerses.swift` is 80 verses across 16 chapters,
+  and each was checked against the shipped `word-by-word-starter.json`. Zero
+  missing — all 80 resolve, are `shlokaVerified`, and carry non-empty
+  Devanagari, Hindi and English; 710 chunks, 21 of them phrases.
+- Checked the 12 legacy glosses (`Docs/Reference/word-by-word-starter.json`)
+  one by one: all 12 are present in chunk form and verified (18.66, 2.63, 2.47,
+  2.14, 6.5, 2.48, 9.27, 18.65, 2.20, 3.19, 3.35, 6.40), so no migration was
+  outstanding.
+- Corrected stale figures: `RELEASE_FACTS.md` 84 verses / 758 chunks →
+  311 / 2,841 (82 phrases); `Docs/QA_RELEASE_CHECKLIST.md` 84 → 311 glosses;
+  roadmap checklist 84 verses / 22 phrases / "chapter 2 done" → 311 / 82 /
+  chapters 1-6 done (~390 verses remain). No code, data or test edited; gates
+  re-run to confirm the corpus is unchanged.
