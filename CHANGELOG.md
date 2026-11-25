@@ -2,6 +2,26 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## Chapter 8 glossed (3.0.0, build 6)
+
+- Aksara Brahma Yoga is glossed end to end: all **28 verses** of chapter 8 read
+  word by word, and the corpus grows from 340 to **367 verses**. Every entry is
+  `shlokaVerified`; the chapter's **275 printed chunks** rebuild its shlokas
+  exactly, and 11 of them are multi-word chunks glossed as phrases.
+- 264 chunk meanings were authored for the 27 verses that were not already in
+  the corpus; 8.14 already carried a mood-pool gloss and was reused verbatim.
+  Corpus totals: 3,387 chunks, 102 phrases.
+- Two source defects were repaired rather than worked around. 8.9's Devanagari
+  was hyphenated across line breaks with the final `म्` missing
+  (`पुराणमनुशासितार-`, `धातारमचिन्त्यरूप-`) while the transliteration carried the
+  full words; the letters were restored and the hyphens dropped. 8.7's
+  alternative reading `(orसंशयम्)` and the stray transliteration fragment
+  `orsaṃśayama` that had leaked onto the start of 8.8 were removed, since that
+  note is not shloka text.
+- Tests added: chapter-8 integrity (28 verses, verified, both languages, 275
+  chunks, 11 phrases), corpus totals 367 and 102, chapter-8 token counts. The
+  negative "unglossed verse" assertion moved to chapter 9. No gate was lowered.
+
 ## Chapter 7 glossed (3.0.0, build 6)
 
 - Jnana Vijnana Yoga is glossed end to end: all **30 verses** of chapter 7

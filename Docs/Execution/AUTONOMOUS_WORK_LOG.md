@@ -181,3 +181,19 @@ item marked **open**.
   chunks, 10 phrases), corpus totals 340 and 91, chapter-7 token counts. The
   negative "unglossed verse" assertion moved to chapter 8. No test relaxed.
 - UI, accessibility and the free/Pro split untouched.
+
+## Cycle — complete Bhagavad Gita chapter 8 glossary
+
+- Extended the verified corpus to Aksara Brahma Yoga: all 28 verses, 275 printed
+  chunks, 264 newly authored Hindi/English meanings. 8.14 already carried a
+  mood-pool gloss and was reused verbatim. Corpus: 340 -> 367 verses; 11 phrase
+  chunks added, total 102.
+- Source repairs the generator refused to paper over: 8.9's Devanagari had a
+  line-break hyphen and lost its final म् (`पुराणमनुशासितार-`), so the letters
+  were restored to match the transliteration; 8.7's `(orसंशयम्)` and the
+  `orsaṃśayama` fragment that had leaked into 8.8's transliteration were removed
+  as editorial noise absent from the shloka.
+- Tests added: chapter-8 integrity (28 verses, verified, both languages, 275
+  chunks, 11 phrases), corpus totals 367 and 102, chapter-8 token counts. The
+  negative "unglossed verse" assertion moved to chapter 9. No test relaxed.
+- UI, accessibility and the free/Pro split untouched.

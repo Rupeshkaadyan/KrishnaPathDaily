@@ -19,7 +19,7 @@ must not be reported as tested until someone runs it.
 | New-user onboarding | `flows/v2-onboarding-tour.mob`, `flows/diya-lighting.mob`; launch tests | Watch it once on a fresh install | Tour must be skippable from the first screen; no ceremony may block launch |
 | Daily verse | Verse-card tests, deep-link routing tests, widget timeline tests | Read one verse in both languages | Sanskrit + Hindi + English + word-by-word render together, no clipping |
 | Situation Finder | `SituationFinderTests` (refs, uniqueness, search, deep link, journal entry) | Open 3 situations, save one to the journal | Every verse must resolve; framing labelled "our reading" |
-| Word-by-word learning | `Wave6WordByWordTests` — 340 glosses, all 80 mood-pool refs, rebuild, phrases, Hindi/English | Tap a phrase chip at AX3 text size | Chips must wrap, not clip; tap line must show the full gloss |
+| Word-by-word learning | `Wave6WordByWordTests` — 367 glosses, all 80 mood-pool refs, rebuild, phrases, Hindi/English | Tap a phrase chip at AX3 text size | Chips must wrap, not clip; tap line must show the full gloss |
 | Daily challenge + share | `ChallengeShare` tests, streak tests | Share to Messages once | Deterministic block, no spoilers |
 | Journal saving | Journal tests + situation-journal test | Save, lock with Face ID, reopen | Entry survives relaunch; lock never blocks first open |
 | Japa and Sadhana | Japa/sadhana tests, heatmap grid tests | Complete one round | Counter, haptics, Health write (if enabled) |
@@ -38,7 +38,7 @@ must not be reported as tested until someone runs it.
   and the gloss dataset is read-only from the bundle. Nothing is lost by relaunch; everything survives
   a cold start. A corrupt stored blob is treated as empty rather than crashing (decode failures fall
   back).
-- **Performance:** the app ships 701 verses and 3,123 gloss chunks; the gloss store decodes once at
+- **Performance:** the app ships 701 verses and 3,387 gloss chunks; the gloss store decodes once at
   launch from a ~500 KB JSON. No per-frame decoding. The heatmap and jar draw in a single Canvas
   layer. No measured frame drops were recorded in this pass; no Instruments run was performed, so no
   speed claim is made here.
