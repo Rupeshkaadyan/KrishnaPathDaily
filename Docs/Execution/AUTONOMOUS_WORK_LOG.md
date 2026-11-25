@@ -166,3 +166,18 @@ item marked **open**.
   roadmap checklist 84 verses / 22 phrases / "chapter 2 done" → 311 / 82 /
   chapters 1-6 done (~390 verses remain). No code, data or test edited; gates
   re-run to confirm the corpus is unchanged.
+
+## Cycle — complete Bhagavad Gita chapter 7 glossary
+
+- Extended the verified corpus to Jnana Vijnana Yoga: all 30 verses, 292 printed
+  chunks, 282 newly authored Hindi/English meanings. 7.16 already carried a
+  mood-pool gloss and was reused verbatim. Corpus: 311 -> 340 verses; 10 phrase
+  chunks added, total 91.
+- Source correction: 7.22's transliteration welded `kāmānmayaivavihitānhi` where
+  the Devanagari prints `कामान्मयैव विहितान्हि`; the missing space was restored so
+  the derived IAST matches the printed shloka instead of loosening the
+  equal-chunk count check.
+- Tests added: chapter-7 integrity (30 verses, verified, both languages, 292
+  chunks, 10 phrases), corpus totals 340 and 91, chapter-7 token counts. The
+  negative "unglossed verse" assertion moved to chapter 8. No test relaxed.
+- UI, accessibility and the free/Pro split untouched.

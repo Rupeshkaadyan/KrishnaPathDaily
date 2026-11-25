@@ -2,6 +2,26 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## Chapter 7 glossed (3.0.0, build 6)
+
+- Jnana Vijnana Yoga is glossed end to end: all **30 verses** of chapter 7
+  (the chapter's full length, not the 47 of chapter 6) read word by word, and the
+  corpus grows from 311 to **340 verses**. Every entry is `shlokaVerified` and
+  the chapter's **292 printed chunks** rebuild its shlokas exactly; 10 of them
+  are sandhi-welded multi-word chunks and are glossed as phrases.
+- 282 chunk meanings were authored for the 29 verses that were not already in
+  the corpus; 7.16 already carried a mood-pool gloss and was reused verbatim.
+  Devanagari, IAST and grouping still come from `GitaLibrary.swift` through
+  `Tools/gloss_build.py`; only the Hindi and English are authored, in
+  `Tools/gloss/pool.tsv`. Corpus totals: 3,123 chunks, 91 phrases.
+- One source correction, forced by the generator's exact-reconstruction refusal:
+  7.22's transliteration printed `kāmānmayaivavihitānhi` where the Devanagari
+  prints two chunks (`कामान्मयैव विहितान्हि`). The space was restored so the
+  transliteration matches the printed shloka, rather than relaxing the check.
+- Tests added: chapter-7 integrity (30 verses, verified, both languages, 292
+  chunks, 10 phrases), corpus totals 340 and 91, chapter-7 token counts. The
+  negative "unglossed verse" assertion moved to chapter 8. No gate was lowered.
+
 ## Mood-pool corpus verified complete (3.0.0, build 6)
 
 - This cycle was an audit, not an authoring pass: the reference list was
