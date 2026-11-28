@@ -197,3 +197,19 @@ item marked **open**.
   chunks, 11 phrases), corpus totals 367 and 102, chapter-8 token counts. The
   negative "unglossed verse" assertion moved to chapter 9. No test relaxed.
 - UI, accessibility and the free/Pro split untouched.
+
+## Cycle — complete Bhagavad Gita chapter 9 glossary
+
+- Extended the verified corpus to Raja Vidya Raja Guhya Yoga: all 34 verses, 329
+  printed chunks, 264 newly authored Hindi/English meanings. Six verses (9.22,
+  9.26, 9.27, 9.29, 9.31, 9.34) already carried mood-pool glosses and were reused
+  verbatim. Corpus: 367 -> 395 verses; 7 phrase chunks added, total 109.
+- Source repairs the generator refused to paper over: 9.23's transliteration
+  welded `ye.apyanyadevatābhaktā` where the shloka prints two chunks, and 9.20's
+  `सुरेन्द्रलोकम् अश्नन्ति` was hyphenated across a line break with the final म्
+  missing. Both were fixed in `GitaLibrary.swift`.
+- Tests added: chapter-9 integrity (34 verses, verified, both languages, 329
+  chunks, 9 phrases), corpus totals 395 and 109, chapter-9 token counts. The
+  negative "unglossed verse" assertion moved to chapter 10. No test relaxed.
+- UI, accessibility and the free/Pro split untouched.
+

@@ -11,7 +11,7 @@ Audited: 2026-11-04, against the 80-verse glossary + 3.0.0 hardening cycle.
 | Moods | 12 | MoodPickerView.swift |
 | Mood verses (curated pools) | 80 across 12 pools | Sources/Shared/GitaVerses.swift |
 | Gita library | 701 verses, 18 chapters | Sources/Shared/GitaLibrary.swift |
-| Word-by-word glosses | 367 verses, 3,387 chunks (102 multi-word), 80 of 80 mood-pool refs, every entry shloka-verified. Hindi + English per chunk; generated from the app's own text by `Tools/gloss_build.py` | Resources/Data/word-by-word-starter.json |
+| Word-by-word glosses | 395 verses, 3,651 chunks (109 multi-word), 80 of 80 mood-pool refs, every entry shloka-verified. Hindi + English per chunk; generated from the app's own text by `Tools/gloss_build.py` | Resources/Data/word-by-word-starter.json |
 | Sunrise alarm | BUILT, NOT DEVICE-VERIFIED (`DEVICE VERIFICATION: NOT RUN`). AlarmKit never fires in the Simulator; the app says so. Checklist: Docs/ALARMKIT_DEVICE_CHECKLIST.md | Tools/check_alarm_kit.py |
 | Recitation | NONE SHIPPED — 18 chapters pending a written licence; an unlicensed file fails the build | Tools/Audio/check_recitation.py |
 | Journal | SHIPPED (Features.swift JournalView) | code |

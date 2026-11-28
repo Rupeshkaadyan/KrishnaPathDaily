@@ -2,6 +2,25 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## Chapter 9 glossed (3.0.0, build 6)
+
+- Raja Vidya Raja Guhya Yoga is glossed end to end: all **34 verses** of chapter 9
+  read word by word, and the corpus grows from 367 to **395 verses**. Every entry
+  is `shlokaVerified`; the chapter's **329 printed chunks** rebuild its shlokas
+  exactly, and 9 of them are multi-word chunks glossed as phrases.
+- 264 chunk meanings were authored for the 28 verses that were not already in the
+  corpus; 9.22, 9.26, 9.27, 9.29, 9.31 and 9.34 already carried mood-pool glosses
+  and were reused verbatim. Corpus totals: 3,651 chunks, 109 phrases.
+- Two source defects were repaired rather than worked around. 9.23's
+  transliteration welded `ye.apyanyadevatābhaktā` across the printed boundary
+  `येऽप्यन्यदेवता भक्ता`, which left one fewer transliterated chunk than the shloka
+  has; the missing space was restored. 9.20 split `सुरेन्द्रलोकम् अश्नन्ति` with a
+  line-break hyphen that also swallowed the final `म्` (`सुरेन्द्रलोक-` /
+  `मश्नन्ति`); the letters were restored and the hyphen dropped.
+- Tests added: chapter-9 integrity (34 verses, verified, both languages, 329
+  chunks, 9 phrases), corpus totals 395 and 109, chapter-9 token counts. The
+  negative "unglossed verse" assertion moved to chapter 10. No gate was lowered.
+
 ## Chapter 8 glossed (3.0.0, build 6)
 
 - Aksara Brahma Yoga is glossed end to end: all **28 verses** of chapter 8 read
