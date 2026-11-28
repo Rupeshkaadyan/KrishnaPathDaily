@@ -1,4 +1,5 @@
 import XCTest
+import SwiftUI
 @testable import KrishnaPathDaily
 
 @MainActor
@@ -496,5 +497,173 @@ final class Wave6WordByWordTests: XCTestCase {
                               "\(ref): Hindi gloss '\(hindi)' is not Devanagari")
             }
         }
+    }
+
+    // MARK: - Chip, meaning and accessibility presentation
+
+    /// A chip says, visibly and out loud, whether it is one word or a chunk the
+    /// shloka prints as several. Asserted over the whole corpus, so no verse's
+    /// chips can drift from the data.
+    func testWordAndPhraseChipsAreDistinguishable() {
+        var phrases = 0
+        for gloss in WordByWordStore.shared.verses {
+            for (index, token) in gloss.tokens.enumerated() {
+                let chip = WordByWordChipPresentation(token: token, index: index,
+                                                      language: .english, isHidden: false)
+                XCTAssertEqual(chip.isPhrase, token.isPhrase, "\(gloss.id)#\(index): kind disagrees with the data")
+                XCTAssertEqual(chip.wordCount, token.iast.split(separator: " ").count,
+                               "\(gloss.id)#\(index): word count disagrees with the IAST")
+                XCTAssertFalse(chip.word.isEmpty)
+                XCTAssertFalse(chip.iast.isEmpty)
+                XCTAssertFalse(chip.meaning.isEmpty)
+                if token.isPhrase {
+                    phrases += 1
+                    XCTAssertGreaterThan(chip.wordCount, 1)
+                    XCTAssertFalse(chip.badge.isEmpty, "\(gloss.id)#\(index): a phrase must carry a visible tag")
+                    XCTAssertTrue(chip.badge.contains("\(chip.wordCount)"),
+                                  "\(gloss.id)#\(index): the tag states how many words it covers")
+                    XCTAssertTrue(chip.accessibilityLabel.contains("phrase"),
+                                  "\(gloss.id)#\(index): VoiceOver must hear the phrase")
+                } else {
+                    XCTAssertEqual(chip.wordCount, 1)
+                    XCTAssertTrue(chip.badge.isEmpty, "\(gloss.id)#\(index): a single word must not wear a phrase tag")
+                    XCTAssertFalse(chip.accessibilityLabel.contains("phrase"),
+                                   "\(gloss.id)#\(index): a single word is not a phrase")
+                }
+            }
+        }
+        XCTAssertEqual(phrases, 109, "the corpus prints 109 multi-word chunks")
+    }
+
+    /// VoiceOver gets the chunk, its transliteration, its kind and its gloss;
+    /// in study mode it is told the meaning is hidden, not read the answer.
+    func testChipAccessibilityLabelsAndValues() {
+        guard let gloss = WordByWordStore.shared.verse(id: "bg_9_23"),
+              let phraseIndex = gloss.tokens.firstIndex(where: { $0.isPhrase }) else {
+            return XCTFail("bg_9_23 must carry a phrase chunk")
+        }
+        let token = gloss.tokens[phraseIndex]
+        let shown = WordByWordChipPresentation(token: token, index: phraseIndex,
+                                               language: .english, isHidden: false)
+        XCTAssertTrue(shown.accessibilityLabel.hasPrefix("\(token.word), \(token.iast)"),
+                      "the label starts with what the chip prints")
+        XCTAssertEqual(shown.accessibilityValue, token.meaning)
+        XCTAssertTrue(shown.accessibilityHint.contains("gloss"))
+
+        let hidden = WordByWordChipPresentation(token: token, index: phraseIndex,
+                                                language: .english, isHidden: true)
+        XCTAssertEqual(hidden.accessibilityValue, "meaning hidden")
+        XCTAssertEqual(hidden.accessibilityValue.contains(token.meaning), false,
+                       "a hidden meaning must not leak through the value")
+        XCTAssertTrue(hidden.accessibilityHint.contains("reveal"))
+
+        let hindiHidden = WordByWordChipPresentation(token: token, index: phraseIndex,
+                                                     language: .hindi, isHidden: true)
+        XCTAssertEqual(hindiHidden.accessibilityValue, "अर्थ छुपा है")
+        XCTAssertTrue(hindiHidden.badge.contains("पद"))
+    }
+
+    /// The chip's gloss follows the reader's language, Hindi renders in
+    /// Devanagari, and a long meaning is carried whole rather than truncated in
+    /// the model (the chip wraps it instead).
+    func testChipRendersHindiAndEnglish() {
+        let devanagari = CharacterSet(charactersIn: "\u{0900}"..."\u{097F}")
+        var longest = ""
+        for gloss in WordByWordStore.shared.verses {
+            for (index, token) in gloss.tokens.enumerated() {
+                let en = WordByWordChipPresentation(token: token, index: index,
+                                                    language: .english, isHidden: false)
+                let hi = WordByWordChipPresentation(token: token, index: index,
+                                                    language: .hindi, isHidden: false)
+                XCTAssertEqual(en.meaning, token.meaning)
+                XCTAssertEqual(hi.meaning, token.meaning(in: .hindi))
+                XCTAssertTrue(hi.meaning.unicodeScalars.contains(where: devanagari.contains),
+                              "\(gloss.id)#\(index): Hindi is not Devanagari")
+                XCTAssertEqual(hi.badge.isEmpty, en.badge.isEmpty,
+                               "\(gloss.id)#\(index): the tag must not depend on the language")
+                if en.meaning.count > longest.count { longest = en.meaning }
+            }
+        }
+        XCTAssertGreaterThan(longest.count, 40, "the corpus contains long glosses the chip must wrap")
+        XCTAssertTrue(WordByWordStore.shared.verses.contains { gloss in
+            gloss.tokens.contains { $0.meaning == longest }
+        }, "the longest gloss survives into the chip unchanged")
+    }
+
+    /// Both languages are presented for comparison, and a missing Hindi gloss
+    /// closes its row instead of printing an empty one.
+    func testBilingualMeaningRowsHaveNoOrphans() {
+        for gloss in WordByWordStore.shared.verses {
+            guard let focus = WordByWordFocusPresentation(verse: gloss, index: 0, language: .english) else {
+                return XCTFail("\(gloss.id) has no first chunk")
+            }
+            XCTAssertFalse(focus.english.isEmpty, "\(gloss.id): empty English row")
+            XCTAssertTrue(focus.showsHindiRow, "\(gloss.id): the dataset carries Hindi, so its row must show")
+            XCTAssertFalse(focus.hindi?.isEmpty ?? true, "\(gloss.id): empty Hindi row")
+            XCTAssertEqual(focus.counter, "1 / \(gloss.tokens.count)")
+            XCTAssertEqual(focus.englishLabel, "English")
+        }
+
+        let noHindi = WordByWordToken(word: "न", iast: "na", meaning: "not", hindi: "", phrase: nil)
+        let verse = WordByWordVerse(id: "bg_99_1", chapterVerse: "99.1", tokens: [noHindi], shlokaVerified: true)
+        let focus = WordByWordFocusPresentation(verse: verse, index: 0, language: .hindi)
+        XCTAssertNotNil(focus)
+        XCTAssertFalse(focus?.showsHindiRow ?? true, "an empty Hindi gloss must not print an empty row")
+        XCTAssertEqual(focus?.english, "not", "English still shows when Hindi is missing")
+        XCTAssertNil(WordByWordFocusPresentation(verse: verse, index: 4, language: .english))
+        XCTAssertNil(WordByWordFocusPresentation(verse: verse, index: nil, language: .english))
+    }
+
+    /// Stepping walks every chunk in order and stops at both ends.
+    func testSteppingWalksEveryChunkAndStops() {
+        let total = 10
+        var visited: [Int] = []
+        var stepper = WordByWordStepper(total: total, current: nil)
+        XCTAssertEqual(stepper.counter, "0 / 10")
+        XCTAssertNil(stepper.previous, "nothing to step back to before the first chunk")
+        XCTAssertEqual(stepper.next, 0)
+        var cursor = stepper.next
+        while let index = cursor {
+            visited.append(index)
+            stepper = WordByWordStepper(total: total, current: index)
+            cursor = stepper.next
+        }
+        XCTAssertEqual(visited, Array(0..<total))
+
+        let last = WordByWordStepper(total: total, current: total - 1)
+        XCTAssertFalse(last.hasNext)
+        XCTAssertNil(last.next, "the controls stop at the end rather than wrapping")
+        XCTAssertEqual(last.previous, total - 2)
+        XCTAssertEqual(last.counter, "10 / 10")
+
+        let empty = WordByWordStepper(total: 0, current: nil)
+        XCTAssertNil(empty.next)
+        XCTAssertNil(empty.previous)
+    }
+
+    /// Chips degrade to one full-width column at accessibility text sizes — the
+    /// documented, non-clipping alternative — and wrap otherwise.
+    func testChipLayoutDegradesAtAccessibilitySizes() {
+        XCTAssertEqual(WordByWordChipsLayout.forTextSize(isAccessibilitySize: false), .wrap)
+        for size in [DynamicTypeSize.accessibility1, .accessibility2, .accessibility3, .accessibility4, .accessibility5] {
+            XCTAssertTrue(size.isAccessibilitySize, "\(size) is an accessibility size")
+            XCTAssertEqual(WordByWordChipsLayout.forTextSize(isAccessibilitySize: size.isAccessibilitySize),
+                           .singleColumn, "\(size) must give a chunk the full width")
+        }
+        for size in [DynamicTypeSize.xSmall, .small, .medium, .large, .xLarge, .xxLarge, .xxxLarge] {
+            XCTAssertFalse(size.isAccessibilitySize, "\(size) is not an accessibility size")
+            XCTAssertEqual(WordByWordChipsLayout.forTextSize(isAccessibilitySize: size.isAccessibilitySize),
+                           .wrap, "\(size) keeps the multi-column wrap")
+        }
+    }
+
+    /// Basic learning is free: the gloss, both meanings and stepping through the
+    /// chunks never depend on Pro. Study mode is the only gated part.
+    func testLearningInteractionIsFree() {
+        XCTAssertTrue(WordByWordAccess.canReadGloss(isPro: false))
+        XCTAssertTrue(WordByWordAccess.canFocusChunk(isPro: false))
+        XCTAssertTrue(WordByWordAccess.canStepChunks(isPro: false))
+        XCTAssertFalse(WordByWordAccess.canStudy(isPro: false))
+        XCTAssertTrue(WordByWordAccess.canStudy(isPro: true))
     }
 }

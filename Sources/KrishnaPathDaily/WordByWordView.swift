@@ -13,6 +13,12 @@ import SwiftUI
 //
 // A verse with no gloss in the bundled dataset shows an honest empty state. A
 // meaning is never filled in to avoid a gap.
+//
+// The presentation is split into pure value types (`WordByWordChipPresentation`,
+// `WordByWordFocusPresentation`, `WordByWordStepper`, `WordByWordChipsLayout`,
+// `WordByWordAccess`) so the tests can assert what the design claims — word
+// versus phrase, both languages, what VoiceOver is told, when the layout
+// degrades — without a snapshot runner.
 
 struct WordByWordSection: View {
     /// The app's display reference, e.g. "Chapter 2 · Verse 47".
@@ -20,6 +26,8 @@ struct WordByWordSection: View {
 
     @ObservedObject private var paywall = PaywallStore.shared
     @ObservedObject private var lang = LanguageManager.shared
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// Pro: meanings start hidden so each word can be recalled first.
     @State private var studyMode = false
@@ -29,7 +37,8 @@ struct WordByWordSection: View {
     @State private var revealed: Set<Int> = []
     /// The chunk the reader tapped, held in one line under the grid. Long
     /// phrases wrap over several lines in a chip, so this is where the whole
-    /// gloss can be read at once. Free: it is part of basic word meanings.
+    /// gloss can be read at once, in both languages. Free: it is part of basic
+    /// word meanings.
     @State private var focused: Int?
 
     /// Chip widths scale with the reader's text size instead of staying fixed.
@@ -38,18 +47,17 @@ struct WordByWordSection: View {
 
     private var isHi: Bool { lang.current == .hindi }
     private var gloss: WordByWordVerse? { WordByWordStore.shared.verse(for: verseRef) }
+    private var layout: WordByWordChipsLayout {
+        .forTextSize(isAccessibilitySize: dynamicTypeSize.isAccessibilitySize)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             header
 
             if let gloss {
-                WrapLayout(spacing: 8, lineSpacing: 8) {
-                    ForEach(Array(gloss.tokens.enumerated()), id: \.offset) { index, token in
-                        chip(token, index: index)
-                    }
-                }
-                focusLine
+                chips(gloss)
+                focusLine(gloss)
                 footer
             } else {
                 emptyState
@@ -93,90 +101,203 @@ struct WordByWordSection: View {
 
     // MARK: chips
 
-    private func chip(_ token: WordByWordToken, index: Int) -> some View {
-        let hidden = studyMode && !revealed.contains(index)
-        return Button {
-            if hidden {
-                withAnimation(.easeOut(duration: 0.15)) { _ = revealed.insert(index) }
+    /// Chips flow across lines at normal text sizes. At accessibility sizes the
+    /// same chips are laid out one per line at full width: at 3x type a chunk
+    /// needs the whole width to keep its Devanagari, IAST and meaning unclipped,
+    /// and a reader at that size is scrolling anyway.
+    @ViewBuilder
+    private func chips(_ gloss: WordByWordVerse) -> some View {
+        let presentations = gloss.tokens.enumerated().map { index, token in
+            WordByWordChipPresentation(token: token, index: index,
+                                       language: lang.current, isHidden: isHidden(index))
+        }
+        switch layout {
+        case .wrap:
+            WrapLayout(spacing: 8, lineSpacing: 8) {
+                ForEach(presentations) { chip in
+                    chipView(chip, fullWidth: false)
+                }
+            }
+        case .singleColumn:
+            VStack(spacing: 8) {
+                ForEach(presentations) { chip in
+                    chipView(chip, fullWidth: true)
+                }
+            }
+        }
+    }
+
+    private func isHidden(_ index: Int) -> Bool {
+        studyMode && !revealed.contains(index)
+    }
+
+    private func chipView(_ chip: WordByWordChipPresentation, fullWidth: Bool) -> some View {
+        Button {
+            if chip.isHidden {
+                withAnimation(.easeOut(duration: 0.15)) { _ = revealed.insert(chip.index) }
             } else {
                 withAnimation(.easeOut(duration: 0.15)) {
-                    focused = focused == index ? nil : index
+                    focused = focused == chip.index ? nil : chip.index
                 }
             }
             Haptics.tap()
         } label: {
-            VStack(spacing: 2) {
+            VStack(alignment: fullWidth ? .leading : .center, spacing: 3) {
                 // Devanagari is the thing being learned, so it gets the largest
                 // type in the chip; the IAST supports it and the meaning stays
                 // quiet until the chunk is read.
-                Text(token.word)
+                Text(chip.word)
                     .font(.title3)                                // Dynamic Type
                     .foregroundColor(.adaptiveText)
-                Text(token.iast)
+                    .multilineTextAlignment(fullWidth ? .leading : .center)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(chip.iast)
                     .font(.caption.weight(.medium))
                     .foregroundColor(.adaptiveGold.opacity(0.9))
-                Text(hidden ? (isHi ? "याद करें" : "recall")
-                            : token.meaning(in: lang.current))
+                    .multilineTextAlignment(fullWidth ? .leading : .center)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(chip.isHidden ? (isHi ? "याद करें" : "recall") : chip.meaning)
                     .font(.caption)
                     .lineSpacing(1)
-                    .multilineTextAlignment(.center)
+                    .multilineTextAlignment(fullWidth ? .leading : .center)
                     .foregroundColor(.adaptiveSecondary)
-                    .lineLimit(hidden ? 1 : nil)
+                    .lineLimit(chip.isHidden ? 1 : nil)
                     .fixedSize(horizontal: false, vertical: true)
+                // A phrase chunk wears a tag, so the difference between one word
+                // and a chunk that covers several words is visible at a glance
+                // and not left to a width the reader has to infer.
+                if !chip.badge.isEmpty {
+                    Text(chip.badge)
+                        .font(.caption2.weight(.semibold))
+                        .foregroundColor(.adaptiveGold)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 1)
+                        .background(Capsule().fill(Color.adaptiveGold.opacity(0.14)))
+                        // Announced through the chip's label, not as a stray word.
+                        .accessibilityHidden(true)
+                }
             }
             .padding(.horizontal, 9)
             .padding(.vertical, 6)
-            .frame(maxWidth: token.isPhrase ? phraseWidth : wordWidth)
+            .frame(maxWidth: fullWidth ? .infinity : (chip.isPhrase ? phraseWidth : wordWidth),
+                   alignment: fullWidth ? .leading : .center)
             .background(
                 RoundedRectangle(cornerRadius: 9, style: .continuous)
-                    .fill(Color.adaptiveGold.opacity(hidden ? 0.05 : 0.10))
+                    .fill(Color.adaptiveGold.opacity(chip.isHidden ? 0.05 : (chip.isPhrase ? 0.14 : 0.09)))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 9, style: .continuous)
-                    .stroke(Color.adaptiveGold.opacity(hidden ? 0.18 : 0.26), lineWidth: 1)
+                    .stroke(Color.adaptiveGold.opacity(chip.isHidden ? 0.18 : (chip.isPhrase ? 0.55 : 0.24)),
+                            lineWidth: chip.isPhrase && !chip.isHidden ? 1.5 : 1)
             )
-            .opacity(hidden ? 0.75 : 1)
+            .opacity(chip.isHidden ? 0.75 : 1)
         }
         .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(token.word), \(token.iast)")
-        .accessibilityValue(hidden
-                           ? (isHi ? "अर्थ छुपा है" : "meaning hidden")
-                           : token.meaning(in: lang.current))
-        // A chunk that covers several words says how many, so VoiceOver tells
-        // the reader the same thing the wide chip says visually.
-        .accessibilityHint(token.isPhrase
-                           ? (isHi
-                              ? "पद, \(token.iast.split(separator: " ").count) शब्द"
-                              : "phrase, \(token.iast.split(separator: " ").count) words")
-                           : "")
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(chip.accessibilityLabel)
+        .accessibilityValue(chip.accessibilityValue)
+        .accessibilityHint(chip.accessibilityHint)
+        .accessibilityAddTraits(focused == chip.index ? AccessibilityTraits.isButton.union(.isSelected)
+                                                      : AccessibilityTraits.isButton)
     }
 
     // MARK: focus line
 
-    /// One readable line for the tapped chunk: the transliteration, the gloss
-    /// in the reader's language, and whether it covers more than one word.
+    /// The tapped chunk in both languages at once, plus step controls for
+    /// walking the verse chunk by chunk. All of it is basic learning and stays
+    /// free; only study mode (recall) is Pro.
     @ViewBuilder
-    private var focusLine: some View {
-        if let focused, let gloss, gloss.tokens.indices.contains(focused) {
-            let token = gloss.tokens[focused]
-            VStack(alignment: .leading, spacing: 2) {
-                Text(token.iast)
-                    .font(.caption.weight(.semibold))
-                    .foregroundColor(.adaptiveGold)
-                Text(token.meaning(in: lang.current))
-                    .font(.caption)
-                    .foregroundColor(.adaptiveText)
-                    .fixedSize(horizontal: false, vertical: true)
-                if token.isPhrase {
-                    Text(isHi ? "यह एक पद है, अलग शब्द नहीं"
-                              : "printed as one chunk, not a single word")
+    private func focusLine(_ gloss: WordByWordVerse) -> some View {
+        if let focus = WordByWordFocusPresentation(verse: gloss, index: focused, language: lang.current) {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    Text(focus.iast)
+                        .font(.caption.weight(.semibold))
+                        .foregroundColor(.adaptiveGold)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 4)
+                    Text(focus.counter)
+                        .font(.caption2.monospacedDigit())
+                        .foregroundColor(.adaptiveSecondary)
+                        .accessibilityLabel(isHi
+                                            ? "पद \(focus.index + 1), कुल \(focus.total)"
+                                            : "chunk \(focus.index + 1) of \(focus.total)")
+                }
+
+                meaningRow(label: focus.englishLabel, text: focus.english, isHindi: false)
+                if focus.showsHindiRow, let hindi = focus.hindi {
+                    meaningRow(label: focus.hindiLabel, text: hindi, isHindi: true)
+                }
+
+                if let note = focus.phraseNote {
+                    Text(note)
                         .font(.caption2)
                         .foregroundColor(.adaptiveSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+
+                stepperRow(focus.stepper)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityElement(children: .combine)
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(isHi ? "चुना हुआ पद" : "selected chunk")
+        }
+    }
+
+    /// One gloss in one language, tagged so the two can be compared without
+    /// guessing which is which. An empty translation closes its row rather than
+    /// printing a label with nothing after it.
+    private func meaningRow(label: String, text: String, isHindi: Bool) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text(label)
+                .font(.caption2.weight(.semibold))
+                .foregroundColor(.adaptiveGold.opacity(0.9))
+                .frame(minWidth: isHindi ? 34 : 46, alignment: .leading)
+            Text(text)
+                .font(.caption)
+                .foregroundColor(.adaptiveText)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func stepperRow(_ stepper: WordByWordStepper) -> some View {
+        HStack(spacing: 10) {
+            Button {
+                if let previous = stepper.previous {
+                    withAnimation(.easeOut(duration: 0.12)) { focused = previous }
+                    Haptics.tap()
+                }
+            } label: {
+                HStack(spacing: 3) {
+                    Image(systemName: "chevron.left").scaledFont(9, weight: .semibold)
+                    Text(isHi ? "पिछला" : "Previous").scaledFont(10.5, weight: .semibold)
+                }
+                .foregroundColor(stepper.hasPrevious ? .adaptiveGold : .adaptiveSecondary.opacity(0.5))
+            }
+            .buttonStyle(.plain)
+            .disabled(!stepper.hasPrevious)
+            .accessibilityLabel(isHi ? "पिछला पद" : "previous chunk")
+
+            Button {
+                if let next = stepper.next {
+                    withAnimation(.easeOut(duration: 0.12)) { focused = next }
+                    Haptics.tap()
+                }
+            } label: {
+                HStack(spacing: 3) {
+                    Text(isHi ? "अगला" : "Next").scaledFont(10.5, weight: .semibold)
+                    Image(systemName: "chevron.right").scaledFont(9, weight: .semibold)
+                }
+                .foregroundColor(stepper.hasNext ? .adaptiveGold : .adaptiveSecondary.opacity(0.5))
+            }
+            .buttonStyle(.plain)
+            .disabled(!stepper.hasNext)
+            .accessibilityLabel(isHi ? "अगला पद" : "next chunk")
+
+            Spacer(minLength: 0)
         }
     }
 
@@ -197,11 +318,15 @@ struct WordByWordSection: View {
                 paywall.requestPaywall(reason: .wordByWordExpanded)
             } label: {
                 HStack(spacing: 7) {
-                    Image(systemName: "lock.fill").scaledFont(9, weight: .semibold)
+                    Image(systemName: "lock.fill")
+                        .scaledFont(9, weight: .semibold)
+                        .accessibilityHidden(true)
                     Text(isHi ? "अभ्यास मोड · प्रो" : "Study mode · Pro")
                         .scaledFont(10.5, weight: .semibold)
                     Spacer(minLength: 0)
-                    Image(systemName: "chevron.right").scaledFont(9, weight: .semibold)
+                    Image(systemName: "chevron.right")
+                        .scaledFont(9, weight: .semibold)
+                        .accessibilityHidden(true)
                 }
                 .foregroundColor(.adaptiveGold.opacity(0.9))
                 .padding(.horizontal, 10)
@@ -231,6 +356,158 @@ struct WordByWordSection: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
+}
+
+// MARK: - Presentation models
+//
+// Pure values with no SwiftUI dependency beyond the language enum, so the tests
+// can assert every claim the section makes about a chip, a gloss pair, the step
+// controls, the layout fallback and the paywall boundary.
+
+/// One chip: what it prints, how wide it may grow, and what VoiceOver announces.
+struct WordByWordChipPresentation: Equatable, Identifiable {
+    enum Kind: Equatable { case word, phrase }
+
+    let index: Int
+    let word: String
+    let iast: String
+    let kind: Kind
+    /// How many words the printed chunk covers. 1 for a single word.
+    let wordCount: Int
+    /// The gloss in the reader's language.
+    let meaning: String
+    /// Study mode, not yet revealed.
+    let isHidden: Bool
+    let language: AppLanguage
+
+    var id: Int { index }
+
+    var isPhrase: Bool { kind == .phrase }
+
+    /// The visible tag a phrase wears. Empty for a single word, so the two
+    /// kinds are told apart by something printed, not only by chip width.
+    var badge: String {
+        guard isPhrase else { return "" }
+        return language == .hindi ? "पद · \(wordCount) शब्द" : "phrase · \(wordCount) words"
+    }
+
+    var accessibilityLabel: String {
+        guard isPhrase else { return "\(word), \(iast)" }
+        return language == .hindi
+            ? "\(word), \(iast), \(wordCount) शब्दों का पद"
+            : "\(word), \(iast), a phrase of \(wordCount) words"
+    }
+
+    var accessibilityValue: String {
+        guard isHidden else { return meaning }
+        return language == .hindi ? "अर्थ छुपा है" : "meaning hidden"
+    }
+
+    var accessibilityHint: String {
+        if isHidden {
+            return language == .hindi ? "अर्थ देखने के लिए टैप करें" : "tap to reveal the meaning"
+        }
+        return language == .hindi ? "पूरा अर्थ नीचे पढ़ने के लिए टैप करें"
+                                  : "tap to read the whole gloss below"
+    }
+
+    init(token: WordByWordToken, index: Int, language: AppLanguage, isHidden: Bool) {
+        self.index = index
+        word = token.word
+        iast = token.iast
+        kind = token.isPhrase ? .phrase : .word
+        wordCount = max(1, token.iast.split(separator: " ").count)
+        meaning = token.meaning(in: language)
+        self.isHidden = isHidden
+        self.language = language
+    }
+}
+
+/// The tapped chunk: both languages side by side so they can be compared, and
+/// the step controls for walking the rest of the verse. `hindi` is nil when the
+/// dataset has no Hindi gloss, so the row closes instead of printing empty.
+struct WordByWordFocusPresentation: Equatable {
+    let index: Int
+    let total: Int
+    let iast: String
+    let english: String
+    let hindi: String?
+    let isPhrase: Bool
+    let language: AppLanguage
+
+    var showsHindiRow: Bool { hindi != nil }
+
+    var counter: String { "\(index + 1) / \(total)" }
+
+    var englishLabel: String { language == .hindi ? "अंग्रेज़ी" : "English" }
+    var hindiLabel: String { language == .hindi ? "हिन्दी" : "Hindi" }
+
+    var phraseNote: String? {
+        guard isPhrase else { return nil }
+        return language == .hindi ? "यह एक पद है, अलग शब्द नहीं"
+                                  : "printed as one chunk, not a single word"
+    }
+
+    var stepper: WordByWordStepper {
+        WordByWordStepper(total: total, current: index)
+    }
+
+    init?(verse: WordByWordVerse, index: Int?, language: AppLanguage) {
+        guard let index, verse.tokens.indices.contains(index) else { return nil }
+        let token = verse.tokens[index]
+        self.index = index
+        total = verse.tokens.count
+        iast = token.iast
+        english = token.meaning
+        hindi = (token.hindi?.isEmpty == false) ? token.hindi : nil
+        isPhrase = token.isPhrase
+        self.language = language
+    }
+}
+
+/// Moving through a verse's chunks without hunting for the next chip. The
+/// controls stop at the ends rather than wrapping, so the reader always knows
+/// where they are.
+struct WordByWordStepper: Equatable {
+    let total: Int
+    let current: Int?
+
+    var hasNext: Bool {
+        guard total > 0 else { return false }
+        return (current ?? -1) + 1 < total
+    }
+
+    var hasPrevious: Bool { (current ?? 0) > 0 }
+
+    var next: Int? { hasNext ? (current ?? -1) + 1 : nil }
+
+    var previous: Int? { hasPrevious ? (current ?? 0) - 1 : nil }
+
+    var counter: String { "\(min((current ?? -1) + 1, total)) / \(total)" }
+}
+
+/// Which layout the chips use. At accessibility text sizes the two-column wrap
+/// becomes one full-width column: at 3x type a chunk needs the whole width to
+/// keep its Devanagari, IAST and both meanings unclipped. That degradation is a
+/// decision, so it is named and tested rather than left to the layout engine.
+enum WordByWordChipsLayout: Equatable {
+    case wrap
+    case singleColumn
+
+    static func forTextSize(isAccessibilitySize: Bool) -> WordByWordChipsLayout {
+        isAccessibilitySize ? .singleColumn : .wrap
+    }
+}
+
+/// What the paywall may and may not touch. Reading a verse word by word, seeing
+/// a chunk's gloss in either language and stepping through the chunks are basic
+/// learning and stay free; study mode only adds recall practice over the same
+/// checked data.
+enum WordByWordAccess {
+    static func canReadGloss(isPro: Bool) -> Bool { true }
+    static func canFocusChunk(isPro: Bool) -> Bool { true }
+    static func canStepChunks(isPro: Bool) -> Bool { true }
+    static func canStudy(isPro: Bool) -> Bool { isPro }
 }
 
 // MARK: - Wrap layout
