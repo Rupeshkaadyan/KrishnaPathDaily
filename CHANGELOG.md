@@ -2,6 +2,35 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## Word-by-word learning UX (3.0.0, build 6)
+
+- Chips now say what they are. A chunk the shloka prints as several words wears a
+  visible tag (`phrase · 2 words` / `पद · 2 शब्द`), a stronger border and a deeper
+  fill; a single word carries no tag, so the difference is printed rather than
+  inferred from chip width. Devanagari, IAST and the meaning all wrap inside the
+  width each chip is given, so nothing is clipped on a small screen.
+- The tapped-chunk line presents **both languages at once** — an `English` row and
+  a `हिन्दी` row, each tagged — so the two glosses can be compared instead of
+  being read one app-language at a time. A missing Hindi gloss closes its row
+  rather than printing an empty one, and long meanings wrap.
+- New free learning interaction: **Previous / Next** chunk controls walk the verse
+  one printed chunk at a time, stopping at both ends, with an `n / total` counter.
+  The counter, both language rows and the step controls are basic learning and
+  remain ungated (`WordByWordAccess`); only study mode's recall practice is Pro.
+- Accessibility: every chip is one element with a label naming the Devanagari, the
+  IAST and — for a phrase — how many words it covers, a value carrying the gloss
+  (or "meaning hidden"), and a hint naming the action. The decorative phrase tag
+  and the chevron glyphs are hidden from assistive tech, and the selected chip is
+  announced as selected.
+- Dynamic Type: at accessibility text sizes the chip wrap degrades to one
+  full-width column (`WordByWordChipsLayout`), a named and tested decision, so a
+  chunk at 3x type keeps all three lines instead of colliding or clipping.
+- Tests added: word-versus-phrase chips over the whole corpus (109 phrases), chip
+  accessibility labels/values/hints, Hindi and English chip rendering plus a long
+  gloss carried whole, bilingual rows with no orphaned Hindi row, step-through
+  walking every chunk and stopping, layout degradation across all twelve text
+  sizes, and the free/Pro boundary. 252 tests pass; no existing test weakened.
+
 ## Chapter 9 glossed (3.0.0, build 6)
 
 - Raja Vidya Raja Guhya Yoga is glossed end to end: all **34 verses** of chapter 9

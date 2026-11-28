@@ -19,7 +19,7 @@ must not be reported as tested until someone runs it.
 | New-user onboarding | `flows/v2-onboarding-tour.mob`, `flows/diya-lighting.mob`; launch tests | Watch it once on a fresh install | Tour must be skippable from the first screen; no ceremony may block launch |
 | Daily verse | Verse-card tests, deep-link routing tests, widget timeline tests | Read one verse in both languages | Sanskrit + Hindi + English + word-by-word render together, no clipping |
 | Situation Finder | `SituationFinderTests` (refs, uniqueness, search, deep link, journal entry) | Open 3 situations, save one to the journal | Every verse must resolve; framing labelled "our reading" |
-| Word-by-word learning | `Wave6WordByWordTests` — 395 glosses, all 80 mood-pool refs, rebuild, phrases, Hindi/English | Tap a phrase chip at AX3 text size | Chips must wrap, not clip; tap line must show the full gloss |
+| Word-by-word learning | `Wave6WordByWordTests` — 395 glosses, all 80 mood-pool refs, rebuild, phrases, Hindi/English | Tap a phrase chip at AX5 text size | Chips must be one full-width column, wrap not clip; tap line must show both the English and हिन्दी rows, and Previous/Next must reach the last chunk |
 | Daily challenge + share | `ChallengeShare` tests, streak tests | Share to Messages once | Deterministic block, no spoilers |
 | Journal saving | Journal tests + situation-journal test | Save, lock with Face ID, reopen | Entry survives relaunch; lock never blocks first open |
 | Japa and Sadhana | Japa/sadhana tests, heatmap grid tests | Complete one round | Counter, haptics, Health write (if enabled) |

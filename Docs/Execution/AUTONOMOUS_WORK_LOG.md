@@ -213,3 +213,24 @@ item marked **open**.
   negative "unglossed verse" assertion moved to chapter 10. No test relaxed.
 - UI, accessibility and the free/Pro split untouched.
 
+## Cycle — word-by-word learning UX
+
+- Chips now distinguish a printed chunk from a single word in print, not only in
+  width: a phrase wears `phrase · N words` / `पद · N शब्द` plus a stronger border
+  and fill, a word wears nothing. All three lines wrap inside the width each chip
+  is given.
+- The tapped-chunk line shows English and Hindi glosses side by side, each tagged,
+  so they can be compared; an empty Hindi gloss closes its row rather than
+  printing a blank. Added free Previous/Next stepping through a verse's chunks,
+  stopping at both ends, with an `n / total` counter. No new data.
+- Accessibility: chips are single elements whose label names Devanagari, IAST and
+  the phrase's word count, whose value is the gloss (or "meaning hidden"), whose
+  hint names the action; the decorative tag and chevrons are hidden, and the
+  selected chip is announced as selected.
+- New `WordByWordChipsLayout` degrades the wrap to one full-width column at
+  accessibility text sizes — documented and tested rather than incidental.
+- Tests: 7 added (word/phrase chips over the corpus, accessibility label/value/
+  hint, Hindi+English rendering with a long gloss, bilingual rows without orphans,
+  step-through endpoints, layout across all twelve sizes, free/Pro boundary).
+  252 tests pass, none weakened; app, widget and watch build; Release builds.
+
