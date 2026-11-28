@@ -2,6 +2,24 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## Tapping a chunk shows its meaning (3.0.0, build 6)
+
+- Fixed on a compact device: the selected chunk's bilingual block opened below
+  the chip grid, so tapping a chunk near the bottom of the screen asked for a
+  meaning the reader had to scroll to find. The block now reveals itself: the
+  English and Hindi rows are scrolled clear of the floating tab bar the moment a
+  chunk is selected, and again on every Previous/Next step. Nothing else moved —
+  same styling, same data, still free.
+- The reveal is asked of whichever scroll view hosts the section (four screens
+  do), so no call site changed: the block reports its own frame and asks to be
+  brought into view, retrying briefly while a freshly inserted block settles —
+  the largest text sizes lay out slower than one run loop.
+- Verified on an iPhone SE (375×667) at default, AX3 and AX5: after tapping the
+  last chip with no further scrolling, both gloss rows are on screen, inside the
+  window and above the tab bar; stepping back keeps the previous chunk's rows on
+  screen with the counter following. One UI test asserts this at all three sizes
+  and attaches the screenshots plus accessibility dumps.
+
 ## Word-by-word verified on a device (3.0.0, build 6)
 
 - The learning screen is now checked on a running app, not only in the unit

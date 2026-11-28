@@ -254,3 +254,16 @@ item marked **open**.
   and silently did nothing.
 - 4 UI tests pass, 252 unit tests pass, iOS Release + watchOS + widgets build.
 
+## Cycle — the selected chunk's gloss reveals itself
+
+- Reproduced on an iPhone SE: tapping a chunk at the bottom of the grid left the
+  English row half under the floating tab bar and the Hindi row off-screen, so
+  the reader had to scroll to see the meaning they had just asked for.
+- Fix: the block reports its own frame to the enclosing scroll view and asks to
+  be revealed, keeping clear of the tab bar; the request retries briefly while a
+  newly inserted block settles, because at AX5 layout needs more than one run
+  loop. Four screens host the section, so nothing was changed at the call sites.
+- Verified live at default, AX3 and AX5: both rows on screen straight after
+  tapping the last chip, and after stepping back. One new UI test locks it in;
+  5 UI tests and 252 unit tests pass, and iOS Release, watchOS and widgets build.
+
