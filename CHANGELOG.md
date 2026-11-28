@@ -2,6 +2,33 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## Word-by-word verified on a device (3.0.0, build 6)
+
+- The learning screen is now checked on a running app, not only in the unit
+  suite. A new `KrishnaPathDailyUITests` target (its own scheme, deliberately out
+  of CI's default test action) drives Home → More → Gita Library → search → verse
+  detail on an iPhone SE simulator (375pt, the compact case) and captures
+  screenshots plus accessibility-hierarchy dumps at default, AX3 and AX5 type.
+  Evidence covers: word chips without a tag versus phrase chips tagged
+  `phrase · 2 words` with a stronger border, all three lines inside the chip and
+  no chip crossing the screen edge or overlapping another; the tapped-chunk block
+  with **English and हिन्दी rows both present** for the same chunk, no empty row,
+  and the "printed as one chunk" note; Previous/Next stepping 1 → 8 with the
+  counter correct at every step and both ends disabled; and a single full-width
+  column at accessibility sizes with every chip still complete.
+- The device run found a real defect the unit tests could not see: each chip was
+  exposed to assistive technology **twice** (a Button and a combined wrapper
+  around it), which doubled the element count and read the whole chip again, and
+  the decorative phrase tag leaked as a separate element. Fixed in
+  `WordByWordView` by moving the accessibility element off the button wrapper and
+  onto the chip's label content, so one chip is one element carrying its own
+  label, value and hint. No visual change.
+- The UI tests are contract tests: they find chips by their own accessibility
+  labels, assert the phrase tag is inside the chip element rather than beside it,
+  and fail on any chip outside the window or overlapping a neighbour.
+  4 UI tests pass, 252 unit tests still pass, iOS Release, watchOS and the widget
+  extension build.
+
 ## Word-by-word learning UX (3.0.0, build 6)
 
 - Chips now say what they are. A chunk the shloka prints as several words wears a

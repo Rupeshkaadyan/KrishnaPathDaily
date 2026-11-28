@@ -234,3 +234,23 @@ item marked **open**.
   step-through endpoints, layout across all twelve sizes, free/Pro boundary).
   252 tests pass, none weakened; app, widget and watch build; Release builds.
 
+## Cycle — word-by-word proven on a simulator
+
+- Added `KrishnaPathDailyUITests` (target + scheme, kept out of CI's default test
+  action) that drives Home → More → Gita Library → search 9.23 → verse detail on
+  an iPhone SE (375pt) and captures screenshots plus accessibility-hierarchy dumps
+  at default, AX3 and AX5 type. Four contract tests: word/phrase chips with no
+  clipping or overlap, both gloss languages with no orphan row, Previous/Next
+  through 1..8 with correct counters and disabled ends, and single-column full
+  width at accessibility sizes.
+- The live run found a defect the unit suite could not: every chip was exposed
+  twice to assistive technology (Button plus a combined wrapper), doubling the
+  element count and repeating the chip, and the decorative `phrase · N words` tag
+  leaked as its own element. Fixed by moving the accessibility element from the
+  button wrapper onto the chip's label content; one chip is now one element with
+  its label, value and hint, and the tag lives inside it. No visual change.
+- While wiring the tests: the More button sits under the status bar on a compact
+  phone, so the test taps its lower edge — a plain element tap hit the status bar
+  and silently did nothing.
+- 4 UI tests pass, 252 unit tests pass, iOS Release + watchOS + widgets build.
+
