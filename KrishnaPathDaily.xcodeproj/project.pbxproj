@@ -127,6 +127,7 @@
 		EFBB7BF397B142F72AEE0E94 /* StringCatalogCompletenessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A23CE1C152E1EF50473E6138 /* StringCatalogCompletenessTests.swift */; };
 		F12DD82AB4B6E93E6C41AA02 /* GitaVerses.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD91F100A15B236A642CE895 /* GitaVerses.swift */; };
 		F23D1E1733A1DDA12811492C /* GitaDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D07B1D28ADCBADA699481BB1 /* GitaDataTests.swift */; };
+		F28BA3BE91A1F803EC9B18F3 /* WordByWordUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47EF45DFEBA7678F96FA1165 /* WordByWordUITests.swift */; };
 		F488694034BD5B3B4CBEB7BA /* GitaLibraryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746F58C43C91F80F32ABDC51 /* GitaLibraryViews.swift */; };
 		FA61B75211089032F17A5366 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22699C80C981A7488F2BBECA /* AppLanguage.swift */; };
 		FB3BA6AB94B14904212A0354 /* DiyaRitualView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FEA09683C12D2F1E4F29A7F /* DiyaRitualView.swift */; };
@@ -140,6 +141,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 32196D9877DE75AE4AF960F8;
 			remoteInfo = KrishnaPathWatch;
+		};
+		8414FA18275074FACEB35D7C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FA1165F566B4429EFBAA7596 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 99FE3530D4656A5B980E6134;
+			remoteInfo = KrishnaPathDaily;
 		};
 		91335245AD01FCCE2F8D0367 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -213,6 +221,7 @@
 		4301C60F17405DD8BCE48CFB /* Wave6ChallengeScreenTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wave6ChallengeScreenTests.swift; sourceTree = "<group>"; };
 		451B2D7524A7A42AACC908BA /* KrishnaPathWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KrishnaPathWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		46084AC30FFB4E5E341E6533 /* Wave6ChallengeShareTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wave6ChallengeShareTests.swift; sourceTree = "<group>"; };
+		47EF45DFEBA7678F96FA1165 /* WordByWordUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordByWordUITests.swift; sourceTree = "<group>"; };
 		4920FD3B60CE63E0CCF45515 /* Wave6WordByWordTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wave6WordByWordTests.swift; sourceTree = "<group>"; };
 		4B41DB450FF7AF4970805277 /* GitaJourneyMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitaJourneyMap.swift; sourceTree = "<group>"; };
 		510BDD3216FB88674368952D /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
@@ -273,6 +282,7 @@
 		CC03DA71A7B1CF6B0EC9A6A5 /* WidgetVerseLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetVerseLanguage.swift; sourceTree = "<group>"; };
 		D064C1A7A6514D69BA748C60 /* Wave6Recitation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wave6Recitation.swift; sourceTree = "<group>"; };
 		D07B1D28ADCBADA699481BB1 /* GitaDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitaDataTests.swift; sourceTree = "<group>"; };
+		D2E9D24A4A736F6BEB61FDB0 /* KrishnaPathDailyUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = KrishnaPathDailyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D66D2FD87A662D3A3B84733C /* FestivalsAndSleep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalsAndSleep.swift; sourceTree = "<group>"; };
 		D9C3B40833DA64B1B6BEFFFE /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
 		DD91F100A15B236A642CE895 /* GitaVerses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitaVerses.swift; sourceTree = "<group>"; };
@@ -295,6 +305,7 @@
 			children = (
 				CAB1DAF42CF069C897D28013 /* KrishnaPathDaily.app */,
 				87B5358E5DB357A0FA6C1B58 /* KrishnaPathDailyTests.xctest */,
+				D2E9D24A4A736F6BEB61FDB0 /* KrishnaPathDailyUITests.xctest */,
 				451B2D7524A7A42AACC908BA /* KrishnaPathWatch.app */,
 				F933F0DC5A9A64CA1124EF74 /* KrishnaPathWidgets.appex */,
 			);
@@ -460,6 +471,7 @@
 				972D0462A6B551E16E33CD8F /* Data */,
 				8EF56ABC49DC30297851A7E5 /* KrishnaPathDaily */,
 				859C4CDED37450F3990A3C7D /* KrishnaPathDailyTests */,
+				D15C9548187BD1A68AE2700F /* KrishnaPathDailyUITests */,
 				4FBB579E7E269C554CB32BD7 /* Resources */,
 				7482B7C1A7FD3545ADC3C253 /* Shared */,
 				DE06893ACCB81E93FF7A8980 /* Support */,
@@ -467,6 +479,15 @@
 				28FF4D3D556CB804D7574AFD /* Widget */,
 				1D15DDE7C4C5828F8591D6D9 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		D15C9548187BD1A68AE2700F /* KrishnaPathDailyUITests */ = {
+			isa = PBXGroup;
+			children = (
+				47EF45DFEBA7678F96FA1165 /* WordByWordUITests.swift */,
+			);
+			name = KrishnaPathDailyUITests;
+			path = Tests/KrishnaPathDailyUITests;
 			sourceTree = "<group>";
 		};
 		DE06893ACCB81E93FF7A8980 /* Support */ = {
@@ -515,6 +536,24 @@
 			productName = KrishnaPathDailyTests;
 			productReference = 87B5358E5DB357A0FA6C1B58 /* KrishnaPathDailyTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		89C6B6AAEC57D7240128BF75 /* KrishnaPathDailyUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2D19BAC1A0E1DF6AAB832332 /* Build configuration list for PBXNativeTarget "KrishnaPathDailyUITests" */;
+			buildPhases = (
+				EF1EFF54B2D70FC7B5FDCC2B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				887277786FA1C6AB29665F64 /* PBXTargetDependency */,
+			);
+			name = KrishnaPathDailyUITests;
+			packageProductDependencies = (
+			);
+			productName = KrishnaPathDailyUITests;
+			productReference = D2E9D24A4A736F6BEB61FDB0 /* KrishnaPathDailyUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 		99FE3530D4656A5B980E6134 /* KrishnaPathDaily */ = {
 			isa = PBXNativeTarget;
@@ -573,6 +612,11 @@
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
+					89C6B6AAEC57D7240128BF75 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+						TestTargetID = 99FE3530D4656A5B980E6134;
+					};
 					99FE3530D4656A5B980E6134 = {
 						DevelopmentTeam = SBAS4A63RR;
 						ProvisioningStyle = Automatic;
@@ -600,6 +644,7 @@
 				99FE3530D4656A5B980E6134 /* KrishnaPathDaily */,
 				32196D9877DE75AE4AF960F8 /* KrishnaPathWatch */,
 				75A1C20130D68793CA75ECB4 /* KrishnaPathDailyTests */,
+				89C6B6AAEC57D7240128BF75 /* KrishnaPathDailyUITests */,
 				F53745EA52ECD7C3EEAC2E7A /* KrishnaPathWidgets */,
 			);
 		};
@@ -780,6 +825,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		EF1EFF54B2D70FC7B5FDCC2B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F28BA3BE91A1F803EC9B18F3 /* WordByWordUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -793,6 +846,11 @@
 			target = 32196D9877DE75AE4AF960F8 /* KrishnaPathWatch */;
 			targetProxy = 67F56034E2525BEB05E2E40A /* PBXContainerItemProxy */;
 		};
+		887277786FA1C6AB29665F64 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 99FE3530D4656A5B980E6134 /* KrishnaPathDaily */;
+			targetProxy = 8414FA18275074FACEB35D7C /* PBXContainerItemProxy */;
+		};
 		9FAABE7A72F1DC3EA1144740 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 99FE3530D4656A5B980E6134 /* KrishnaPathDaily */;
@@ -801,6 +859,25 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		3D2B10B2A981E3999E010A5D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.krishnapathensemble.krishnapathendaily.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = KrishnaPathDaily;
+			};
+			name = Release;
+		};
 		4E4B00B11C97DCA3445F15E7 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -901,6 +978,25 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
 				WATCHOS_DEPLOYMENT_TARGET = 9.0;
+			};
+			name = Debug;
+		};
+		7D6DF50A26A0BFB4E6671213 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.krishnapathensemble.krishnapathendaily.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = KrishnaPathDaily;
 			};
 			name = Debug;
 		};
@@ -1083,6 +1179,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		2D19BAC1A0E1DF6AAB832332 /* Build configuration list for PBXNativeTarget "KrishnaPathDailyUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D6DF50A26A0BFB4E6671213 /* Debug */,
+				3D2B10B2A981E3999E010A5D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		67C195EACFA1726D9D6AF581 /* Build configuration list for PBXProject "KrishnaPathDaily" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

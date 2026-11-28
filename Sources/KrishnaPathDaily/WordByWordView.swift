@@ -179,6 +179,10 @@ struct WordByWordSection: View {
                         .accessibilityHidden(true)
                 }
             }
+            // The chip's own label is the accessibility label set below; the
+            // three printed lines and the decorative tag are pixels, not
+            // separate elements for VoiceOver to stop on.
+            .accessibilityElement(children: .ignore)
             .padding(.horizontal, 9)
             .padding(.vertical, 6)
             .frame(maxWidth: fullWidth ? .infinity : (chip.isPhrase ? phraseWidth : wordWidth),
@@ -195,7 +199,10 @@ struct WordByWordSection: View {
             .opacity(chip.isHidden ? 0.75 : 1)
         }
         .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
+        // No `.accessibilityElement(children:)` here: wrapping a Button in one
+        // makes the tree hold the Button *and* a combined wrapper, so every chip
+        // was announced twice. The label below replaces the button's own label
+        // and keeps the decorative tag out of the tree.
         .accessibilityLabel(chip.accessibilityLabel)
         .accessibilityValue(chip.accessibilityValue)
         .accessibilityHint(chip.accessibilityHint)

@@ -171,6 +171,26 @@ targets:
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: ""
 
+  # Drives the word-by-word screen on a booted simulator and captures what it
+  # renders (screenshots + accessibility hierarchy). Deliberately out of the
+  # default scheme: the unit suite stays fast and headless, while these checks
+  # need a device and take minutes.
+  #   xcodebuild test -scheme KrishnaPathDailyUITests -destination '...'
+  KrishnaPathDailyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Tests/KrishnaPathDailyUITests
+    dependencies:
+      - target: KrishnaPathDaily
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.krishnapathensemble.krishnapathendaily.uitests
+        TEST_TARGET_NAME: KrishnaPathDaily
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+
   KrishnaPathWidgets:
     type: app-extension
     platform: iOS
@@ -206,3 +226,18 @@ schemes:
       gatherCoverageData: false
       targets:
         - KrishnaPathDailyTests
+
+  # Live-device check of the word-by-word learning screen. Not part of CI's
+  # unit run: it needs a booted simulator and drives real taps.
+  KrishnaPathDailyUITests:
+    build:
+      targets:
+        KrishnaPathDaily: all
+        KrishnaPathDailyUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - KrishnaPathDailyUITests
