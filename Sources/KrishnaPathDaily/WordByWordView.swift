@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 // MARK: - Word by word
 //
@@ -40,6 +41,10 @@ struct WordByWordSection: View {
     /// gloss can be read at once, in both languages. Free: it is part of basic
     /// word meanings.
     @State private var focused: Int?
+
+    /// Remembers the last chunk whose gloss was revealed, so a re-render never
+    /// scrolls the page a second time for the same selection.
+    @State private var revealDriver = GlossRevealDriver()
 
     /// Chip widths scale with the reader's text size instead of staying fixed.
     @ScaledMetric(relativeTo: .caption) private var phraseWidth: CGFloat = 224
@@ -233,10 +238,16 @@ struct WordByWordSection: View {
                                             : "chunk \(focus.index + 1) of \(focus.total)")
                 }
 
-                meaningRow(label: focus.englishLabel, text: focus.english, isHindi: false)
-                if focus.showsHindiRow, let hindi = focus.hindi {
-                    meaningRow(label: focus.hindiLabel, text: hindi, isHindi: true)
+                // The two glosses are what the tap asked for, so they are the
+                // thing the scroll reveals — not the whole block, which can be
+                // taller than the screen at the largest text sizes.
+                VStack(alignment: .leading, spacing: 4) {
+                    meaningRow(label: focus.englishLabel, text: focus.english, isHindi: false)
+                    if focus.showsHindiRow, let hindi = focus.hindi {
+                        meaningRow(label: focus.hindiLabel, text: hindi, isHindi: true)
+                    }
                 }
+                .background(GlossReveal(token: focus.index, driver: revealDriver))
 
                 if let note = focus.phraseNote {
                     Text(note)
@@ -491,6 +502,103 @@ struct WordByWordStepper: Equatable {
     var previous: Int? { hasPrevious ? (current ?? 0) - 1 : nil }
 
     var counter: String { "\(min((current ?? -1) + 1, total)) / \(total)" }
+}
+
+/// The last chunk whose gloss was scrolled into view. Held in the section's
+/// state so SwiftUI rebuilding the block does not re-scroll for the same chunk.
+@MainActor
+final class GlossRevealDriver {
+    var lastToken: Int?
+}
+
+/// Brings the selected chunk's gloss into view.
+///
+/// Four screens host this section, each with its own `ScrollView`, so rather than
+/// teach all four about scrolling, the block asks its enclosing scroll view to
+/// reveal it — the scroll a reader would otherwise have to make by hand after
+/// tapping a chunk near the bottom of the grid. The block's own frame is the
+/// anchor, so what is revealed is exactly the English and Hindi rows.
+private struct GlossReveal: UIViewRepresentable {
+    /// Identifies the current selection.
+    let token: Int
+    let driver: GlossRevealDriver
+
+    func makeUIView(context: Context) -> RevealView { RevealView() }
+
+    func updateUIView(_ view: RevealView, context: Context) {
+        view.reveal(token: token, driver: driver)
+    }
+
+    final class RevealView: UIView {
+        /// The chunk still waiting to be revealed, if any.
+        private var pending: Int?
+        private var attempts = 0
+
+        func reveal(token: Int, driver: GlossRevealDriver) {
+            guard driver.lastToken != token else { return }
+            driver.lastToken = token
+            pending = token
+            attempts = 0
+            // Let the new block be laid out before asking for its frame.
+            DispatchQueue.main.async { [weak self] in self?.scrollIfNeeded() }
+        }
+
+        /// Layout is the signal that a frame exists at all — at the largest text
+        /// sizes the block takes longer to settle than one run loop.
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            if pending != nil { scrollIfNeeded() }
+        }
+
+        private func scrollIfNeeded() {
+            guard pending != nil, let scroll = enclosingScrollView() else { return }
+            guard bounds.height > 0, scroll.bounds.height > 0 else {
+                attempts += 1
+                if attempts < 30 {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak self] in
+                        self?.scrollIfNeeded()
+                    }
+                }
+                return
+            }
+
+            // The floating tab bar sits over the bottom of the scroll view. Keep
+            // the block clear of it, so the Hindi row is not the row that hides.
+            let clearance: CGFloat = 96
+            let visible = scroll.bounds
+            let block = convert(bounds, to: scroll)
+            if block.minY >= visible.minY, block.maxY <= visible.maxY - clearance {
+                pending = nil
+                attempts = 0
+                return
+            }
+
+            var target = block.insetBy(dx: -12, dy: -12)
+            if block.height + clearance < visible.height {
+                target.size.height += clearance
+            } else {
+                // Taller than the screen (largest text sizes): show its top.
+                target.origin.y = block.minY - 12
+            }
+            // First pass animates; the retries are silent corrections for a
+            // content size that is still growing as the new block settles.
+            scroll.scrollRectToVisible(target, animated: attempts == 0)
+            attempts += 1
+            guard attempts < 8 else { pending = nil; attempts = 0; return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { [weak self] in
+                self?.scrollIfNeeded()
+            }
+        }
+
+        private func enclosingScrollView() -> UIScrollView? {
+            var view: UIView? = superview
+            while let candidate = view {
+                if let scroll = candidate as? UIScrollView { return scroll }
+                view = candidate.superview
+            }
+            return nil
+        }
+    }
 }
 
 /// Which layout the chips use. At accessibility text sizes the two-column wrap

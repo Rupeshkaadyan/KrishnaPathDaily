@@ -267,6 +267,76 @@ final class WordByWordUITests: XCTestCase {
         attachHierarchy(app, named: "hierarchy-accessibility-contract")
     }
 
+    // MARK: - 5. A bottom chip reveals its own gloss
+
+    /// Tapping a chunk at the bottom of the grid must show that chunk's English
+    /// and Hindi rows on screen with no further scrolling: the block reveals
+    /// itself, at default and accessibility text sizes, and keeps doing so while
+    /// Previous/Next walk the verse.
+    func testBottomChipRevealsItsGlossWithoutScrolling() {
+        for size in [nil, "UICTContentSizeCategoryAccessibilityL", "UICTContentSizeCategoryAccessibilityXXXL"] {
+            let suffix = size.map { $0.hasSuffix("XXXL") ? "ax5" : "ax3" } ?? "default"
+            let app = launch(contentSize: size)
+            openGlossedVerse(app)
+
+            let chips = allChips(app).allElementsBoundByIndex
+            XCTAssertEqual(chips.count, expectedChunks, "\(suffix): every chunk must render")
+            let bottomChip = chips[chips.count - 1]
+            scroll(to: bottomChip, in: app, limit: 14)
+            XCTAssertTrue(bottomChip.isHittable, "\(suffix): the last chip must be reachable")
+
+            bottomChip.tap()
+            // No scrolling from here on: the block must reveal itself.
+
+            let rows = app.descendants(matching: .any)
+            let english = rows.matching(NSPredicate(format: "label BEGINSWITH %@", "English, ")).firstMatch
+            let hindi = rows.matching(NSPredicate(format: "label BEGINSWITH %@", "Hindi, ")).firstMatch
+            XCTAssertTrue(english.waitForExistence(timeout: 5), "\(suffix): the English row must appear")
+            XCTAssertTrue(hindi.exists, "\(suffix): the Hindi row must appear")
+            XCTAssertTrue(waitUntilHittable(english, timeout: 4),
+                          "\(suffix): the English row for the bottom chunk must be on screen without scrolling")
+            XCTAssertTrue(waitUntilHittable(hindi, timeout: 4),
+                          "\(suffix): the Hindi row for the bottom chunk must be on screen without scrolling")
+            XCTAssertTrue(app.staticTexts["chunk \(expectedChunks) of \(expectedChunks)"].exists,
+                          "\(suffix): the counter must name the chunk that was tapped")
+
+            let window = app.windows.firstMatch.frame
+            for row in [english, hindi] {
+                XCTAssertGreaterThanOrEqual(row.frame.minY, window.minY, "\(suffix): a gloss row sits above the screen")
+                XCTAssertLessThanOrEqual(row.frame.maxY, window.maxY, "\(suffix): a gloss row sits below the screen")
+            }
+            // Captured after the reveal has settled, so the screenshot shows the
+            // state the assertions describe.
+            attachScreenshot(app, named: "reveal-bottom-chip-\(suffix)")
+            attachHierarchy(app, named: "hierarchy-reveal-\(suffix)")
+
+            // Stepping must keep the selected chunk's gloss on screen too. The
+            // control is reached by scrolling (a reader would do the same); the
+            // assertion is about where the gloss lands *after* the tap.
+            let previous = app.buttons["previous chunk"]
+            scroll(to: previous, in: app, limit: 4)
+            XCTAssertTrue(previous.isEnabled)
+            previous.tap()
+            XCTAssertTrue(app.staticTexts["chunk \(expectedChunks - 1) of \(expectedChunks)"].waitForExistence(timeout: 5),
+                          "\(suffix): stepping back must move the counter")
+            let hindiAfterStep = rows.matching(NSPredicate(format: "label BEGINSWITH %@", "Hindi, ")).firstMatch
+            XCTAssertTrue(waitUntilHittable(hindiAfterStep, timeout: 4),
+                          "\(suffix): stepping back must keep the gloss on screen")
+            attachScreenshot(app, named: "reveal-step-back-\(suffix)")
+
+            app.terminate()
+        }
+    }
+
+    private func waitUntilHittable(_ element: XCUIElement, timeout: TimeInterval) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if element.exists, element.isHittable { return true }
+            Thread.sleep(forTimeInterval: 0.1)
+        }
+        return element.exists && element.isHittable
+    }
+
     // MARK: - 4. Accessibility text sizes
 
     /// At accessibility sizes the chips degrade to one full-width column and
