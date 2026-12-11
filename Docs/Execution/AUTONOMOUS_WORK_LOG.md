@@ -285,3 +285,19 @@ item marked **open**.
   citation line appears. 23 unit tests, 6 UI tests, 252+ unit suite, preflight
   and the release/watch/widget builds all green.
 
+## Corpus audit — 80 mood-pool verses (this turn)
+
+- Verified Git first: `HEAD` == `origin/main` == `7d62f4c`, clean tree.
+- Independent audit (Python, outside the app): parsed `GitaVerses.swift` for the
+  80 distinct mood refs, `GitaLibrary.swift` for the source shlokas, and
+  `Resources/Data/word-by-word-starter.json` for the glosses. Checked: every ref
+  exists in the library; every ref has a gloss; every gloss is `shlokaVerified`;
+  no duplicate id or ref; no empty word/IAST/meaning/Hindi; Hindi never the
+  English string; each Devanagari chunk printed in order; Devanagari rebuilds
+  the shloka; IAST rebuilds the library transliteration; phrase flag matches
+  whether the IAST spans words. Result: 0 failures, 21 phrase chunks in the mood
+  pool, so no corpus text needed a change.
+- Two new tests close what the audit checked but the suite did not: IAST rebuild
+  for every gloss, and printed-order placement for every mood-pool chunk.
+- Suite 277 tests / 0 failures; iOS, watchOS and widgets Release builds pass;
+  corpus gate (`Tools/check_gloss.sh`) green.

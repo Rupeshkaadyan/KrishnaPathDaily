@@ -2,6 +2,28 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## The 80-verse corpus audited against its own source (3.0.0, build 8)
+
+- Re-ran the whole mood-pool corpus against `GitaLibrary.swift` verse by verse:
+  all 80 refs resolve to a real verse, all 80 carry a gloss, every gloss is
+  `shlokaVerified`, and every chunk rebuilds its shloka letter for letter. No
+  missing verse, no leftover legacy gloss, no duplicate id and no empty meaning
+  was found, so no corpus text changed.
+- Closed the one gap the existing checks left: rebuilding the Devanagari proves
+  the letters but not the transliteration, so a chunk could pair the right
+  Devanagari with a neighbour's IAST and still pass. `testEveryGlossRebuildsItsTransliteration`
+  now rebuilds the IAST of every gloss against the library's own transliteration
+  (the documented editor's reading at 2.64 excluded by name, as the generator
+  does). `testEveryMoodPoolTokenIsPrintedInOrder` proves each of the 80 verses'
+  chunks sits in its shloka, in order, exactly as spelled — so a chunk cannot
+  hide an invented sandhi split.
+- Phrase flags hold in both directions over the corpus: 109 chunks span words and
+  say so, and no single-word chunk claims to be a phrase. 21 of those phrases
+  live in mood-pool verses.
+- Suite: 277 unit tests, 0 failures. iOS, watchOS and widget Release builds
+  succeed. `Tools/check_gloss.sh` confirms the shipped corpus is reproducible
+  from `GitaLibrary.swift` + `Tools/gloss/pool.tsv`.
+
 ## A word in any verse finds the meaning it already has (3.0.0, build 7)
 
 - An unglossed shloka used to be a dead end: 395 verses read word by word, and

@@ -60,6 +60,75 @@ final class Wave6WordByWordTests: XCTestCase {
         }
     }
 
+    /// Devanagari rebuilding proves the letters; it does not prove the IAST. A
+    /// chunk could pair the right Devanagari with the transliteration of a
+    /// neighbouring word and still pass. So the IAST is rebuilt too, letter by
+    /// letter, against the library's own transliteration — with the one
+    /// editor's alternative reading the dataset documents removed.
+    func testEveryGlossRebuildsItsTransliteration() {
+        // Tools/gloss_build.py drops these editorial words; the library keeps
+        // them. Keys are chapterVerse, values the note's transliterated words.
+        let editorial: [String: [String]] = ["2.64": ["orviyuktaistu"]]
+
+        func letters(_ text: String) -> String {
+            var out = ""
+            var depth = 0
+            for scalar in text.unicodeScalars {
+                if scalar == "(" || scalar == "（" { depth += 1; continue }
+                if scalar == ")" || scalar == "）" { depth = max(0, depth - 1); continue }
+                guard depth == 0 else { continue }
+                let category = scalar.properties.generalCategory
+                guard category == .uppercaseLetter || category == .lowercaseLetter
+                        || category == .titlecaseLetter || category == .modifierLetter
+                        || category == .otherLetter || category == .nonspacingMark
+                        || category == .spacingMark else { continue }
+                out.append(Character(scalar))
+            }
+            return out.lowercased()
+        }
+
+        for gloss in WordByWordStore.shared.verses {
+            let parts = gloss.chapterVerse.split(separator: ".")
+            guard parts.count == 2, let chapter = Int(parts[0]), let verse = Int(parts[1]),
+                  let shloka = GitaLibrary.verse(chapter: chapter, verse: verse) else {
+                XCTFail("cannot resolve \(gloss.chapterVerse)"); continue
+            }
+            var printed = shloka.transliteration
+            for note in editorial[gloss.chapterVerse] ?? [] {
+                printed = printed.replacingOccurrences(of: note, with: "")
+            }
+            XCTAssertEqual(letters(gloss.tokens.map(\.iast).joined(separator: " ")),
+                           letters(printed),
+                           "\(gloss.id) transliteration must rebuild the library's")
+        }
+    }
+
+    /// No token may be a reshuffled reading: each printed chunk must sit in the
+    /// shloka, in order, exactly as the gloss spells it. This is what rules out
+    /// an invented sandhi split hidden inside a chunk.
+    func testEveryMoodPoolTokenIsPrintedInOrder() {
+        XCTAssertEqual(WordByWordCoverage.moodPoolRefs.count, 80)
+        for ref in WordByWordCoverage.moodPoolRefs {
+            guard let gloss = WordByWordStore.shared.verse(for: ref) else {
+                XCTFail("\(ref) has no gloss"); continue
+            }
+            let parts = gloss.chapterVerse.split(separator: ".")
+            guard parts.count == 2, let chapter = Int(parts[0]), let verse = Int(parts[1]),
+                  let shloka = GitaLibrary.verse(chapter: chapter, verse: verse) else {
+                XCTFail("cannot resolve \(ref)"); continue
+            }
+            let printed = shloka.sanskrit.split(whereSeparator: \.isWhitespace).map(String.init)
+            var cursor = 0
+            for token in gloss.tokens {
+                guard let index = printed[cursor...].firstIndex(of: token.word) else {
+                    XCTFail("\(ref): '\(token.word)' is not printed at or after chunk \(cursor)")
+                    break
+                }
+                cursor = index + 1
+            }
+        }
+    }
+
     /// Every gloss must point at a verse the app actually ships — a gloss for a
     /// verse that is not in the library would be a dangling claim.
     func testEveryGlossResolvesToALibraryVerse() {
