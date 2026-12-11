@@ -2,6 +2,29 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## A word in any verse finds the meaning it already has (3.0.0, build 7)
+
+- An unglossed shloka used to be a dead end: 395 verses read word by word, and
+  the rest said "not ready yet" even when the reader was looking at `कर्म` or
+  `सर्वे`, words the app has already translated a hundred verses away. The
+  section now offers those words for the verse in front of you — tap one and read
+  the meaning it already carries, under the verse where that gloss was checked
+  ("Seen in Chapter 2 · Verse 47").
+- Nothing new is authored for this. `LemmaGlossIndex` is derived from the gloss
+  tokens of shloka-verified verses only, keyed on the exact printed Devanagari:
+  no sandhi is split, a phrase chunk is indexed whole, its inner "words" are not
+  invented, empty glosses are skipped, and a verse is cited once per word.
+  Normalisation forgives only presentation — dandas, spacing, zero-width
+  joiners — never a letter.
+- Chapter 11, verse 32 is the worked example: no gloss of its own, yet it prints
+  `श्रीभगवानुवाच`, `त्वां`, `न` and `सर्वे`, each citable. The copy says these
+  meanings come from elsewhere; it never claims the verse is glossed.
+- Verified by 23 new unit tests (every entry must match a token of a verified
+  verse exactly, every citation must resolve to a real GitaLibrary verse that
+  prints that word, unverified and empty-meaning tokens can never be cited) and a
+  UI test that opens 11.32, taps one of its known words and asserts the citation
+  appears. Free, like the rest of basic word meanings.
+
 ## Tapping a chunk shows its meaning (3.0.0, build 6)
 
 - Fixed on a compact device: the selected chunk's bilingual block opened below

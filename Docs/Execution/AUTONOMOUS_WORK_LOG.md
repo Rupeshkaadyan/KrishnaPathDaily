@@ -267,3 +267,21 @@ item marked **open**.
   tapping the last chip, and after stepping back. One new UI test locks it in;
   5 UI tests and 252 unit tests pass, and iOS Release, watchOS and widgets build.
 
+## Cycle — the corpus as a dictionary (lemma index)
+
+- Built `LemmaGlossIndex` from the existing tokens only: a printed Devanagari
+  form maps to every verse that already glosses it. Derived, never authored.
+- Rules that keep it honest and are all tested: only shloka-verified verses are
+  cited; an entry must match a token of its cited verse field for field; empty
+  meanings and unverified verses are skipped; a phrase chunk is indexed whole and
+  its inner words stay unknown; a verse is cited once per word; keys ignore
+  dandas, spacing and zero-width joiners but never a letter (the filter works on
+  scalars, because `र्‍म` is one grapheme cluster).
+- UI: an unglossed verse's section now lists the words it can already translate
+  ("WORDS ALREADY KNOWN"), each a chip that opens its IAST, meaning and citation.
+  Copy states the meaning comes from elsewhere; the verse still says it has no
+  gloss of its own.
+- Verified on device: 11.32 (no gloss, four citable words) — tap a word, the
+  citation line appears. 23 unit tests, 6 UI tests, 252+ unit suite, preflight
+  and the release/watch/widget builds all green.
+

@@ -361,18 +361,33 @@ struct WordByWordSection: View {
     // MARK: empty state
 
     private var emptyState: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            Text(isHi ? "इस श्लोक का शब्दार्थ अभी तैयार नहीं है।" : "Word by word isn't ready for this verse yet.")
-                .scaledFont(12)
-                .foregroundColor(.adaptiveText.opacity(0.9))
-            Text(isHi
-                 ? "हम हर शब्द का अर्थ अनुमान से नहीं लिखते — जो श्लोक तैयार हैं, वही यहाँ दिखते हैं।"
-                 : "We don't guess meanings — only verses with a checked gloss appear here.")
-                .scaledFont(10.5)
-                .foregroundColor(.adaptiveSecondary)
-                .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 5) {
+                Text(isHi ? "इस श्लोक का शब्दार्थ अभी तैयार नहीं है।" : "Word by word isn't ready for this verse yet.")
+                    .scaledFont(12)
+                    .foregroundColor(.adaptiveText.opacity(0.9))
+                Text(isHi
+                     ? "हम हर शब्द का अर्थ अनुमान से नहीं लिखते — जो श्लोक तैयार हैं, वही यहाँ दिखते हैं।"
+                     : "We don't guess meanings — only verses with a checked gloss appear here.")
+                    .scaledFont(10.5)
+                    .foregroundColor(.adaptiveSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            // The verse itself has no gloss, but its words may still be glossed
+            // elsewhere in the corpus. Those meanings are cited from where they
+            // were checked; nothing is filled in here.
+            if let sanskrit = shlokaSanskrit {
+                SharedWordLookup(sanskrit: sanskrit)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// The shloka this section is describing, when the app can resolve it.
+    private var shlokaSanskrit: String? {
+        guard let parts = LemmaSurface.parse(ref: verseRef),
+              let verse = GitaLibrary.verse(chapter: parts.chapter, verse: parts.verse) else { return nil }
+        return verse.sanskrit
     }
 }
 
@@ -680,5 +695,142 @@ struct WrapLayout: Layout {
             x += size.width + spacing
             lineHeight = max(lineHeight, size.height)
         }
+    }
+}
+
+// MARK: - Shared words on an unglossed verse
+//
+// An unglossed shloka still contains words the corpus has already translated —
+// `कर्म`, `ज्ञान`, `श्रद्धा` recur for hundreds of verses. This block lets a
+// reader tap one and read the meaning it already has, quoted with the verse it
+// was checked in (`LemmaGlossIndex`). It is not this verse's gloss: every word
+// shown is a word the corpus printed and glossed somewhere else, and the
+// citation says where. A word with no citation is not shown at all.
+struct SharedWordLookup: View {
+    let sanskrit: String
+
+    @ObservedObject private var lang = LanguageManager.shared
+    @State private var selected: LemmaGlossEntry?
+
+    private var isHi: Bool { lang.current == .hindi }
+
+    private var known: [KnownShlokaWord] {
+        LemmaGlossIndex.shared.knownWords(inSanskrit: sanskrit)
+    }
+
+    private var presentation: SharedWordsPresentation {
+        SharedWordsPresentation(words: known.map(\.word), language: lang.current)
+    }
+
+    var body: some View {
+        if !presentation.isEmpty {
+            content
+        }
+    }
+
+    private var content: some View {
+        VStack(alignment: .leading, spacing: 9) {
+            Text(presentation.title)
+                .scaledFont(9.5, weight: .semibold)
+                .tracking(1.6)
+                .foregroundColor(.adaptiveGold)
+
+            Text(presentation.explanation)
+                .scaledFont(10.5)
+                .foregroundColor(.adaptiveSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            WrapLayout(spacing: 6, lineSpacing: 6) {
+                ForEach(known) { item in
+                    wordButton(item.word, entries: item.entries)
+                }
+            }
+
+            if let selected { lookupCard(selected) }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(Color.adaptiveGold.opacity(0.06))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(Color.adaptiveGold.opacity(0.18), lineWidth: 1)
+        )
+    }
+
+    private func wordButton(_ word: String, entries: [LemmaGlossEntry]) -> some View {
+        let isOn = selected?.word == word
+        let meaning = entries.first?.meaning(in: lang.current) ?? ""
+        let citation = LemmaCitation(refs: entries.map(\.ref), language: lang.current)
+        return Button {
+            withAnimation(.easeOut(duration: 0.15)) {
+                selected = isOn ? nil : entries.first
+            }
+            Haptics.tap()
+        } label: {
+            Text(word)
+                .scaledFont(13, weight: .medium)
+                .foregroundColor(isOn ? .adaptiveGold : .adaptiveText)
+                .padding(.horizontal, 9)
+                .padding(.vertical, 6)
+                .background(
+                    Capsule().fill(Color.adaptiveGold.opacity(isOn ? 0.18 : 0.08))
+                )
+                .overlay(
+                    Capsule().stroke(Color.adaptiveGold.opacity(isOn ? 0.45 : 0.2), lineWidth: 1)
+                )
+        }
+        .buttonStyle(.plain)
+        // The lookup is a meaning, so VoiceOver gets the meaning — not just the
+        // Devanagari, which a sighted reader would tap to find out.
+        .accessibilityLabel("\(word), \(meaning)")
+        .accessibilityHint(citation.text)
+        .accessibilityAddTraits(isOn ? [.isButton, .isSelected] : [.isButton])
+    }
+
+    private func lookupCard(_ entry: LemmaGlossEntry) -> some View {
+        let refs = known.first { $0.word == entry.word }?.entries.map(\.ref) ?? [entry.ref]
+        let citation = LemmaCitation(refs: refs, language: lang.current)
+        return VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(entry.word)
+                    .scaledFont(19, weight: .regular)
+                    .foregroundColor(.adaptiveText)
+                if entry.isPhrase {
+                    Text(isHi ? "पद" : "phrase")
+                        .scaledFont(8.5, weight: .semibold)
+                        .foregroundColor(.adaptiveGold)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(Capsule().fill(Color.adaptiveGold.opacity(0.12)))
+                }
+                Spacer(minLength: 0)
+            }
+            Text(entry.iast)
+                .scaledFont(11.5, weight: .medium)
+                .foregroundColor(.adaptiveGold)
+            Text(entry.meaning(in: lang.current))
+                .scaledFont(13)
+                .foregroundColor(.adaptiveText.opacity(0.92))
+                .fixedSize(horizontal: false, vertical: true)
+            Text(citation.text)
+                .scaledFont(10.5)
+                .foregroundColor(.adaptiveSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 1)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(10)
+        .background(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(Color.adaptiveCard)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .stroke(Color.adaptiveGold.opacity(0.25), lineWidth: 1)
+        )
+        .accessibilityElement(children: .combine)
     }
 }

@@ -44,6 +44,11 @@ final class WordByWordUITests: XCTestCase {
     /// starts at y≈0), so it is tapped near its lower edge; a plain element tap
     /// lands on the status bar and does nothing.
     private func openGlossedVerse(_ app: XCUIApplication) {
+        openVerse(app, number: glossedVerse, rowLabel: "Ch. 9 · Verse 23")
+    }
+
+    /// The same route for any verse: Home → More → Gita Library → search → detail.
+    private func openVerse(_ app: XCUIApplication, number: String, rowLabel: String) {
         let more = app.buttons["More menu"]
         XCTAssertTrue(more.waitForExistence(timeout: 25), "Home must offer the More menu")
         more.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9)).tap()
@@ -56,10 +61,10 @@ final class WordByWordUITests: XCTestCase {
         let search = app.textFields["Search the Gita"]
         XCTAssertTrue(search.waitForExistence(timeout: 10), "the library must offer search")
         search.tap()
-        search.typeText(glossedVerse)
+        search.typeText(number)
 
-        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Ch. 9 · Verse 23")).firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 10), "search must find \(glossedVerse)")
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", rowLabel)).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10), "search must find \(number)")
         row.tap()
 
         // Scroll to the section header rather than to a chip: a chip can scroll
@@ -68,7 +73,7 @@ final class WordByWordUITests: XCTestCase {
         let header = app.staticTexts["WORD BY WORD"]
         scroll(to: header, in: app, limit: 10)
         XCTAssertTrue(header.waitForExistence(timeout: 10),
-                      "the word-by-word section must render for \(glossedVerse)")
+                      "the word-by-word section must render for \(number)")
         let firstChip = allChips(app).firstMatch
         XCTAssertTrue(firstChip.waitForExistence(timeout: 5), "the section must print chips")
         if !firstChip.isHittable { app.swipeUp() }
@@ -97,6 +102,42 @@ final class WordByWordUITests: XCTestCase {
     private func wordChips(_ app: XCUIApplication) -> XCUIElementQuery {
         app.buttons.matching(NSPredicate(format: "label MATCHES %@ AND label CONTAINS %@ AND NOT (label CONTAINS %@)",
                                          ".*[\u{0900}-\u{097F}].*", ", ", "a phrase of"))
+    }
+
+    // MARK: - Shared words on an unglossed verse
+
+    /// Chapter 11, verse 32 has no gloss of its own, but it prints `त्वां`, `न`
+    /// and `सर्वे`, which are glossed elsewhere. The section must say so, and a
+    /// tapped word must name the verse the meaning was checked in — never show a
+    /// meaning without a citation.
+    func testUnglossedVerseOffersWordsAlreadyKnown() {
+        let app = launch()
+        openVerse(app, number: "11.32", rowLabel: "Ch. 11 · Verse 32")
+
+        let header = app.staticTexts["WORD BY WORD"]
+        scroll(to: header, in: app, limit: 10)
+        XCTAssertTrue(header.waitForExistence(timeout: 10))
+
+        let notGlossed = app.staticTexts["Word by word isn't ready for this verse yet."]
+        XCTAssertTrue(notGlossed.waitForExistence(timeout: 5),
+                      "11.32 must still say honestly that it has no gloss of its own")
+
+        let sharedHeader = app.staticTexts["WORDS ALREADY KNOWN"]
+        scroll(to: sharedHeader, in: app, limit: 8)
+        XCTAssertTrue(sharedHeader.exists, "the verse's already-glossed words must be offered")
+
+        let words = allChips(app)
+        XCTAssertGreaterThan(words.count, 0, "at least one word of the shloka is glossed elsewhere")
+        let word = words.firstMatch
+        scroll(to: word, in: app, limit: 6)
+        XCTAssertTrue(word.isHittable)
+        word.tap()
+
+        let citation = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Seen in ")).firstMatch
+        XCTAssertTrue(citation.waitForExistence(timeout: 5),
+                      "a looked-up word must name where it was seen")
+        attachScreenshot(app, named: "shared-words-unglossed-verse")
+        attachHierarchy(app, named: "hierarchy-shared-words")
     }
 
     // MARK: - Evidence
