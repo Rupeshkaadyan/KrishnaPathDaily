@@ -2,6 +2,30 @@
 
 Releases are recorded here by version. Dates are the date the work landed on `main`.
 
+## The learning screen's accessibility contract, driven on a device (3.0.0, build 9)
+
+- The word-by-word screen was audited against the learning requirements and no
+  gap needed a fix: chips use semantic text styles only (no fixed point sizes),
+  every Devanagari, IAST and meaning line wraps with `fixedSize(horizontal:
+  false, vertical: true)`, and at accessibility sizes the grid degrades to one
+  full-width column by a tested rule. A phrase wears a printed tag
+  ("phrase · 2 words") and a stronger border; a single word wears none.
+- What was missing was proof in one place, so
+  `testChipAccessibilityContractForWordsAndPhrases` now drives 9.23 on an
+  iPhone SE and asserts: each of the two phrase chips names itself and its word
+  count in the label, each of the six word chips never claims to be a phrase,
+  both kinds expose their gloss as the value, both are buttons, and the gloss a
+  chip announces is the exact text the tap reveals.
+- Existing UI checks stay in the run and pass with it: phrase-vs-word styling and
+  no clipping at default, AX3 and AX5 type; both language rows for the tapped
+  chunk, tagged and in Devanagari; Previous/Next walking all eight chunks and
+  stopping at both ends; a bottom chip revealing its gloss with no extra
+  scrolling; the accessibility tree hiding decorative tags and chevrons; and the
+  unglossed-verse shared-word card.
+- Verified: 277 unit tests, 7 UI tests, all passing. iOS, watchOS and widget
+  Release builds pass. Screenshots from the run show the two phrase tags, the
+  plain word chips, and the English + Hindi rows under the tapped chunk.
+
 ## The 80-verse corpus audited against its own source (3.0.0, build 8)
 
 - Re-ran the whole mood-pool corpus against `GitaLibrary.swift` verse by verse:

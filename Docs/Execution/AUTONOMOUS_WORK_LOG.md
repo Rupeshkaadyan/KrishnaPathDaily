@@ -301,3 +301,19 @@ item marked **open**.
   for every gloss, and printed-order placement for every mood-pool chunk.
 - Suite 277 tests / 0 failures; iOS, watchOS and widgets Release builds pass;
   corpus gate (`Tools/check_gloss.sh`) green.
+
+## Learning-screen UX audit (this turn)
+
+- Git first: `HEAD` == `origin/main` == `ce38b9e`, clean tree.
+- Read `WordByWordView.swift`: no fixed point sizes, semantic text styles only,
+  every Devanagari/IAST/meaning line allowed to grow vertically, phrase tag and
+  stronger border for chunks that span words, both languages on the focus line,
+  accessibility label/value/hint set per chip. No UX gap needed a code fix.
+- Added `testChipAccessibilityContractForWordsAndPhrases` (UI, iPhone SE):
+  phrase labels name themselves and their word count, single words never do,
+  both expose their gloss as the value, both are buttons, and a tap reveals the
+  gloss the chip announced. Passed in 34.7 s.
+- Full runs: 277 unit tests, 7 UI tests, both 0 failures; iOS, watchOS and
+  widgets Release builds pass. Screenshots reviewed: phrase tags visible, word
+  chips plain, English and Hindi rows both rendered.
+

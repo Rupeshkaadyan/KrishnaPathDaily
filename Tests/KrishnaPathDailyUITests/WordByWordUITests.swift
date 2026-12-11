@@ -405,4 +405,55 @@ final class WordByWordUITests: XCTestCase {
             app.terminate()
         }
     }
+
+    // MARK: - 6. The accessibility contract, chip by chip
+
+    /// The two chip kinds are told apart by what VoiceOver hears, not only by
+    /// how they are drawn: a phrase must name itself and its word count in the
+    /// label, a single word must never claim to be a phrase, and both must carry
+    /// their gloss as the value — and the value must be the gloss the tap shows.
+    func testChipAccessibilityContractForWordsAndPhrases() {
+        let app = launch()
+        openGlossedVerse(app)
+
+        let phrases = phraseChips(app).allElementsBoundByIndex
+        XCTAssertEqual(phrases.count, 2, "9.23 prints two multi-word chunks")
+        for phrase in phrases {
+            let label = phrase.label
+            XCTAssertTrue(label.contains("a phrase of"), "a phrase must say so: \(label)")
+            XCTAssertTrue(label.range(of: "a phrase of [2-9] words", options: .regularExpression) != nil,
+                          "the label must give the word count: \(label)")
+            XCTAssertFalse((phrase.value as? String ?? "").isEmpty,
+                           "'\(label)' must expose its gloss as the value")
+            XCTAssertTrue(phrase.isHittable, "'\(label)' must be tappable")
+            XCTAssertTrue(phrase.elementType == .button, "'\(label)' must be a button")
+            XCTAssertNotEqual(phrase.value as? String, label,
+                              "'\(label)' must not repeat its label as the value")
+        }
+
+        let words = wordChips(app).allElementsBoundByIndex
+        XCTAssertEqual(words.count, 6, "9.23 prints six single words")
+        for word in words {
+            let label = word.label
+            XCTAssertFalse(label.contains("phrase"), "a single word must not claim to be a phrase: \(label)")
+            XCTAssertTrue(label.range(of: "[\u{0900}-\u{097F}]", options: .regularExpression) != nil,
+                          "the label must name the Devanagari: \(label)")
+            XCTAssertTrue(label.contains(", "), "the label must carry the IAST after a comma: \(label)")
+            XCTAssertFalse((word.value as? String ?? "").isEmpty,
+                           "'\(label)' must expose its gloss as the value")
+            XCTAssertTrue(word.elementType == .button, "'\(label)' must be a button")
+        }
+
+        // The gloss the chip announces is the one the tap shows.
+        let firstWord = words[0]
+        let announced = firstWord.value as? String ?? ""
+        firstWord.tap()
+        let englishRow = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label BEGINSWITH %@", "English, ")).firstMatch
+        scroll(to: englishRow, in: app, limit: 4)
+        XCTAssertTrue(englishRow.waitForExistence(timeout: 5), "the tap must reveal the English gloss")
+        XCTAssertTrue(englishRow.label.contains(announced),
+                      "the revealed gloss must be the one the chip announced: '\(announced)' vs '\(englishRow.label)'")
+        attachHierarchy(app, named: "hierarchy-chip-contract")
+    }
 }
